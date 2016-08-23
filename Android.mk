@@ -13,6 +13,7 @@ common_libhidl-gen_src_files := \
     Method.cpp                  \
     NamedType.cpp               \
     PredefinedType.cpp          \
+    RefType.cpp                 \
     ScalarType.cpp              \
     Scope.cpp                   \
     StringType.cpp              \
