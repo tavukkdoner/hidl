@@ -894,6 +894,26 @@ void AST::emitCppReaderWriter(
             mode);
 }
 
+void AST::emitCppResolveReferences(
+        Formatter &out,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        const TypedVar *arg,
+        bool isReader,
+        Type::ErrorMode mode) const {
+    const Type &type = arg->type();
+    if(type.needsResolveReferences()) {
+        type.emitResolveReferences(
+                out,
+                arg->name(),
+                isReader, // nameIsPointer
+                parcelObj,
+                parcelObjIsPointer,
+                isReader,
+                mode);
+    }
+}
+
 status_t AST::generateProxySource(
         Formatter &out, const std::string &baseName) const {
     const std::string klassName = "Bp" + baseName;
@@ -954,6 +974,7 @@ status_t AST::generateProxySource(
 
             out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
 
+            // First DFS: write all buffers and resolve pointers for parent
             for (const auto &arg : method->args()) {
                 emitCppReaderWriter(
                         out,
@@ -963,6 +984,17 @@ status_t AST::generateProxySource(
                         false /* reader */,
                         Type::ErrorMode_Goto,
                         false /* addPrefixToName */);
+            }
+
+            // Second DFS: resolve references.
+            for (const auto &arg : method->args()) {
+                emitCppResolveReferences(
+                        out,
+                        "_hidl_data",
+                        false /* parcelObjIsPointer */,
+                        arg,
+                        false /* reader */,
+                        Type::ErrorMode_Goto);
             }
 
             out << "_hidl_err = remote()->transact("
@@ -984,6 +1016,8 @@ status_t AST::generateProxySource(
                 out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
                 out << "if (!_hidl_status.isOk()) { return _hidl_status; }\n\n";
 
+
+                // First DFS: write all buffers and resolve pointers for parent
                 for (const auto &arg : method->results()) {
                     emitCppReaderWriter(
                             out,
@@ -993,6 +1027,17 @@ status_t AST::generateProxySource(
                             true /* reader */,
                             Type::ErrorMode_Goto,
                             true /* addPrefixToName */);
+                }
+
+                // Second DFS: resolve references.
+                for (const auto &arg : method->results()) {
+                    emitCppResolveReferences(
+                            out,
+                            "_hidl_reply",
+                            false /* parcelObjIsPointer */,
+                            arg,
+                            true /* reader */,
+                            Type::ErrorMode_Goto);
                 }
 
                 if (returnsValue && elidedReturn == nullptr) {
@@ -1204,6 +1249,7 @@ status_t AST::generateStubSourceForMethod(
 
     declareCppReaderLocals(out, method->args(), false /* forResults */);
 
+    // First DFS: write buffers
     for (const auto &arg : method->args()) {
         emitCppReaderWriter(
                 out,
@@ -1213,6 +1259,17 @@ status_t AST::generateStubSourceForMethod(
                 true /* reader */,
                 Type::ErrorMode_Break,
                 false /* addPrefixToName */);
+    }
+
+    // Second DFS: resolve references
+    for (const auto &arg : method->args()) {
+        emitCppResolveReferences(
+                out,
+                "_hidl_data",
+                false /* parcelObjIsPointer */,
+                arg,
+                true /* reader */,
+                Type::ErrorMode_Break);
     }
 
     out << "if (UNLIKELY(enableInstrumentation)) {\n";
@@ -1271,6 +1328,14 @@ status_t AST::generateStubSourceForMethod(
                 "_hidl_reply",
                 true, /* parcelObjIsPointer */
                 false, /* isReader */
+                Type::ErrorMode_Ignore);
+
+        emitCppResolveReferences(
+                out,
+                "_hidl_reply",
+                true /* parcelObjIsPointer */,
+                elidedReturn,
+                false /* reader */,
                 Type::ErrorMode_Ignore);
 
         out << "if (UNLIKELY(enableInstrumentation)) {\n";
@@ -1338,6 +1403,7 @@ status_t AST::generateStubSourceForMethod(
             out << "::android::hardware::Status::ok()"
                       << ".writeToParcel(_hidl_reply);\n\n";
 
+            // First DFS: buffers
             for (const auto &arg : method->results()) {
                 emitCppReaderWriter(
                         out,
@@ -1347,6 +1413,17 @@ status_t AST::generateStubSourceForMethod(
                         false /* reader */,
                         Type::ErrorMode_Ignore,
                         false /* addPrefixToName */);
+            }
+
+            // Second DFS: resolve references
+            for (const auto &arg : method->results()) {
+                emitCppResolveReferences(
+                        out,
+                        "_hidl_reply",
+                        true /* parcelObjIsPointer */,
+                        arg,
+                        false /* reader */,
+                        Type::ErrorMode_Ignore);
             }
 
             out << "if (UNLIKELY(enableInstrumentation)) {\n";
