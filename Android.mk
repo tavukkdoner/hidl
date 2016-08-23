@@ -19,6 +19,7 @@ common_libhidl-gen_src_files := \
     Type.cpp                    \
     TypeDef.cpp                 \
     VectorType.cpp              \
+    RefType.cpp                 \
 
 #
 # libhidl-gen for device
