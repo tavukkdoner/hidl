@@ -70,6 +70,7 @@ struct StringType : public Type {
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
 
     void getAlignmentAndSize(size_t *align, size_t *size) const override;
+
 };
 
 }  // namespace android
