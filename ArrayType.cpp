@@ -50,19 +50,15 @@ std::string ArrayType::getCppType(StorageMode mode,
     const std::string base = mElementType->getCppType(extra, specifyNamespaces);
     CHECK(extra->empty());
 
-    size_t numArrayElements = 1;
-    for (auto size : mSizes) {
-        numArrayElements *= size;
-    }
-
     *extra += "[";
-    *extra += std::to_string(numArrayElements);
+    *extra += std::to_string(dimension());
     *extra += "]";
 
     switch (mode) {
         case StorageMode_Stack:
             return base;
 
+        // see comments in RefType.cpp for why const is put behind type.
         case StorageMode_Argument:
         case StorageMode_Result:
         {
@@ -72,7 +68,7 @@ std::string ArrayType::getCppType(StorageMode mode,
             }
             *extra += " */";
 
-            return "const " + base + "*";
+            return base + " const*";
         }
     }
 }
@@ -120,9 +116,9 @@ void ArrayType::emitReaderWriter(
 
     if (isReader) {
         out << name
-            << " = (const "
+            << " = ("
             << baseType
-            << " *)"
+            << " const*)"
             << parcelObjDeref
             << "readBuffer(&"
             << parentName
@@ -193,17 +189,12 @@ void ArrayType::emitReaderWriterEmbedded(
 
     std::string iteratorName = "_hidl_index_" + std::to_string(depth);
 
-    size_t numArrayElements = 1;
-    for (auto size : mSizes) {
-        numArrayElements *= size;
-    }
-
     out << "for (size_t "
         << iteratorName
         << " = 0; "
         << iteratorName
         << " < "
-        << numArrayElements
+        << dimension()
         << "; ++"
         << iteratorName
         << ") {\n";
@@ -230,8 +221,74 @@ void ArrayType::emitReaderWriterEmbedded(
     out << "}\n\n";
 }
 
+void ArrayType::emitResolveReferences(
+            Formatter &out,
+            const std::string &name,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode) const {
+    emitResolveReferencesEmbedded(
+        out,
+        name,
+        name /* sanitizedName */,
+        nameIsPointer,
+        parcelObj,
+        parcelObjIsPointer,
+        isReader,
+        mode,
+        "_hidl_" + name + "_parent",
+        "0 /* parentOffset */");
+}
+
+void ArrayType::emitResolveReferencesEmbedded(
+            Formatter &out,
+            const std::string &name,
+            const std::string &sanitizedName,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode,
+            const std::string &parentName,
+            const std::string &offsetText) const {
+    CHECK(needsResolveReferences() && mElementType->needsResolveReferences());
+
+    const std::string nameDeref = name + (nameIsPointer ? "->" : ".");
+
+    std::string baseExtra;
+    std::string baseType = mElementType->getCppType(&baseExtra);
+
+    out << "for (size_t _hidl_index = 0; _hidl_index < "
+        << dimension()
+        << "; ++_hidl_index) {\n";
+
+    out.indent();
+
+    mElementType->emitResolveReferencesEmbedded(
+        out,
+        name + "[_hidl_index]",
+        sanitizedName + "_indexed",
+        false /* nameIsPointer */,
+        parcelObj,
+        parcelObjIsPointer,
+        isReader,
+        mode,
+        parentName,
+        offsetText + " + _hidl_index * sizeof(" + baseType + ")");
+
+    out.unindent();
+
+    out << "}\n\n";
+}
+
+
 bool ArrayType::needsEmbeddedReadWrite() const {
     return mElementType->needsEmbeddedReadWrite();
+}
+bool ArrayType::needsResolveReferences() const {
+    return mElementType->needsResolveReferences();
 }
 
 void ArrayType::emitJavaReaderWriter(
@@ -393,6 +450,14 @@ void ArrayType::getAlignmentAndSize(size_t *align, size_t *size) const {
     for (auto sizeInDimension : mSizes) {
         (*size) *= sizeInDimension;
     }
+}
+
+size_t ArrayType::dimension() const {
+    size_t numArrayElements = 1;
+    for (auto size : mSizes) {
+        numArrayElements *= size;
+    }
+    return numArrayElements;
 }
 
 }  // namespace android
