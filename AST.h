@@ -194,6 +194,13 @@ private:
             const TypedVar *arg,
             bool isReader,
             Type::ErrorMode mode) const;
+    void emitCppResolveReferences(
+            Formatter &out,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            const TypedVar *arg,
+            bool isReader,
+            Type::ErrorMode mode) const;
 
     void emitJavaReaderWriter(
             Formatter &out,
