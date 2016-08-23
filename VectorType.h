@@ -22,8 +22,8 @@
 
 namespace android {
 
-struct VectorType : public Type {
-    VectorType(Type *elementType);
+struct VectorType : public TemplatedType {
+    VectorType();
 
     void addNamedTypesToSet(std::set<const FQName> &set) const override;
 
@@ -47,6 +47,27 @@ struct VectorType : public Type {
             Formatter &out,
             size_t depth,
             const std::string &name,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode,
+            const std::string &parentName,
+            const std::string &offsetText) const override;
+
+    void emitResolveReferences(
+            Formatter &out,
+            const std::string &name,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode) const override;
+
+    void emitResolveReferencesEmbedded(
+            Formatter &out,
+            const std::string &name,
+            const std::string &sanitizedName,
             bool nameIsPointer,
             const std::string &parcelObj,
             bool parcelObjIsPointer,
@@ -84,6 +105,7 @@ struct VectorType : public Type {
             bool isReader);
 
     bool needsEmbeddedReadWrite() const override;
+    bool needsResolveReferences() const override;
     bool resultNeedsDeref() const override;
 
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
@@ -94,7 +116,20 @@ struct VectorType : public Type {
     void getAlignmentAndSize(size_t *align, size_t *size) const override;
 
  private:
-    Type *mElementType;
+    // helper method for emitResolveReferences[Embedded].
+    // Use am empty childName and childOffsetText if the original
+    // childHandle is not known and should "findInParcel".
+    void emitResolveReferencesEmbedded0(
+            Formatter &out,
+            const std::string &name,
+            const std::string &sanitizedName,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode,
+            const std::string &childName,
+            const std::string &childOffsetText) const;
 
     DISALLOW_COPY_AND_ASSIGN(VectorType);
 };
