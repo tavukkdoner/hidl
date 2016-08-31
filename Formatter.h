@@ -34,6 +34,9 @@ struct Formatter {
     Formatter &operator<<(const std::string &out);
     Formatter &operator<<(size_t n);
 
+    // TODO: deprecate formatter namespacing and use knowledge of
+    // namespaces within objects themselves
+
     // Any substrings matching "space" will be stripped out of the output.
     void setNamespace(const std::string &space);
 

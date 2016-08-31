@@ -23,6 +23,7 @@
 #include "Method.h"
 #include "ScalarType.h"
 #include "Scope.h"
+#include "StringHelper.h"
 
 #include <algorithm>
 #include <android-base/logging.h>
@@ -30,16 +31,6 @@
 #include <vector>
 
 namespace android {
-
-static std::string upcase(const std::string in) {
-    std::string out{in};
-
-    for (auto &ch : out) {
-        ch = toupper(ch);
-    }
-
-    return out;
-}
 
 status_t AST::generateCpp(const std::string &outputPath) const {
     status_t err = generateInterfaceHeader(outputPath);
@@ -78,11 +69,8 @@ std::string AST::makeHeaderGuard(const std::string &baseName) const {
     getPackageAndVersionComponents(
             &packageComponents, true /* cpp_compatible */);
 
-    std::string guard = "HIDL_GENERATED";
-    for (const auto &component : packageComponents) {
-        guard += "_";
-        guard += component;
-    }
+    std::string guard = "HIDL_GENERATED_";
+    guard += mPackage.tokenName();
 
     guard += "_";
     guard += baseName;
@@ -224,7 +212,8 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
             out << "using "
                 << method->name()
                 << "_cb = std::function<void("
-                << Method::GetSignature(method->results())
+                << Method::GetSignature(method->results(),
+                                        true /* specify namespaces */)
                 << ")>;\n";
         }
 
@@ -248,7 +237,8 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
             out << method->name()
                 << "("
-                << Method::GetSignature(method->args());
+                << Method::GetSignature(method->args(),
+                                        true /* specify namespaces */);
 
             if (returnsValue && elidedReturn == nullptr) {
                 if (!method->args().empty()) {
@@ -374,7 +364,7 @@ status_t AST::generateHwBinderHeader(const std::string &outputPath) const {
 
     bool first = true;
     for (const auto &method : iface->methods()) {
-        out << upcase(method->name());
+        out << StringHelper::Upcase(method->name());
 
         if (first) {
             out << " = ";
@@ -413,8 +403,103 @@ status_t AST::emitTypeDeclarations(Formatter &out) const {
     return mRootScope->emitTypeDeclarations(out);
 }
 
-status_t AST::generateHeaderMethodSignatures(
-        Formatter &out, bool stub) const {
+void AST::generateMethodSignature(Formatter &out,
+                                  const std::string &className,
+                                  const Method *method,
+                                  bool specifyNamespaces) const {
+
+    const bool returnsValue = !method->results().empty();
+
+    const TypedVar *elidedReturn = method->canElideCallback();
+
+    const std::string returnNamespace =
+        specifyNamespaces ? "::android::hardware::" : "";
+
+    if (elidedReturn == nullptr) {
+        out << returnNamespace << "Status ";
+    } else {
+        std::string extra;
+        out << returnNamespace
+            << "Return<"
+            << elidedReturn->type().getCppResultType(&extra, specifyNamespaces)
+            << "> ";
+    }
+
+    if (!className.empty()) {
+        out << className << "::";
+    }
+
+    out << method->name()
+        << "("
+        << Method::GetSignature(method->args(), specifyNamespaces);
+
+    if (returnsValue && elidedReturn == nullptr) {
+        if (!method->args().empty()) {
+            out << ", ";
+        }
+
+        out << method->name() << "_cb _hidl_cb";
+    }
+
+    out << ") ";
+}
+
+status_t AST::generateStubMethod(Formatter &out,
+                                 const std::string &className,
+                                 const Method *method,
+                                 bool specifyNamespaces) const {
+    out << "inline ";
+
+    generateMethodSignature(out, className, method, specifyNamespaces);
+
+    const bool returnsValue = !method->results().empty();
+    const TypedVar *elidedReturn = method->canElideCallback();
+    out << " {\n";
+    out.indent();
+    out << "return mImpl->"
+        << method->name()
+        << "(";
+    bool first = true;
+    for (const auto &arg : method->args()) {
+        if (!first) {
+            out << ", ";
+        }
+        first = false;
+        out << arg->name();
+    }
+    if (returnsValue && elidedReturn == nullptr) {
+        if (!method->args().empty()) {
+            out << ", ";
+        }
+
+        out << "_hidl_cb";
+    }
+    out << ");\n";
+    out.unindent();
+    out << "}";
+
+    out << ";\n";
+
+    return OK;
+}
+
+status_t AST::generateProxyMethod(Formatter &out,
+                                  const std::string &className,
+                                  const Method *method,
+                                  bool specifyNamespaces) const {
+
+    generateMethodSignature(out, className, method, specifyNamespaces);
+    out << " override;\n";
+
+    return OK;
+}
+
+status_t AST::generateMethods(
+        Formatter &out,
+        const std::string &className,
+        MethodLocation type,
+        bool specifyNamespaces) const {
+
     const Interface *iface = mRootScope->getInterface();
 
     std::vector<const Interface *> chain;
@@ -431,61 +516,33 @@ status_t AST::generateHeaderMethodSignatures(
             << " follow.\n";
 
         for (const auto &method : superInterface->methods()) {
-            if (stub) {
-                out << "inline ";
-            }
-            const bool returnsValue = !method->results().empty();
-
-            const TypedVar *elidedReturn = method->canElideCallback();
-
-            if (elidedReturn == nullptr) {
-                out << "::android::hardware::Status ";
-            } else {
-                std::string extra;
-                out << "::android::hardware::Return<";
-                out << elidedReturn->type().getCppResultType(&extra) << "> ";
-            }
-            out << method->name()
-                << "("
-                << Method::GetSignature(method->args());
-
-            if (returnsValue && elidedReturn == nullptr) {
-                if (!method->args().empty()) {
-                    out << ", ";
-                }
-
-                out << method->name() << "_cb _hidl_cb";
+            status_t err;
+            switch(type) {
+                case STUB_HEADER:
+                    err = generateStubMethod(out,
+                                             className,
+                                             method,
+                                             specifyNamespaces);
+                    break;
+                case PROXY_HEADER:
+                    err = generateProxyMethod(out,
+                                              className,
+                                              method,
+                                              specifyNamespaces);
+                    break;
+                case IMPLEMENTATION_SOURCE:
+                    err = generateStubImplMethod(out,
+                                                 className,
+                                                 method,
+                                                 specifyNamespaces);
+                    break;
+                default:
+                    err = UNKNOWN_ERROR;
             }
 
-            out << ") ";
-            if (stub) {
-                out << " {\n";
-                out.indent();
-                out << "return mImpl->"
-                    << method->name()
-                    << "(";
-                bool first = true;
-                for (const auto &arg : method->args()) {
-                    if (!first) {
-                        out << ", ";
-                    }
-                    first = false;
-                    out << arg->name();
-                }
-                if (returnsValue && elidedReturn == nullptr) {
-                    if (!method->args().empty()) {
-                        out << ", ";
-                    }
-
-                    out << "_hidl_cb";
-                }
-                out << ");\n";
-                out.unindent();
-                out << "}";
-            } else {
-                out << "override";
+            if (err != OK) {
+                return err;
             }
-            out << ";\n";
         }
 
         out << "\n";
@@ -561,7 +618,10 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
     out.unindent();
     out.unindent();
 
-    generateHeaderMethodSignatures(out, true); // stub
+    generateMethods(out,
+                    "" /* class name */,
+                    MethodLocation::STUB_HEADER,
+                    true /* specify namespaces */);
     out.unindent();
 
     out << "};\n\n";
@@ -633,7 +693,10 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
 
     out << "virtual bool isRemote() const { return true; }\n\n";
 
-    generateHeaderMethodSignatures(out, false); // proxy
+    generateMethods(out,
+                    "" /* class name */,
+                    MethodLocation::PROXY_HEADER,
+                    true /* specify namespaces */);
 
     out.unindent();
 
@@ -713,7 +776,13 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     }
 
     if (err == OK && isInterface) {
-        out << "IMPLEMENT_REGISTER_AND_GET_SERVICE(" << baseName << ")\n";
+        const Interface *iface = mRootScope->getInterface();
+
+        out << "IMPLEMENT_REGISTER_AND_GET_SERVICE("
+            << baseName << ", "
+            << "\"" << iface->fqName().package()
+            << iface->fqName().version() << ".impl.so\""
+            << ")\n";
     }
 
     enterLeaveNamespace(out, false /* enter */);
@@ -797,32 +866,15 @@ status_t AST::generateProxySource(
         const Interface *superInterface = *it;
 
         for (const auto &method : superInterface->methods()) {
+            generateMethodSignature(out,
+                                    klassName,
+                                    method,
+                                    true /* specify namespaces */);
+
             const bool returnsValue = !method->results().empty();
-
             const TypedVar *elidedReturn = method->canElideCallback();
-            if (elidedReturn) {
-                std::string extra;
-                out << "::android::hardware::Return<";
-                out << elidedReturn->type().getCppResultType(&extra) << "> ";
-            } else {
-                out << "::android::hardware::Status ";
-            }
 
-            out << klassName
-                << "::"
-                << method->name()
-                << "("
-                << Method::GetSignature(method->args());
-
-            if (returnsValue && elidedReturn == nullptr) {
-                if (!method->args().empty()) {
-                    out << ", ";
-                }
-
-                out << method->name() << "_cb _hidl_cb";
-            }
-
-            out << ") {\n";
+            out << "{\n";
 
             out.indent();
 
@@ -855,7 +907,7 @@ status_t AST::generateProxySource(
                       << "::IHw"
                       << superInterface->getBaseName()
                       << "::Call::"
-                      << upcase(method->name())
+                      << StringHelper::Upcase(method->name())
                       << ", _hidl_data, &_hidl_reply";
             if (method->isOneway()) {
                 out << ", ::android::hardware::IBinder::FLAG_ONEWAY";
@@ -1000,7 +1052,7 @@ status_t AST::generateStubSource(
                 << "::IHw"
                 << superInterface->getBaseName()
                 << "::Call::"
-                << upcase(method->name())
+                << StringHelper::Upcase(method->name())
                 << ":\n{\n";
 
             out.indent();

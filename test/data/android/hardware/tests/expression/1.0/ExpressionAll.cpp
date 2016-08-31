@@ -42,7 +42,7 @@ BnExpression::BnExpression(const ::android::sp<IExpression> &_hidl_impl)
   return _hidl_err;
 }
 
-IMPLEMENT_REGISTER_AND_GET_SERVICE(Expression)
+IMPLEMENT_REGISTER_AND_GET_SERVICE(Expression, "android.hardware.tests.expression@1.0.impl.so")
 }  // namespace V1_0
 }  // namespace expression
 }  // namespace tests

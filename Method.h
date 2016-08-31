@@ -47,7 +47,8 @@ struct Method {
     bool isOneway() const { return mOneway; }
     const AnnotationVector &annotations() const;
 
-    static std::string GetSignature(const std::vector<TypedVar *> &args);
+    static std::string GetSignature(const std::vector<TypedVar *> &args,
+                                    bool specifyNamespaces);
     static std::string GetJavaSignature(const std::vector<TypedVar *> &args);
 
     const TypedVar* canElideCallback() const;
