@@ -52,7 +52,8 @@ const AnnotationVector &Method::annotations() const {
 }
 
 // static
-std::string Method::GetSignature(const std::vector<TypedVar *> &args) {
+std::string Method::GetSignature(const std::vector<TypedVar *> &args,
+                                 bool specifyNamespaces) {
     bool first = true;
     std::string out;
     for (const auto &arg : args) {
@@ -61,7 +62,8 @@ std::string Method::GetSignature(const std::vector<TypedVar *> &args) {
         }
 
         std::string extra;
-        out += arg->type().getCppArgumentType(&extra);
+        out += arg->type().getCppArgumentType(&extra,
+                                              specifyNamespaces);
         out += " ";
         out += arg->name();
         out += extra;

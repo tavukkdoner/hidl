@@ -15,6 +15,7 @@ LOCAL_SRC_FILES :=              \
     Formatter.cpp               \
     FQName.cpp                  \
     generateCpp.cpp             \
+    generateCppImpl.cpp         \
     generateJava.cpp            \
     generateVts.cpp             \
     GenericBinder.cpp           \
@@ -27,6 +28,7 @@ LOCAL_SRC_FILES :=              \
     PredefinedType.cpp          \
     ScalarType.cpp              \
     Scope.cpp                   \
+    StringHelper.cpp            \
     StringType.cpp              \
     Type.cpp                    \
     TypeDef.cpp                 \
