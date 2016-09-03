@@ -3,6 +3,7 @@
 
 #include <android/hardware/tests/expression/1.0/IExpression.h>
 
+#include <android/hardware/tests/baz/1.0/BnBaz.h>
 
 #include <hidl/HidlSupport.h>
 #include <hidl/Status.h>

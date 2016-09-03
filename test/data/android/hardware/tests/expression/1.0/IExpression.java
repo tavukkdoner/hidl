@@ -8,6 +8,8 @@ import android.os.HwParcel;
 
 import java.util.Vector;
 
+import android.hardware.tests.baz.V1_0.IBaz;
+
 public interface IExpression extends IHwInterface {
   public static final String kInterfaceName = "android.hardware.tests.expression@1.0::IExpression";
 
@@ -141,6 +143,81 @@ public interface IExpression extends IHwInterface {
     public static final int logand2 = 1; // (bool)((1 && 1) == 1)
     public static final int logand3 = 1; // (bool)((0 && 0) == 0)
     public static final int logand4 = 1; // (bool)((0 && 1) == 0)
+  };
+
+  public final static class TopLevel {
+    public final static class MiddleLevel {
+      public final static class LowerLevel {
+        public final android.hardware.tests.baz.V1_0.IBaz.TopLevel btl = new android.hardware.tests.baz.V1_0.IBaz.TopLevel();
+
+        public final void readFromParcel(HwParcel parcel) {
+          HwBlob blob = parcel.readBuffer();
+          readEmbeddedFromParcel(parcel, blob, 0 /* parentOffset */);
+        }
+
+        public final void readEmbeddedFromParcel(
+            HwParcel parcel, HwBlob _hidl_blob, long _hidl_offset) {
+          btl.readEmbeddedFromParcel(parcel, _hidl_blob, _hidl_offset + 0);
+        }
+
+        public final void writeToParcel(HwParcel parcel) {
+          HwBlob _hidl_blob = new HwBlob(4 /* size */);
+          writeEmbeddedToBlob(_hidl_blob, 0 /* parentOffset */);
+          parcel.writeBuffer(_hidl_blob);
+        }
+
+        public final void writeEmbeddedToBlob(
+            HwBlob _hidl_blob, long _hidl_offset) {
+          btl.writeEmbeddedToBlob(_hidl_blob, _hidl_offset + 0);
+        }
+      };
+
+      public int ml;
+
+      public final void readFromParcel(HwParcel parcel) {
+        HwBlob blob = parcel.readBuffer();
+        readEmbeddedFromParcel(parcel, blob, 0 /* parentOffset */);
+      }
+
+      public final void readEmbeddedFromParcel(
+          HwParcel parcel, HwBlob _hidl_blob, long _hidl_offset) {
+        ml = _hidl_blob.getInt32(_hidl_offset + 0);
+      }
+
+      public final void writeToParcel(HwParcel parcel) {
+        HwBlob _hidl_blob = new HwBlob(4 /* size */);
+        writeEmbeddedToBlob(_hidl_blob, 0 /* parentOffset */);
+        parcel.writeBuffer(_hidl_blob);
+      }
+
+      public final void writeEmbeddedToBlob(
+          HwBlob _hidl_blob, long _hidl_offset) {
+        _hidl_blob.putInt32(_hidl_offset + 0, ml);
+      }
+    };
+
+    public int tl;
+
+    public final void readFromParcel(HwParcel parcel) {
+      HwBlob blob = parcel.readBuffer();
+      readEmbeddedFromParcel(parcel, blob, 0 /* parentOffset */);
+    }
+
+    public final void readEmbeddedFromParcel(
+        HwParcel parcel, HwBlob _hidl_blob, long _hidl_offset) {
+      tl = _hidl_blob.getInt32(_hidl_offset + 0);
+    }
+
+    public final void writeToParcel(HwParcel parcel) {
+      HwBlob _hidl_blob = new HwBlob(4 /* size */);
+      writeEmbeddedToBlob(_hidl_blob, 0 /* parentOffset */);
+      parcel.writeBuffer(_hidl_blob);
+    }
+
+    public final void writeEmbeddedToBlob(
+        HwBlob _hidl_blob, long _hidl_offset) {
+      _hidl_blob.putInt32(_hidl_offset + 0, tl);
+    }
   };
 
   public static final int kOpEnd = IHwBinder.FIRST_CALL_TRANSACTION + 0;

@@ -1,6 +1,8 @@
 #ifndef HIDL_GENERATED_android_hardware_tests_expression_V1_0_IExpression_H_
 #define HIDL_GENERATED_android_hardware_tests_expression_V1_0_IExpression_H_
 
+#include <android/hardware/tests/baz/1.0/IBaz.h>
+
 #include <hidl/HidlSupport.h>
 #include <hidl/IServiceManager.h>
 #include <hidl/Status.h>
@@ -128,7 +130,19 @@ struct IExpression : virtual public RefBase {
     logand4 = 1, // (bool)((0 && 1) == 0)
   };
 
-  virtual bool isRemote() const { return false; } 
+  struct TopLevel {
+    struct MiddleLevel {
+      struct LowerLevel {
+        ::android::hardware::tests::baz::V1_0::IBaz::TopLevel btl;
+      };
+
+      uint32_t ml;
+    };
+
+    uint32_t tl;
+  };
+
+  virtual bool isRemote() const { return false; }
 
   DECLARE_REGISTER_AND_GET_SERVICE(Expression)
 };
