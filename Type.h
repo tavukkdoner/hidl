@@ -62,6 +62,10 @@ struct Type {
     virtual std::string getJavaWrapperType() const;
     virtual std::string getJavaSuffix() const;
 
+    virtual std::string getVtsType() const = 0;
+    // Convenience, gets vts type with prefix.
+    virtual std::string getVtsType(const std::string &prefix) const;
+
     enum ErrorMode {
         ErrorMode_Ignore,
         ErrorMode_Goto,
@@ -121,6 +125,11 @@ struct Type {
     // Generates type declaration as attribute of method (return value or method
     // argument) or attribute of compound type for vts proto file.
     virtual status_t emitVtsAttributeType(Formatter &out) const;
+    // Generates instrucmentation code used by vts.
+    virtual status_t emitVtsInstrumentation(
+            Formatter &out,
+            const std::string &attriName,
+            const std::string &valueName) const;
 
     // Returns true iff this type is supported through the Java backend.
     virtual bool isJavaCompatible() const;

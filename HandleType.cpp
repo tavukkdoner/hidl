@@ -35,6 +35,11 @@ std::string HandleType::getJavaType() const {
     return std::string();
 }
 
+std::string HandleType::getVtsType() const {
+    CHECK(!"Should not be here");
+    return std::string();
+}
+
 void HandleType::emitReaderWriter(
         Formatter &out,
         const std::string &name,

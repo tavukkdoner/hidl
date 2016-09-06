@@ -693,6 +693,10 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     if (isInterface) {
         out << "#include <" << prefix << "/Bp" << baseName << ".h>\n";
         out << "#include <" << prefix << "/Bn" << baseName << ".h>\n";
+        out << "#ifdef ENABLE_VTS_TRACING\n";
+        out << "#include <test/vts/proto/ComponentSpecificationMessage.pb.h>\n";
+        out << "#include <VtsProfilingInterface.h>\n";
+        out << "#endif\n";
     } else {
         out << "#include <" << prefix << "types.h>\n";
     }
@@ -1090,6 +1094,26 @@ status_t AST::generateStubSourceForMethod(
                 Type::ErrorMode_Break);
     }
 
+
+    if (!method->args().empty()) {
+        out << "#ifdef ENABLE_VTS_TRACING\n";
+
+        out << "vts::FunctionSpecificationMessage entry_msg;\n\n";
+        for (const auto &arg : method->args()) {
+            out << "auto *arg_" << arg->name() << " = entry_msg.add_arg();\n";
+            arg->type().emitVtsInstrumentation(
+                    out,
+                    "arg_" + arg->name(),
+                    (arg->type().resultNeedsDeref() ?
+                        "(*" + arg->name() + ")" : arg->name()));
+            out << "\n";
+        }
+        out << "vts::VtsProfilingInterface::getInstance()."
+               "AddTraceEvent(entry_msg);\n";
+
+        out << "#endif\n\n";
+    }
+
     const bool returnsValue = !method->results().empty();
     const TypedVar *elidedReturn = method->canElideCallback();
 
@@ -1126,6 +1150,17 @@ status_t AST::generateStubSourceForMethod(
                 true, /* parcelObjIsPointer */
                 false, /* isReader */
                 Type::ErrorMode_Ignore);
+
+        out << "#ifdef ENABLE_VTS_TRACING\n";
+
+        out << "vts::FunctionSpecificationMessage exit_msg;\n\n";
+        out << "auto* return_val = exit_msg.add_return_type_hidl();\n";
+        elidedReturn->type().emitVtsInstrumentation(
+                out, "return_val", elidedReturn->name());
+        out << "vts::VtsProfilingInterface::getInstance()."
+               "AddTraceEvent(exit_msg);\n";
+
+        out << "#endif\n\n";
 
         out << "_hidl_cb(*_hidl_reply);\n";
     } else {
@@ -1187,6 +1222,23 @@ status_t AST::generateStubSourceForMethod(
                         false /* reader */,
                         Type::ErrorMode_Ignore);
             }
+
+            out << "#ifdef ENABLE_VTS_TRACING\n";
+
+            out << "vts::FunctionSpecificationMessage exit_msg;\n\n";
+            for (const auto &arg : method->results()) {
+                out << "auto *return_"
+                    << arg->name()
+                    << " = exit_msg.add_return_type_hidl();\n";
+                arg->type().emitVtsInstrumentation(
+                        out, "return_" + arg->name(),
+                        arg->name());
+                out << "\n";
+            }
+            out << "vts::VtsProfilingInterface::getInstance()."
+                   "AddTraceEvent(exit_msg);\n";
+
+            out << "#endif\n\n";
 
             out << "_hidl_cb(*_hidl_reply);\n";
 
