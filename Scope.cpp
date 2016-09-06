@@ -93,6 +93,11 @@ std::string Scope::getJavaType() const {
     return std::string();
 }
 
+std::string Scope::getVtsType() const {
+    CHECK(!"Should not be here");
+    return std::string();
+}
+
 status_t Scope::emitTypeDeclarations(Formatter &out) const {
     for (size_t i = 0; i < mTypes.size(); ++i) {
         status_t err = mTypes[i]->emitTypeDeclarations(out);

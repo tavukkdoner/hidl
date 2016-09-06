@@ -251,6 +251,18 @@ status_t Interface::emitVtsAttributeType(Formatter &out) const {
     return OK;
 }
 
+status_t Interface::emitVtsInstrumentation(
+                Formatter &out,
+                const std::string &attriName,
+                const std::string &) const {
+    out << attriName << "->set_type(vts::TYPE_HIDL_CALLBACK);\n";
+    out << attriName
+        << "->set_hidl_callback_type(\""
+        << localName()
+        << "\");\n";
+    return OK;
+}
+
 bool Interface::isJavaCompatible() const {
     if (mIsJavaCompatibleInProgress) {
         // We're currently trying to determine if this Interface is
