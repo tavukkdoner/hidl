@@ -1,0 +1,106 @@
+component_class: HAL_HIDL
+component_type_version: 1.0
+component_name: "IFooCallback"
+
+package: "android.hardware.tests.foo"
+
+
+interface: {
+  attribute: {
+    name: "InvokeInfo"
+    type: TYPE_STRUCT
+    struct_value: {
+      name: "invoked"
+      type: TYPE_SCALAR
+      scalar_type: "bool_t"
+    }
+    struct_value: {
+      name: "callerBlockedNs"
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+    struct_value: {
+      name: "timeNs"
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+  }
+
+  api: {
+    name: "heyItsYou"
+    arg: {
+      type: TYPE_HIDL_CALLBACK
+      predefined_type: "IFooCallback"
+      is_callback: true
+    }
+  }
+
+  api: {
+    name: "heyItsYouIsntIt"
+    return_type_hidl: {
+      type: TYPE_SCALAR
+      scalar_type: "bool_t"
+    }
+    arg: {
+      type: TYPE_HIDL_CALLBACK
+      predefined_type: "IFooCallback"
+      is_callback: true
+    }
+  }
+
+  api: {
+    name: "heyItsTheMeaningOfLife"
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "uint8_t"
+    }
+  }
+
+  api: {
+    name: "reportResults"
+    return_type_hidl: {
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+    return_type_hidl: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 3
+        name: "InvokeInfo"
+        type: TYPE_STRUCT
+        struct_value: {
+          name: "invoked"
+          type: TYPE_SCALAR
+          scalar_type: "bool_t"
+        }
+        struct_value: {
+          name: "callerBlockedNs"
+          type: TYPE_SCALAR
+          scalar_type: "int64_t"
+        }
+        struct_value: {
+          name: "timeNs"
+          type: TYPE_SCALAR
+          scalar_type: "int64_t"
+        }
+      }
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+  }
+
+  api: {
+    name: "youBlockedMeFor"
+    arg: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 3
+        type: TYPE_SCALAR
+        scalar_type: "int64_t"
+      }
+    }
+  }
+
+}

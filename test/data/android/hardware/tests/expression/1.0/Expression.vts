@@ -1,0 +1,248 @@
+component_class: HAL_HIDL
+component_type_version: 1.0
+component_name: "IExpression"
+
+package: "android.hardware.tests.expression"
+
+
+interface: {
+  attribute: {
+    name: "UInt64LiteralTypeGuessing"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "noSuffixDec1"
+      value: 0
+      enumerator: "noSuffixDec2"
+      value: 1
+      enumerator: "noSuffixDec3"
+      value: -1
+      enumerator: "noSuffixDec4"
+      value: -1
+      enumerator: "noSuffixDec5"
+      value: 2147483647
+      enumerator: "noSuffixDec6"
+      value: -2147483648
+      enumerator: "noSuffixDec7"
+      value: 2147483648
+      enumerator: "noSuffixDec8"
+      value: -2147483649
+      enumerator: "noSuffixDec9"
+      value: 0
+      enumerator: "noSuffixHex1"
+      value: 2147483647
+      enumerator: "noSuffixHex2"
+      value: 2147483648
+      enumerator: "noSuffixHex3"
+      value: 4294967295
+      enumerator: "longHex1"
+      value: 4294967295
+      enumerator: "longHex2"
+      value: 68719476735
+      enumerator: "longHex3"
+      value: 9223372036854775807
+      enumerator: "longHex4"
+      value: 9223372036854775808
+      enumerator: "longHex5"
+      value: 18446744073709551615
+    }
+  }
+
+  attribute: {
+    name: "SuffixedLiteralTypeGuessing"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "decInt32_1"
+      value: 1
+      enumerator: "decInt32_2"
+      value: 1
+      enumerator: "decInt64_1"
+      value: 1
+      enumerator: "decInt64_2"
+      value: 1
+      enumerator: "decInt64_3"
+      value: 1
+      enumerator: "decInt64_4"
+      value: 1
+      enumerator: "hexInt32_1"
+      value: 1
+      enumerator: "hexUInt32_1"
+      value: 1
+      enumerator: "hexUInt32_2"
+      value: 1
+      enumerator: "hexInt64_1"
+      value: 1
+      enumerator: "hexUInt64_1"
+      value: 1
+    }
+  }
+
+  attribute: {
+    name: "Int64LiteralTypeGuessing"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "noSuffixDec11"
+      value: -2147483648
+      enumerator: "noSuffixDec12"
+      value: 2147483647
+    }
+  }
+
+  attribute: {
+    name: "Int32BitShifting"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "int32BitShift1"
+      value: -2147483648
+    }
+  }
+
+  attribute: {
+    name: "UInt32BitShifting"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "uint32BitShift1"
+      value: -2147483648
+    }
+  }
+
+  attribute: {
+    name: "Int64BitShifting"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "int64BitShift1"
+      value: -9223372036854775808
+    }
+  }
+
+  attribute: {
+    name: "UInt64BitShifting"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "uint64BitShift1"
+      value: -9223372036854775808
+    }
+  }
+
+  attribute: {
+    name: "Precedence"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "literal"
+      value: 4
+      enumerator: "neg"
+      value: -4
+      enumerator: "literalL"
+      value: -4
+      enumerator: "hex"
+      value: 4294967295
+      enumerator: "hexLong"
+      value: 4294967295
+      enumerator: "hexLong2"
+      value: 68719476735
+      enumerator: "simpleArithmetic"
+      value: 5
+      enumerator: "simpleArithmetic2"
+      value: 1
+      enumerator: "simpleBoolExpr"
+      value: 0
+      enumerator: "simpleLogical"
+      value: 1
+      enumerator: "simpleComp"
+      value: 1
+      enumerator: "boolExpr1"
+      value: 0
+      enumerator: "boolExpr"
+      value: 0
+      enumerator: "simpleBitShift"
+      value: 4
+      enumerator: "simpleBitShift2"
+      value: 2
+      enumerator: "simpleBitShiftNeg"
+      value: 2
+      enumerator: "simpleArithmeticRightShift"
+      value: -1
+      enumerator: "simpleBitExpr"
+      value: 5
+      enumerator: "bitExpr"
+      value: 3
+      enumerator: "arithmeticExpr"
+      value: 33
+      enumerator: "messyExpr"
+      value: 2
+      enumerator: "paranExpr"
+      value: 2
+      enumerator: "ternary"
+      value: 2
+      enumerator: "ternary2"
+      value: 3
+      enumerator: "complicatedTernary2"
+      value: 56
+    }
+  }
+
+  attribute: {
+    name: "OperatorSanityCheck"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "plus"
+      value: 1
+      enumerator: "minus"
+      value: 1
+      enumerator: "product"
+      value: 1
+      enumerator: "division"
+      value: 1
+      enumerator: "mod"
+      value: 1
+      enumerator: "bit_or"
+      value: 1
+      enumerator: "bit_or2"
+      value: 1
+      enumerator: "bit_and"
+      value: 1
+      enumerator: "bit_xor"
+      value: 1
+      enumerator: "lt1"
+      value: 1
+      enumerator: "lt2"
+      value: 1
+      enumerator: "gt1"
+      value: 1
+      enumerator: "gt2"
+      value: 1
+      enumerator: "gte1"
+      value: 1
+      enumerator: "gte2"
+      value: 1
+      enumerator: "lte1"
+      value: 1
+      enumerator: "lte2"
+      value: 1
+      enumerator: "ne1"
+      value: 1
+      enumerator: "ne2"
+      value: 1
+      enumerator: "lshift"
+      value: 1
+      enumerator: "rshift"
+      value: 1
+      enumerator: "logor1"
+      value: 1
+      enumerator: "logor2"
+      value: 1
+      enumerator: "logor3"
+      value: 1
+      enumerator: "logor4"
+      value: 1
+      enumerator: "logand1"
+      value: 1
+      enumerator: "logand2"
+      value: 1
+      enumerator: "logand3"
+      value: 1
+      enumerator: "logand4"
+      value: 1
+    }
+  }
+
+}
