@@ -1,0 +1,9 @@
+Verified+1: Iliyan Malchev <malchev@google.com>
+Code-Review+2: Iliyan Malchev <malchev@google.com>
+Autosubmit+1: Iliyan Malchev <malchev@google.com>
+Presubmit-Ready+1: Iliyan Malchev <malchev@google.com>
+Submitted-by: Iliyan Malchev <malchev@google.com>
+Submitted-at: Tue, 06 Sep 2016 15:33:44 +0000
+Reviewed-on: https://android-review.googlesource.com/269520
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
