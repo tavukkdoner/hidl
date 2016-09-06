@@ -78,6 +78,23 @@ std::string CompoundType::getJavaType() const {
     return fullJavaName();
 }
 
+std::string CompoundType::getVtsType() const {
+    switch (mStyle) {
+        case STYLE_STRUCT:
+        {
+            return "TYPE_STRUCT";
+        }
+        case STYLE_UNION:
+        {
+            return "TYPE_UNION";
+        }
+        default:
+        {
+            return std::string();
+        }
+    }
+}
+
 void CompoundType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -488,20 +505,7 @@ bool CompoundType::resultNeedsDeref() const {
 
 status_t CompoundType::emitVtsTypeDeclarations(Formatter &out) const {
     out << "name: \"" << localName() << "\"\n";
-    switch (mStyle) {
-        case STYLE_STRUCT:
-        {
-            out << "type: TYPE_STRUCT\n";
-            break;
-        }
-        case STYLE_UNION:
-        {
-            out << "type: TYPE_UNION\n";
-            break;
-        }
-        default:
-            break;
-    }
+    out << "type: " << getVtsType() << "\n";
 
     // Emit declaration for each subtype.
     for (const auto &type : getSubTypes()) {
@@ -558,22 +562,30 @@ status_t CompoundType::emitVtsTypeDeclarations(Formatter &out) const {
 }
 
 status_t CompoundType::emitVtsAttributeType(Formatter &out) const {
-    switch (mStyle) {
-        case STYLE_STRUCT:
-        {
-            out << "type: TYPE_STRUCT\n";
-            break;
-        }
-        case STYLE_UNION:
-        {
-            out << "type: TYPE_UNION\n";
-            break;
-        }
-        default:
-            break;
-    }
+    out << "type: " << getVtsType() << "\n";
     out << "predefined_type: \"" << localName() << "\"\n";
     return OK;
+}
+
+status_t CompoundType::emitVtsInstrumentation(
+            Formatter &out,
+            const std::string &attriName,
+            const std::string &valueName) const {
+    out << attriName << "->set_type(" << Type::getVtsType("vts::") << ");\n";
+    for (const auto &field : *mFields) {
+        out << "auto *"
+            << attriName
+            << "_"
+            << field->name()
+            << " = "
+            << attriName
+            << "->add_struct_value();\n";
+        field->type().emitVtsInstrumentation(
+                    out, attriName + "_" + field->name(),
+                    valueName + "." + field->name());
+    }
+    return OK;
+
 }
 
 bool CompoundType::isJavaCompatible() const {

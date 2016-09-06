@@ -50,6 +50,9 @@ struct ScalarType : public Type {
     std::string getJavaWrapperType() const override;
     std::string getJavaSuffix() const override;
 
+    std::string getVtsType() const override;
+    std::string getVtsScalarType() const;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,
@@ -75,6 +78,10 @@ struct ScalarType : public Type {
             bool isReader) const override;
 
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
+    status_t emitVtsInstrumentation(
+                Formatter &out,
+                const std::string &attriName,
+                const std::string &valueName) const override;
 
     void getAlignmentAndSize(size_t *align, size_t *size) const override;
 

@@ -35,6 +35,8 @@ struct TypeDef : public Type {
 
     std::string getJavaType() const override;
 
+    std::string getVtsType() const override;
+
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
 

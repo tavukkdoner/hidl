@@ -54,6 +54,12 @@ std::string TypeDef::getJavaType() const {
     return std::string();
 }
 
+std::string TypeDef::getVtsType() const {
+    // Not supported yet.
+    CHECK(!"Should not be here");
+    return std::string();
+}
+
 bool TypeDef::needsEmbeddedReadWrite() const {
     CHECK(!"Should not be here");
     return false;

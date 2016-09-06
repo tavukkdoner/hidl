@@ -53,6 +53,10 @@ std::string ArrayType::getJavaType() const {
     return mElementType->getJavaType() + "[]";
 }
 
+std::string ArrayType::getVtsType() const {
+    return "TYPE_ARRAY";
+}
+
 void ArrayType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -216,13 +220,31 @@ void ArrayType::emitJavaFieldReaderWriter(
 }
 
 status_t ArrayType::emitVtsTypeDeclarations(Formatter &out) const {
-    out << "type: TYPE_ARRAY\n" << "vector_value: {\n";
+    out << "type: " << getVtsType() << "\n";
+    out << "vector_value: {\n";
     out.indent();
     out << "size: " << mDimension << "\n";
     status_t err = mElementType->emitVtsTypeDeclarations(out);
     if (err != OK) {
         return err;
     }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t ArrayType::emitVtsInstrumentation(
+        Formatter &out,
+        const std::string &attriName,
+        const std::string &valueName) const {
+    out << attriName << "->set_type(" << Type::getVtsType("vts::") << ");\n";
+    out << "for (int i = 0; i < " << mDimension << "; i++) {\n";
+    out.indent();
+    out << "auto *" << attriName << "_i = " << attriName
+        << "->add_vector_value();\n";
+    mElementType->emitVtsInstrumentation(out,
+                                         attriName + "_i",
+                                         valueName + "[i]");
     out.unindent();
     out << "}\n";
     return OK;

@@ -47,6 +47,10 @@ std::string StringType::getJavaSuffix() const {
     return "String";
 }
 
+std::string StringType::getVtsType() const {
+    return "TYPE_STRING";
+}
+
 void StringType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -184,7 +188,23 @@ bool StringType::resultNeedsDeref() const {
 }
 
 status_t StringType::emitVtsTypeDeclarations(Formatter &out) const {
-    out << "type: TYPE_STRING\n";
+    out << "type: " << getVtsType() <<"\n";
+    return OK;
+}
+
+status_t StringType::emitVtsInstrumentation(
+        Formatter &out,
+        const std::string &attriName,
+        const std::string &valueName) const {
+    out << attriName << "->set_type(" << Type::getVtsType("vts::") << ");\n";
+    out << attriName
+        << "->mutable_string_value()->set_message("
+        << valueName
+        << ".c_str());\n";
+    out << attriName
+        << "->mutable_string_value()->set_length("
+        << valueName
+        << ".size());\n";
     return OK;
 }
 
