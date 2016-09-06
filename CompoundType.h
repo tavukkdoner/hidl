@@ -40,6 +40,8 @@ struct CompoundType : public Scope {
 
     std::string getJavaType() const override;
 
+    std::string getVtsType() const override;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,
@@ -88,6 +90,10 @@ struct CompoundType : public Scope {
 
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
     status_t emitVtsAttributeType(Formatter &out) const override;
+    status_t emitVtsInstrumentation(
+            Formatter &out,
+            const std::string &attriName,
+            const std::string &valueName) const override;
 
     bool isJavaCompatible() const override;
 

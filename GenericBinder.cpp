@@ -18,6 +18,8 @@
 
 #include "Formatter.h"
 
+#include <android-base/logging.h>
+
 namespace android {
 
 GenericBinder::GenericBinder() {}
@@ -43,6 +45,11 @@ std::string GenericBinder::getCppType(
 
 std::string GenericBinder::getJavaType() const {
     return "IHwBinder";
+}
+
+std::string GenericBinder::getVtsType() const {
+    CHECK(!"Should not be here");
+    return std::string();
 }
 
 void GenericBinder::emitReaderWriter(

@@ -30,6 +30,8 @@ struct GenericBinder : public Type {
     std::string getCppType(StorageMode mode, std::string *extra) const override;
     std::string getJavaType() const override;
 
+    std::string getVtsType() const override;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,
