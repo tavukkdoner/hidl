@@ -1,0 +1,306 @@
+component_class: HAL_HIDL
+component_type_version: 1.0
+component_name: "IBar"
+
+package: "android.hardware.tests.bar"
+
+import: "android.hardware.tests.foo@1.0::IFoo"
+
+interface: {
+  attribute: {
+    name: "SomeBaseEnum"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "bar"
+      value: 66
+    }
+  }
+
+  attribute: {
+    name: "SomeEnum"
+    type: TYPE_ENUM
+    enum_value: {
+      enumerator: "bar"
+      value: 66
+      enumerator: "quux"
+      value: 33
+      enumerator: "goober"
+      value: 192
+      enumerator: "blah"
+      value: goober
+    }
+  }
+
+  attribute: {
+    name: "Fumble"
+    type: TYPE_STRUCT
+    struct_value: {
+      name: "x"
+      type: TYPE_SCALAR
+      scalar_type: "float_t"
+    }
+  }
+
+  attribute: {
+  }
+
+  attribute: {
+    name: "Goober"
+    type: TYPE_STRUCT
+    struct_value: {
+      name: "q"
+      type: TYPE_SCALAR
+      scalar_type: "int32_t"
+    }
+    struct_value: {
+      name: "name"
+      type: TYPE_STRING
+    }
+    struct_value: {
+      name: "address"
+      type: TYPE_STRING
+    }
+    struct_value: {
+      name: "numbers"
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 10
+        type: TYPE_SCALAR
+        scalar_type: "double_t"
+      }
+    }
+    struct_value: {
+      name: "fumble"
+      type: TYPE_STRUCT
+      predefined_type: "Fumble"
+    }
+    struct_value: {
+      name: "gumble"
+      type: TYPE_STRUCT
+      predefined_type: "Fumble"
+    }
+  }
+
+  attribute: {
+  }
+
+  api: {
+    name: "doThis"
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "float_t"
+    }
+  }
+
+  api: {
+    name: "doThatAndReturnSomething"
+    return_type_hidl: {
+      type: TYPE_SCALAR
+      scalar_type: "int32_t"
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+  }
+
+  api: {
+    name: "doQuiteABit"
+    return_type_hidl: {
+      type: TYPE_SCALAR
+      scalar_type: "double_t"
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "int32_t"
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "int64_t"
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "float_t"
+    }
+    arg: {
+      type: TYPE_SCALAR
+      scalar_type: "double_t"
+    }
+  }
+
+  api: {
+    name: "doSomethingElse"
+    return_type_hidl: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 32
+        type: TYPE_SCALAR
+        scalar_type: "int32_t"
+      }
+    }
+    arg: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 15
+        type: TYPE_SCALAR
+        scalar_type: "int32_t"
+      }
+    }
+  }
+
+  api: {
+    name: "doStuffAndReturnAString"
+    return_type_hidl: {
+      type: TYPE_STRING
+    }
+  }
+
+  api: {
+    name: "mapThisVector"
+    return_type_hidl: {
+      type: TYPE_VECTOR
+      vector_value: {
+        type: TYPE_SCALAR
+        scalar_type: "int32_t"
+      }
+    }
+    arg: {
+      type: TYPE_VECTOR
+      vector_value: {
+        type: TYPE_SCALAR
+        scalar_type: "int32_t"
+      }
+    }
+  }
+
+  api: {
+    name: "callMe"
+    arg: {
+      type: TYPE_HIDL_CALLBACK
+      predefined_type: "IFooCallback"
+      is_callback: true
+    }
+  }
+
+  api: {
+    name: "useAnEnum"
+    return_type_hidl: {
+      type: TYPE_ENUM
+      predefined_type: "SomeEnum"
+    }
+    arg: {
+      type: TYPE_ENUM
+      predefined_type: "SomeEnum"
+    }
+  }
+
+  api: {
+    name: "haveAGooberVec"
+    arg: {
+      type: TYPE_VECTOR
+      vector_value: {
+        type: TYPE_STRUCT
+        predefined_type: "Goober"
+      }
+    }
+  }
+
+  api: {
+    name: "haveAGoober"
+    arg: {
+      type: TYPE_STRUCT
+      predefined_type: "Goober"
+    }
+  }
+
+  api: {
+    name: "haveAGooberArray"
+    arg: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 20
+        name: "Goober"
+        type: TYPE_STRUCT
+        struct_value: {
+          name: "q"
+          type: TYPE_SCALAR
+          scalar_type: "int32_t"
+        }
+        struct_value: {
+          name: "name"
+          type: TYPE_STRING
+        }
+        struct_value: {
+          name: "address"
+          type: TYPE_STRING
+        }
+        struct_value: {
+          name: "numbers"
+          type: TYPE_ARRAY
+          vector_value: {
+            size: 10
+            type: TYPE_SCALAR
+            scalar_type: "double_t"
+          }
+        }
+        struct_value: {
+          name: "fumble"
+          type: TYPE_STRUCT
+          predefined_type: "Fumble"
+        }
+        struct_value: {
+          name: "gumble"
+          type: TYPE_STRUCT
+          predefined_type: "Fumble"
+        }
+      }
+    }
+  }
+
+  api: {
+    name: "haveATypeFromAnotherFile"
+    arg: {
+      type: TYPE_STRUCT
+      predefined_type: "Abc"
+    }
+  }
+
+  api: {
+    name: "haveSomeStrings"
+    return_type_hidl: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 2
+        type: TYPE_STRING
+      }
+    }
+    arg: {
+      type: TYPE_ARRAY
+      vector_value: {
+        size: 3
+        type: TYPE_STRING
+      }
+    }
+  }
+
+  api: {
+    name: "haveAStringVec"
+    return_type_hidl: {
+      type: TYPE_VECTOR
+      vector_value: {
+        type: TYPE_STRING
+      }
+    }
+    arg: {
+      type: TYPE_VECTOR
+      vector_value: {
+        type: TYPE_STRING
+      }
+    }
+  }
+
+  api: {
+    name: "thisIsNew"
+  }
+
+}
