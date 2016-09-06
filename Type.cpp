@@ -301,12 +301,23 @@ void Type::emitJavaReaderWriterWithSuffix(
     out << ");\n";
 }
 
+std::string Type::getVtsType(const std::string &prefix) const {
+    return prefix + getVtsType();
+}
+
 status_t Type::emitVtsTypeDeclarations(Formatter &) const {
     return OK;
 }
 
 status_t Type::emitVtsAttributeType(Formatter &out) const {
     return emitVtsTypeDeclarations(out);
+}
+
+status_t Type::emitVtsInstrumentation(
+        Formatter &,
+        const std::string &,
+        const std::string &) const {
+    return OK;
 }
 
 bool Type::isJavaCompatible() const {

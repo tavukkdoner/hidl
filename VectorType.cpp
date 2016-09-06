@@ -54,6 +54,10 @@ std::string VectorType::getJavaSuffix() const {
     return mElementType->getJavaSuffix() + "Vector";
 }
 
+std::string VectorType::getVtsType() const {
+    return "TYPE_VECTOR";
+}
+
 void VectorType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -314,12 +318,30 @@ status_t VectorType::emitVtsTypeDeclarations(Formatter &out) const {
 }
 
 status_t VectorType::emitVtsAttributeType(Formatter &out) const {
-    out << "type: TYPE_VECTOR\n" << "vector_value: {\n";
+    out << "type: " << getVtsType() << "\n";
+    out << "vector_value: {\n";
     out.indent();
     status_t status = mElementType->emitVtsAttributeType(out);
     if (status != OK) {
         return status;
     }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t VectorType::emitVtsInstrumentation(
+        Formatter &out,
+        const std::string &attriName,
+        const std::string &valueName) const {
+    out << attriName << "->set_type(vts::" << getVtsType() << ");\n";
+    out << "for (int i = 0; i < (int)" << valueName << ".size(); i++) {\n";
+    out.indent();
+    out << "auto *" << attriName << "_i = " << attriName
+        << "->add_vector_value();\n";
+    mElementType->emitVtsInstrumentation(out,
+                                         attriName + "_i",
+                                         valueName + "[i]");
     out.unindent();
     out << "}\n";
     return OK;

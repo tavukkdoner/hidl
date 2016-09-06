@@ -70,6 +70,10 @@ struct Interface : public Scope {
 
     status_t emitVtsAttributeDeclaration(Formatter &out) const;
     status_t emitVtsMethodDeclaration(Formatter &out) const;
+    status_t emitVtsInstrumentation(
+            Formatter &out,
+            const std::string &attriName,
+            const std::string &valueName) const override;
 
     bool isJavaCompatible() const override;
 
