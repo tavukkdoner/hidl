@@ -1,5 +1,9 @@
 #include <android/hardware/tests/expression/1.0//BpExpression.h>
 #include <android/hardware/tests/expression/1.0//BnExpression.h>
+#ifdef ENABLE_VTS_TRACING
+#include <test/vts/proto/ComponentSpecificationMessage.pb.h>
+#include <VtsProfilingInterface.h>
+#endif
 
 namespace android {
 namespace hardware {

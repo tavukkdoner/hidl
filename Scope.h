@@ -46,6 +46,8 @@ struct Scope : public NamedType {
 
     std::string getJavaType() const override;
 
+    std::string getVtsType() const override;
+
     status_t emitTypeDeclarations(Formatter &out) const override;
 
     status_t emitJavaTypeDeclarations(

@@ -66,6 +66,10 @@ std::string EnumType::getJavaSuffix() const {
     return mStorageType->resolveToScalarType()->getJavaSuffix();
 }
 
+std::string EnumType::getVtsType() const {
+    return "TYPE_ENUM";
+}
+
 void EnumType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -228,7 +232,7 @@ status_t EnumType::emitJavaTypeDeclarations(Formatter &out, bool) const {
 
 status_t EnumType::emitVtsTypeDeclarations(Formatter &out) const {
     out << "name: \"" << localName() << "\"\n"
-        << "type: TYPE_ENUM\n"
+        << "type: " << getVtsType() << "\n"
         << "enum_value: {\n";
     out.indent();
 
@@ -254,10 +258,20 @@ status_t EnumType::emitVtsTypeDeclarations(Formatter &out) const {
 }
 
 status_t EnumType::emitVtsAttributeType(Formatter &out) const {
-    out << "type: TYPE_ENUM\n"
-        << "predefined_type: \""
-        << localName()
-        << "\"\n";
+    out << "type: " << getVtsType() << "\n";
+    out << "predefined_type: \"" << localName() << "\"\n";
+    return OK;
+}
+
+status_t EnumType::emitVtsInstrumentation(
+        Formatter &out,
+        const std::string &attriName,
+        const std::string &valueName) const {
+    std::string extra;
+    out << attriName << "->set_type(" << Type::getVtsType("vts::") << ");\n";
+    out << attriName << "->mutable_enum_value()->add_value(static_cast<"
+        << mStorageType->resolveToScalarType()->Type::getCppType(&extra)
+        << ">(" << valueName << "));\n";
     return OK;
 }
 
