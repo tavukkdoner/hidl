@@ -67,12 +67,20 @@ class Tester(unittest.TestCase):
         """Runs hidl-gen to generate vts file and verify the output."""
         self.RunTest("vts", "android.hardware.nfc@1.0",
                      "android/hardware/nfc/1.0")
+        self.RunTest("vts", "android.hardware.tests.foo@1.0",
+                     "android/hardware/tests/foo/1.0")
+        self.RunTest("vts", "android.hardware.tests.bar@1.0",
+                     "android/hardware/tests/bar/1.0")
+        self.RunTest("vts", "android.hardware.tests.expression@1.0",
+                     "android/hardware/tests/expression/1.0")
         self.assertEqual(self._errors, 0)
 
     def TestCppOutput(self):
         """Runs hidl-gen to generate c++ file and verify the output."""
-        # self.RunTest("c++", "android.hardware.nfc@1.0",
-        #              "android/hardware/nfc/1.0")
+        self.RunTest("c++", "android.hardware.tests.foo@1.0",
+                      "android/hardware/tests/foo/1.0")
+        self.RunTest("c++", "android.hardware.tests.bar@1.0",
+                      "android/hardware/tests/bar/1.0")
         self.RunTest("c++", "android.hardware.tests.expression@1.0",
                      "android/hardware/tests/expression/1.0")
         self.assertEqual(self._errors, 0)
