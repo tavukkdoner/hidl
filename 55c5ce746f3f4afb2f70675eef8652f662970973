@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f9dbd6_c7818067",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-07T20:30:52Z",
+      "side": 1,
+      "message": "I guess in theory there could be cross package (and definitely cross-version) references, right? We\u0027re just ignoring them for now and making things right in the future?",
+      "revId": "55c5ce746f3f4afb2f70675eef8652f662970973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
