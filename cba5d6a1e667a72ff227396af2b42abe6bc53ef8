@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f9dbd6_440c6e98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-07T19:30:11Z",
+      "side": 1,
+      "message": "Do not include links to documents in commit messages.  I amended the commit in patchset #6.",
+      "revId": "cba5d6a1e667a72ff227396af2b42abe6bc53ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
