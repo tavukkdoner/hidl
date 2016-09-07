@@ -16,6 +16,24 @@
       "revId": "15d7c7c969a055e77244d93d8398291599bedc58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7604af4d_4e53a2e0",
+        "filename": "FQName.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-07T14:53:12Z",
+      "side": 1,
+      "message": "names() is more general\n\nHowever, getTopLevelType() returned type of FQName, and that was necessary.",
+      "parentUuid": "7604af4d_ce6dd2c2",
+      "revId": "15d7c7c969a055e77244d93d8398291599bedc58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
