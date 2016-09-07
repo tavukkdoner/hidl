@@ -16,6 +16,24 @@
       "revId": "55c5ce746f3f4afb2f70675eef8652f662970973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f9dbd6_67b64c4b",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-07T20:32:23Z",
+      "side": 1,
+      "message": "Not ignoring them--they will manifest as LOCAL_SHARED_LIBRARIES dependencies in C++.",
+      "parentUuid": "d6f9dbd6_c7818067",
+      "revId": "55c5ce746f3f4afb2f70675eef8652f662970973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
