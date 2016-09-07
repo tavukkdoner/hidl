@@ -159,6 +159,23 @@ static void generateMakefileSectionForLanguageAndType(
     out << "\n$(GEN): PRIVATE_HIDL := $(HIDL)";
     out << "\n$(GEN): PRIVATE_DEPS := $(LOCAL_PATH)/"
         << fqName.name() << ".hal";
+
+    {
+        AST *ast = coordinator->parse(fqName);
+        CHECK(ast != nullptr);
+        const std::set<FQName>& refs = ast->getImportedNames();
+        for (auto depFQName : refs) {
+            // If the package of depFQName is the same as this fqName's package,
+            // then add it explicitly as a .hal dependency within the same
+            // package.
+            if (fqName.package() == depFQName.package() &&
+                fqName.version() == depFQName.version()) {
+                    out << "\n$(GEN): PRIVATE_DEPS += $(LOCAL_PATH)/"
+                        << depFQName.name() << ".hal";
+            }
+        }
+    }
+
     out << "\n$(GEN): PRIVATE_OUTPUT_DIR := $(intermediates)"
         << "\n$(GEN): PRIVATE_CUSTOM_TOOL = \\";
     out.indent();
