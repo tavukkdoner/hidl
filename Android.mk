@@ -45,4 +45,20 @@ LOCAL_CFLAGS := -O0 -g -Wno-deprecated-register
 
 include $(BUILD_HOST_EXECUTABLE)
 
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := libhidl-gen-formatter
+LOCAL_MODULE_CLASS := STATIC_LIBRARIES
+
+LOCAL_SRC_FILES :=              \
+    Formatter.cpp               \
+
+LOCAL_STATIC_LIBRARIES :=       \
+    libbase                     \
+    libutils                    \
+
+LOCAL_CFLAGS := -O0 -g -Wno-deprecated-register
+
+include $(BUILD_STATIC_LIBRARY)
+
 include $(call all-makefiles-under,$(LOCAL_PATH))
