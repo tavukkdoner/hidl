@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56832b87_9ade1d28",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-08T16:31:59Z",
+      "side": 1,
+      "message": "you\u0027re using this on the target, NOT on the host? Just build it for both sides then and link \"hidl-gen\" against the host-side static library, that way Formatter.cpp is only included in one target.",
+      "revId": "b434dd44d2303acc4bd9bc61efffef0ce6bf3060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
