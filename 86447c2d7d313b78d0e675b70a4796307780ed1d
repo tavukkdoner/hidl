@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "56832b87_fa0ac92f",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T16:10:03Z",
+      "side": 1,
+      "message": "Listing out the contents of mImportedNames:\n\n[ 31% 38/321] target Generated: android.hardware.tests.foo@1.0_32 \u003c\u003d hardware/interfaces/tests/foo/1.0/IFoo.hal\nhidl-gen I 09-08 09:03:53 61520 61520 generateCpp.cpp:48] android.hardware.tests.foo@1.0::IFooCallback\nhidl-gen I 09-08 09:03:53 61520 61520 generateCpp.cpp:48] android.hardware.tests.foo@1.0::types\n[ 31% 39/321] target Generated: android.hardware.tests.bar@1.0_32 \u003c\u003d hardware/interfaces/tests/bar/1.0/IBar.hal\nhidl-gen I 09-08 09:03:53 61522 61522 generateCpp.cpp:48] android.hardware.tests.foo@1.0::IFoo\n\nIt\u0027s not what is required.",
+      "parentUuid": "56832b87_fa9569eb",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "86447c2d7d313b78d0e675b70a4796307780ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_6fc7d13d",
         "filename": "generateCppImpl.cpp",
         "patchSetId": 2
