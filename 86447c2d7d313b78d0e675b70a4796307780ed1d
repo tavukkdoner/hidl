@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b42ce4c_4f164db7",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T09:18:33Z",
+      "side": 1,
+      "message": "I was looking at Iliyan\u0027s change here:\n\nhttps://android-review.googlesource.com/#/c/271035/1\n\nand wondered if you could use AST.getImportedNames() for this now? I\u0027m not sure whether that contains local (non-imported names), but I think they\u0027d just work because they are in the same namespace scope.",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "86447c2d7d313b78d0e675b70a4796307780ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_6fc7d13d",
         "filename": "generateCppImpl.cpp",
         "patchSetId": 2
