@@ -104,6 +104,9 @@ struct FQName {
             const std::vector<std::string> &components,
             const std::string &separator);
 
+    std::string getPackageMajorVersion() const;
+
+    std::string getPackageMinorVersion() const;
 private:
     bool mValid;
     std::string mPackage;
