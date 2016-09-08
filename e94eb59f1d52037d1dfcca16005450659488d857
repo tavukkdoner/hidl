@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bfd0a27_7e4d313c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T15:45:32Z",
+      "side": 1,
+      "message": "You know I considered it, but didn\u0027t do it because it\u0027s two function calls and splitting the same string twice. But perhaps I shouldn\u0027t be so worried about performance, since this is anyway run on the host.",
+      "parentUuid": "56832b87_7ac23927",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56832b87_ba1121c3",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-08T15:41:01Z",
       "side": 1,
       "message": "We could make the word \u0027version\u0027 a reserved word in the hidl language. Would make sense because we don\u0027t want versioning information encoded anywhere else.",
+      "range": {
+        "startLine": 217,
+        "startChar": 46,
+        "endLine": 217,
+        "endChar": 54
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b542a0d_069efa0c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T15:45:32Z",
+      "side": 1,
+      "message": "+1 - let me see where to do that.",
+      "parentUuid": "56832b87_ba1121c3",
       "range": {
         "startLine": 217,
         "startChar": 46,
@@ -82,6 +130,30 @@
       "writtenOn": "2016-09-08T15:41:01Z",
       "side": 1,
       "message": "It looks like these two lines can be deleted. It\u0027s none obvious to a compiler they aren\u0027t used.",
+      "range": {
+        "startLine": 723,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 58
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b542a0d_e682beaf",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T15:45:32Z",
+      "side": 1,
+      "message": "ehh yeah this is a leftover from before I used constexpr, getting rid of it.",
+      "parentUuid": "56832b87_9a2d3d01",
       "range": {
         "startLine": 723,
         "startChar": 8,
