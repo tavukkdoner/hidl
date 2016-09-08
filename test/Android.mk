@@ -50,4 +50,23 @@ $(LOCAL_BUILT_MODULE): $(the_py_script) $(HOST_OUT_EXECUTABLES)/hidl-gen
 	$(hide) touch $@
 endif
 
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := test_profiler
+LOCAL_SRC_FILES := \
+  test_profiler.cpp
+
+LOCAL_C_INCLUDES := \
+  libbase \
+  libcore \
+  external/protobuf/src \
+
+LOCAL_SHARED_LIBRARIES := \
+  libbase \
+  libcutils \
+
+LOCAL_MULTILIB := both
+
+include $(BUILD_SHARED_LIBRARY)
+
 include $(call all-makefiles-under,$(LOCAL_PATH))

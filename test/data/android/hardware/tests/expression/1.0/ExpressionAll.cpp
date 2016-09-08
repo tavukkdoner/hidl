@@ -1,5 +1,9 @@
 #include <android/hardware/tests/expression/1.0//BpExpression.h>
 #include <android/hardware/tests/expression/1.0//BnExpression.h>
+#include <android-base/logging.h>
+#include <dirent.h>
+#include <dlfcn.h>
+#include <string.h>
 
 namespace android {
 namespace hardware {
@@ -15,6 +19,39 @@ IMPLEMENT_HWBINDER_META_INTERFACE(Expression, "android.hardware.tests.expression
 
 BnExpression::BnExpression(const ::android::sp<IExpression> &_hidl_impl)
     : BnInterface<IExpression, IHwExpression>(_hidl_impl) {
+    initInstrumentation(); 
+}
+
+void BnExpression::initInstrumentation() {
+  const std::string path = "/system/lib64/instrumentation";
+  DIR* dir = opendir(path.c_str());
+  if(dir == 0) {
+    LOG(WARNING) << path << " does not exit. ";
+    return;
+  }
+
+  struct dirent* file;
+  while ((file = readdir(dir)) != NULL) {
+    if (file->d_type != DT_REG) continue;
+    LOG(INFO) << "found file: " << file->d_name;
+    size_t name_len = strlen(file->d_name);
+    if (name_len > 3 && !strcmp(&file->d_name[name_len-3],".so")) {
+      LOG(INFO) << "found so file: " << file->d_name;
+      void *handle = dlopen((path + "/" + file->d_name).c_str(), RTLD_NOW);
+      if (handle == NULL) {
+        char const *err_str = dlerror();
+        LOG(WARNING) << "couldn't load file: " << file->d_name << "error: " << err_str;
+        continue;
+      }
+      auto cb = (void (*)(const bool, const char*, const char*, const char*, std::vector<void *>))dlsym(handle, "Profile");
+      if (cb == NULL) {
+        LOG(WARNING) << "couldn't find symbol: Profile, error: " << dlerror();
+        continue;
+      }
+      instruCallbacks.push_back(cb);
+    }
+  }
+  closedir(dir);
 }
 
 ::android::status_t BnExpression::onTransact(

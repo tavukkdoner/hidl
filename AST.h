@@ -149,6 +149,9 @@ private:
     status_t generateStubSourceForMethod(
             Formatter &out, const Interface *iface, const Method *method) const;
 
+    status_t generateStubSourceForInstrumentation(
+            Formatter &out, const std::string &baseName) const;
+
     void declareCppReaderLocals(
             Formatter &out, const std::vector<TypedVar *> &arg) const;
 

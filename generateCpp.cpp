@@ -561,6 +561,29 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
     out.unindent();
     out.unindent();
 
+    // Generated code for instrumentation.
+    /*out << "enum class InstruPoint : uint8_t {\n";
+    out.indent();
+    out << "entry = 0,\n"
+        << "exit = 1,\n";
+    out.unindent();
+    out << "};\n";*/
+
+    out << "using instru_cb = std::function<void(\n";
+    out.indent();
+    out.indent();
+    out << "const bool is_entry,\n"
+        << "const char *package,\n"
+        << "const char *interface,\n"
+        << "const char *method,\n"
+        << "std::vector<void *> args)>;\n";
+    out.unindent();
+    out.unindent();
+    out << "std::vector<instru_cb> instruCallbacks;\n\n";
+
+    out << "void initInstrumentation();\n";
+
+
     generateHeaderMethodSignatures(out, true); // stub
     out.unindent();
 
@@ -693,6 +716,10 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     if (isInterface) {
         out << "#include <" << prefix << "/Bp" << baseName << ".h>\n";
         out << "#include <" << prefix << "/Bn" << baseName << ".h>\n";
+        out << "#include <android-base/logging.h>\n";
+        out << "#include <dirent.h>\n";
+        out << "#include <dlfcn.h>\n";
+        out << "#include <string.h>\n";
     } else {
         out << "#include <" << prefix << "types.h>\n";
     }
@@ -962,9 +989,12 @@ status_t AST::generateStubSource(
         << baseName
         << ">(_hidl_impl) {\n";
 
+    out << "initInstrumentation(); \n";
     out.unindent();
     out.unindent();
     out << "}\n\n";
+
+    generateStubSourceForInstrumentation(out, baseName);
 
     out << "::android::status_t " << klassName << "::onTransact(\n";
 
@@ -1090,6 +1120,21 @@ status_t AST::generateStubSourceForMethod(
                 Type::ErrorMode_Break);
     }
 
+    out << "std::vector<void *> args;\n";
+    for (const auto &arg : method->args()) {
+        out << "args.push_back((void *)"
+            << (arg->type().resultNeedsDeref() ? "" : "&")
+            << arg->name()
+            << ");\n";
+    }
+
+    out << "for (auto callback: instruCallbacks) {\n";
+    out.indent();
+    out << "callback(true, \"" << mPackage.package() << "\", \""
+        << iface->localName() << "\", \"" << method->name() << "\", args);\n";
+    out.unindent();
+    out << "}\n\n";
+
     const bool returnsValue = !method->results().empty();
     const TypedVar *elidedReturn = method->canElideCallback();
 
@@ -1126,6 +1171,18 @@ status_t AST::generateStubSourceForMethod(
                 true, /* parcelObjIsPointer */
                 false, /* isReader */
                 Type::ErrorMode_Ignore);
+
+        out << "std::vector<void *> results;\n";
+        out << "results.push_back((void *)&" << elidedReturn->name() << ");\n";
+
+        out << "for (auto callback: instruCallbacks) {\n";
+        out.indent();
+        out << "callback(false, \"" << mPackage.package()
+            << "\", \""
+            << iface->localName() << "\", \"" << method->name()
+            << "\", args);\n";
+        out.unindent();
+        out << "}\n\n";
 
         out << "_hidl_cb(*_hidl_reply);\n";
     } else {
@@ -1188,6 +1245,20 @@ status_t AST::generateStubSourceForMethod(
                         Type::ErrorMode_Ignore);
             }
 
+            out << "std::vector<void *> results;\n";
+            for (const auto &arg : method->results()) {
+                out << "results.push_back((void *)&" << arg->name() << ");\n";
+            }
+
+            out << "for (auto callback: instruCallbacks) {\n";
+            out.indent();
+            out << "callback(false, \"" << mPackage.package()
+                << "\", \""
+                << iface->localName() << "\", \"" << method->name()
+                << "\", args);\n";
+            out.unindent();
+            out << "}\n\n";
+
             out << "_hidl_cb(*_hidl_reply);\n";
 
             out.unindent();
@@ -1212,6 +1283,65 @@ status_t AST::generateStubSourceForMethod(
     }
 
     out << "break;\n";
+
+    return OK;
+}
+
+status_t AST::generateStubSourceForInstrumentation(
+        Formatter &out,
+        const std::string &baseName) const {
+    const std::string klassName = "Bn" + baseName;
+
+    out << "void " << klassName << "::initInstrumentation() {\n";
+    out.indent();
+
+    out << "const std::string path = \"/system/lib64/instrumentation\";\n";
+    out << "DIR* dir = opendir(path.c_str());\n";
+    out << "if(dir == 0) {\n";
+    out.indent();
+    out << "LOG(WARNING) << path << \" does not exit. \";\n";
+    out << "return;\n";
+    out.unindent();
+    out << "}\n\n";
+
+    out << "struct dirent* file;\n";
+    out << "while ((file = readdir(dir)) != NULL) {\n";
+    out.indent();
+    out << "if (file->d_type != DT_REG) continue;\n";
+    out << "LOG(INFO) << \"found file: \" << file->d_name;\n";
+    out << "size_t name_len = strlen(file->d_name);\n";
+    out << "if (name_len > 3 && !strcmp(&file->d_name[name_len-3],\".so\")) {\n";
+    out.indent();
+
+    out << "LOG(INFO) << \"found so file: \" << file->d_name;\n";
+    out << "void *handle = dlopen((path + \"/\" + file->d_name).c_str(), RTLD_NOW);\n";
+    out << "if (handle == NULL) {\n";
+    out.indent();
+    out << "char const *err_str = dlerror();\n";
+    out << "LOG(WARNING) << \"couldn't load file: \" << file->d_name << \"error: \" << err_str;\n";
+    out << "continue;\n";
+    out.unindent();
+    out << "}\n";
+
+
+    out << "auto cb = (void (*)(const bool, const char*, const char*, const char*, std::vector<void *>))dlsym(handle, \"Profile\");\n";
+    out << "if (cb == NULL) {\n";
+    out.indent();
+    out << "LOG(WARNING) << \"couldn't find symbol: Profile, error: \" << dlerror();\n";
+    out << "continue;\n";
+    out.unindent();
+    out << "}\n";
+
+    //out << "instru_cb cb = get_cb();\n";
+    out << "instruCallbacks.push_back(cb);\n";
+    out.unindent();
+    out << "}\n";
+    out.unindent();
+    out << "}\n";
+
+    out << "closedir(dir);\n";
+    out.unindent();
+    out << "}\n\n";
 
     return OK;
 }
