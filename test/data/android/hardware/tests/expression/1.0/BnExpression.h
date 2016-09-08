@@ -19,6 +19,14 @@ struct BnExpression : public ::android::hardware::BnInterface<IExpression, IHwEx
       uint32_t _hidl_flags = 0,
       TransactCallback _hidl_cb = nullptr) override;
 
+  using instru_cb = std::function<void(
+      const bool is_entry,
+      const char *package,
+      const char *interface,
+      const char *method,
+      std::vector<void *> args)>;
+  std::vector<instru_cb> instruCallbacks;
+
   // Methods from IExpression follow.
 
 };
