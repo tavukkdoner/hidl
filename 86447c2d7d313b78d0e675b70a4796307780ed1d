@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56832b87_fa9569eb",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:55:13Z",
+      "side": 1,
+      "message": "Hmmm. I think I could. I could also get rid of addNamedTypesToSet this way. I\u0027ll try it out.",
+      "parentUuid": "2b42ce4c_4f164db7",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "86447c2d7d313b78d0e675b70a4796307780ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_6fc7d13d",
         "filename": "generateCppImpl.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-08T08:19:25Z",
       "side": 1,
       "message": "Even though correct, this look kind of weird because the function has \u0027Stub\u0027 in it. Also people might change the PROXY_HEADER generation without realizing this also affects the implementation header.",
+      "range": {
+        "startLine": 179,
+        "startChar": 51,
+        "endLine": 179,
+        "endChar": 63
+      },
+      "revId": "86447c2d7d313b78d0e675b70a4796307780ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_7af5d949",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:55:13Z",
+      "side": 1,
+      "message": "Yeah, I can split it up. It\u0027s a very small amount of code.",
+      "parentUuid": "2b42ce4c_6fc7d13d",
       "range": {
         "startLine": 179,
         "startChar": 51,
