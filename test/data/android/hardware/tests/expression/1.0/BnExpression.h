@@ -19,6 +19,18 @@ struct BnExpression : public ::android::hardware::BnInterface<IExpression, IHwEx
       uint32_t _hidl_flags = 0,
       TransactCallback _hidl_cb = nullptr) override;
 
+  enum class InstruPoint : uint8_t {
+    entry = 0,
+    exit = 1,
+  };
+  using instru_cb = std::function<void(
+      const InstruPoint ins_point, 
+      const char *package, 
+      const char *interface, 
+      const char* method, 
+      std::vector<void *> args)>; 
+  std::vector<instru_cb> instru_callbacks;
+
   // Methods from IExpression follow.
 
 };

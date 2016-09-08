@@ -1,5 +1,6 @@
 #include <android/hardware/tests/expression/1.0//BpExpression.h>
 #include <android/hardware/tests/expression/1.0//BnExpression.h>
+#include <vector>
 
 namespace android {
 namespace hardware {
