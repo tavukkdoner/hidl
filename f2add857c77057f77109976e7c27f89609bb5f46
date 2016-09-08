@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56832b87_7a94f93a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:22:41Z",
+      "side": 1,
+      "message": "Yeah, I can add more.\n\n$ git log --pretty\u003doneline --abbrev-commit | grep -E \"(\\.|\\.\\\")$\" | wc -l\n86\n$ git log --pretty\u003doneline --abbrev-commit | grep --invert-match -E \"(\\.|\\.\\\")$\" | wc -l\n119\n\nI\u0027ll add a dot too. :)",
+      "parentUuid": "2b42ce4c_2f96693d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_cf859d08",
         "filename": "FQName.h",
         "patchSetId": 1
@@ -72,6 +96,54 @@
     },
     {
       "key": {
+        "uuid": "56832b87_afa005a8",
+        "filename": "FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:22:41Z",
+      "side": 1,
+      "message": "Yeah, that consistency would be helpful. I\u0027ll update the comments.",
+      "parentUuid": "2b42ce4c_efaf4184",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_0fc73159",
+        "filename": "FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:22:41Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s cppName() - cppNamespace().\n\n\u0027Returns a name qualified assuming...\u0027 \u003c\u003d\u003e \u0027Returns a name which is qualified assuming...\u0027\n\nI wasn\u0027t even trying to reference the Q in FQName.",
+      "parentUuid": "2b42ce4c_cf859d08",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_8f8f9526",
         "filename": "NamedType.h",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2016-09-08T08:04:41Z",
       "side": 1,
       "message": "to be consistent we should probably call this fullCppName()? Can wait until some future CL.",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_cfbc69dd",
+        "filename": "NamedType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:22:41Z",
+      "side": 1,
+      "message": "This problem, where there is both a function \"doX\" and \"doJavaX\", is very prevalent in this code base because everything was originally assumed to be in cpp. It would be a big operation to make everything consistent, and it is definitely a big enough change to warrant its own commit.",
+      "parentUuid": "2b42ce4c_8f8f9526",
       "range": {
         "startLine": 43,
         "startChar": 16,
