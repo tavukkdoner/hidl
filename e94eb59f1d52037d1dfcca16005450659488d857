@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56832b87_7ac23927",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:41:01Z",
+      "side": 1,
+      "message": "I think it might make more sense to make member functions on FQName which do this.\n\nint getMajorVersion()\nint getMinorVersion()\n\nCode in FQName::getPackageAndVersionComponents is already splitting them up, so moving your or that code into these functions would also simplify things there.",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_ba1121c3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:41:01Z",
+      "side": 1,
+      "message": "We could make the word \u0027version\u0027 a reserved word in the hidl language. Would make sense because we don\u0027t want versioning information encoded anywhere else.",
+      "range": {
+        "startLine": 217,
+        "startChar": 46,
+        "endLine": 217,
+        "endChar": 54
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_fa1ba9dc",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:41:01Z",
+      "side": 1,
+      "message": "Similarly, we kind of need to make \u0027getInterfaceVersion\u0027 a reserved word in the language. Right now, if someone uses the function getInterfaceVersion in their HAL, it will either cause the function to be overloaded, or it will cause a \u0027mysterious\u0027 name conflict when trying to compile the generated code.",
+      "range": {
+        "startLine": 219,
+        "startChar": 44,
+        "endLine": 219,
+        "endChar": 63
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_9a2d3d01",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T15:41:01Z",
+      "side": 1,
+      "message": "It looks like these two lines can be deleted. It\u0027s none obvious to a compiler they aren\u0027t used.",
+      "range": {
+        "startLine": 723,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 58
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
