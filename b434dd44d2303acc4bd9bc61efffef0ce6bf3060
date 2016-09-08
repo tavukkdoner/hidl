@@ -16,6 +16,24 @@
       "revId": "b434dd44d2303acc4bd9bc61efffef0ce6bf3060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_d52cf6ba",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-08T17:12:30Z",
+      "side": 1,
+      "message": "just tried to reduce the number of libs since on host side, hidl-gen is the only user. will upload a new PS for that.",
+      "parentUuid": "56832b87_9ade1d28",
+      "revId": "b434dd44d2303acc4bd9bc61efffef0ce6bf3060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
