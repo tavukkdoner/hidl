@@ -50,4 +50,6 @@ $(LOCAL_BUILT_MODULE): $(the_py_script) $(HOST_OUT_EXECUTABLES)/hidl-gen
 	$(hide) touch $@
 endif
 
+include $(CLEAR_VARS)
+
 include $(call all-makefiles-under,$(LOCAL_PATH))
