@@ -73,6 +73,13 @@ void AST::getPackageAndVersionComponents(
     mPackage.getPackageAndVersionComponents(components, cpp_compatible);
 }
 
+void AST::getPackageVersion(int *major, int *minor) const {
+    std::string version = mPackage.version();
+    const size_t dotPos = version.find('.');
+    *major = std::stoi(version.substr(1, dotPos - 1));
+    *minor = std::stoi(version.substr(dotPos + 1));
+}
+
 std::string AST::makeHeaderGuard(const std::string &baseName) const {
     std::vector<std::string> packageComponents;
     getPackageAndVersionComponents(
@@ -203,9 +210,17 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
     }
 
     if (isInterface) {
+        int major_version, minor_version;
+        getPackageVersion(&major_version, &minor_version);
         const Interface *iface = mRootScope->getInterface();
         const Interface *superType = iface->superType();
-
+        out << "constexpr static hidl_version _version = {"
+            << major_version << "," << minor_version << "};\n";
+        out << "virtual const hidl_version& getInterfaceVersion() const {\n";
+        out.indent();
+        out << "return _version;\n";
+        out.unindent();
+        out << "}\n\n";
         out << "virtual bool isRemote() const { return false; }\n\n";
         bool haveCallbacks = false;
         for (const auto &method : iface->methods()) {
@@ -705,6 +720,9 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     status_t err = generateTypeSource(out, ifaceName);
 
     if (err == OK && isInterface) {
+        int major_version, minor_version;
+        getPackageVersion(&major_version, &minor_version);
+        out << "constexpr hidl_version " << ifaceName << "::_version;\n\n";
         err = generateProxySource(out, baseName);
     }
 
