@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56832b87_4c1cdc83",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-08T23:59:14Z",
+      "side": 1,
+      "message": "Replace this with the default for the return type.",
+      "revId": "f3d4b8c635171f268fb4d3835e977f6a4363b202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
