@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "56832b87_fa76499a",
+        "filename": "FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T16:13:05Z",
+      "side": 1,
+      "message": "I\u0027m going to update the comments in the CL for c++-impl itself because it adds additional functions here.",
+      "parentUuid": "56832b87_afa005a8",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_8f8f9526",
         "filename": "NamedType.h",
         "patchSetId": 1
