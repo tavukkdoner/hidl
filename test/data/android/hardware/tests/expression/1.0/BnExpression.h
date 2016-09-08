@@ -21,6 +21,15 @@ struct BnExpression : public ::android::hardware::BnInterface<IExpression, IHwEx
 
   // Methods from IExpression follow.
 
+  //for hidl instrumentation
+  using instru_cb = std::function<void(
+      const bool is_entry,
+      const char *package,
+      const char *interface,
+      const char *method,
+      std::vector<void *> args)>;
+  std::vector<instru_cb> instruCallbacks;
+
 };
 
 }  // namespace V1_0
