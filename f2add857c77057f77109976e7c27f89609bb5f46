@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2b42ce4c_efaf4184",
+        "filename": "FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T08:09:21Z",
+      "side": 1,
+      "message": "Thinking about it more, I guess you can deduce this because HIDL namespaces always end with a version number. It probably helps then to specify the whole type here and use the same fully qualified type in all other method descriptions,eg:\n\n::android::hardware::Foo::V1_0::IBar::Baz\n\nand describe what part each of the methods return of this.",
+      "parentUuid": "2b42ce4c_cf859d08",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_8f8f9526",
         "filename": "NamedType.h",
         "patchSetId": 1
