@@ -561,7 +561,28 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
     out.unindent();
     out.unindent();
 
+    // Generated code for instrumentation.
+    out << "enum class InstruPoint : uint8_t {\n";
+    out.indent();
+    out << "entry = 0,\n"
+        << "exit = 1,\n";
+    out.unindent();
+    out << "};\n";
+
+    out << "using instru_cb = std::function<void(\n";
+    out.indent();
+    out.indent();
+    out << "const InstruPoint ins_point,\n"
+        << "const char *package,\n"
+        << "const char *interface,\n"
+        << "const char* method,\n"
+        << "std::vector<void *> args)>;\n";
+    out.unindent();
+    out.unindent();
+    out << "std::vector<instru_cb> instru_callbacks;\n\n";
+
     generateHeaderMethodSignatures(out, true); // stub
+
     out.unindent();
 
     out << "};\n\n";
@@ -1089,6 +1110,21 @@ status_t AST::generateStubSourceForMethod(
                 true /* reader */,
                 Type::ErrorMode_Break);
     }
+
+    out << "std::vector<void *> args;\n";
+    for (const auto &arg : method->args()) {
+        out << "args.push_back((void *)"
+            << (arg->type().resultNeedsDeref() ? "" : "&")
+            << arg->name()
+            << ");\n";
+    }
+
+    out << "for (auto callback: instru_callbacks) {\n";
+    out.indent();
+    out << "callback(InstruPoint::entry, \"" << mPackage.package() << "\", \""
+        << iface->localName() << "\", \"" << method->name() << "\", args);\n";
+    out.unindent();
+    out << "}\n\n";
 
     const bool returnsValue = !method->results().empty();
     const TypedVar *elidedReturn = method->canElideCallback();
