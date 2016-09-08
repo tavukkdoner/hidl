@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b42ce4c_2f96693d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T08:04:41Z",
+      "side": 1,
+      "message": "Add a bit more rationale why this is needed in the description. Very useful for people looking at this code in the future.\n\nAlso I feel much better if commit message titles end with a \u0027.\u0027, maybe to get closure or something. But that\u0027s just me, feel free to ignore this :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b42ce4c_cf859d08",
+        "filename": "FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T08:04:41Z",
+      "side": 1,
+      "message": "qualified name?\n\nAlso, in the IBar::Baz example it\u0027s not clear that IBar itself is not part of the namespace; I think this method is basically \"cppName() - cppNamespace()\", right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b42ce4c_8f8f9526",
+        "filename": "NamedType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T08:04:41Z",
+      "side": 1,
+      "message": "to be consistent we should probably call this fullCppName()? Can wait until some future CL.",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "f2add857c77057f77109976e7c27f89609bb5f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
