@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2bf48e40_3f61e7d9",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-08T19:19:54Z",
+      "side": 1,
+      "message": "Yes I looked at it more and indeed doesn\u0027t generate what you need. Sounds like we\u0027ll go with this for now, and in a future CL make hidl-gen itself namespace aware so it can do this correctly.",
+      "parentUuid": "56832b87_fa0ac92f",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "86447c2d7d313b78d0e675b70a4796307780ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b42ce4c_6fc7d13d",
         "filename": "generateCppImpl.cpp",
         "patchSetId": 2
