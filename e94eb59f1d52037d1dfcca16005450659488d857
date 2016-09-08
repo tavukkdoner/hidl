@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "56832b87_fa3c89f3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T16:08:29Z",
+      "side": 1,
+      "message": "I mean, if you wanted to, you could get rid of mVersion in FQName and do the processing once when FQName is instantiated.",
+      "parentUuid": "0bfd0a27_7e4d313c",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56832b87_ba1121c3",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "+1 - let me see where to do that.",
       "parentUuid": "56832b87_ba1121c3",
+      "range": {
+        "startLine": 217,
+        "startChar": 46,
+        "endLine": 217,
+        "endChar": 54
+      },
+      "revId": "e94eb59f1d52037d1dfcca16005450659488d857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56832b87_5a19f591",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-08T16:08:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we have anything like it right now, but the idea is everytime an ID is read in, check to make sure it\u0027s not in a reserved list, and throw a syntax error if it is. You could call this \u0027version\u0027 now and treat it like a reserved word, but the problem is that the compiler could be generating code with errors in it if anyone uses version in their .hal. So, syntax errors are definitely needed at some point.",
+      "parentUuid": "0b542a0d_069efa0c",
       "range": {
         "startLine": 217,
         "startChar": 46,
