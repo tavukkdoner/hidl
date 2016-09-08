@@ -6,7 +6,6 @@ LOCAL_MODULE_CLASS := EXECUTABLES
 # LOCAL_IS_HOST_MODULE := true
 
 LOCAL_SRC_FILES :=              \
-    ../Formatter.cpp            \
     AST.cpp                     \
     c2hal_l.ll                  \
     c2hal_y.yy                  \
@@ -29,6 +28,7 @@ LOCAL_SHARED_LIBRARIES :=       \
 
 LOCAL_STATIC_LIBRARIES :=       \
     libutils                    \
+    libhidl-gen-formatter-host  \
 
 LOCAL_CFLAGS := -O0 -g
 
