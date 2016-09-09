@@ -87,6 +87,29 @@
       "revId": "f085a48a753e8d4fd031412201fad3bdb9a763be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbe692fe_22bd6a87",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-09T21:30:59Z",
+      "side": 1,
+      "message": "This will also be required in AST::generateStubImplHeader in generateCppImpl.",
+      "range": {
+        "startLine": 150,
+        "startChar": 27,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "f085a48a753e8d4fd031412201fad3bdb9a763be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
