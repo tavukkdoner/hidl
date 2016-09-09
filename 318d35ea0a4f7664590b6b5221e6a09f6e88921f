@@ -16,6 +16,24 @@
       "revId": "318d35ea0a4f7664590b6b5221e6a09f6e88921f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6963bc8_20c0661b",
+        "filename": "c2hal/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-09T15:16:32Z",
+      "side": 1,
+      "message": "This is unworkable. Since I have files that share names with those in system/tools/hidl (e.x. AST.h/cpp, Type.h/cpp, main.cpp, etc...), there are name collisions, and this won\u0027t work.",
+      "parentUuid": "56832b87_7bfb1141",
+      "revId": "318d35ea0a4f7664590b6b5221e6a09f6e88921f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
