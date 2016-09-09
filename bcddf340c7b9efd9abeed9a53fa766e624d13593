@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56832b87_d83a63d1",
+        "filename": "Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-09T04:27:48Z",
+      "side": 1,
+      "message": "You do not need -Wno-deprecated-register warnings here.  These are for bison code.",
+      "revId": "bcddf340c7b9efd9abeed9a53fa766e624d13593",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
