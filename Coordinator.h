@@ -22,8 +22,9 @@
 #include <functional>
 #include <set>
 #include <string>
-#include <utils/KeyedVector.h>
+#include <map>
 #include <vector>
+#include <utils/Errors.h>
 
 namespace android {
 
@@ -92,7 +93,7 @@ private:
     // "hardware/interfaces".
     std::vector<std::string> mPackageRootPaths;
     std::vector<std::string> mPackageRoots;
-    KeyedVector<FQName, AST *> mCache;
+    std::map<FQName, AST *> mCache;
 
     std::vector<std::string>::const_iterator findPackageRoot(
             const FQName &fqName) const;
