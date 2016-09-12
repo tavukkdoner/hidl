@@ -69,6 +69,8 @@ struct FQName {
     std::string name() const;
     std::vector<std::string> names() const;
 
+    bool empty() const;
+
     bool isFullyQualified() const;
 
     void print() const;

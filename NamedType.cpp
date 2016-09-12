@@ -31,7 +31,9 @@ void NamedType::setFullName(const FQName &fullName) {
 }
 
 void NamedType::addNamedTypesToSet(std::set<const FQName> &set) const {
-    set.insert(mFullName);
+    if (!mFullName.empty()) {
+        set.insert(mFullName);
+    }
 }
 
 const FQName &NamedType::fqName() const {
