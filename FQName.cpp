@@ -56,6 +56,10 @@ bool FQName::isValid() const {
     return mValid;
 }
 
+bool FQName::empty() const {
+    return mPackage.empty() && mVersion.empty() && mName.empty();
+}
+
 bool FQName::isFullyQualified() const {
     return !mPackage.empty() && !mVersion.empty() && !mName.empty();
 }
