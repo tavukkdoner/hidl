@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8b83ba54_a6dd3ed2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T18:08:39Z",
+      "side": 1,
+      "message": "actually std::vector funny enough :)",
+      "parentUuid": "8b83ba54_7b105305",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b83ba54_1b1d871c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -81,6 +99,24 @@
       "writtenOn": "2016-09-13T16:58:47Z",
       "side": 1,
       "message": "Is it correct behavior that addNamedTypesToSet() should be called with empty FQNames?  This looks like a bug to me.",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b83ba54_e62a66a1",
+        "filename": "NamedType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T18:08:39Z",
+      "side": 1,
+      "message": "You\u0027re right. I should actually just set the fullname on typedefs.",
+      "parentUuid": "8b83ba54_dbcfff7b",
       "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
