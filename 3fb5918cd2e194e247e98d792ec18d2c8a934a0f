@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b83ba54_5b130f13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T16:58:47Z",
+      "side": 1,
+      "message": "KeyedVector",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b83ba54_7b105305",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T16:58:47Z",
+      "side": 1,
+      "message": "Vector",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b83ba54_1b1d871c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T16:58:47Z",
+      "side": 1,
+      "message": "KeyedVector",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b83ba54_db45bffc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T16:58:47Z",
+      "side": 1,
+      "message": "std::map",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b83ba54_dbcfff7b",
+        "filename": "NamedType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T16:58:47Z",
+      "side": 1,
+      "message": "Is it correct behavior that addNamedTypesToSet() should be called with empty FQNames?  This looks like a bug to me.",
+      "revId": "3fb5918cd2e194e247e98d792ec18d2c8a934a0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
