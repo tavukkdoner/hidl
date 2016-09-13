@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb277249_a8c9a378",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T15:19:17Z",
+      "side": 1,
+      "message": "Only dependency on libutils is for stuff defined in this header. However, this doesn\u0027t stop us from removing libutils from the list of static libraries.",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "e8260394209ed4a14e8c24a681203c98e04762ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

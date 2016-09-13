@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb277249_a83f6374",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T15:19:17Z",
+      "side": 0,
+      "message": "This was a no-op.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "7ef0d8eaa4c75c864d3f9265c16bab5150e4fbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
