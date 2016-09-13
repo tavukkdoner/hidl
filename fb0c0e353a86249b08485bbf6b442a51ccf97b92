@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6b3a0657_acc51886",
+        "filename": "AST.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T18:08:39Z",
+      "side": 1,
+      "message": "I tested to make sure typedefs still work by adding methods which use the typedef FunkyAlias in IBar.hal and then inspecting what hidl-gen creates in IBar.h/BnBar.h/etc..\n\nDo you have other test cases for this?",
+      "parentUuid": "8b1e5af2_3a90764b",
+      "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b83ba54_c1f70cba",
         "filename": "Android.mk",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2016-09-13T17:55:52Z",
       "side": 1,
       "message": "Make sure there are absolutely no warnings while compiling hidl-gen (the -Wno-deprecated-register warning was necessary because of the bison template IIRC)",
+      "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b77ca47_6e864f15",
+        "filename": "Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T18:08:39Z",
+      "side": 1,
+      "message": "This is just for libhidl-gen.\n\nSee line 76 below.\n\nAlso, I think that we should change -Wdeprecated-register to be ignored with a pragma clang diagnostics like you did with -Wunused-parameter in hidl-gen_l.ll (this is what I did in c2hal). However, this is a story for another cl.",
+      "parentUuid": "8b83ba54_c1f70cba",
       "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -82,6 +118,24 @@
       "writtenOn": "2016-09-13T17:55:52Z",
       "side": 1,
       "message": "order",
+      "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb4516e6_545c241d",
+        "filename": "Coordinator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-13T18:08:39Z",
+      "side": 1,
+      "message": "I\u0027ll fix this",
+      "parentUuid": "8b83ba54_c1c94c6f",
       "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
