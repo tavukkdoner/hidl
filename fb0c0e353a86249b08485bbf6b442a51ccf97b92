@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b1e5af2_3a90764b",
+        "filename": "AST.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-13T18:04:27Z",
+      "side": 1,
+      "message": "The commit message explains why this was necessary to happen as part of the CL.",
+      "parentUuid": "8b83ba54_a128c847",
+      "revId": "fb0c0e353a86249b08485bbf6b442a51ccf97b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b83ba54_c1f70cba",
         "filename": "Android.mk",
         "patchSetId": 6
