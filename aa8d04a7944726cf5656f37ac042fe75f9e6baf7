@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6c9a82_b5b0f9e2",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-14T23:22:24Z",
+      "side": 1,
+      "message": "the bool returned value is discarded here. should it be EXPECT_TRUE(isArrayEqual(...))?",
+      "revId": "aa8d04a7944726cf5656f37ac042fe75f9e6baf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b6c9a82_95a7f5a8",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-14T23:22:24Z",
+      "side": 1,
+      "message": "Same for here.",
+      "revId": "aa8d04a7944726cf5656f37ac042fe75f9e6baf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
