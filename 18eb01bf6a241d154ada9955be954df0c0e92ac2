@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb3b56ab_d6c95a78",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-15T19:09:17Z",
+      "side": 1,
+      "message": "Size in hwbinder depends on which functions are called (argument sizes, etc...). This size assures passthrough mode behavior won\u0027t be a degraded form of the hwbinder case.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 55,
+        "endLine": 1415,
+        "endChar": 59
+      },
+      "revId": "18eb01bf6a241d154ada9955be954df0c0e92ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_56b9eae3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-15T19:09:17Z",
+      "side": 1,
+      "message": "The behavior of the other threads is to perform oneway tasks one at a time. Note this is non-busy waiting.",
+      "range": {
+        "startLine": 1452,
+        "startChar": 16,
+        "endLine": 1452,
+        "endChar": 66
+      },
+      "revId": "18eb01bf6a241d154ada9955be954df0c0e92ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_76db4639",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-15T19:09:17Z",
+      "side": 1,
+      "message": "This is the same error code (-129) which hwbinder returns when its queue fills up.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 57,
+        "endLine": 1460,
+        "endChar": 78
+      },
+      "revId": "18eb01bf6a241d154ada9955be954df0c0e92ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
