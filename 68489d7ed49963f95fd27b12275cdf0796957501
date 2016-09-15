@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb3b56ab_81eeaa14",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-15T22:16:21Z",
+      "side": 1,
+      "message": "We could do that (in a separate CL), though in most cases, we just need to indent once I think.",
+      "parentUuid": "eb3b56ab_932a84a0",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 14
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3b56ab_331c7081",
         "filename": "generateCpp.cpp",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-15T18:24:21Z",
       "side": 1,
       "message": "perhaps `enum or int event_type` is better since there\u0027re:\n\nserver or client-side api call entry\nsync callback entry\nsync callback exit\nserver or client-side api call exit\nasync callback entry\nasync callback exit\n\nif one wants full tracing?",
+      "range": {
+        "startLine": 609,
+        "startChar": 18,
+        "endLine": 609,
+        "endChar": 31
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_d6aa3adf",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-15T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3b56ab_331c7081",
       "range": {
         "startLine": 609,
         "startChar": 18,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "eb3b56ab_36e45e36",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-15T22:16:21Z",
+      "side": 1,
+      "message": "hal.instrumentation.enable sounds good.",
+      "parentUuid": "eb3b56ab_b3786057",
+      "range": {
+        "startLine": 1150,
+        "startChar": 36,
+        "endLine": 1150,
+        "endChar": 58
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3b56ab_3385503f",
         "filename": "generateCpp.cpp",
         "patchSetId": 16
@@ -105,6 +177,30 @@
       "writtenOn": "2016-09-15T18:24:21Z",
       "side": 1,
       "message": "can we always use \u0026 to simplify the logic or what\u0027re the benefits of the current impl?",
+      "range": {
+        "startLine": 1155,
+        "startChar": 15,
+        "endLine": 1155,
+        "endChar": 58
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_e10e8e3e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-15T22:16:21Z",
+      "side": 1,
+      "message": "If the parameter is a struct/union/vector etc. it will return as pointer while if it is scalar type, it will return the value (and in that case, I have to add \u0026 to convert it to void *).",
+      "parentUuid": "eb3b56ab_3385503f",
       "range": {
         "startLine": 1155,
         "startChar": 15,
@@ -151,6 +247,30 @@
       "writtenOn": "2016-09-15T18:24:21Z",
       "side": 1,
       "message": "i was thinking there might be a for-loop since there can be multiple return values? if so, where is that?",
+      "range": {
+        "startLine": 1210,
+        "startChar": 48,
+        "endLine": 1210,
+        "endChar": 60
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_613a9ed3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-15T22:16:21Z",
+      "side": 1,
+      "message": "This is for simple return case (single return value). \nThe for-loop for general return case is below (line 1283).",
+      "parentUuid": "eb3b56ab_133a1484",
       "range": {
         "startLine": 1210,
         "startChar": 48,
