@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb3b56ab_932a84a0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "idea - can this be indent(int count); ?",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 14
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_331c7081",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "perhaps `enum or int event_type` is better since there\u0027re:\n\nserver or client-side api call entry\nsync callback entry\nsync callback exit\nserver or client-side api call exit\nasync callback entry\nasync callback exit\n\nif one wants full tracing?",
+      "range": {
+        "startLine": 609,
+        "startChar": 18,
+        "endLine": 609,
+        "endChar": 31
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_f313c861",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "what\u0027s the exact format? can that be added somewhere in the code (e.g., as a comment)?",
+      "range": {
+        "startLine": 611,
+        "startChar": 24,
+        "endLine": 611,
+        "endChar": 31
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_b3786057",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "how about hal.instrumentation.enable or hal.\u003chidl or binder\u003e.instrumentation.enable?\n\nnot sure whether we need persist.hal.instrumentation.enable which would be useful if we this to be on instantly after reboot.",
+      "range": {
+        "startLine": 1150,
+        "startChar": 36,
+        "endLine": 1150,
+        "endChar": 58
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_3385503f",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "can we always use \u0026 to simplify the logic or what\u0027re the benefits of the current impl?",
+      "range": {
+        "startLine": 1155,
+        "startChar": 15,
+        "endLine": 1155,
+        "endChar": 58
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_731a7826",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "ack - i see the format here.",
+      "range": {
+        "startLine": 1163,
+        "startChar": 11,
+        "endLine": 1163,
+        "endChar": 39
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_133a1484",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-09-15T18:24:21Z",
+      "side": 1,
+      "message": "i was thinking there might be a for-loop since there can be multiple return values? if so, where is that?",
+      "range": {
+        "startLine": 1210,
+        "startChar": 48,
+        "endLine": 1210,
+        "endChar": 60
+      },
+      "revId": "68489d7ed49963f95fd27b12275cdf0796957501",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
