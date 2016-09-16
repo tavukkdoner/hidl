@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb3b56ab_d59bfe65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-16T20:55:07Z",
+      "side": 1,
+      "message": "you want a newline before this so that it\u0027s treated as multiple lines.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "449b4243ba606cf45449a48b9e581195ea524ad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3b56ab_216de82e",
         "filename": "Interface.cpp",
         "patchSetId": 2
