@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb3b56ab_41d674ec",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-16T17:37:31Z",
+      "side": 1,
+      "message": "Don\u0027t leave it uninitialized.\n\nNote Scope::getInterface() returns NULL if the interface is not available, so you could just initialize it here with that.",
+      "range": {
+        "startLine": 700,
+        "startChar": 21,
+        "endLine": 700,
+        "endChar": 26
+      },
+      "revId": "449b4243ba606cf45449a48b9e581195ea524ad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_e1eda0b9",
+        "filename": "generateJava.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-16T17:37:31Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "449b4243ba606cf45449a48b9e581195ea524ad8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
