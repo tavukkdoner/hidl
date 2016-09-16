@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb3b56ab_de58835d",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-16T17:13:31Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 272,
+        "startChar": 27,
+        "endLine": 272,
+        "endChar": 43
+      },
+      "revId": "18eb01bf6a241d154ada9955be954df0c0e92ac2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3b56ab_d6c95a78",
         "filename": "generateCpp.cpp",
         "patchSetId": 3
