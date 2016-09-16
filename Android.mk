@@ -3,12 +3,20 @@ LOCAL_PATH := $(call my-dir)
 common_libhidl-gen_src_files := \
     Annotation.cpp              \
     ArrayType.cpp               \
+    AST.cpp                     \
     CompoundType.cpp            \
     ConstantExpression.cpp      \
+    Coordinator.cpp             \
     EnumType.cpp                \
     FQName.cpp                  \
+    generateCpp.cpp             \
+    generateCppImpl.cpp         \
+    generateJava.cpp            \
+    generateVts.cpp             \
     GenericBinder.cpp           \
     HandleType.cpp              \
+    hidl-gen_l.ll               \
+    hidl-gen_y.yy               \
     Interface.cpp               \
     Method.cpp                  \
     NamedType.cpp               \
@@ -57,14 +65,6 @@ LOCAL_MODULE_CLASS := EXECUTABLES
 LOCAL_IS_HOST_MODULE := true
 
 LOCAL_SRC_FILES :=              \
-    Coordinator.cpp             \
-    generateCpp.cpp             \
-    generateCppImpl.cpp         \
-    generateJava.cpp            \
-    generateVts.cpp             \
-    hidl-gen_y.yy               \
-    hidl-gen_l.ll               \
-    AST.cpp                     \
     main.cpp                    \
 
 LOCAL_SHARED_LIBRARIES :=       \
