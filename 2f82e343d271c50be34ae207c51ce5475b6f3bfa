@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb3b56ab_8a38712a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-17T00:09:24Z",
+      "side": 1,
+      "message": "No need to redefine it here, removed.",
+      "parentUuid": "eb3b56ab_1bb05d93",
+      "range": {
+        "startLine": 606,
+        "startChar": 18,
+        "endLine": 606,
+        "endChar": 27
+      },
+      "revId": "2f82e343d271c50be34ae207c51ce5475b6f3bfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb3b56ab_9b29ada9",
         "filename": "generateCpp.cpp",
         "patchSetId": 19
@@ -36,6 +60,24 @@
       "writtenOn": "2016-09-16T15:50:52Z",
       "side": 1,
       "message": "You do not want to read this on every method invokation.  You want to read it once in the constructor and cache the value somewhere.  You also want the if() to be if (unlikely(.. as well.",
+      "revId": "2f82e343d271c50be34ae207c51ce5475b6f3bfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3b56ab_aa352d30",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-09-17T00:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3b56ab_9b29ada9",
       "revId": "2f82e343d271c50be34ae207c51ce5475b6f3bfa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
