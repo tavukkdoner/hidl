@@ -20,6 +20,7 @@
 #include "AST.h"
 #include "ArrayType.h"
 #include "CompoundType.h"
+#include "FQName.h"
 #include "ConstantExpression.h"
 #include "EnumType.h"
 #include "GenericBinder.h"
@@ -109,7 +110,8 @@ extern int yylex(yy::parser::semantic_type *, yy::parser::location_type *, void 
 %type<typedVar> typed_var
 %type<method> method_declaration
 %type<compoundStyle> struct_or_union_keyword
-%type<stringVec> annotation_string_values annotation_value
+%type<stringVec> annotation_string_values annotation_string_value
+%type<constExprVec> annotation_const_expr_values annotation_const_expr_value
 %type<annotationParam> annotation_param
 %type<annotationParams> opt_annotation_params annotation_params
 %type<annotation> annotation
@@ -131,6 +133,7 @@ extern int yylex(yy::parser::semantic_type *, yy::parser::location_type *, void 
     android::Method *method;
     android::CompoundType::Style compoundStyle;
     std::vector<std::string> *stringVec;
+    std::vector<android::ConstantExpression *> *constExprVec;
     android::AnnotationParam *annotationParam;
     android::AnnotationParamVector *annotationParams;
     android::Annotation *annotation;
@@ -183,13 +186,17 @@ annotation_params
     ;
 
 annotation_param
-    : IDENTIFIER '=' annotation_value
+    : IDENTIFIER '=' annotation_string_value
+      {
+          $$ = new AnnotationParam($1, $3);
+      }
+    | IDENTIFIER '=' annotation_const_expr_value
       {
           $$ = new AnnotationParam($1, $3);
       }
     ;
 
-annotation_value
+annotation_string_value
     : STRING_LITERAL
       {
           $$ = new std::vector<std::string>;
@@ -205,6 +212,28 @@ annotation_string_values
           $$->push_back($1);
       }
     | annotation_string_values ',' STRING_LITERAL
+      {
+          $$ = $1;
+          $$->push_back($3);
+      }
+    ;
+
+annotation_const_expr_value
+    : const_expr
+      {
+          $$ = new std::vector<ConstantExpression *>;
+          $$->push_back($1);
+      }
+    | '{' annotation_const_expr_values '}' { $$ = $2; }
+    ;
+
+annotation_const_expr_values
+    : const_expr
+      {
+          $$ = new std::vector<ConstantExpression *>;
+          $$->push_back($1);
+      }
+    | annotation_const_expr_values ',' const_expr
       {
           $$ = $1;
           $$->push_back($3);
@@ -351,8 +380,25 @@ typedef_declaration
     ;
 
 const_expr
-    : INTEGER                   { $$ = new ConstantExpression($1, ConstantExpression::kConstExprLiteral); }
-    | IDENTIFIER                { $$ = new ConstantExpression($1, ConstantExpression::kConstExprUnknown); }
+    : INTEGER                   { $$ = new ConstantExpression($1); }
+    | FQNAME
+    {
+      FQName *fqname = new FQName($1);
+      if(!fqname->isValid()) {
+        std::cerr << "ERROR: invalid FQName at " << @1 << "\n";
+        YYERROR;
+      }
+      $$ = new ConstantExpression(ast, fqname);
+    }
+    | IDENTIFIER
+    {
+      FQName *fqname = new FQName($1);
+      if(!fqname->isValid()) {
+        std::cerr << "ERROR: invalid identifier at " << @1 << "\n";
+        YYERROR;
+      }
+      $$ = new ConstantExpression(ast, fqname);
+    }
     | const_expr '?' const_expr ':' const_expr
       {
         $$ = new ConstantExpression($1, $3, $5);
@@ -591,7 +637,7 @@ enum_values
 
 type
     : fqname { $$ = $1; }
-    | fqname '[' INTEGER ']'
+    | fqname '[' const_expr ']'
       {
           if ($1->isBinder()) {
               std::cerr << "ERROR: Arrays of interface types are not supported."

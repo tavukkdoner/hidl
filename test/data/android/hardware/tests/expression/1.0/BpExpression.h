@@ -15,6 +15,9 @@ struct BpExpression : public ::android::hardware::BpInterface<IHwExpression> {
   virtual bool isRemote() const { return true; }
 
   // Methods from IExpression follow.
+  ::android::hardware::Return<void> foo1(const int32_t* array /* int32_t[(static_cast<int32_t>(Constants::CONST_FOO) + 1)] */)  override;
+  ::android::hardware::Return<void> foo2(const int32_t* array /* int32_t[13] */)  override;
+  ::android::hardware::Return<void> foo3(const int32_t* array /* int32_t[20] */)  override;
 
 };
 
