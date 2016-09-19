@@ -32,6 +32,8 @@ struct FQName {
            const std::string &version,
            const std::string &name);
 
+    FQName(const FQName& other);
+
     bool isValid() const;
     bool setTo(const std::string &s);
 

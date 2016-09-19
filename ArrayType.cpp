@@ -21,7 +21,7 @@
 
 namespace android {
 
-ArrayType::ArrayType(Type *elementType, const char *dimension)
+ArrayType::ArrayType(Type *elementType, ConstantExpression *dimension)
     : mElementType(elementType),
       mDimension(dimension) {
 }
@@ -35,7 +35,7 @@ std::string ArrayType::getCppType(StorageMode mode,
                                   bool specifyNamespaces) const {
     const std::string base = mElementType->getCppType(extra, specifyNamespaces);
 
-    *extra = "[" + mDimension + "]" + (*extra);
+    *extra = "[" + std::string(mDimension->cppValue()) + "]" + (*extra);
 
     switch (mode) {
         case StorageMode_Stack:
@@ -59,7 +59,7 @@ std::string ArrayType::getJavaType(
 
     *extra = "[";
     if (forInitializer) {
-        (*extra) += mDimension;
+        (*extra) += mDimension->javaValue();
     }
     (*extra) += "]" + baseExtra;
 
@@ -108,7 +108,7 @@ void ArrayType::emitReaderWriter(
             << "writeBuffer("
             << name
             << ", "
-            << mDimension
+            << mDimension->cppValue()
             << " * sizeof("
             << baseType
             << baseExtra
@@ -159,7 +159,7 @@ void ArrayType::emitReaderWriterEmbedded(
         << " = 0; "
         << iteratorName
         << " < "
-        << mDimension
+        << mDimension->cppValue()
         << "; ++"
         << iteratorName
         << ") {\n";
@@ -204,14 +204,14 @@ void ArrayType::emitJavaReaderWriter(
                 << ".readArrayFromParcel("
                 << parcelObj
                 << ", "
-                << mDimension
+                << mDimension->javaValue()
                 << ");\n";
         } else {
             out << mElementType->getJavaType(&extra)
                 << ".writeArrayToParcel("
                 << parcelObj
                 << ", "
-                << mDimension
+                << mDimension->javaValue()
                 << ", "
                 << argName
                 << ");\n";
@@ -226,7 +226,7 @@ void ArrayType::emitJavaReaderWriter(
             argName,
             isReader,
             mElementType->getJavaSuffix() + "Array",
-            mDimension);
+            mDimension->javaValue());
 }
 
 void ArrayType::emitJavaFieldInitializer(
@@ -262,7 +262,7 @@ void ArrayType::emitJavaFieldReaderWriter(
         << " = 0; "
         << iteratorName
         << " < "
-        << mDimension
+        << mDimension->javaValue()
         << "; ++"
         << iteratorName
         << ") {\n";
@@ -287,7 +287,7 @@ void ArrayType::emitJavaFieldReaderWriter(
 status_t ArrayType::emitVtsTypeDeclarations(Formatter &out) const {
     out << "type: TYPE_ARRAY\n" << "vector_value: {\n";
     out.indent();
-    out << "size: " << mDimension << "\n";
+    out << "size: " << mDimension->value() << "\n";
     status_t err = mElementType->emitVtsTypeDeclarations(out);
     if (err != OK) {
         return err;
@@ -305,8 +305,9 @@ void ArrayType::getAlignmentAndSize(size_t *align, size_t *size) const {
     mElementType->getAlignmentAndSize(align, size);
 
     char *end;
-    unsigned long dim = strtoul(mDimension.c_str(), &end, 10);
-    CHECK(end > mDimension.c_str() && *end == '\0');
+    const char *dimstr = mDimension->value();
+    unsigned long dim = strtoul(dimstr, &end, 10);
+    CHECK(end > dimstr && *end == '\0');
 
     (*size) *= dim;
 }
