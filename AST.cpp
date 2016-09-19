@@ -20,6 +20,7 @@
 #include "FQName.h"
 #include "HandleType.h"
 #include "Interface.h"
+#include "PredefinedEnumType.h"
 #include "PredefinedType.h"
 #include "Scope.h"
 #include "TypeDef.h"
@@ -234,6 +235,14 @@ Type *AST::lookupType(const char *name) {
             && fqName.version().empty()
             && fqName.name() == "MQDescriptor") {
         return new PredefinedType("::android::hardware::MQDescriptor");
+    }
+
+    if (resolvedType == nullptr
+            && fqName.package().empty()
+            && fqName.version().empty()
+            && fqName.name() == "MQFlavor") {
+      return new PredefinedEnumType("::android::hardware::MQFlavor",
+                                    ScalarType::KIND_UINT32);
     }
 
     if (resolvedType) {

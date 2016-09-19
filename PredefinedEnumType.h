@@ -1,0 +1,56 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef PREDEFINED_ENUMTYPE_H_
+
+#define PREDEFINED_ENUMTYPE_H_
+
+#include "ScalarType.h"
+#include "Type.h"
+
+namespace android {
+
+struct PredefinedEnumType : public Type {
+    PredefinedEnumType(const char *name, ScalarType::Kind kind);
+    void addNamedTypesToSet(std::set<const FQName> &set) const override;
+    std::string getCppType(StorageMode mode,
+                           std::string *extra,
+                           bool specifyNamespaces) const override;
+    std::string getJavaType() const override;
+
+    void emitReaderWriter(
+            Formatter &out,
+            const std::string &name,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode) const override;
+
+    bool isJavaCompatible() const override;
+
+    bool needsEmbeddedReadWrite() const override;
+    bool resultNeedsDeref() const override;
+    ~PredefinedEnumType();
+
+   private:
+    std::string mName;
+    ScalarType *mStorageType = nullptr;
+    DISALLOW_COPY_AND_ASSIGN(PredefinedEnumType);
+};
+
+}  // namespace android
+
+#endif  // PREDEFINED_TYPE_H_
