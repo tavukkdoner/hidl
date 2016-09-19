@@ -307,7 +307,7 @@ void EnumType::getAlignmentAndSize(size_t *align, size_t *size) const {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EnumValue::EnumValue(const char *name, const ConstantExpression *value)
+EnumValue::EnumValue(const char *name, ConstantExpression *value)
     : mName(name),
       mValue(value) {
 }
@@ -331,6 +331,10 @@ const char *EnumValue::comment() const {
     return mValue ? mValue->description() : nullptr;
 }
 
+ConstantExpression *EnumValue::constExpr() const {
+    return mValue;
+}
+
 void EnumValue::autofill(const EnumValue *prev, const ScalarType *type) {
     if(mValue != nullptr)
         return;
@@ -343,5 +347,6 @@ void EnumValue::autofill(const EnumValue *prev, const ScalarType *type) {
     }
     mValue = value;
 }
+
 }  // namespace android
 

@@ -36,6 +36,7 @@ struct Method;
 struct NamedType;
 struct TypedVar;
 struct Scope;
+struct ConstantExpression;
 
 struct AST {
     AST(Coordinator *coordinator, const std::string &path);
@@ -62,6 +63,8 @@ struct AST {
     void setScanner(void *scanner);
 
     const std::string &getFilename() const;
+
+    ConstantExpression *lookupEnumValue(const char *name);
 
     // Look up a type by FQName, "pure" names, i.e. those without package
     // or version are first looked up in the current scope chain.

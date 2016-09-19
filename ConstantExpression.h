@@ -21,6 +21,8 @@
 #include <android-base/macros.h>
 #include <string>
 #include "ScalarType.h"
+#include "AST.h"
+#include "FQName.h"
 
 namespace android {
 
@@ -29,20 +31,37 @@ namespace android {
  */
 struct ConstantExpression {
 
-    enum ConstExprType {
-        kConstExprLiteral,
-        kConstExprUnknown,
-        kConstExprUnary,
-        kConstExprBinary,
-        kConstExprTernary
+    enum ConstExprType : int {
+        /*
+         * If this is a unary / binary / ternary expression,
+         * this flag is set if the expression contains operands with
+         * an identifier / fully-qualified name.
+         */
+        kConstExprContainsIdentifiers = 1 << 0,
+        /* Flag set when I am a fully-qualified name. */
+        kConstExprFQName         = 1 << 1,
+        /* Flag set when I am an identifier referring to some local enum. */
+        kConstExprIdentifier     = 1 << 2,
+        /* Flag set if I am some plain integer literal. */
+        kConstExprLiteral        = 1 << 3,
+        /* Flag set if I am a unary expression. */
+        kConstExprUnary          = 1 << 4,
+        /* Flag set if I am a binary expression. */
+        kConstExprBinary         = 1 << 5,
+        /* Flag set if I am a ternary expression. */
+        kConstExprTernary        = 1 << 6
     };
 
     /* Default constructor. */
     ConstantExpression();
     /* Copy constructor. */
     ConstantExpression(const ConstantExpression& other);
-    /* Literals, identifiers */
-    ConstantExpression(const char *value, ConstExprType type);
+    /* Literals */
+    ConstantExpression(const char *value);
+    /* Identifier */
+    ConstantExpression(const char *id, bool /*ignored*/);
+    // /* FQNames */
+    // ConstantExpression(AST *ast, FQName *fqName);
     /* binary operations */
     ConstantExpression(const ConstantExpression *value1,
         const char *op, const ConstantExpression* value2);
@@ -55,8 +74,13 @@ struct ConstantExpression {
 
     static ConstantExpression zero(ScalarType::Kind kind);
     static ConstantExpression one(ScalarType::Kind kind);
+
     /* Evaluated result in a string form. */
     const char *value() const;
+    /* Evaluated result in a string form. */
+    const char *cppValue() const;
+    /* Evaluated result in a string form. */
+    const char *javaValue() const;
     /* Evaluated result in a string form, with given contextual kind. */
     const char *cppValue(ScalarType::Kind castKind) const;
     /* Evaluated result in a string form, with given contextual kind. */
@@ -69,23 +93,42 @@ struct ConstantExpression {
     ConstantExpression& operator=(const ConstantExpression& other);
 
 private:
-    /* The formatted expression. */
-    std::string mFormatted;
+    /* The fully qualified name that refers to some other constant.
+     * Only valid if mType & kConstExprFQName */
+    FQName mFQName;
     /* The type of the expression. Hints on its original form. */
     ConstExprType mType;
     /* The kind of the result value.
-     * Is valid only when mType != kConstExprUnknown. */
+     * Is valid only when !(mType & kConstExprContainsFQName). */
     ScalarType::Kind mValueKind;
     /* The stored result value.
-     * Is valid only when mType != kConstExprUnknown. */
+     * Is valid only when !containsIdentifiers(). */
     uint64_t mValue;
-    /* Return the value casted to the given type.
+    /* The original operator and operands.
+     * Is valid only when unary, binary or ternary. */
+    std::string mOp;
+    const ConstantExpression *mOperand1 = nullptr,
+                             *mOperand2 = nullptr,
+                             *mOperand3 = nullptr;
+    /* The original literal.
+     * Is valid only when mType & (kConstExprLiteral | kConstExprIdentifier) */
+    std::string mLiteral;
+    /*
+     * Return the value casted to the given type.
      * First cast it according to mValueKind, then cast it to T.
-     * Assumes mType != kConstExprUnknown */
+     * Assumes !containsIdentifiers()
+     */
     template <typename T> T cast() const;
-    /* Helper function for value(ScalarType::Kind) */
+    /*
+     * Helper function for all cpp/javaValue methods.
+     * Assumes !containsIdentifiers().
+     * Returns a plain string (without any prefixes or suffixes, just the
+     * digits) converted from mValue.
+     */
     const char *value0(ScalarType::Kind castKind) const;
-    const char *expr() const;
+    /* Original expression. */
+    std::string expr() const;
+    bool containsIdentifiers() const;
 };
 
 }  // namespace android

@@ -85,7 +85,7 @@ private:
 };
 
 struct EnumValue {
-    EnumValue(const char *name, const ConstantExpression *value = nullptr);
+    EnumValue(const char *name, ConstantExpression *value = nullptr);
 
     std::string name() const;
     const char *value() const;
@@ -93,10 +93,11 @@ struct EnumValue {
     const char *javaValue(ScalarType::Kind castKind) const;
     const char *comment() const;
     void autofill(const EnumValue *prev, const ScalarType *type);
+    ConstantExpression *constExpr() const;
 
 private:
     std::string mName;
-    const ConstantExpression *mValue;
+    ConstantExpression *mValue;
 
     DISALLOW_COPY_AND_ASSIGN(EnumValue);
 };
