@@ -323,5 +323,9 @@ const char *EnumValue::comment() const {
     return mValue ? mValue->description() : nullptr;
 }
 
+const ConstantExpression *EnumValue::constExpr() const {
+    return mValue;
+}
+
 }  // namespace android
 

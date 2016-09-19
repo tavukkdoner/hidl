@@ -19,13 +19,14 @@
 #define ARRAY_TYPE_H_
 
 #include "Type.h"
+#include "ConstantExpression.h"
 
 #include <string>
 
 namespace android {
 
 struct ArrayType : public Type {
-    ArrayType(Type *elementType, const char *dimension);
+    ArrayType(Type *elementType, ConstantExpression *dimension);
 
     std::string getCppType(StorageMode mode,
                            std::string *extra,
@@ -83,7 +84,7 @@ struct ArrayType : public Type {
 
 private:
     Type *mElementType;
-    std::string mDimension;
+    ConstantExpression *mDimension;
 
     DISALLOW_COPY_AND_ASSIGN(ArrayType);
 };

@@ -92,9 +92,9 @@ struct IExpression : virtual public RefBase {
     arithmeticExpr = 33, // (int32_t)((2 + 3) - ((4 * (-7)) / (10 % 3)))
     messyExpr = 2, // (int32_t)(2 + ((-3) & (4 / 7)))
     paranExpr = 2, // (int32_t)(1 + 1)
-    ternary = 2, // (int32_t)(1?2:3)
-    ternary2 = 3, // (int32_t)((1 && 2)?3:4)
-    complicatedTernary2 = 56, // (int32_t)((((1 - 1) && (2 + 3)) || 5)?(7 * 8):(-3))
+    ternary = 2, // (int32_t)(1 ? 2 : 3)
+    ternary2 = 3, // (int32_t)((1 && 2) ? 3 : 4)
+    complicatedTernary2 = 56, // (int32_t)((((1 - 1) && (2 + 3)) || 5) ? (7 * 8) : (-3))
   };
 
   enum class OperatorSanityCheck : int32_t {
@@ -129,6 +129,13 @@ struct IExpression : virtual public RefBase {
     logand4 = 1, // (bool)((0 && 1) == 0)
   };
 
+  enum class Constants : int32_t {
+    CONST_FOO,
+    MAX_ARRAY_SIZE = 20, // (int32_t)20
+    MAX_ARRAY_SIZE2,
+    MAX_ARRAY_SIZE3 = (MAX_ARRAY_SIZE + MAX_ARRAY_SIZE),
+  };
+
   constexpr static hidl_version version = {1,0};
   virtual const hidl_version& getInterfaceVersion() const {
     return version;
@@ -136,6 +143,10 @@ struct IExpression : virtual public RefBase {
 
   virtual bool isRemote() const { return false; }
 
+  // @entry(key=(android.hardware.tests.expression@1.0::Constants.CONST_FOO + 1))
+  virtual ::android::hardware::Return<void> foo1(const int32_t* array /* int32_t[(static_cast<int32_t>(Constants::CONST_FOO) + 1)] */) = 0;
+  virtual ::android::hardware::Return<void> foo2(const int32_t* array /* int32_t[13] */) = 0;
+  virtual ::android::hardware::Return<void> foo3(const int32_t* array /* int32_t[20] */) = 0;
   DECLARE_REGISTER_AND_GET_SERVICE(Expression)
 };
 

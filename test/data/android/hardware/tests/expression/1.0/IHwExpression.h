@@ -19,6 +19,9 @@ struct IHwExpression : public IExpression, public ::android::hardware::IInterfac
   DECLARE_HWBINDER_META_INTERFACE(Expression);
 
   enum Call {
+    FOO1 = ::android::hardware::IBinder::FIRST_CALL_TRANSACTION,
+    FOO2,
+    FOO3,
     CallCount
   };
 

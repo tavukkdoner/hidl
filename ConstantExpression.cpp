@@ -16,6 +16,8 @@
 
 #include "ConstantExpression.h"
 
+#include "EnumType.h"
+
 #include <stdio.h>
 #include <string>
 #include <android-base/parseint.h>
@@ -35,6 +37,7 @@
 #define OP_IS_BIN_SHIFT       (OPEQ(">>") || OPEQ("<<"))
 #define OP_IS_BIN_LOGICAL     (OPEQ("||") || OPEQ("&&"))
 #define SK(__x__) ScalarType::Kind::KIND_##__x__
+#define fatal() LOG(FATAL) << __LINE__ << "Should not reach here"; CHECK(false);
 
 #define SWITCH_KIND(__cond__, __action__, __def__)           \
     switch(__cond__) {                                        \
@@ -144,12 +147,68 @@ bool handleLogical(bool lval, const char *op, bool rval) {
   return false;
 }
 
+ConstantExpression::ConstantExpression(const ConstantExpression& other)
+    : mFQName(other.mFQName),
+      mType(other.mType),
+      mValueKind(other.mValueKind),
+      mValue(other.mValue),
+      mOp(other.mOp),
+      mOperand1(other.mOperand1),
+      mOperand2(other.mOperand2),
+      mOperand3(other.mOperand3),
+      mLiteral(other.mLiteral) {
+}
+
+ConstantExpression::ConstantExpression(AST *ast, FQName *fqname)
+    : mType(kConstExprFQName),
+      mOp(),
+      mOperand1(nullptr),
+      mOperand2(nullptr),
+      mOperand3(nullptr) {
+  std::string fqnameName = fqname->name();
+  CHECK(!fqnameName.empty());
+  size_t dotPos = fqnameName.rfind('.');
+  if(dotPos != std::string::npos) {
+    FQName enumTypeName(fqname->package(), fqname->version(),
+        fqnameName.substr(0, dotPos));
+    std::string enumValueName = fqnameName.substr(dotPos + 1);
+    CHECK(!enumValueName.empty());
+    Type *type = ast->lookupType(enumTypeName.string().c_str());
+    if(type == nullptr)
+      LOG(FATAL) << "Cannot find type " << enumTypeName.string();
+    if(!type->isEnum())
+      LOG(FATAL) << "Type " << enumTypeName.string() << " is not an enum type";
+    CHECK(type != nullptr && type->isEnum());
+    EnumType *enumType = dynamic_cast<EnumType *>(type);
+    for(const EnumValue *v : enumType->values()) {
+      if(v->name() == enumValueName) {
+        if(v->constExpr() != nullptr) {
+          *this = *(v->constExpr());
+        } else {
+          const FQName &enumTypeFQName = enumType->fqName();
+          mFQName = FQName(enumTypeFQName.package(), enumTypeFQName.version(),
+            fqnameName);
+          mValueKind = enumType->resolveToScalarType()->getKind();
+        }
+        return;
+      }
+    }
+    LOG(FATAL) << "Type " << enumTypeName.string() << " does not have value " << enumValueName;
+    CHECK(false);
+  } else {
+    mType = kConstExprIdentifier;
+    mLiteral = fqname->string();
+  }
+}
+
 /* Literals. */
-ConstantExpression::ConstantExpression(const char *value,
-    ConstantExpression::ConstExprType type)
-    : mFormatted(value), mType(type) {
-  if(mType == kConstExprUnknown)
-    return;
+ConstantExpression::ConstantExpression(const char *value)
+    : mType(kConstExprLiteral),
+      mOp(),
+      mOperand1(nullptr),
+      mOperand2(nullptr),
+      mOperand3(nullptr),
+      mLiteral(value) {
   const char* head = value, *tail = head + strlen(value) - 1;
   bool isLong = false, isUnsigned = false;
   bool isHex = (value[0] == '0' && (value[1] == 'x' || value[1] == 'X'));
@@ -163,7 +222,6 @@ ConstantExpression::ConstantExpression(const char *value,
   free(newVal);
   if(!parseOK) {
     LOG(FATAL) << "Could not parse as integer: " << value;
-    mType = kConstExprUnknown;
     return;
   }
 
@@ -201,27 +259,32 @@ ConstantExpression::ConstantExpression(const char *value,
 
 /* Unary operations. */
 ConstantExpression::ConstantExpression(const char *op, const ConstantExpression *value)
-    : mFormatted(std::string("(") + op + value->expr() + ")"),
-      mType(kConstExprUnary),
-      mValueKind(value->mValueKind) {
-  if(value->mType == kConstExprUnknown) {
-    mType = kConstExprUnknown;
+    : mType(kConstExprUnary),
+      mValueKind(value->mValueKind),
+      mOp(op),
+      mOperand1(value),
+      mOperand2(nullptr),
+      mOperand3(nullptr) {
+  if(value->containsIdentifiers()) {
+    mType = (ConstExprType)(mType | kConstExprContainsFQName);
     return;
   }
 #define CASE_UNARY(__type__)\
             mValue = handleUnary(op, static_cast<__type__>(value->mValue)); return;
 
-  SWITCH_KIND(mValueKind, CASE_UNARY, mType = kConstExprUnknown; return;)
+  SWITCH_KIND(mValueKind, CASE_UNARY, fatal(); return;)
 }
 
 /* Binary operations. */
 ConstantExpression::ConstantExpression(const ConstantExpression *lval, const char *op, const ConstantExpression* rval)
-    : mFormatted(std::string("(") + lval->expr() + " "
-                       + op + " " + rval->expr() + ")"),
-      mType(kConstExprBinary)
+    : mType(kConstExprBinary),
+      mOp(op),
+      mOperand1(lval),
+      mOperand2(rval),
+      mOperand3(nullptr)
 {
-  if(lval->mType == kConstExprUnknown || rval->mType == kConstExprUnknown) {
-    mType = kConstExprUnknown;
+  if(lval->containsIdentifiers() || rval->containsIdentifiers()) {
+    mType = (ConstExprType)(mType | kConstExprContainsFQName);
     return;
   }
 
@@ -241,7 +304,7 @@ ConstantExpression::ConstantExpression(const ConstantExpression *lval, const cha
 #define CASE_BINARY_COMMON(__type__)\
       mValue = handleBinaryCommon(static_cast<__type__>(lval->mValue), op, static_cast<__type__>(rval->mValue)); return;
 
-    SWITCH_KIND(promoted, CASE_BINARY_COMMON, mType = kConstExprUnknown; return;)
+    SWITCH_KIND(promoted, CASE_BINARY_COMMON, fatal(); return;)
   }
 
   // CASE 2: << >>
@@ -259,7 +322,7 @@ ConstantExpression::ConstantExpression(const ConstantExpression *lval, const cha
 #define CASE_SHIFT(__type__)\
       mValue = handleShift(static_cast<__type__>(lval->mValue), op, numBits); return;
 
-    SWITCH_KIND(mValueKind, CASE_SHIFT, mType = kConstExprUnknown; return;)
+    SWITCH_KIND(mValueKind, CASE_SHIFT, fatal(); return;)
   }
 
   // CASE 3: && ||
@@ -270,16 +333,24 @@ ConstantExpression::ConstantExpression(const ConstantExpression *lval, const cha
     return;
   }
 
-  mType = kConstExprUnknown;
+  LOG(FATAL) << "Should not reach here.";
 }
 
 /* Ternary ?: operation. */
 ConstantExpression::ConstantExpression(const ConstantExpression *cond,
                                        const ConstantExpression *trueVal,
                                        const ConstantExpression *falseVal)
-    : mFormatted(std::string("(") + cond->expr() + "?" + trueVal->expr()
-                 + ":" + falseVal->expr() + ")"),
-      mType(kConstExprTernary) {
+    : mType(kConstExprTernary),
+      mOp("?:"),
+      mOperand1(cond),
+      mOperand2(trueVal),
+      mOperand3(falseVal) {
+
+  if(cond->containsIdentifiers() || trueVal->containsIdentifiers() || falseVal->containsIdentifiers()) {
+    mType = (ConstExprType)(mType | kConstExprContainsFQName);
+    return;
+  }
+
   // note: for ?:, unlike arithmetic ops, integral promotion is not necessary.
   mValueKind = usualArithmeticConversion(trueVal->mValueKind,
                                          falseVal->mValueKind);
@@ -287,11 +358,28 @@ ConstantExpression::ConstantExpression(const ConstantExpression *cond,
 #define CASE_TERNARY(__type__)\
     mValue = cond->mValue ? (static_cast<__type__>(trueVal->mValue)) : (static_cast<__type__>(falseVal->mValue)); return;
 
-  SWITCH_KIND(mValueKind, CASE_TERNARY, mType = kConstExprUnknown; return;)
+  SWITCH_KIND(mValueKind, CASE_TERNARY, fatal(); return;)
 }
 
-const char *ConstantExpression::expr() const {
-    return mFormatted.c_str();
+bool ConstantExpression::containsIdentifiers() const {
+  return mType & (kConstExprFQName | kConstExprContainsFQName | kConstExprIdentifier);
+}
+
+std::string ConstantExpression::expr() const {
+  if(mType & kConstExprFQName)
+    return mFQName.string();
+  if(mType & kConstExprIdentifier)
+    return mLiteral;
+  if(mType & kConstExprLiteral)
+    return mLiteral;
+  if(mType & kConstExprUnary)
+    return "(" + mOp + mOperand1->expr() + ")";
+  if(mType & kConstExprBinary)
+    return "(" + mOperand1->expr() + " " + mOp + " " + mOperand2->expr() + ")";
+  if(mType & kConstExprTernary)
+    return "(" + mOperand1->expr() + " ? " + mOperand2->expr()
+        + " : " + mOperand3->expr() + ")";
+  fatal(); return "";
 }
 
 const char *ConstantExpression::description() const {
@@ -309,18 +397,47 @@ const char *ConstantExpression::description() const {
       "float",
       "double"
   };
-  if(mType == kConstExprUnknown)
-    return expr();
+  if(containsIdentifiers())
+    return strdup(expr().c_str());
   std::ostringstream os;
   os << "(" << kName[mValueKind] << ")" << expr();
   return strdup(os.str().c_str());
 }
 
 const char *ConstantExpression::value() const {
+  if(containsIdentifiers())
+    return strdup(expr().c_str());
   return value0(mValueKind);
 }
 
+const char *ConstantExpression::cppValue() const {
+  return cppValue(mValueKind);
+}
+
 const char *ConstantExpression::cppValue(ScalarType::Kind castKind) const {
+  if(mType & kConstExprFQName) {
+    std::string extra;
+    std::string type = ScalarType(castKind).getCppType(Type::StorageMode_Stack, &extra, false);
+    std::string value = mFQName.cppName();
+    return strdup(("static_cast<" + type + ">(" + value + ")").c_str());
+  }
+  if(mType & kConstExprContainsFQName) {
+    std::string value;
+    // castKind ignored.
+    if(mType & kConstExprUnary) {
+      value = mOp + mOperand1->cppValue();
+    } else if (mType & kConstExprBinary) {
+      value = std::string(mOperand1->cppValue()) + " "
+          + mOp + " " + mOperand2->cppValue();
+    } else if (mType & kConstExprTernary) {
+      value = std::string(mOperand1->cppValue()) + " ? "
+          + mOperand2->cppValue() + " : " + mOperand3->cppValue();
+    }
+    return strdup(("(" + value + ")").c_str());
+  }
+  if(mType & kConstExprIdentifier) {
+    return mLiteral.c_str();
+  }
   std::string literal(value0(castKind));
   // this is a hack to translate
   //       enum x : int64_t {  y = 1l << 63 };
@@ -346,15 +463,41 @@ const char *ConstantExpression::cppValue(ScalarType::Kind castKind) const {
   return strdup(literal.c_str());
 }
 
+const char *ConstantExpression::javaValue() const {
+  return javaValue(mValueKind);
+}
+
 const char *ConstantExpression::javaValue(ScalarType::Kind castKind) const {
+  if(mType & kConstExprFQName) {
+    std::string extra;
+    ScalarType castScalarType(castKind);
+    std::string type = castScalarType.getJavaType(&extra, false);
+    std::string value = mFQName.javaName();
+    return strdup(("(" + type + ")(" + value + ")").c_str());
+  }
+  if(mType & kConstExprContainsFQName) {
+    std::string value;
+    // castKind ignored.
+    if(mType & kConstExprUnary) {
+      value = mOp + mOperand1->javaValue();
+    } else if (mType & kConstExprBinary) {
+      value = std::string(mOperand1->javaValue()) + " "
+          + mOp + " " + mOperand2->javaValue();
+    } else if (mType & kConstExprTernary) {
+      value = std::string(mOperand1->javaValue()) + " ? "
+          + mOperand2->javaValue() + " : " + mOperand3->javaValue();
+    }
+    return strdup(("(" + value + ")").c_str());
+  }
+  if(mType & kConstExprIdentifier) {
+    return mLiteral.c_str();
+  }
   switch(castKind) {
     case SK(UINT64): return value0(SK(INT64));
     case SK(UINT32): return value0(SK(INT32));
     case SK(UINT16): return value0(SK(INT16));
     case SK(UINT8) : return value0(SK(INT8));
     case SK(BOOL)  :
-      if(mType == kConstExprUnknown)
-        return expr();
       return this->cast<bool>() ? strdup("true") : strdup("false");
     default: break;
   }
@@ -362,21 +505,20 @@ const char *ConstantExpression::javaValue(ScalarType::Kind castKind) const {
 }
 
 const char *ConstantExpression::value0(ScalarType::Kind castKind) const {
-  if(mType == kConstExprUnknown)
-    return expr();
+  CHECK(!containsIdentifiers());
 
 #define CASE_STR(__type__) return strdup(std::to_string(this->cast<__type__>()).c_str());
 
-  SWITCH_KIND(castKind, CASE_STR, return expr(); );
+  SWITCH_KIND(castKind, CASE_STR, fatal(); return 0; );
 }
 
 template<typename T>
 T ConstantExpression::cast() const {
-  CHECK(mType != kConstExprUnknown);
+  CHECK(!containsIdentifiers());
 
 #define CASE_CAST_T(__type__) return static_cast<T>(static_cast<__type__>(mValue));
 
-  SWITCH_KIND(mValueKind, CASE_CAST_T, CHECK(false); return 0; );
+  SWITCH_KIND(mValueKind, CASE_CAST_T, fatal(); return 0; );
 }
 
 /*

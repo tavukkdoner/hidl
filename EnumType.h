@@ -92,6 +92,7 @@ struct EnumValue {
     const char *cppValue(ScalarType::Kind castKind) const;
     const char *javaValue(ScalarType::Kind castKind) const;
     const char *comment() const;
+    const ConstantExpression *constExpr() const;
 
 private:
     std::string mName;
