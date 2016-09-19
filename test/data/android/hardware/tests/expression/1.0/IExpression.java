@@ -6,6 +6,7 @@ import android.os.HwBinder;
 import android.os.HwBlob;
 import android.os.HwParcel;
 
+import java.util.Arrays;
 import java.util.Vector;
 
 public interface IExpression extends IHwInterface {
@@ -106,9 +107,9 @@ public interface IExpression extends IHwInterface {
     public static final int arithmeticExpr = 33; // (int32_t)((2 + 3) - ((4 * (-7)) / (10 % 3)))
     public static final int messyExpr = 2; // (int32_t)(2 + ((-3) & (4 / 7)))
     public static final int paranExpr = 2; // (int32_t)(1 + 1)
-    public static final int ternary = 2; // (int32_t)(1?2:3)
-    public static final int ternary2 = 3; // (int32_t)((1 && 2)?3:4)
-    public static final int complicatedTernary2 = 56; // (int32_t)((((1 - 1) && (2 + 3)) || 5)?(7 * 8):(-3))
+    public static final int ternary = 2; // (int32_t)(1 ? 2 : 3)
+    public static final int ternary2 = 3; // (int32_t)((1 && 2) ? 3 : 4)
+    public static final int complicatedTernary2 = 56; // (int32_t)((((1 - 1) && (2 + 3)) || 5) ? (7 * 8) : (-3))
   };
 
   public final class OperatorSanityCheck {
@@ -143,8 +144,21 @@ public interface IExpression extends IHwInterface {
     public static final int logand4 = 1; // (bool)((0 && 1) == 0)
   };
 
-  public static final int kOpEnd = IHwBinder.FIRST_CALL_TRANSACTION + 0;
+  public final class Constants {
+    public static final int CONST_FOO = 0;
+    public static final int MAX_ARRAY_SIZE = 20; // (int32_t)20
+    public static final int MAX_ARRAY_SIZE2 = MAX_ARRAY_SIZE + 1;
+    public static final int MAX_ARRAY_SIZE3 = (MAX_ARRAY_SIZE + MAX_ARRAY_SIZE);
+  };
 
+  public static final int kOp_FOO1 = IHwBinder.FIRST_CALL_TRANSACTION;
+  public static final int kOp_FOO2 = IHwBinder.FIRST_CALL_TRANSACTION + 1;
+  public static final int kOp_FOO3 = IHwBinder.FIRST_CALL_TRANSACTION + 2;
+  public static final int kOpEnd = IHwBinder.FIRST_CALL_TRANSACTION + 3;
+
+  void foo1(int[] array);
+  void foo2(int[] array);
+  void foo3(int[] array);
 
   public static final class Proxy implements IExpression {
     private IHwBinder mRemote;
@@ -158,6 +172,39 @@ public interface IExpression extends IHwInterface {
     }
 
     // Methods from ::android::hardware::tests::expression::V1_0::IExpression follow.
+    public void foo1(int[] array) {
+      HwParcel request = new HwParcel();
+      request.writeInterfaceToken(IExpression.kInterfaceName);
+      request.writeInt32Array(((int)(Constants.CONST_FOO) + 1), array);
+
+      HwParcel reply = new HwParcel();
+      mRemote.transact(kOp_FOO1, request, reply, 0 /* flags */);
+      reply.verifySuccess();
+      request.releaseTemporaryStorage();
+    }
+
+    public void foo2(int[] array) {
+      HwParcel request = new HwParcel();
+      request.writeInterfaceToken(IExpression.kInterfaceName);
+      request.writeInt32Array(13, array);
+
+      HwParcel reply = new HwParcel();
+      mRemote.transact(kOp_FOO2, request, reply, 0 /* flags */);
+      reply.verifySuccess();
+      request.releaseTemporaryStorage();
+    }
+
+    public void foo3(int[] array) {
+      HwParcel request = new HwParcel();
+      request.writeInterfaceToken(IExpression.kInterfaceName);
+      request.writeInt32Array(20, array);
+
+      HwParcel reply = new HwParcel();
+      mRemote.transact(kOp_FOO3, request, reply, 0 /* flags */);
+      reply.verifySuccess();
+      request.releaseTemporaryStorage();
+    }
+
   }
 
   public static abstract class Stub extends HwBinder implements IExpression {
@@ -174,6 +221,39 @@ public interface IExpression extends IHwInterface {
 
     public void onTransact(int code, HwParcel request, final HwParcel reply, int flags) {
       switch (code) {
+        case IExpression.kOp_FOO1:
+        {
+          request.enforceInterface(IExpression.kInterfaceName);
+
+          int[] array = request.readInt32Array(((int)(Constants.CONST_FOO) + 1));
+          foo1(array);
+          reply.writeStatus(HwParcel.STATUS_SUCCESS);
+          reply.send();
+          break;
+        }
+
+        case IExpression.kOp_FOO2:
+        {
+          request.enforceInterface(IExpression.kInterfaceName);
+
+          int[] array = request.readInt32Array(13);
+          foo2(array);
+          reply.writeStatus(HwParcel.STATUS_SUCCESS);
+          reply.send();
+          break;
+        }
+
+        case IExpression.kOp_FOO3:
+        {
+          request.enforceInterface(IExpression.kInterfaceName);
+
+          int[] array = request.readInt32Array(20);
+          foo3(array);
+          reply.writeStatus(HwParcel.STATUS_SUCCESS);
+          reply.send();
+          break;
+        }
+
       }
     }
   }

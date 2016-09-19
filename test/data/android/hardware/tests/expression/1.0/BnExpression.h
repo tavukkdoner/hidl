@@ -20,6 +20,15 @@ struct BnExpression : public ::android::hardware::BnInterface<IExpression, IHwEx
       TransactCallback _hidl_cb = nullptr) override;
 
   // Methods from IExpression follow.
+  inline ::android::hardware::Return<void> foo1(const int32_t* array /* int32_t[(static_cast<int32_t>(Constants::CONST_FOO) + 1)] */)  {
+    return mImpl->foo1(array);
+  };
+  inline ::android::hardware::Return<void> foo2(const int32_t* array /* int32_t[13] */)  {
+    return mImpl->foo2(array);
+  };
+  inline ::android::hardware::Return<void> foo3(const int32_t* array /* int32_t[20] */)  {
+    return mImpl->foo3(array);
+  };
 
   // for hidl instrumentation.
   std::vector<InstrumentationCallback> instrumentationCallbacks;
