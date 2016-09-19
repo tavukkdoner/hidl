@@ -12,6 +12,7 @@ common_libhidl-gen_src_files := \
     Interface.cpp               \
     Method.cpp                  \
     NamedType.cpp               \
+    PredefinedEnumType.cpp      \
     PredefinedType.cpp          \
     ScalarType.cpp              \
     Scope.cpp                   \
