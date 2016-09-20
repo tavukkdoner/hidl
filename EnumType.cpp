@@ -26,10 +26,9 @@ namespace android {
 
 EnumType::EnumType(
         const char *localName,
-        std::vector<EnumValue *> *values,
         Type *storageType)
-    : NamedType(localName),
-      mValues(values),
+    : Scope(localName),
+      mValues(),
       mStorageType(
               storageType != NULL
                 ? storageType
@@ -41,7 +40,14 @@ const Type *EnumType::storageType() const {
 }
 
 const std::vector<EnumValue *> &EnumType::values() const {
-    return *mValues;
+    return mValues;
+}
+
+void EnumType::addValue(EnumValue *value) {
+    CHECK(value != nullptr);
+    EnumValue *prev = mValues.empty() ? nullptr : mValues.back();
+    value->autofill(prev, resolveToScalarType());
+    mValues.push_back(value);
 }
 
 const ScalarType *EnumType::resolveToScalarType() const {
@@ -72,6 +78,16 @@ std::string EnumType::getJavaSuffix() const {
 
 std::string EnumType::getJavaWrapperType() const {
     return mStorageType->resolveToScalarType()->getJavaWrapperType();
+}
+
+LocalIdentifier *EnumType::lookupIdentifier(const char *name) const {
+    std::string enumValueName(name);
+    for(EnumValue *v : values()) {
+        if(v->name() == enumValueName) {
+            return v;
+        }
+    }
+    return nullptr;
 }
 
 void EnumType::emitReaderWriter(
@@ -300,7 +316,7 @@ void EnumType::getAlignmentAndSize(size_t *align, size_t *size) const {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EnumValue::EnumValue(const char *name, const ConstantExpression *value)
+EnumValue::EnumValue(const char *name, ConstantExpression *value)
     : mName(name),
       mValue(value) {
 }
@@ -322,6 +338,27 @@ const char *EnumValue::javaValue(ScalarType::Kind castKind) const {
 
 const char *EnumValue::comment() const {
     return mValue ? mValue->description() : nullptr;
+}
+
+ConstantExpression *EnumValue::constExpr() const {
+    return mValue;
+}
+
+void EnumValue::autofill(const EnumValue *prev, const ScalarType *type) {
+    if(mValue != nullptr)
+        return;
+    ConstantExpression *value = new ConstantExpression();
+    if(prev == nullptr) {
+        *value = ConstantExpression::Zero(type->getKind());
+    } else {
+        CHECK(prev->mValue != nullptr);
+        *value = prev->mValue->addOne();
+    }
+    mValue = value;
+}
+
+bool EnumValue::isEnumValue() const {
+    return true;
 }
 
 }  // namespace android
