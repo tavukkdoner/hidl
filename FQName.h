@@ -32,6 +32,8 @@ struct FQName {
            const std::string &version,
            const std::string &name);
 
+    FQName(const FQName& other);
+
     bool isValid() const;
     bool setTo(const std::string &s);
 
@@ -124,6 +126,15 @@ struct FQName {
     std::string getPackageMajorVersion() const;
 
     std::string getPackageMinorVersion() const;
+
+    // Splits name into two parts: type and identifier. package and version
+    // are copied.
+    // e.g. if string() ==
+    //      android.hardware.foo@1.0::IFoo.IFooInternal.FooEnum.ENUM_OK
+    // then this method returns
+    //      type = "android.hardware.foo@1.0::IFoo.IFooInternal.FooEnum"
+    //      identifier = "ENUM_OK"
+    bool splitTypeAndIdentifier(FQName *type, std::string *identifier) const;
 
 private:
     bool mValid;
