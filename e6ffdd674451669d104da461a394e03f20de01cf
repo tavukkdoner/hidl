@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d83709_884af9a7",
+        "filename": "AST.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "Again, break this logic into FQName functions. It doesn\u0027t belong here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 62
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_4853b16a",
+        "filename": "AST.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "You should just take an FQName since the first line of the function is \"FQName fqName(name);\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_e84e258a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "might be better to just rename \u0027fatal\u0027 to \u0027should_not_reach\u0027",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 7
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_08d7e9b5",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "So, you\u0027re using method overloading to specify which one? This is gross.\n\nJust break into static functions\n\nstatic fromLiteral(const char* value);\nstatic fromIdentifier(const char* id);",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_08fe09fc",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "Again, NO!\n\nLeads to ambiguity:\nconst_expr \u003d\u003e FQNAME \u003d\u003e IDENTIFIER\nconst_expr \u003d\u003e IDENTIFIER",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 388,
+        "endChar": 5
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_8813d963",
+        "filename": "test/data/android/hardware/tests/expression/1.0/BnExpression.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:59:02Z",
+      "side": 1,
+      "message": "Is this comment supposed to be here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "e6ffdd674451669d104da461a394e03f20de01cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
