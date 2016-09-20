@@ -34,6 +34,14 @@ EnumType::EnumType(
               storageType != NULL
                 ? storageType
                 : new ScalarType(ScalarType::KIND_INT32)) {
+    if(values != nullptr) {
+        const ScalarType *type = resolveToScalarType();
+        EnumValue *prev = nullptr;
+        for(EnumValue *v : *values) {
+            v->autofill(prev, type);
+            prev = v;
+        }
+    }
 }
 
 const Type *EnumType::storageType() const {
@@ -323,5 +331,17 @@ const char *EnumValue::comment() const {
     return mValue ? mValue->description() : nullptr;
 }
 
+void EnumValue::autofill(const EnumValue *prev, const ScalarType *type) {
+    if(mValue != nullptr)
+        return;
+    ConstantExpression *value = new ConstantExpression();
+    if(prev == nullptr) {
+        *value = ConstantExpression::zero(type->getKind());
+    } else {
+        CHECK(prev->mValue != nullptr);
+        *value = prev->mValue->addOne();
+    }
+    mValue = value;
+}
 }  // namespace android
 

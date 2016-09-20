@@ -144,6 +144,30 @@ bool handleLogical(bool lval, const char *op, bool rval) {
   return false;
 }
 
+ConstantExpression::ConstantExpression() {
+}
+
+ConstantExpression ConstantExpression::zero(ScalarType::Kind kind) {
+  ConstantExpression ce("0", kConstExprLiteral);
+  ce.mValueKind = kind;
+  return ce;
+}
+ConstantExpression ConstantExpression::one(ScalarType::Kind kind) {
+  ConstantExpression ce("1", kConstExprLiteral);
+  ce.mValueKind = kind;
+  return ce;
+}
+
+ConstantExpression::ConstantExpression(const ConstantExpression& other) {
+  *this = other;
+}
+ConstantExpression& ConstantExpression::operator=(const ConstantExpression& other) {
+  mFormatted = other.mFormatted;
+  mType = other.mType;
+  mValueKind = other.mValueKind;
+  mValue = other.mValue;
+  return *this;
+}
 /* Literals. */
 ConstantExpression::ConstantExpression(const char *value,
     ConstantExpression::ConstExprType type)
@@ -292,6 +316,12 @@ ConstantExpression::ConstantExpression(const ConstantExpression *cond,
 
 const char *ConstantExpression::expr() const {
     return mFormatted.c_str();
+}
+
+ConstantExpression ConstantExpression::addOne() const {
+  ConstantExpression *myOne = new ConstantExpression();
+  *myOne = ConstantExpression::one(mValueKind);
+  return ConstantExpression(this, "+", myOne);
 }
 
 const char *ConstantExpression::description() const {

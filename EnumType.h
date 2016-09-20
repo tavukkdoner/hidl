@@ -92,6 +92,7 @@ struct EnumValue {
     const char *cppValue(ScalarType::Kind castKind) const;
     const char *javaValue(ScalarType::Kind castKind) const;
     const char *comment() const;
+    void autofill(const EnumValue *prev, const ScalarType *type);
 
 private:
     std::string mName;

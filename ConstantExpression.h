@@ -37,6 +37,10 @@ struct ConstantExpression {
         kConstExprTernary
     };
 
+    /* Default constructor. */
+    ConstantExpression();
+    /* Copy constructor. */
+    ConstantExpression(const ConstantExpression& other);
     /* Literals, identifiers */
     ConstantExpression(const char *value, ConstExprType type);
     /* binary operations */
@@ -49,8 +53,8 @@ struct ConstantExpression {
                        const ConstantExpression *trueVal,
                        const ConstantExpression *falseVal);
 
-    /* Original expression. */
-    const char *expr() const;
+    static ConstantExpression zero(ScalarType::Kind kind);
+    static ConstantExpression one(ScalarType::Kind kind);
     /* Evaluated result in a string form. */
     const char *value() const;
     /* Evaluated result in a string form, with given contextual kind. */
@@ -59,6 +63,10 @@ struct ConstantExpression {
     const char *javaValue(ScalarType::Kind castKind) const;
     /* Original expression with type. */
     const char *description() const;
+    /* Return a ConstantExpression that is 1 plus the original. */
+    ConstantExpression addOne() const;
+    /* Assignment operator. */
+    ConstantExpression& operator=(const ConstantExpression& other);
 
 private:
     /* The formatted expression. */
@@ -77,8 +85,7 @@ private:
     template <typename T> T cast() const;
     /* Helper function for value(ScalarType::Kind) */
     const char *value0(ScalarType::Kind castKind) const;
-
-    DISALLOW_COPY_AND_ASSIGN(ConstantExpression);
+    const char *expr() const;
 };
 
 }  // namespace android
