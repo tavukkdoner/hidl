@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d83709_5a74e45f",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "CHECK(false) \u003c\u003c __LINE__ \u003c\u003c \"Should not reach here\";",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 79
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_7ae8c8df",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "Can you please update this file to be 4 space indented like the rest of this project? Maybe in another commit? Idk if we want to put that in history.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_ba82b035",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "This should all be abstracted away into FQName.\n\nMaybe even just get the list item in fqname-\u003enames()",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 62
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_5af704bd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "CHECK(...) \u003c\u003c ...;",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_ba05d0b8",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "This seems very hacky.\n\nIt would make much more sense to have a function \"ConstantExpression AST::lookupConstExpr(const FQName \u0026fqName)\"\n\nWhich would handle all of the logic (of this whole constructor). The ConstantExpression class itself shouldn\u0027t have to know about what an EnumType or what an AST is.\n\nIn fact, I think this is what is causing your build error. AST is compiled in a separate library from this class. I think that enforces the desired encapsulation.",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 36
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_da0214ae",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 17
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_bade3027",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "You could always say \u0027mOperand1 \u003d nullptr\u0027 where they are declared rather than having to have this in all these constructors.",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_9abfaccd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "comment this",
+      "range": {
+        "startLine": 336,
+        "startChar": 17,
+        "endLine": 336,
+        "endChar": 39
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_dadbf435",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "CHECK(false)",
+      "range": {
+        "startLine": 336,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 12
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_faad98a4",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "This is exactly what subclassing is supposed to handle.\n\nI suppose it\u0027s fine, but look at https://android.googlesource.com/platform/system/tools/hidl/+/master/c2hal/Expression.cpp for an alternative.",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 42
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_ba90704d",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "Is a strdup necessary? These are const char *const living in a static variable.\n\nAlso, I know we\u0027re not super worried about memory leaks now, but it\u0027s possible that this code might eventually run on a device, so it might be best to change const char*\u0027s in your class to std::string\u0027s.",
+      "range": {
+        "startLine": 401,
+        "startChar": 11,
+        "endLine": 401,
+        "endChar": 34
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_da8d3436",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "Yeah, might be better as a const std::string function.",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 409,
+        "endChar": 34
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_7d74422b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "etc... (and so on down and up the file)\n\nfeel free to push back",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 12
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_dd8e8e29",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "Alright, I know this is old, but why is this called value0? The comment in the header only says this is a helper method, but doesn\u0027t say what it does.",
+      "range": {
+        "startLine": 507,
+        "startChar": 32,
+        "endLine": 507,
+        "endChar": 38
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_5ac9446b",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "does this mean that the flag might get set if the expression is neither unary nor binary nor ternary, but that it means nothing?",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_9a232c6c",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": ":~/android/aosp/system/tools/hidl$ grep -r \"fqname\" | wc -l\n18\n~/android/aosp/system/tools/hidl$ grep -r \"fqName\" | wc -l\n161\n\nWe should probably start changing all these to fqName.",
+      "range": {
+        "startLine": 47,
+        "startChar": 41,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_5d9cde5a",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "Is there a way you can modify these so that:\n\nif mValue is nullptr: mValue \u003d ConstExpressionLiteral(underlying enum value) ?\n\nWould that make sense?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 1
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_7dc68243",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T16:07:31Z",
+      "side": 1,
+      "message": "No!\n\nLeads to an ambiguity\n\nconst_expr \u003d\u003e FQNAME \u003d\u003e IDENTIFIER\n\nconst_expr \u003d\u003e IDENTIFIER",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 5
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
