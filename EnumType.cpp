@@ -18,7 +18,6 @@
 
 #include "ScalarType.h"
 
-#include <assert.h>
 #include <inttypes.h>
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
@@ -27,10 +26,9 @@ namespace android {
 
 EnumType::EnumType(
         const char *localName,
-        std::vector<EnumValue *> *values,
         Type *storageType)
-    : NamedType(localName),
-      mValues(values),
+    : Scope(localName),
+      mValues(),
       mStorageType(
               storageType != NULL
                 ? storageType
@@ -42,7 +40,14 @@ const Type *EnumType::storageType() const {
 }
 
 const std::vector<EnumValue *> &EnumType::values() const {
-    return *mValues;
+    return mValues;
+}
+
+void EnumType::addValue(EnumValue *value) {
+    CHECK(value != nullptr);
+    EnumValue *prev = mValues.empty() ? nullptr : mValues.back();
+    value->autofill(prev, resolveToScalarType());
+    mValues.push_back(value);
 }
 
 const ScalarType *EnumType::resolveToScalarType() const {
@@ -73,6 +78,16 @@ std::string EnumType::getJavaSuffix() const {
 
 std::string EnumType::getJavaWrapperType() const {
     return mStorageType->resolveToScalarType()->getJavaWrapperType();
+}
+
+LocalIdentifier *EnumType::lookupIdentifier(const char *name) const {
+    std::string enumValueName(name);
+    for(EnumValue *v : values()) {
+        if(v->name() == enumValueName) {
+            return v;
+        }
+    }
+    return nullptr;
 }
 
 void EnumType::emitReaderWriter(
@@ -130,15 +145,14 @@ status_t EnumType::emitTypeDeclarations(Formatter &out) const {
         for (const auto &entry : type->values()) {
             out << entry->name();
 
-            const char *value = entry->cppValue(scalarType->getKind());
-            if (value != NULL) {
-                out << " = " << value;
-            }
+            std::string value = entry->cppValue(scalarType->getKind());
+            CHECK(!value.empty()); // use autofilled values for c++.
+            out << " = " << value;
 
             out << ",";
 
-            const char *comment = entry->comment();
-            if (comment != NULL && strcmp(comment, value) != 0) {
+            std::string comment = entry->comment();
+            if (!comment.empty() && comment != value) {
                 out << " // " << comment;
             }
 
@@ -150,36 +164,6 @@ status_t EnumType::emitTypeDeclarations(Formatter &out) const {
     out << "};\n\n";
 
     return OK;
-}
-
-// Attempt to convert enum value literals into their signed equivalents,
-// i.e. if an enum value is stored in typeName 'byte', the value "192"
-// will be converted to the output "-64".
-static bool MakeSignedIntegerValue(
-        const std::string &typeName, const char *value, std::string *output) {
-    output->clear();
-
-    char *end;
-    long long x = strtoll(value, &end, 10);
-
-    if (end > value && *end == '\0' && errno != ERANGE) {
-        char out[32];
-        if (typeName == "byte") {
-            sprintf(out, "%d", (int)(int8_t)x);
-        } else if (typeName == "short") {
-            sprintf(out, "%d", (int)(int16_t)x);
-        } else if (typeName == "int") {
-            sprintf(out, "%d", (int)(int32_t)x);
-        } else {
-            assert(typeName == "long");
-            sprintf(out, "%" PRId64 "L", (int64_t)x);
-        }
-
-        *output = out;
-        return true;
-    }
-
-    return false;
 }
 
 status_t EnumType::emitJavaTypeDeclarations(Formatter &out, bool) const {
@@ -202,7 +186,6 @@ status_t EnumType::emitJavaTypeDeclarations(Formatter &out, bool) const {
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const auto &type = *it;
 
-        std::string prevEntryName;
         for (const auto &entry : type->values()) {
             out << "public static final "
                 << typeName
@@ -210,32 +193,19 @@ status_t EnumType::emitJavaTypeDeclarations(Formatter &out, bool) const {
                 << entry->name()
                 << " = ";
 
-            const char *value = entry->javaValue(scalarType->getKind());
-            if (value != NULL) {
-                std::string convertedValue;
-                if (MakeSignedIntegerValue(typeName, value, &convertedValue)) {
-                    out << convertedValue;
-                } else {
-                    // The value is not an integer, but some other string,
-                    // hopefully referring to some other enum name.
-                    out << value;
-                }
-            } else if (prevEntryName.empty()) {
-                out << "0";
-            } else {
-                out << prevEntryName << " + 1";
-            }
+            // javaValue will make the number signed.
+            std::string value = entry->javaValue(scalarType->getKind());
+            CHECK(!value.empty()); // use autofilled values for java.
+            out << value;
 
             out << ";";
 
-            const char *comment = entry->comment();
-            if (comment != NULL && strcmp(comment, value) != 0) {
+            std::string comment = entry->comment();
+            if (!comment.empty() && comment != value) {
                 out << " // " << comment;
             }
 
             out << "\n";
-
-            prevEntryName = entry->name();
         }
     }
 
@@ -260,8 +230,10 @@ status_t EnumType::emitVtsTypeDeclarations(Formatter &out) const {
         for (const auto &entry : type->values()) {
             out << "enumerator: \"" << entry->name() << "\"\n";
 
-            const char *value = entry->value();
-            if (value != NULL) {
+            if (!entry->isAutoFill()) {
+                // don't autofill values for vts.
+                std::string value = entry->value();
+                CHECK(!value.empty());
                 out << "value: " << value << "\n";
             }
         }
@@ -301,28 +273,60 @@ void EnumType::getAlignmentAndSize(size_t *align, size_t *size) const {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-EnumValue::EnumValue(const char *name, const ConstantExpression *value)
+EnumValue::EnumValue(const char *name, ConstantExpression *value)
     : mName(name),
-      mValue(value) {
+      mValue(value),
+      mIsAutoFill(false) {
 }
 
 std::string EnumValue::name() const {
     return mName;
 }
 
-const char *EnumValue::value() const {
-    return mValue ? mValue->value() : nullptr;
+std::string EnumValue::value() const {
+    CHECK(mValue != nullptr);
+    return mValue->value();
 }
 
-const char *EnumValue::cppValue(ScalarType::Kind castKind) const {
-    return mValue ? mValue->cppValue(castKind) : nullptr;
+std::string EnumValue::cppValue(ScalarType::Kind castKind) const {
+    CHECK(mValue != nullptr);
+    return mValue->cppValue(castKind);
 }
-const char *EnumValue::javaValue(ScalarType::Kind castKind) const {
-    return mValue ? mValue->javaValue(castKind) : nullptr;
+std::string EnumValue::javaValue(ScalarType::Kind castKind) const {
+    CHECK(mValue != nullptr);
+    return mValue->javaValue(castKind);
 }
 
-const char *EnumValue::comment() const {
-    return mValue ? mValue->description() : nullptr;
+std::string EnumValue::comment() const {
+    CHECK(mValue != nullptr);
+    return mValue->description();
+}
+
+ConstantExpression *EnumValue::constExpr() const {
+    CHECK(mValue != nullptr);
+    return mValue;
+}
+
+void EnumValue::autofill(const EnumValue *prev, const ScalarType *type) {
+    if(mValue != nullptr)
+        return;
+    mIsAutoFill = true;
+    ConstantExpression *value = new ConstantExpression();
+    if(prev == nullptr) {
+        *value = ConstantExpression::Zero(type->getKind());
+    } else {
+        CHECK(prev->mValue != nullptr);
+        *value = prev->mValue->addOne();
+    }
+    mValue = value;
+}
+
+bool EnumValue::isAutoFill() const {
+    return mIsAutoFill;
+}
+
+bool EnumValue::isEnumValue() const {
+    return true;
 }
 
 }  // namespace android
