@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "70d83709_881f59c7",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:44:09Z",
+      "side": 1,
+      "message": "Yeah, don\u0027t include AST.\n\nMove this code into AST.",
+      "parentUuid": "70d83709_9350f75a",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_ba82b035",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 5
@@ -302,6 +326,30 @@
     },
     {
       "key": {
+        "uuid": "70d83709_e82dc502",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:44:09Z",
+      "side": 1,
+      "message": "Make the bug.",
+      "parentUuid": "708af7dc_81a8ba8f",
+      "range": {
+        "startLine": 401,
+        "startChar": 11,
+        "endLine": 401,
+        "endChar": 34
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_da8d3436",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 5
@@ -383,6 +431,30 @@
       "side": 1,
       "message": "Will update the comments.",
       "parentUuid": "70d83709_dd8e8e29",
+      "range": {
+        "startLine": 507,
+        "startChar": 32,
+        "endLine": 507,
+        "endChar": 38
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_c8fec151",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:44:09Z",
+      "side": 1,
+      "message": "Self-commenting name?\n\nComments are okay :)",
+      "parentUuid": "30907f09_82099c38",
       "range": {
         "startLine": 507,
         "startChar": 32,
@@ -500,6 +572,30 @@
       "side": 1,
       "message": "This means auto-filling enum values when they are not present. I am not sure if this is properly documented anywhere.",
       "parentUuid": "70d83709_5d9cde5a",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 1
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_280d0d98",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T23:44:09Z",
+      "side": 1,
+      "message": "I think it would make the class way more useful. Right now, there are just if/else\u0027s everywhere using these methods.",
+      "parentUuid": "70d83709_ce349297",
       "range": {
         "startLine": 311,
         "startChar": 0,
