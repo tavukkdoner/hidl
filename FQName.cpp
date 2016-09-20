@@ -52,6 +52,14 @@ FQName::FQName(
       mName(name) {
 }
 
+FQName::FQName(const FQName& other)
+    : mValid(other.mValid),
+      mPackage(other.mPackage),
+      mVersion(other.mVersion),
+      mName(other.mName) {
+
+}
+
 bool FQName::isValid() const {
     return mValid;
 }
@@ -290,6 +298,16 @@ bool FQName::endsWith(const FQName &other) const {
         }
     }
 
+    return true;
+}
+
+bool FQName::splitTypeAndIdentifier(FQName *type, std::string *identifier) const {
+    CHECK(!mName.empty());
+    size_t dotPos = mName.rfind('.');
+    if(dotPos == std::string::npos)
+        return false;
+    *type = FQName(mPackage, mVersion, mName.substr(0, dotPos));
+    *identifier = mName.substr(dotPos + 1);
     return true;
 }
 
