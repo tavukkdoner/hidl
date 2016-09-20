@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "70d83709_9350f75a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-20T19:19:40Z",
+      "side": 1,
+      "message": "smoreland@ , Does that mean I smiply should not #include \"AST.h\" at all, and not depend on AST here (to fix the build error)?",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_ba82b035",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 5
@@ -255,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "708af7dc_81a8ba8f",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-20T19:19:40Z",
+      "side": 1,
+      "message": "There is a lot of new\u0027s and strdups across hidl-gen, like in hidl-gen_y.yy. I think we need add a bug to \"clean up all memory leaks in hidl-gen\".\n\nAs for here, expr() returns a string that may be garbaged collected if we don\u0027t do this.",
+      "parentUuid": "70d83709_ba90704d",
+      "range": {
+        "startLine": 401,
+        "startChar": 11,
+        "endLine": 401,
+        "endChar": 34
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_da8d3436",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 5
@@ -324,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "30907f09_82099c38",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-20T19:19:40Z",
+      "side": 1,
+      "message": "Will update the comments.",
+      "parentUuid": "70d83709_dd8e8e29",
+      "range": {
+        "startLine": 507,
+        "startChar": 32,
+        "endLine": 507,
+        "endChar": 38
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_5ac9446b",
         "filename": "ConstantExpression.h",
         "patchSetId": 5
@@ -335,6 +406,30 @@
       "writtenOn": "2016-09-20T16:07:31Z",
       "side": 1,
       "message": "does this mean that the flag might get set if the expression is neither unary nor binary nor ternary, but that it means nothing?",
+      "range": {
+        "startLine": 35,
+        "startChar": 51,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_f0e299c4",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-20T19:19:40Z",
+      "side": 1,
+      "message": "no it means it will never get set when unary / binary / ternary. I will put them in the comments.",
+      "parentUuid": "70d83709_5ac9446b",
       "range": {
         "startLine": 35,
         "startChar": 51,
@@ -381,6 +476,30 @@
       "writtenOn": "2016-09-20T16:07:31Z",
       "side": 1,
       "message": "Is there a way you can modify these so that:\n\nif mValue is nullptr: mValue \u003d ConstExpressionLiteral(underlying enum value) ?\n\nWould that make sense?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 1
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_ce349297",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-20T19:19:40Z",
+      "side": 1,
+      "message": "This means auto-filling enum values when they are not present. I am not sure if this is properly documented anywhere.",
+      "parentUuid": "70d83709_5d9cde5a",
       "range": {
         "startLine": 311,
         "startChar": 0,
