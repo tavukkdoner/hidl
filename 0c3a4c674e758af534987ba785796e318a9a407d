@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d83709_bfea996d",
+        "filename": "c2hal/Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-20T21:49:49Z",
+      "side": 1,
+      "message": "This is the hack.",
+      "range": {
+        "startLine": 137,
+        "startChar": 27,
+        "endLine": 139,
+        "endChar": 60
+      },
+      "revId": "0c3a4c674e758af534987ba785796e318a9a407d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
