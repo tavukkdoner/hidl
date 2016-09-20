@@ -32,6 +32,8 @@ struct FQName {
            const std::string &version,
            const std::string &name);
 
+    FQName(const FQName& other);
+
     bool isValid() const;
     bool setTo(const std::string &s);
 
@@ -124,6 +126,8 @@ struct FQName {
     std::string getPackageMajorVersion() const;
 
     std::string getPackageMinorVersion() const;
+
+    bool splitTypeAndIdentifier(FQName *type, std::string *identifier) const;
 
 private:
     bool mValid;
