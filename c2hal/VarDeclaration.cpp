@@ -16,15 +16,23 @@
 
 #include "VarDeclaration.h"
 
+#include <hidl-util/StringHelper.h>
+
 namespace android {
 
 VarDeclaration::VarDeclaration(Type *type, const std::string &name)
-    : Declaration(name),
+    : Declaration(""),
       mType(type)
-    {}
+    {
+        setName(name);
+    }
 
 VarDeclaration::~VarDeclaration() {
     delete mType;
+}
+
+void VarDeclaration::setName(const std::string &name) {
+    Declaration::setName(StringHelper::SnakeCaseToCamelCase(name));
 }
 
 Type* VarDeclaration::getType() const {

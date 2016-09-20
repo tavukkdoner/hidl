@@ -140,7 +140,7 @@ typedef struct framebuffer_device_t {
     const int       stride;
 
     /* framebuffer pixel format */
-    const int       format;
+    const int       format_type;
 
     /* resolution of the framebuffer's display panel in pixel per inch*/
     const float     xdpi;
