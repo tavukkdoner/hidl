@@ -57,6 +57,10 @@ NamedType *Scope::lookupType(const char *name) const {
     return NULL;
 }
 
+LocalIdentifier *Scope::lookupIdentifier(const char *name) const {
+    return NULL;
+}
+
 bool Scope::isScope() const {
     return true;
 }
@@ -154,6 +158,10 @@ bool Scope::isJavaCompatible() const {
     }
 
     return true;
+}
+
+bool LocalIdentifier::isEnumValue() const {
+    return false;
 }
 
 }  // namespace android

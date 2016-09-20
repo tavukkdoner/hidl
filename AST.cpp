@@ -17,6 +17,7 @@
 #include "AST.h"
 
 #include "Coordinator.h"
+#include "EnumType.h"
 #include "FQName.h"
 #include "HandleType.h"
 #include "Interface.h"
@@ -173,6 +174,24 @@ bool AST::addScopedTypeInternal(
     mDefinedTypesByFullName[fqName] = type;
 
     return true;
+}
+
+EnumValue *AST::lookupEnumValue(const char *name) {
+    FQName fqName(name);
+    CHECK(fqName.isValid());
+    std::string fqNameName = fqName.name();
+    CHECK(!fqNameName.empty());
+    size_t dotPos = fqNameName.rfind('.');
+    CHECK(dotPos != std::string::npos) << fqName.string() << " is not an enum";
+    FQName enumTypeName(fqName.package(), fqName.version(),
+            fqNameName.substr(0, dotPos));
+    std::string enumValueName = fqNameName.substr(dotPos + 1);
+    CHECK(!enumValueName.empty());
+    Type *type = lookupType(enumTypeName.string().c_str());
+    CHECK(type != nullptr) << "Cannot find type " << enumTypeName.string();
+    CHECK(type->isEnum()) <<  "Type " << enumTypeName.string() << " is not an enum type";
+    EnumType *enumType = static_cast<EnumType *>(type);
+    return static_cast<EnumValue *>(enumType->lookupIdentifier(enumValueName.c_str()));
 }
 
 Type *AST::lookupType(const char *name) {
