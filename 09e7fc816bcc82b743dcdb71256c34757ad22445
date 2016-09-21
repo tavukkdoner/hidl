@@ -608,6 +608,30 @@
     },
     {
       "key": {
+        "uuid": "70d83709_5398461f",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-21T00:30:37Z",
+      "side": 1,
+      "message": "What do you mean? Could you give an example of one such if/else\u0027s?",
+      "parentUuid": "70d83709_280d0d98",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 1
+      },
+      "revId": "09e7fc816bcc82b743dcdb71256c34757ad22445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d83709_7dc68243",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 5
