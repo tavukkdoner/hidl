@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d83709_4be5e6fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-21T15:21:42Z",
+      "side": 1,
+      "message": "What about\n\nadb sync\nadb shell ./system/bin/hidl_test_java\nadb shell ./system/bin/hidl_test\n\n?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "f5f9f141a34b0018e50de9e3037a47ded31df847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
