@@ -46,6 +46,23 @@
       "revId": "0c3a4c674e758af534987ba785796e318a9a407d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f074270d_5f0df348",
+        "filename": "utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-21T22:11:56Z",
+      "side": 1,
+      "message": "you\u0027re using both string::length() and string::size() in here, I know they\u0027re synonyms, but it took me a second to realize there was no magic here.",
+      "revId": "0c3a4c674e758af534987ba785796e318a9a407d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
