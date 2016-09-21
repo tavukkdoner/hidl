@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d83709_ee4b8d77",
+        "filename": "AST.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-21T01:13:00Z",
+      "side": 1,
+      "message": "smoreland@ Most of lookupEnumValue are just checks now. I moved the logic to fqName.splitTypeAndIdentifier as you suggest.",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 37
+      },
+      "revId": "adb7990c52d1d33e839551f266d1b87e78a89ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d83709_ae2fc5ae",
+        "filename": "EnumType.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-21T01:13:00Z",
+      "side": 1,
+      "message": "Changed to Scope so that I can lookup identifiers locally.\nExample:\nenum Color {\n   RED \u003d 0,\n   GREEN \u003d RED + 1\n}",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "adb7990c52d1d33e839551f266d1b87e78a89ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
