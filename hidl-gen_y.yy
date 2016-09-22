@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+%verbose
+
 %{
 
 #include "Annotation.h"
@@ -54,6 +56,7 @@ extern int yylex(yy::parser::semantic_type *, yy::parser::location_type *, void 
 %token<str> ENUM
 %token<str> EXTENDS
 %token<str> FQNAME
+%token<str> ENUMFQ
 %token<str> GENERATES
 %token<str> IDENTIFIER
 %token<str> IMPORT
@@ -104,6 +107,7 @@ extern int yylex(yy::parser::semantic_type *, yy::parser::location_type *, void 
 %type<field> field_declaration
 %type<fields> field_declarations struct_or_union_body
 %type<constantExpression> const_expr
+%type<str> enum_value_read
 %type<enumValue> enum_value
 %type<enumValues> enum_values
 %type<typedVars> typed_vars
@@ -351,12 +355,17 @@ typedef_declaration
       }
     ;
 
+enum_value_read
+    : ENUMFQ
+    | IDENTIFIER
+    ;
+
 const_expr
     : INTEGER                   { $$ = new ConstantExpression($1, ConstantExpression::kConstExprLiteral); }
-    | IDENTIFIER                { $$ = new ConstantExpression($1, ConstantExpression::kConstExprUnknown); }
+    | enum_value_read           { $$ = new ConstantExpression($1, ConstantExpression::kConstExprUnknown); }
     | const_expr '?' const_expr ':' const_expr
       {
-        $$ = new ConstantExpression($1, $3, $5);
+          $$ = new ConstantExpression($1, $3, $5);
       }
     | const_expr LOGICAL_OR const_expr  { $$ = new ConstantExpression($1, "||", $3); }
     | const_expr LOGICAL_AND const_expr { $$ = new ConstantExpression($1, "&&", $3); }
