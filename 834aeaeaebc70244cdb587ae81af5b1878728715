@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e00315_f212006b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-22T01:29:03Z",
+      "side": 1,
+      "message": "This line is copied to needsResolveReferences. Why is it false for unions? so\nunion foo { vec\u003cint32_t\u003e data; }; doesn\u0027t work then?",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 707,
+        "endChar": 31
+      },
+      "revId": "834aeaeaebc70244cdb587ae81af5b1878728715",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e00315_92385cf4",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-22T01:29:03Z",
+      "side": 1,
+      "message": "copied from needsEmbeddedReadWrite. Pointers in unions may be wrong as such.",
+      "range": {
+        "startLine": 721,
+        "startChar": 4,
+        "endLine": 721,
+        "endChar": 31
+      },
+      "revId": "834aeaeaebc70244cdb587ae81af5b1878728715",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
