@@ -145,6 +145,12 @@ int check_type(yyscan_t yyscanner, struct yyguts_t *yyg);
 {VERSION}"::"{PATH}             { yylval->str = strdup(yytext); return token::FQNAME; }
 {PATH}{VERSION}                 { yylval->str = strdup(yytext); return token::FQNAME; }
 {COMPONENT}({DOT}{COMPONENT})+  { yylval->str = strdup(yytext); return token::FQNAME; }
+
+
+{PATH}{VERSION}?"::"{PATH}":"{COMPONENT}      { yylval->str = strdup(yytext); return token::ENUMFQ; }
+{VERSION}"::"{PATH}":"{COMPONENT}             { yylval->str = strdup(yytext); return token::ENUMFQ; }
+{PATH}":"{COMPONENT}                          { yylval->str = strdup(yytext); return token::ENUMFQ; }
+
 {COMPONENT}                     { yylval->str = strdup(yytext); return token::IDENTIFIER; }
 
 0[xX]{H}+{IS}?		{ yylval->str = strdup(yytext); return token::INTEGER; }
