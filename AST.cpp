@@ -232,8 +232,9 @@ Type *AST::lookupType(const char *name) {
     if (resolvedType == nullptr
             && fqName.package().empty()
             && fqName.version().empty()
-            && fqName.name() == "MQDescriptor") {
-        return new PredefinedType("::android::hardware::MQDescriptor");
+            && fqName.name() == "MQDescriptorSyncReadWrite") {
+        return new PredefinedType(
+          "::android::hardware::MQDescriptorSyncReadWrite");
     }
 
     if (resolvedType) {
