@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9035ab64_2554d8ef",
+        "filename": "FQName.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-22T18:26:36Z",
+      "side": 1,
+      "message": "This method assumes that the FQName being broken up contains an identifier, so you need to state this in the documentation, as it is impossible to verify this at run time (since a dot is used to separate the components of a type as well as the type from the value.)\n\nFurthermore, it is specific to Enum types--it doesn\u0027t apply to anything else, so it may be more appropriate for it to be a method on Enum rather than on FQName.",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "dad25a2312b6b62be0e5dfb99081a4d2e192e094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9035ab64_85b12450",
+        "filename": "Scope.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-22T18:26:36Z",
+      "side": 1,
+      "message": "put space before {",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "dad25a2312b6b62be0e5dfb99081a4d2e192e094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9035ab64_45bb1c2c",
+        "filename": "Scope.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-22T18:26:36Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 164,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "dad25a2312b6b62be0e5dfb99081a4d2e192e094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9035ab64_058e7487",
+        "filename": "Scope.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-22T18:26:36Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 165,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "dad25a2312b6b62be0e5dfb99081a4d2e192e094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
