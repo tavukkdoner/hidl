@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0f62fe4_f71d4822",
+        "filename": "AST.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-22T17:13:43Z",
+      "side": 1,
+      "message": "I want to be consistent with lookupType.",
+      "parentUuid": "d0e00315_466a3684",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "147d5bada318c4eeb05dbabf745c603a1dd6ded9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0e00315_26672abc",
         "filename": "AST.cpp",
         "patchSetId": 21
