@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9035ab64_c89c2315",
+        "filename": "FQName.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-22T19:25:27Z",
+      "side": 1,
+      "message": "Or you can make this more generic and keep it in FQName.  In any case, splitTypeAndIdentifier is a bad name.  What is it an identifier of?   It can be an identifier for a part of a type name, or an enum-value identifier.\n\nThe problem is that an FQName does not know--and should not know--the semantics of what the FQName applies to.  To the extent that FQName knows that, it is because the syntax makes it clear.\n\nThe right thing to do is introduce syntax to make it clear whether an FQName component refers to a type or to a value.  This would apply to enums only right now, but might apply to other cases in the future as well.\n\nLet\u0027s say we introduce the forward slash (/) or colon (:) for that.  The FQName in the example above would become:\n\nandroid.hardware.foo@1.0::IFoo.IFooInternal.FooEnum:ENUM_OK or\nandroid.hardware.foo@1.0::IFoo.IFooInternal.FooEnum/ENUM_OK\n\nWith this, the method above would make sense, and you would be able to have run-time checks to make sure it is being invoked correctly.",
+      "parentUuid": "9035ab64_2554d8ef",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "dad25a2312b6b62be0e5dfb99081a4d2e192e094",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9035ab64_85b12450",
         "filename": "Scope.cpp",
         "patchSetId": 22
