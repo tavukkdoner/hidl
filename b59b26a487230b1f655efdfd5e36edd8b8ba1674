@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08d07b7_ccec77f5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-22T23:21:52Z",
+      "side": 1,
+      "message": "two lines",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 35
+      },
+      "revId": "b59b26a487230b1f655efdfd5e36edd8b8ba1674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_ccbe37d1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-22T23:21:52Z",
+      "side": 1,
+      "message": "So, if this is a union, and the below code returns true, this should abort, correct?",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 709,
+        "endChar": 5
+      },
+      "revId": "b59b26a487230b1f655efdfd5e36edd8b8ba1674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_2caebba0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-22T23:21:52Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 721,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 5
+      },
+      "revId": "b59b26a487230b1f655efdfd5e36edd8b8ba1674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_77ab3077",
+        "filename": "RefType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-22T23:21:52Z",
+      "side": 1,
+      "message": "if (\n\n(everywhere)",
+      "revId": "b59b26a487230b1f655efdfd5e36edd8b8ba1674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_d7c084f6",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-22T23:21:52Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 627,
+        "endChar": 45
+      },
+      "revId": "b59b26a487230b1f655efdfd5e36edd8b8ba1674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
