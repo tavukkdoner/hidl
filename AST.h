@@ -36,6 +36,7 @@ struct Method;
 struct NamedType;
 struct TypedVar;
 struct Scope;
+struct EnumValue;
 
 struct AST {
     AST(Coordinator *coordinator, const std::string &path);
@@ -63,10 +64,13 @@ struct AST {
 
     const std::string &getFilename() const;
 
+    // Look up an enum value by "FQName:valueName".
+    EnumValue *lookupEnumValue(FQName *fqValue, std::string *errorMsg);
+
     // Look up a type by FQName, "pure" names, i.e. those without package
     // or version are first looked up in the current scope chain.
     // After that lookup proceeds to imports.
-    Type *lookupType(FQName *fqNamePtr);
+    Type *lookupType(FQName *fqName);
 
     void addImportedAST(AST *ast);
 

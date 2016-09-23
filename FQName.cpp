@@ -60,6 +60,13 @@ FQName::FQName(
       mValueName(valueName) {
 }
 
+FQName::FQName(const FQName& other)
+    : mValid(other.mValid),
+      mPackage(other.mPackage),
+      mVersion(other.mVersion),
+      mName(other.mName) {
+}
+
 bool FQName::isValid() const {
     return mValid;
 }
