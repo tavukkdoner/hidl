@@ -22,6 +22,30 @@
       "revId": "8d382c71439c98da256eefabcfdb163963a026c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_b1abfa75",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-23T19:55:22Z",
+      "side": 1,
+      "message": "But then the parser would not be able to distinguish the two. Do you mean when referring to an FQName in a constant expression, check if it matches this syntax?",
+      "parentUuid": "f08d07b7_4e12116a",
+      "range": {
+        "startLine": 150,
+        "startChar": 92,
+        "endLine": 150,
+        "endChar": 98
+      },
+      "revId": "8d382c71439c98da256eefabcfdb163963a026c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
