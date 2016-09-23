@@ -46,6 +46,30 @@
       "revId": "8d382c71439c98da256eefabcfdb163963a026c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_311a8ad9",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-23T20:00:16Z",
+      "side": 1,
+      "message": "It would basically mean adding another field to FQName.cpp, so that an FQName consists of 4 parts, separated by @,::,: respectively. Then I would basically (kinda) re-incorporate the splitTypeAndIdentifier method into FQName.",
+      "parentUuid": "f08d07b7_b1abfa75",
+      "range": {
+        "startLine": 150,
+        "startChar": 92,
+        "endLine": 150,
+        "endChar": 98
+      },
+      "revId": "8d382c71439c98da256eefabcfdb163963a026c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
