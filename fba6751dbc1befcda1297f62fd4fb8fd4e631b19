@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08d07b7_e00f669a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-23T23:24:55Z",
+      "side": 1,
+      "message": "Emitting the fqname as-is won\u0027t work.\nThis is changed in child CL.",
+      "range": {
+        "startLine": 373,
+        "startChar": 38,
+        "endLine": 373,
+        "endChar": 58
+      },
+      "revId": "fba6751dbc1befcda1297f62fd4fb8fd4e631b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
