@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08d07b7_4e12116a",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-23T19:34:13Z",
+      "side": 1,
+      "message": "There is no need to have a separate token for this.  It should be FQNAME still.\n\nIn the future, things other than enums may benefit from this.",
+      "range": {
+        "startLine": 150,
+        "startChar": 92,
+        "endLine": 150,
+        "endChar": 98
+      },
+      "revId": "8d382c71439c98da256eefabcfdb163963a026c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
