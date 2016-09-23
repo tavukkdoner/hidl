@@ -33,6 +33,8 @@ struct FQName {
            const std::string &name,
            const std::string &valueName = "");
 
+    FQName(const FQName& other);
+
     bool isValid() const;
     bool isIdentifier() const;
     bool setTo(const std::string &s);
