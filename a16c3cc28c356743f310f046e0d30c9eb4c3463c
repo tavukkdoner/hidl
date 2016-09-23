@@ -68,6 +68,29 @@
       "revId": "a16c3cc28c356743f310f046e0d30c9eb4c3463c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_ae6ab580",
+        "filename": "FQName.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-23T19:42:55Z",
+      "side": 1,
+      "message": "Do you still need a copy-constructor?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "a16c3cc28c356743f310f046e0d30c9eb4c3463c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
