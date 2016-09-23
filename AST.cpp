@@ -175,20 +175,19 @@ bool AST::addScopedTypeInternal(
     return true;
 }
 
-Type *AST::lookupType(const char *name) {
-    FQName fqName(name);
-    CHECK(fqName.isValid());
+Type *AST::lookupType(FQName *fqName) {
+    CHECK(fqName->isValid());
 
-    if (fqName.name().empty()) {
+    if (fqName->name().empty()) {
         // Given a package and version???
         return NULL;
     }
 
-    if (fqName.package().empty() && fqName.version().empty()) {
+    if (fqName->package().empty() && fqName->version().empty()) {
         // This is just a plain identifier, resolve locally first if possible.
 
         for (size_t i = mScopePath.size(); i-- > 0;) {
-            Type *type = mScopePath[i]->lookupType(name);
+            Type *type = mScopePath[i]->lookupType(fqName);
 
             if (type != NULL) {
                 // Resolve typeDefs to the target type.
@@ -207,12 +206,12 @@ Type *AST::lookupType(const char *name) {
 
     for (const auto &importedAST : mImportedASTs) {
         FQName matchingName;
-        Type *match = importedAST->findDefinedType(fqName, &matchingName);
+        Type *match = importedAST->findDefinedType(*fqName, &matchingName);
 
         if (match != nullptr) {
             if (resolvedType != nullptr) {
                 std::cerr << "ERROR: Unable to resolve type name '"
-                          << fqName.string()
+                          << fqName->string()
                           << "', multiple matches found:\n";
 
                 std::cerr << "  " << resolvedName.string() << "\n";
@@ -230,9 +229,9 @@ Type *AST::lookupType(const char *name) {
     }
 
     if (resolvedType == nullptr
-            && fqName.package().empty()
-            && fqName.version().empty()
-            && fqName.name() == "MQDescriptor") {
+            && fqName->package().empty()
+            && fqName->version().empty()
+            && fqName->name() == "MQDescriptor") {
         return new PredefinedType("::android::hardware::MQDescriptor");
     }
 
@@ -241,7 +240,7 @@ Type *AST::lookupType(const char *name) {
         LOG(INFO) << "found '"
                   << resolvedName.string()
                   << "' after looking for '"
-                  << fqName.string()
+                  << fqName->string()
                   << "'.";
 #endif
 
