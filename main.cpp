@@ -338,6 +338,7 @@ static status_t generateMakefileForPackage(
 
     out << "\n"
         << "\nLOCAL_EXPORT_C_INCLUDE_DIRS := $(intermediates)"
+        << "\nLOCAL_EXPORT_SHARED_LIBRARY_HEADERS := libhidl libhwbinder"
         << "\nLOCAL_SHARED_LIBRARIES := \\";
     out.indent();
     out << "\nlibhidl \\"
