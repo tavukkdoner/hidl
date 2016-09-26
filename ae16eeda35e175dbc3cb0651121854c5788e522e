@@ -22,6 +22,30 @@
       "revId": "ae16eeda35e175dbc3cb0651121854c5788e522e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08d07b7_39dfc4c9",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-26T17:14:30Z",
+      "side": 1,
+      "message": "what do you mean?",
+      "parentUuid": "f08d07b7_99cd3829",
+      "range": {
+        "startLine": 247,
+        "startChar": 31,
+        "endLine": 247,
+        "endChar": 36
+      },
+      "revId": "ae16eeda35e175dbc3cb0651121854c5788e522e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
