@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06f23aa_80da33db",
+        "filename": "EnumType.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-26T17:40:51Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 38,
+        "startChar": 38,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "fe63c33b32333e1c511c7dc9b507c5f5475c7ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_9cf0d7f2",
+        "filename": "FQName.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-26T17:40:51Z",
+      "side": 1,
+      "message": "this doesn\u0027t respect mIsIdentifier.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "fe63c33b32333e1c511c7dc9b507c5f5475c7ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706bd79b_26cb3149",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 28
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-26T17:40:51Z",
+      "side": 1,
+      "message": "looking it up, shouldn\u0027t it be right?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "fe63c33b32333e1c511c7dc9b507c5f5475c7ab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
