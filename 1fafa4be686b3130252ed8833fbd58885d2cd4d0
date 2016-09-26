@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08d07b7_9e70be9b",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-09-26T16:13:29Z",
+      "side": 1,
+      "message": "HIDL proxy libraries should not depend on libhwbinder.  I think that depending on libhidl is OK.\n\nThey cannot depend on libhwbinder because the proxy may interface to a non-hwbinder-backed service implementation (e.g., it could be a passthrough HAL or in the future, socket-based)",
+      "range": {
+        "startLine": 341,
+        "startChar": 61,
+        "endLine": 341,
+        "endChar": 72
+      },
+      "revId": "1fafa4be686b3130252ed8833fbd58885d2cd4d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
