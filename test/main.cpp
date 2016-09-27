@@ -31,6 +31,7 @@
 
 #define PUSH_ERROR_IF(__cond__) if(__cond__) { errors.push_back(std::to_string(__LINE__) + ": " + #__cond__); }
 #define EXPECT_OK(__ret__) EXPECT_TRUE(isOk(__ret__))
+#define EXPECT_FAIL(__ret__) EXPECT_FALSE(isOk(__ret__))
 #define EXPECT_ARRAYEQ(__a1__, __a2__, __size__) EXPECT_TRUE(IsArrayEq(__a1__, __a2__, __size__))
 
 using ::android::hardware::tests::foo::V1_0::IFoo;
@@ -299,6 +300,10 @@ public:
         return Void();
     };
 
+    Return<void> foo20(const ::android::hardware::hidl_vec<IPointer::Sam const*>&) override {
+        return Void();
+    }
+
     IPointer::Sam *s;
     IPointer::Ada *a;
     IPointer::Bob *b;
@@ -429,6 +434,14 @@ public:
     }
     Return<void> bar19(bar19_cb _cb) override {
         _cb(&a_vec, a_vec, &a_vec);
+        return Void();
+    }
+    Return<void> bar20(bar10_cb _cb) override {
+        // 1026 == PARCEL_REF_CAP + 2.
+        // 1026 means 1 writeBuffer and 1025 writeReferences. 1025 > PARCEL_REF_CAP.
+        hidl_vec<const IPointer::Sam *> v; v.resize(1026);
+        for(size_t i = 0; i < 1026; i++) v[i] = s;
+        _cb(v);
         return Void();
     }
 };
@@ -1525,6 +1538,11 @@ TEST_F(HidlTest, PointerPassCopiedVecTest) {
         EXPECT_OK(pointerInterface->foo19(a_vec_ref, a_vec, a_vec_ref2));
     }));
 }
+TEST_F(HidlTest, PointerPassBigRefVecTest) {
+    EXPECT_OK(validationPointerInterface.bar20([&](const auto& v) {
+        EXPECT_FAIL(pointerInterface->foo20(v));
+    }));
+}
 TEST_F(HidlTest, PointerGiveOldBufferTest) {
     EXPECT_OK(pointerInterface->bar1([&](const auto& sptr, const auto& s) {
         EXPECT_OK(validationPointerInterface.foo1(sptr, s));
@@ -1620,6 +1638,12 @@ TEST_F(HidlTest, PointerGiveCopiedVecTest) {
         EXPECT_OK(validationPointerInterface.foo19(a_vec_ref, a_vec, a_vec_ref2));
     }));
 }
+// This cannot be enabled until _hidl_error is not ignored when
+// the remote writeEmbeddedReferencesToParcel.
+// TEST_F(HidlTest, PointerGiveBigRefVecTest) {
+//     EXPECT_FAIL(pointerInterface->bar20([&](const auto& v) {
+//     }));
+// }
 TEST_F(HidlTest, PointerReportErrorsTest) {
     Return<int32_t> ret = pointerInterface->getErrors();
     EXPECT_OK(ret);
