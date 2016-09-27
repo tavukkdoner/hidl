@@ -18,6 +18,7 @@
 
 #define CONSTANT_EXPRESSION_H_
 
+#include <android-base/logging.h>
 #include <android-base/macros.h>
 #include <string>
 #include "ScalarType.h"
@@ -78,7 +79,29 @@ struct ConstantExpression {
      * First cast it according to mValueKind, then cast it to T.
      * Assumes !containsIdentifiers()
      */
-    template <typename T> T cast() const;
+    template <typename T> T cast() const {
+#define SK(__x__) ScalarType::Kind::KIND_##__x__
+#define SWITCH_KIND(__cond__, __action__, __def__)           \
+        switch(__cond__) {                                        \
+            case SK(BOOL): __action__(bool)                         \
+            case SK(UINT8): __action__(uint8_t)                     \
+            case SK(INT8): __action__(int8_t)                       \
+            case SK(UINT16): __action__(uint16_t)                   \
+            case SK(INT16): __action__(int16_t)                     \
+            case SK(UINT32): __action__(uint32_t)                   \
+            case SK(INT32): __action__(int32_t)                     \
+            case SK(UINT64): __action__(uint64_t)                   \
+            case SK(INT64): __action__(int64_t)                     \
+            default: __def__                                        \
+        }
+#define CASE_CAST_T(__type__) return static_cast<T>(static_cast<__type__>(mValue));
+#define SHOULD_NOT_REACH() CHECK(false) << __LINE__ << ": should not reach here: "
+        SWITCH_KIND(mValueKind, CASE_CAST_T, SHOULD_NOT_REACH(); return 0; );
+#undef CASE_CAST_T
+#undef SHOULD_NOT_REACH
+#undef SK
+#undef SWITCH_KIND
+    }
 
 private:
     /* The formatted expression. */

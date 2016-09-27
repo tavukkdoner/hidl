@@ -392,14 +392,6 @@ std::string ConstantExpression::rawValue(ScalarType::Kind castKind) const {
     SWITCH_KIND(castKind, CASE_STR, SHOULD_NOT_REACH(); return 0; );
 }
 
-template<typename T>
-T ConstantExpression::cast() const {
-
-#define CASE_CAST_T(__type__) return static_cast<T>(static_cast<__type__>(mValue));
-
-    SWITCH_KIND(mValueKind, CASE_CAST_T, SHOULD_NOT_REACH(); return 0; );
-}
-
 /*
 
 Evaluating expressions in HIDL language
