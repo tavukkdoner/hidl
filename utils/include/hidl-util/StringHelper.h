@@ -31,10 +31,11 @@ struct StringHelper {
     static std::string SnakeCaseToCamelCase(const std::string &in);
     static std::string SnakeCaseToPascalCase(const std::string &in);
 
+    static bool EndsWith(const std::string &in, const std::string &suffix);
     static bool StartsWith(const std::string &in, const std::string &prefix);
 
-    /* removes end from the end of in if in ends with end */
-    static std::string RTrim(const std::string &in, const std::string &end);
+    static std::string RTrim(const std::string &in, const std::string &suffix);
+    static std::string LTrim(const std::string &in, const std::string &prefix);
 
     static void SplitString(
         const std::string &s,
