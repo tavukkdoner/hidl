@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5b2a710_5063fc38",
+        "filename": "VectorType.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-27T00:59:56Z",
+      "side": 1,
+      "message": "It does similar things as embeddedResolveReferences[Embedded].\n\nShould I just put \"See Type::emitResolveReferences for details\"?\n\nBut there is nothing in emitResolveReferences at all (neither do emit[Java]ReaderWriter and emit[Java]ReaderWriterEmbedded though)\n\nSo I really don\u0027t know how to describe what it does...",
+      "parentUuid": "e5b2a710_a53b24ee",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "b3c9f56d83221c8354c47132d2f4a191c262045d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5b2a710_c5a9902e",
         "filename": "VectorType.h",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e5b2a710_3060702a",
+        "filename": "VectorType.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-27T00:59:56Z",
+      "side": 1,
+      "message": "see next PS.",
+      "parentUuid": "e5b2a710_c5a9902e",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "b3c9f56d83221c8354c47132d2f4a191c262045d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5b2a710_c53f50e2",
         "filename": "VectorType.h",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2016-09-27T00:25:26Z",
       "side": 1,
       "message": "still needs a better name",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "b3c9f56d83221c8354c47132d2f4a191c262045d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5b2a710_f050c860",
+        "filename": "VectorType.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-27T00:59:56Z",
+      "side": 1,
+      "message": "emitResolveReferencesEmbeddeHelper?",
+      "parentUuid": "e5b2a710_c53f50e2",
       "range": {
         "startLine": 122,
         "startChar": 9,
