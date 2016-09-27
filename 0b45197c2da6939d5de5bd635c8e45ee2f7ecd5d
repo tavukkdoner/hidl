@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b2a710_a23e7a74",
+        "filename": "RefType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-27T00:13:19Z",
+      "side": 1,
+      "message": "Why not:\nextra-\u003einsert(0, \")\");\n\nbut okay",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "0b45197c2da6939d5de5bd635c8e45ee2f7ecd5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5b2a710_82037eb6",
+        "filename": "VectorType.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-27T00:13:19Z",
+      "side": 1,
+      "message": "Please give a more descriptive name and maybe a comment explaining what this does.",
+      "range": {
+        "startLine": 119,
+        "startChar": 38,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "0b45197c2da6939d5de5bd635c8e45ee2f7ecd5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
