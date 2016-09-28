@@ -178,6 +178,8 @@ struct Bar : public IBar {
             const hidl_array<hidl_string, 5, 3> &in,
             transpose2_cb _hidl_cb) override;
 
+    Return<void *> passOpaque(void * p) override;
+
     Return<void> thisIsNew() override;
 };
 
@@ -506,6 +508,10 @@ Return<void> Bar::transpose2(
     _hidl_cb(out);
 
     return Void();
+}
+
+Return<void *> Bar::passOpaque(void * p) {
+    return reinterpret_cast<char *>(p) + 1;
 }
 
 Return<void> Bar::thisIsNew() {
@@ -959,6 +965,11 @@ TEST_F(HidlTest, FooTranspose2Test) {
                          "['two', 'five', 'eight', 'eleven', 'fourteen'], "
                          "['three', 'six', 'nine', 'twelve', 'fifteen']]");
                 }));
+}
+
+TEST_F(HidlTest, FooPassOpaqueTest) {
+    char *p = reinterpret_cast<char *>(0xdeadbeef);
+    EXPECT_EQ(reinterpret_cast<char *>((void *)(foo->passOpaque(p))), p + 1);
 }
 
 TEST_F(HidlTest, BarThisIsNewTest) {
