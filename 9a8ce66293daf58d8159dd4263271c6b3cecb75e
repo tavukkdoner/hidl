@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "45ba9338_ece782d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121338
+      },
+      "writtenOn": "2016-09-28T17:19:40Z",
+      "side": 1,
+      "message": "utils: add EndsWith and LTrim to StringHelper",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "9a8ce66293daf58d8159dd4263271c6b3cecb75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ba9338_11249fb2",
         "filename": "utils/include/hidl-util/StringHelper.h",
         "patchSetId": 1
