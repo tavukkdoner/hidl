@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ba9338_c47d32a8",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-28T21:02:33Z",
+      "side": 1,
+      "message": "I wrote arraylikeToString before I knew this trick. :)",
+      "range": {
+        "startLine": 388,
+        "startChar": 21,
+        "endLine": 388,
+        "endChar": 30
+      },
+      "revId": "5e44a291ff57cd25ce6447996b11104ac2938ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
