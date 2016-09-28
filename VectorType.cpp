@@ -243,11 +243,11 @@ void VectorType::emitJavaFieldInitializer(
         Formatter &out, const std::string &fieldName) const {
     const std::string wrapperType = mElementType->getJavaWrapperType();
 
-    out << "final Vector<"
+    out << "final ArrayList<"
         << wrapperType
         << "> "
         << fieldName
-        << " = new Vector<"
+        << " = new ArrayList<"
         << wrapperType
         << ">();\n";
 }
@@ -390,7 +390,7 @@ void VectorType::EmitJavaFieldReaderWriterForElementType(
             depth + 1,
             parcelName,
             "childBlob",
-            fieldName + ".elementAt(" + iteratorName + ")",
+            fieldName + ".get(" + iteratorName + ")",
             iteratorName + " * " + std::to_string(elementSize),
             false /* isReader */);
 
