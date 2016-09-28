@@ -664,7 +664,7 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
 
     // Generated code for instrumentation.
     out << "// for hidl instrumentation.\n";
-    out << "std::vector<InstrumentationCallback> instrumentationCallbacks;\n\n";
+    out << "std::vector<InstrumentationCallback> instrumentationCallbacks;\n";
     out << "bool enableInstrumentation = false;\n";
 
     out.unindent();
@@ -746,6 +746,11 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
     if (err != OK) {
         return err;
     }
+
+    // Generated code for instrumentation.
+    out << "// for hidl instrumentation.\n";
+    out << "std::vector<InstrumentationCallback> instrumentationCallbacks;\n";
+    out << "bool enableInstrumentation = false;\n";
 
     out.unindent();
 
@@ -907,6 +912,14 @@ status_t AST::generateProxySource(
         << baseName
         << ">(_hidl_impl) {\n";
 
+    out << "enableInstrumentation = "
+        "property_get_bool(\"hal.instrumentation.enable\", false);\n";
+    out << "registerInstrumentationCallbacks(\""
+        << mPackage.string()
+        << "::I"
+        << baseName
+        << "\", &instrumentationCallbacks);\n";
+
     out.unindent();
     out.unindent();
     out << "}\n\n";
@@ -933,6 +946,24 @@ status_t AST::generateProxySource(
             out << "{\n";
 
             out.indent();
+
+            out << "if (UNLIKELY(enableInstrumentation)) {\n";
+            out.indent();
+            out << "std::vector<void *> args;\n";
+            for (const auto &arg : method->args()) {
+                out << "args.push_back((void *)&" << arg->name() << ");\n";
+            }
+            out << "for (auto callback: instrumentationCallbacks) {\n";
+            out.indent();
+            out << "callback(InstrumentationEvent::CLIENT_API_ENTRY, \""
+                << mPackage.package()
+                << "\", \"" << mPackage.version().substr(1) << "\", \""
+                << superInterface->localName() << "\", \"" << method->name()
+                << "\", &args);\n";
+            out.unindent();
+            out << "}\n";
+            out.unindent();
+            out << "}\n\n";
 
             out << "::android::hardware::Parcel _hidl_data;\n";
             out << "::android::hardware::Parcel _hidl_reply;\n";
@@ -1010,6 +1041,27 @@ status_t AST::generateProxySource(
                     out.unindent();
                     out << "}\n\n";
                 }
+                out << "if (UNLIKELY(enableInstrumentation)) {\n";
+                out.indent();
+                out << "std::vector<void *> args;\n";
+                for (const auto &arg : method->results()) {
+                    out << "args.push_back((void *)"
+                        << (arg->type().resultNeedsDeref() ? "" : "&")
+                        << arg->name()
+                        << ");\n";
+                }
+                out << "for (auto callback: instrumentationCallbacks) {\n";
+                out.indent();
+                out << "callback(InstrumentationEvent::CLIENT_API_EXIT, \""
+                    << mPackage.package()
+                    << "\", \"" << mPackage.version().substr(1) << "\", \""
+                    << superInterface->localName() << "\", \""
+                    << method->name()
+                    << "\", &args);\n";
+                out.unindent();
+                out << "}\n";
+                out.unindent();
+                out << "}\n\n";
             }
 
             if (elidedReturn != nullptr) {
