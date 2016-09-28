@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ba9338_b11b13e4",
+        "filename": "VectorType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-28T16:25:58Z",
+      "side": 1,
+      "message": "hmmm, I guess there is a difference between Vector and ArrayList. No more elementAt. The more you know.",
+      "range": {
+        "startLine": 393,
+        "startChar": 26,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "b2486363a7003fb391e7c34a71edbbfcc56b0c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
