@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "45ba9338_5b28f9ed",
+        "filename": "VectorType.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-28T23:53:31Z",
+      "side": 1,
+      "message": "Yes, because the comment isn\u0027t for people using this class, but people maintaining it.",
+      "parentUuid": "e5b2a710_83b25dde",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 58
+      },
+      "revId": "3782d416c5a9b16661391c0ca9dd3b9bdd50cb45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650077b3_58375d35",
         "filename": "VectorType.h",
         "patchSetId": 14
