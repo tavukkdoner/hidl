@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ba9338_11249fb2",
+        "filename": "utils/include/hidl-util/StringHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-28T16:47:48Z",
+      "side": 1,
+      "message": "A brief comment like before would be helpful, especially considering the case that there is no prefix/suffix match (it returns in unmodified)",
+      "revId": "9a8ce66293daf58d8159dd4263271c6b3cecb75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
