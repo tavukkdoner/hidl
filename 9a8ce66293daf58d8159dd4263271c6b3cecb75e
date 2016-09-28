@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "45ba9338_8c9b5616",
+        "filename": "utils/include/hidl-util/StringHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-28T17:28:49Z",
+      "side": 1,
+      "message": "*snake_case\n\nyou can make this change when you write the function to force something TO_LOOK_LIKE_THIS for your c2hal changes.",
+      "parentUuid": "45ba9338_2c934a0c",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "9a8ce66293daf58d8159dd4263271c6b3cecb75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ba9338_11249fb2",
         "filename": "utils/include/hidl-util/StringHelper.h",
         "patchSetId": 1
