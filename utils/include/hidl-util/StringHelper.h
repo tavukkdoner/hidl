@@ -27,9 +27,11 @@ namespace android {
 struct StringHelper {
 
     static std::string Upcase(const std::string &in);
+    static std::string Lowcase(const std::string &in);
     static std::string Capitalize(const std::string &in);
-    static std::string SnakeCaseToCamelCase(const std::string &in);
-    static std::string SnakeCaseToPascalCase(const std::string &in);
+    static std::string ToCamelCase(const std::string &in);
+    static std::string ToPascalCase(const std::string &in);
+    static std::string ToSnakeCase(const std::string &in);
 
     static bool EndsWith(const std::string &in, const std::string &suffix);
     static bool StartsWith(const std::string &in, const std::string &prefix);
@@ -51,6 +53,9 @@ struct StringHelper {
 
 private:
     StringHelper() {}
+
+    static void Tokenize(const std::string &in,
+        std::vector<std::string> *vec);
 
     DISALLOW_COPY_AND_ASSIGN(StringHelper);
 };
