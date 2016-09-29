@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c22d9995_1ab5213a",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T23:04:25Z",
+      "side": 1,
+      "message": "I know C++whatever introduced that but I hate it, I really like to keep implementation details out of header files as much as possible.",
+      "parentUuid": "c22d9995_7fa537b2",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c22d9995_7a1665bf",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-29T22:57:30Z",
       "side": 1,
       "message": "why exactly NULL here and nullptr elsewhere?",
+      "range": {
+        "startLine": 613,
+        "startChar": 48,
+        "endLine": 613,
+        "endChar": 52
+      },
+      "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_da9f99b2",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T23:04:25Z",
+      "side": 1,
+      "message": "oversight, nullptr is a taste I only recently acquired. I\u0027ll upload another revision if you want.",
+      "parentUuid": "c22d9995_7a1665bf",
       "range": {
         "startLine": 613,
         "startChar": 48,
