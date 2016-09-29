@@ -550,6 +550,7 @@ Return<void> Bar::thisIsNew() {
 }
 
 #define EXPECT_OK(ret) EXPECT_TRUE(ret.getStatus().isOk())
+#define EXPECT_NOT_OK(ret) EXPECT_FALSE(ret.getStatus().isOk())
 
 template<typename T, typename S>
 static inline bool isArrayEqual(const T arr1, const S arr2, size_t size) {
@@ -815,7 +816,14 @@ TEST_F(HidlTest, FooHaveSomeStringsTest) {
     stringArrayParam[0] = "What";
     stringArrayParam[1] = "a";
     stringArrayParam[2] = "disaster";
-    EXPECT_OK(foo->haveSomeStrings(stringArrayParam));
+    EXPECT_OK(foo->haveSomeStrings(
+                stringArrayParam,
+                [&](const auto &out) {
+                    ALOGI("CLIENT haveSomeStrings returned %s.",
+                          to_string(out).c_str());
+
+                    EXPECT_EQ(to_string(out), "['Hello', 'World']");
+                }));
     ALOGI("CLIENT haveSomeStrings returned.");
 }
 
@@ -826,7 +834,14 @@ TEST_F(HidlTest, FooHaveAStringVecTest) {
     stringVecParam[0] = "What";
     stringVecParam[1] = "a";
     stringVecParam[2] = "disaster";
-    EXPECT_OK(foo->haveAStringVec(stringVecParam));
+    EXPECT_OK(foo->haveAStringVec(
+                stringVecParam,
+                [&](const auto &out) {
+                    ALOGI("CLIENT haveSomeStrings returned %s.",
+                          to_string(out).c_str());
+
+                    EXPECT_EQ(to_string(out), "['Hello', 'World']");
+                }));
     ALOGI("CLIENT haveAStringVec returned.");
 }
 
@@ -974,6 +989,13 @@ TEST_F(HidlTest, FooTranspose2Test) {
                          "['two', 'five', 'eight', 'eleven', 'fourteen'], "
                          "['three', 'six', 'nine', 'twelve', 'fifteen']]");
                 }));
+}
+
+
+TEST_F(HidlTest, FooNonNullCallbackTest) {
+    hidl_array<hidl_string, 5, 3> in;
+
+    EXPECT_NOT_OK(foo->transpose2(in, nullptr));
 }
 
 TEST_F(HidlTest, FooSendVecTest) {
