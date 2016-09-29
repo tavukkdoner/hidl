@@ -22,6 +22,30 @@
       "revId": "32b79b11a33d45388ab3030d308cf371e4a100a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_8b630dd0",
+        "filename": "VectorType.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-29T18:46:32Z",
+      "side": 1,
+      "message": "So, what it does is emitResolveReferences(Embedded) for contained types?\n\nMaybe just rename to something like \u0027emitElementsResolveReferencesEmbedded\u0027 and nix the comment.",
+      "parentUuid": "45ba9338_793b40d5",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "32b79b11a33d45388ab3030d308cf371e4a100a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
