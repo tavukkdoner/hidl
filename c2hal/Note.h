@@ -30,6 +30,8 @@ namespace android {
  */
 struct Note : Declaration {
     Note(const std::string &name);
+    // assume ownership on decl
+    Note(Declaration *decl);
     ~Note();
 
     static std::string type() { return "note"; }
