@@ -41,7 +41,7 @@ struct Note : Declaration {
     void processContents(AST &ast) override;
 
 private:
-    std::string mExpression;
+    Declaration *mDecl = nullptr;
 
     DISALLOW_COPY_AND_ASSIGN(Note);
 };
