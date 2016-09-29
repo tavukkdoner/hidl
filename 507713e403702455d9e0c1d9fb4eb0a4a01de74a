@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82172137_19b52b3a",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-09-29T09:40:04Z",
+      "side": 1,
+      "message": "generateMakefileSectionForJava",
+      "range": {
+        "startLine": 209,
+        "startChar": 12,
+        "endLine": 209,
+        "endChar": 46
+      },
+      "revId": "507713e403702455d9e0c1d9fb4eb0a4a01de74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
