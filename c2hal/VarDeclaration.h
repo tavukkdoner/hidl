@@ -37,6 +37,8 @@ struct VarDeclaration : Declaration{
     void generateParameterSource(Formatter &out) const override;
     void processContents(AST &ast) override;
 
+    bool isVar() const override;
+
 private:
     Type *mType;
 

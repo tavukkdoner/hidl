@@ -54,6 +54,8 @@ struct Declaration {
 
     virtual void processContents(AST &ast) = 0;
 
+    virtual bool isVar() const;
+
 private:
     std::string mName;
     std::string mComment;
