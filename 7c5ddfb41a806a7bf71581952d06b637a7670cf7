@@ -93,6 +93,30 @@
       "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_450f4e45",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T23:37:12Z",
+      "side": 1,
+      "message": "actually, there\u0027s a bunch more NULLs all over the hidl-gen codebase, I\u0027ll submit a separate CL for that instead.",
+      "parentUuid": "c22d9995_da9f99b2",
+      "range": {
+        "startLine": 613,
+        "startChar": 48,
+        "endLine": 613,
+        "endChar": 52
+      },
+      "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
