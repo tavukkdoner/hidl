@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ba9338_f91d7028",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T17:39:12Z",
+      "side": 1,
+      "message": "double indent after open parentheses please.",
+      "revId": "67ee19a4dfffddc85bfe6c6c0e9f3757f6388941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45ba9338_f9445002",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T17:39:12Z",
+      "side": 1,
+      "message": "and here.",
+      "revId": "67ee19a4dfffddc85bfe6c6c0e9f3757f6388941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45ba9338_593abc84",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T17:39:12Z",
+      "side": 1,
+      "message": "EXPECT_FAILURE?",
+      "revId": "67ee19a4dfffddc85bfe6c6c0e9f3757f6388941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45ba9338_59f91cae",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-09-29T17:39:12Z",
+      "side": 1,
+      "message": "document constants like so, please: \n\n  foo-\u003etranspose2(in, nullptr /* _hidl_cb */);",
+      "revId": "67ee19a4dfffddc85bfe6c6c0e9f3757f6388941",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
