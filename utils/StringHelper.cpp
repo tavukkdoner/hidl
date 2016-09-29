@@ -135,6 +135,34 @@ std::string StringHelper::ToUpSnakeCase(const std::string &in) {
 }
 
 // static
+std::string StringHelper::ToLowSnakeCase(const std::string &in) {
+    std::vector<std::string> components;
+    Tokenize(in, &components);
+    for (size_t i = 0; i < components.size(); i++) {
+        components[i] = Lowcase(components[i]);
+    }
+    return JoinStrings(components, "_");
+}
+
+// static
+std::string StringHelper::ToCase(StringHelper::Case c, const std::string &in) {
+    switch(c) {
+    case kCamelCase:
+        return ToCamelCase(in);
+    case kPascalCase:
+        return ToPascalCase(in);
+    case kUpSnakeCase:
+        return ToUpSnakeCase(in);
+    case kLowSnakeCase:
+        return ToLowSnakeCase(in);
+    case kNoCase:
+        return in;
+    }
+    LOG(FATAL) << "Should not reach here.";
+    return in;
+}
+
+// static
 bool StringHelper::EndsWith(const std::string &in, const std::string &suffix) {
     return in.size() >= suffix.size() &&
            in.substr(in.size() - suffix.size()) == suffix;

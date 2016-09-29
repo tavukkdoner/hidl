@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <hidl-util/StringHelper.h>
+
 #include "EnumVarDeclaration.h"
 #include "Expression.h"
 
@@ -42,7 +44,7 @@ void EnumVarDeclaration::generateSource(Formatter &out) const {
     out << getName();
 
     if(mExpression != NULL) {
-        out << " = " << mExpression->toString();
+        out << " = " << mExpression->toString(StringHelper::kUpSnakeCase);
     }
 
     out << ",\n";

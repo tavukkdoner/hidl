@@ -26,12 +26,33 @@ namespace android {
 
 struct StringHelper {
 
+    enum Case {
+        // return original string
+        kNoCase = 0,
+        // use camelCase
+        kCamelCase = 1,
+        // use PascalCase
+        kPascalCase = 2,
+        // use UP_SNAKE_CASE
+        kUpSnakeCase = 3,
+        // use low_snake_case
+        kLowSnakeCase = 4
+    };
+
+    // methods for a single word, like device
+    // UPCASE
     static std::string Upcase(const std::string &in);
+    // lowcase
     static std::string Lowcase(const std::string &in);
+    // Capitalize
     static std::string Capitalize(const std::string &in);
+
+    // methods for a multi-word identifier, like framebuffer_device
     static std::string ToCamelCase(const std::string &in);
     static std::string ToPascalCase(const std::string &in);
     static std::string ToUpSnakeCase(const std::string &in);
+    static std::string ToLowSnakeCase(const std::string &in);
+    static std::string ToCase(Case c, const std::string &in);
 
     static bool EndsWith(const std::string &in, const std::string &suffix);
     static bool StartsWith(const std::string &in, const std::string &prefix);
