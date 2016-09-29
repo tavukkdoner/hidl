@@ -20,11 +20,18 @@
 namespace android {
 
 EnumVarDeclaration::EnumVarDeclaration(const std::string &name, Expression *expression)
-    : Declaration(name), mExpression(expression)
-    {}
+    : Declaration(""), mExpression(expression)
+{
+    setName(name);
+}
 
 EnumVarDeclaration::~EnumVarDeclaration() {
     delete mExpression;
+}
+
+void EnumVarDeclaration::setName(const std::string &name) {
+    Declaration::setName(name);
+    forceUpSnakeCase();
 }
 
 Expression *EnumVarDeclaration::getExpression() const {
