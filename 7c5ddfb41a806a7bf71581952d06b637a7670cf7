@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_7fa537b2",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-29T22:57:30Z",
+      "side": 1,
+      "message": "why not just say \u0027mAnnotations \u003d nullptr\u0027 where it is declared?",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_7a1665bf",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-29T22:57:30Z",
+      "side": 1,
+      "message": "why exactly NULL here and nullptr elsewhere?",
+      "range": {
+        "startLine": 613,
+        "startChar": 48,
+        "endLine": 613,
+        "endChar": 52
+      },
+      "revId": "7c5ddfb41a806a7bf71581952d06b637a7670cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
