@@ -64,4 +64,8 @@ void Declaration::generateParameterSource(Formatter &out) const {
     out << "/* UNKOWN PARAMTER */" << "\n";
 }
 
+bool Declaration::isVar() const {
+    return false;
+}
+
 } //namespace android

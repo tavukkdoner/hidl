@@ -51,4 +51,8 @@ void VarDeclaration::processContents(AST &) {
     // nothing to do
 }
 
+bool VarDeclaration::isVar() const {
+    return true;
+}
+
 } // namespace android
