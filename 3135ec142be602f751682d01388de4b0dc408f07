@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_91944a9d",
+        "filename": "c2hal/Note.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T23:07:48Z",
+      "side": 1,
+      "message": "eh, mDecl can be nullptr",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3135ec142be602f751682d01388de4b0dc408f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
