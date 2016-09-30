@@ -22,6 +22,30 @@
       "revId": "74b1a071a8a765c5d7465b0010d71b6b37833e14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_9972363c",
+        "filename": "c2hal/Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-30T18:35:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we have opaque type in C?",
+      "parentUuid": "c22d9995_7ef3f0d0",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "74b1a071a8a765c5d7465b0010d71b6b37833e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
