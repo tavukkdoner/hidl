@@ -80,7 +80,8 @@ std::string get_last_comment() {
  * both start with STRUCT/UNION/ENUM opt_id
  * and type_qualifiers contain these.
  */
-%expect 3
+/*%expect 3*/
+%verbose
 
 %token START_HEADER
 %token START_EXPR
@@ -189,10 +190,10 @@ declarations
       {
         $$ = new std::vector<Declaration *>;
       }
-    | declaration declarations
+    | declarations declaration
       {
-        $$ = $2;
-        $$->push_back($1);
+        $$ = $1;
+        $$->push_back($2);
       }
     | EXTERN C_STRING '{' declarations '}' declarations
       {
@@ -361,10 +362,10 @@ params
         $$ = new std::vector<Declaration *>;
         $$->push_back($1);
       }
-    | param ',' params
+    | params ',' param
       {
-        $$ = $3;
-        $$->push_back($1);
+        $$ = $1;
+        $$->push_back($3);
       }
     ;
 
@@ -382,17 +383,14 @@ param
     | type '(' '*' ID arrays ')' '(' params ')'
       {
         $1->setArrays($5);
-        std::reverse($8->begin(), $8->end());
         $$ = new FunctionDeclaration($1, $4, $8);
       }
     | type ID '(' params ')'
       {
-        std::reverse($4->begin(), $4->end());
         $$ = new FunctionDeclaration($1, $2, $4);
       }
     | type '(' ID ')' '(' params ')'
       {
-        std::reverse($6->begin(), $6->end());
         $$ = new FunctionDeclaration($1, $3, $6);
       }
     | VARARGS
@@ -404,7 +402,6 @@ param
 type
     : type_qualifiers
       {
-        std::reverse($1->begin(), $1->end());
         $$ = new Type($1);
       }
     ;
@@ -415,10 +412,10 @@ type_qualifiers
         $$ = new std::vector<Type::Qualifier *>;
         $$->push_back($1);
      }
-    | type_qualifier type_qualifiers
+    | type_qualifiers type_qualifier
      {
-        $$ = $2;
-        $$->push_back($1);
+        $$ = $1;
+        $$->push_back($2);
      }
     ;
 
@@ -440,7 +437,6 @@ expr
                                 $$ = Expression::arraySubscript($1, $3);
                               }
     | ID '(' args ')' %prec FUNCTION_CALL {
-                                std::reverse($3->begin(), $3->end());
                                 $$ = Expression::functionCall($1, $3);
                               }
     | expr '?' expr ':' expr  { $$ = Expression::ternary($1, $3, $5); }
@@ -469,10 +465,10 @@ args
         $$ = new std::vector<Expression *>;
         $$->push_back($1);
       }
-    | expr ',' args
+    | args ',' expr
       {
-        $$ = $3;
-        $$->push_back($1);
+        $$ = $1;
+        $$->push_back($3);
       }
     ;
 
