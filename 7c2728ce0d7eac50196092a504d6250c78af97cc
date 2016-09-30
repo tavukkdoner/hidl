@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c22d9995_b1186638",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-30T23:15:45Z",
+      "side": 1,
+      "message": "declarations can\u0027t be fixed yet without introducing shift/reduce. Let me mark this as WIP",
+      "parentUuid": "c22d9995_b102a615",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "7c2728ce0d7eac50196092a504d6250c78af97cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c22d9995_710c3e48",
         "filename": "c2hal/c2hal_y.yy",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-30T23:04:37Z",
       "side": 1,
       "message": "fix this up too?",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "7c2728ce0d7eac50196092a504d6250c78af97cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_31359691",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-09-30T23:15:45Z",
+      "side": 1,
+      "message": "this too, will have shift reduce.",
+      "parentUuid": "c22d9995_710c3e48",
       "range": {
         "startLine": 327,
         "startChar": 6,
