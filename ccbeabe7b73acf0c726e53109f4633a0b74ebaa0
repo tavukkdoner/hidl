@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_1e5e2ce9",
+        "filename": "c2hal/Note.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T18:26:10Z",
+      "side": 1,
+      "message": "Should process contents of mDecl, sorry I didn\u0027t catch this earlier.",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "ccbeabe7b73acf0c726e53109f4633a0b74ebaa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
