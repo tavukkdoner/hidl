@@ -41,6 +41,7 @@ cc_binary_host {
     static_libs: ["libutils"],
 
     cflags: [
+        "-std=c++11",
         "-O0",
         "-g",
     ],

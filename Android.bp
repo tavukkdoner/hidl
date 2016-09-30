@@ -25,6 +25,7 @@ cc_library_shared {
     name: "libhidl-gen",
     host_supported: true,
     cflags: [
+        "-std=c++11",
         "-O0",
         "-g",
     ],
@@ -63,6 +64,7 @@ cc_library_shared {
 cc_library_host_shared {
     name: "libhidl-gen-ast",
     cflags: [
+        "-std=c++11",
         "-O0",
         "-g",
     ],
@@ -101,6 +103,7 @@ cc_binary_host {
     ],
 
     cflags: [
+        "-std=c++11",
         "-O0",
         "-g",
     ],
