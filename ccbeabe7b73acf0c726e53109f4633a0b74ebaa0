@@ -46,6 +46,30 @@
       "revId": "ccbeabe7b73acf0c726e53109f4633a0b74ebaa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_39590201",
+        "filename": "c2hal/Note.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T19:13:30Z",
+      "side": 1,
+      "message": "Yeah. It\u0027s a DFS to apply transformations on the AST. The convention is that \u0027generate*\u0027 is const and \u0027process*\u0027 actually modifies the tree.",
+      "parentUuid": "c22d9995_f9ca5a10",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "ccbeabe7b73acf0c726e53109f4633a0b74ebaa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
