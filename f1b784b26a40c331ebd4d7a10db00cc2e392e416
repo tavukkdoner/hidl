@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_9e733c79",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T18:28:26Z",
+      "side": 1,
+      "message": "Please change this back. I can show you how to fix these if you want, I\u0027m still planning on doing it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "f1b784b26a40c331ebd4d7a10db00cc2e392e416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_fe83603c",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T18:28:26Z",
+      "side": 1,
+      "message": "this should be removed?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "f1b784b26a40c331ebd4d7a10db00cc2e392e416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_7e1d3026",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T18:28:26Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 45
+      },
+      "revId": "f1b784b26a40c331ebd4d7a10db00cc2e392e416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_de1544fc",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T18:28:26Z",
+      "side": 1,
+      "message": "same\n\nplease just grep \u0027std::reverse\u0027 in c2hal dir",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 308,
+        "endChar": 45
+      },
+      "revId": "f1b784b26a40c331ebd4d7a10db00cc2e392e416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
