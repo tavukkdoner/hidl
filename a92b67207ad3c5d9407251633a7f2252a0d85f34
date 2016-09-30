@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_a8bc82d8",
+        "filename": "c2hal/AST.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T17:03:58Z",
+      "side": 1,
+      "message": "declarations-\u003eat(i)-\u003edeclarations-\u003eat(i)-\u003edecType() \u003d\u003d VarDeclaration::type()",
+      "range": {
+        "startLine": 91,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "a92b67207ad3c5d9407251633a7f2252a0d85f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_48cbde67",
+        "filename": "c2hal/Declaration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T17:03:58Z",
+      "side": 1,
+      "message": "so you don\u0027t need this, etc.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "a92b67207ad3c5d9407251633a7f2252a0d85f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_e8b96ae2",
+        "filename": "c2hal/Note.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T17:03:58Z",
+      "side": 1,
+      "message": "style is to use {} everywhere",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "a92b67207ad3c5d9407251633a7f2252a0d85f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_28b092f7",
+        "filename": "c2hal/Note.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T17:03:58Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "a92b67207ad3c5d9407251633a7f2252a0d85f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
