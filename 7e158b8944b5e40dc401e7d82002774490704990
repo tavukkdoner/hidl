@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_e38f4d27",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T17:06:29Z",
+      "side": 1,
+      "message": "You want to actually fix this everywhere and remove the calls to std::reverse? I don\u0027t know why I didn\u0027t just switch around the productions;",
+      "range": {
+        "startLine": 495,
+        "startChar": 4,
+        "endLine": 499,
+        "endChar": 5
+      },
+      "revId": "7e158b8944b5e40dc401e7d82002774490704990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
