@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c22d9995_a8736278",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T16:56:02Z",
+      "side": 1,
+      "message": "needs to be \u0027true /* what it is */\u0027",
+      "range": {
+        "startLine": 432,
+        "startChar": 84,
+        "endLine": 432,
+        "endChar": 88
+      },
+      "revId": "238125a5bcc1d889f55d35fa026251d7717f0b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22d9995_68733aa8",
+        "filename": "utils/StringHelper.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-09-30T16:56:02Z",
+      "side": 1,
+      "message": "Lower, Lowercase, or Downcase",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "238125a5bcc1d889f55d35fa026251d7717f0b16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
