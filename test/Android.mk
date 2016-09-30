@@ -25,7 +25,7 @@ LOCAL_STATIC_LIBRARIES := \
 
 LOCAL_MODULE_TAGS := samples
 
-LOCAL_CFLAGS := -O0 -g
+LOCAL_CFLAGS := -std=c++11 -O0 -g
 
 include $(BUILD_EXECUTABLE)
 
