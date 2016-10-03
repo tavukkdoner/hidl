@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1a9f0_17027417",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T20:22:11Z",
+      "side": 1,
+      "message": "These should probably be protected or private.",
+      "range": {
+        "startLine": 666,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 52
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_d738fcd7",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T20:22:11Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t be initialized here because it\u0027s always initialized in the constructor.",
+      "range": {
+        "startLine": 753,
+        "startChar": 42,
+        "endLine": 753,
+        "endChar": 47
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_776d70f6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T20:22:11Z",
+      "side": 1,
+      "message": "Why do these need to be redeclared?",
+      "range": {
+        "startLine": 750,
+        "startChar": 3,
+        "endLine": 753,
+        "endChar": 52
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_570cec47",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T20:22:11Z",
+      "side": 1,
+      "message": "What is this doing exactly? Maybe move this out to a method in FQName that can do appropriate checks.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 35,
+        "endLine": 1113,
+        "endChar": 63
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_172b5487",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T20:22:11Z",
+      "side": 1,
+      "message": "This looks like the same code that is duplicated above. Please add a method to AST like \u0027generateCppInstrumentationCall\u0027 for duplicated code. (same with other duplicated code).",
+      "range": {
+        "startLine": 1331,
+        "startChar": 4,
+        "endLine": 1350,
+        "endChar": 19
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
