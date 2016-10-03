@@ -85,6 +85,7 @@ struct Type {
 
     void setArrays(std::vector<Expression *> *arrays);
 
+    const std::string to_string() const;
     const std::string decorateName(const std::string &name) const;
 
     bool isVoid() const;
