@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42b1a9f0_2b155159",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-03T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b1a9f0_17027417",
+      "range": {
+        "startLine": 666,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 52
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b1a9f0_d738fcd7",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "42b1a9f0_8b11fd63",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-03T23:23:40Z",
+      "side": 1,
+      "message": "This is the instrumentation declaration on the client side (previous on the server side). \nI have added new methods in AST.h emitCppInstrumentationDecl to generate such code which can be used on both client/server side.",
+      "parentUuid": "42b1a9f0_776d70f6",
+      "range": {
+        "startLine": 750,
+        "startChar": 3,
+        "endLine": 753,
+        "endChar": 52
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_ab15e14e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-03T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b1a9f0_d738fcd7",
+      "range": {
+        "startLine": 753,
+        "startChar": 42,
+        "endLine": 753,
+        "endChar": 47
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b1a9f0_570cec47",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "42b1a9f0_4b1d2526",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-03T23:23:40Z",
+      "side": 1,
+      "message": "It just to get the package version without the \u0027@\u0027 prefix..\nAdded method in FQName.",
+      "parentUuid": "42b1a9f0_570cec47",
+      "range": {
+        "startLine": 1113,
+        "startChar": 35,
+        "endLine": 1113,
+        "endChar": 63
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b1a9f0_172b5487",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2016-10-03T20:22:11Z",
       "side": 1,
       "message": "This looks like the same code that is duplicated above. Please add a method to AST like \u0027generateCppInstrumentationCall\u0027 for duplicated code. (same with other duplicated code).",
+      "range": {
+        "startLine": 1331,
+        "startChar": 4,
+        "endLine": 1350,
+        "endChar": 19
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_0b1ded70",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-03T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b1a9f0_172b5487",
       "range": {
         "startLine": 1331,
         "startChar": 4,
