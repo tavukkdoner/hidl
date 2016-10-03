@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20e797c_b8cd3d2c",
+        "filename": "FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-03T17:45:32Z",
+      "side": 1,
+      "message": "one initialization per line, please.",
+      "revId": "539431f0b86513968637ea2195ef29ca85277777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20e797c_d8d479b8",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-03T17:45:32Z",
+      "side": 1,
+      "message": "please sort these.",
+      "revId": "539431f0b86513968637ea2195ef29ca85277777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
