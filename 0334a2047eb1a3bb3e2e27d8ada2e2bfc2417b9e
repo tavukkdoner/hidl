@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20e797c_f292365a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-03T16:12:55Z",
+      "side": 1,
+      "message": "space after \"if\" and before \"(\"",
+      "revId": "0334a2047eb1a3bb3e2e27d8ada2e2bfc2417b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20e797c_5d819bfe",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-03T16:12:55Z",
+      "side": 1,
+      "message": "separate std::string please, not comma-separated declarations/definitions",
+      "revId": "0334a2047eb1a3bb3e2e27d8ada2e2bfc2417b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
