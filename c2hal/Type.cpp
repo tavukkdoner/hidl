@@ -44,7 +44,7 @@ void Type::setArrays(std::vector<Expression*> *arrays) {
     mArrays = arrays;
 }
 
-const std::string Type::decorateName(const std::string &name) const {
+const std::string Type::to_string() const {
     std::stringstream ss;
 
     std::string special = getSpecialTypeName();
@@ -55,9 +55,11 @@ const std::string Type::decorateName(const std::string &name) const {
         ss << special;
     }
 
-    ss << " " << name;
-
     return ss.str();
+}
+
+const std::string Type::decorateName(const std::string &name) const {
+    return to_string() + " " + name;
 }
 
 // static
