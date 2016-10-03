@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1a9f0_cbabf56f",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T22:52:31Z",
+      "side": 1,
+      "message": "nit: I think just \u0027enum_vars_lines\u0027 is better/easier to read",
+      "range": {
+        "startLine": 325,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 28
+      },
+      "revId": "7c0a90a2b7050cf9f92c72fe62f757201ad8f41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
