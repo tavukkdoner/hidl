@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "42b1a9f0_e61f1069",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T23:59:34Z",
+      "side": 1,
+      "message": "Hmmm. I guess it wouldn\u0027t make sense to put it in generateInterfaceHeader then since you only want the profiling in certain classes. Feels kind of odd to duplicate the logic in two parts of the same inheritance tree. Another solution would be to add a class in libhidl called \u0027HidlInstrumentation\u0027 or something that these two would just inherit from. What do you think?",
+      "parentUuid": "42b1a9f0_ab15e14e",
+      "range": {
+        "startLine": 753,
+        "startChar": 42,
+        "endLine": 753,
+        "endChar": 47
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b1a9f0_570cec47",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
