@@ -76,11 +76,13 @@ std::string get_last_comment() {
 %glr-parser
 
 /* These have to do with the fact that
- * struct_or_union_declaration and enum_declaration
- * both start with STRUCT/UNION/ENUM opt_id
- * and type_qualifiers contain these.
+ * 1. struct_or_union_declaration and enum_declaration
+ *    both start with STRUCT/UNION/ENUM opt_id
+ *    and type_qualifiers contain these,
+ * 2. function_call start with ID and type_qualifiers contain it.
  */
-%expect 3
+%expect 4
+%verbose
 
 %token START_HEADER
 %token START_EXPR
@@ -112,9 +114,7 @@ std::string get_last_comment() {
 %left '+' '-'
 %left '*' '/' '%'
 %right '~' '!' UMINUS UPLUS
-%left ARRAY_SUBSCRIPT FUNCTION_CALL
-
-%right STRUCT ENUM
+%right ARRAY_SUBSCRIPT FUNCTION_CALL
 
 %token<str> ID
 %token<str> COMMENT
@@ -128,6 +128,7 @@ std::string get_last_comment() {
 %type<expression> array
 %type<expressions> arrays
 %type<expression> expr
+%type<expression> function_call
 %type<expressions> args
 %type<type> type
 %type<type> opt_enum_base_type
@@ -145,6 +146,8 @@ std::string get_last_comment() {
 %type<enum_var> enum_var
 %type<declarations> enum_vars enum_vars_all_but_last
 %type<declaration> enum_var_line enum_var_last_line
+
+%right STRUCT ENUM
 
 %start parse_selector
 
@@ -246,6 +249,12 @@ declaration
     | OTHER_STATEMENT
       {
         $$ = new Note($1);
+        $$->setComment(get_last_comment());
+      }
+    | function_call
+      {
+        // random macro calls
+        $$ = new Note($1->toString());
         $$->setComment(get_last_comment());
       }
     | FUNCTION
@@ -464,6 +473,10 @@ opt_id
      ID                       { $$ = $1; }
     ;
 
+function_call
+    : ID '(' args ')' { $$ = Expression::functionCall($1, $3); }
+    ;
+
 expr
     : ID
       {
@@ -475,9 +488,7 @@ expr
     | ID '[' expr ']' %prec ARRAY_SUBSCRIPT {
                                 $$ = Expression::arraySubscript($1, $3);
                               }
-    | ID '(' args ')' %prec FUNCTION_CALL {
-                                $$ = Expression::functionCall($1, $3);
-                              }
+    | function_call %prec FUNCTION_CALL { $$ = $1; }
     | expr '?' expr ':' expr  { $$ = Expression::ternary($1, $3, $5); }
     | expr '+' expr           { $$ = Expression::binary($1, "+", $3); }
     | expr '-' expr           { $$ = Expression::binary($1, "-", $3); }
