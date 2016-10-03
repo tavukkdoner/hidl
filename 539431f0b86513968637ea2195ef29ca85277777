@@ -56,6 +56,30 @@
       "revId": "539431f0b86513968637ea2195ef29ca85277777",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20e797c_b85a5d4a",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-03T17:50:15Z",
+      "side": 1,
+      "message": "or even better CHECK_GT(names.size(), 0u);",
+      "parentUuid": "c20e797c_b87b7dc3",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "539431f0b86513968637ea2195ef29ca85277777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
