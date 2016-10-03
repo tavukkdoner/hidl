@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1a9f0_5d36cb08",
+        "filename": "c2hal/Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T21:40:43Z",
+      "side": 1,
+      "message": "No need to split it for the CL. If you want to split it, do it in another cl, and change all instances of \u0027decorateName(\"\")\u0027 to to_string, but it\u0027s not really necessary.\n\nAlso to_string -\u003e toString",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "7fb400324cc79b1bc5448fd7e00ded54b0b566d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
