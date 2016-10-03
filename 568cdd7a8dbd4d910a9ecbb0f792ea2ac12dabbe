@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20e797c_f86695e0",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-03T18:01:48Z",
+      "side": 1,
+      "message": "turns out that I cannot find a good way to change minimum code to remove reverse without introducing shift/reduce conflicts, so I rewrite enum_vars essentially",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 9
+      },
+      "revId": "568cdd7a8dbd4d910a9ecbb0f792ea2ac12dabbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
