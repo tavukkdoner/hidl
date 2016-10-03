@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1a9f0_dd4d7b69",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T21:44:44Z",
+      "side": 1,
+      "message": "Remove verbose. Also, we\u0027re not adding anymore shift/reduce.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "08fcdbcaea7bff8e6df16884ff230162af03b1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_dd665be1",
+        "filename": "c2hal/c2hal_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T21:44:44Z",
+      "side": 1,
+      "message": "why move this?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "08fcdbcaea7bff8e6df16884ff230162af03b1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
