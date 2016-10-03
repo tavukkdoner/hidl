@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1a9f0_c6b68c44",
+        "filename": "FQName.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T23:59:34Z",
+      "side": 1,
+      "message": "Should also CHECK(packageVersion[0] \u003d\u003d \u0027@\u0027). If you want, just go back to using substr in your code. Either way is fine. I\u0027ll rectify the situation when I fix that bug tomorrow.",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 1
+      },
+      "revId": "3acf3a1949b82342a5bffef57e2e91dd26d79945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42b1a9f0_e66630e1",
+        "filename": "FQName.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-03T23:59:34Z",
+      "side": 1,
+      "message": "Now I realize what\u0027s going on. \n\nIdeally .version would just return the version without the @. It looks like the codebase is peppered with \u0027fqName().version().substr(1)\u0027.\n\nI filed a bug to actually fix this (it\u0027s beyond the scope of this cl/is just cleanup). b/31914582",
+      "range": {
+        "startLine": 143,
+        "startChar": 16,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "3acf3a1949b82342a5bffef57e2e91dd26d79945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
