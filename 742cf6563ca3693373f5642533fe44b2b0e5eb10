@@ -16,6 +16,24 @@
       "revId": "742cf6563ca3693373f5642533fe44b2b0e5eb10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ec493c_a8c0df46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-04T22:42:06Z",
+      "side": 1,
+      "message": "That syntax is semantically equivalent to @export right now and I like the \"more-explicit-ness\" of overriding the name.",
+      "parentUuid": "42ec493c_2884cf44",
+      "revId": "742cf6563ca3693373f5642533fe44b2b0e5eb10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
