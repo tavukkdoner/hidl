@@ -70,6 +70,30 @@
       "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ec493c_c840c3f1",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-04T22:38:03Z",
+      "side": 1,
+      "message": "For example, at the end of BpFoo::doThis\n\n    _hidl_error:\n        _hidl_status.setFromStatusT(_hidl_err);\n        return ::android::hardware::Return\u003cvoid\u003e(_hidl_status);",
+      "parentUuid": "42ec493c_08fe2bc6",
+      "range": {
+        "startLine": 858,
+        "startChar": 12,
+        "endLine": 858,
+        "endChar": 65
+      },
+      "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
