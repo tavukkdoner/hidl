@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ec493c_2884cf44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-04T22:39:11Z",
+      "side": 1,
+      "message": "why not just\n\n@export() to emit an anonymous enum?",
+      "revId": "742cf6563ca3693373f5642533fe44b2b0e5eb10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
