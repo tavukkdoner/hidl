@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0275f106_94cd922c",
+        "filename": "Scope.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-04T15:33:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t respect mValueName.",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "078dd8f41cdb83d0182e07552e74b8704be974d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
