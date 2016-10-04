@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ec493c_286fafee",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-04T22:22:15Z",
+      "side": 1,
+      "message": "I suggest casting / wrapping the return value explicitly with Return\u003cvoid\u003e.",
+      "range": {
+        "startLine": 858,
+        "startChar": 12,
+        "endLine": 858,
+        "endChar": 65
+      },
+      "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
