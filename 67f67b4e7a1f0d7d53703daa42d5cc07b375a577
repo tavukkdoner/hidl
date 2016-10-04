@@ -118,6 +118,30 @@
       "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ec493c_537c64bb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-04T23:00:43Z",
+      "side": 1,
+      "message": "Okay. I am good either way. (b/31458856 we are going to remove the class Status eventually)",
+      "parentUuid": "42ec493c_d371943a",
+      "range": {
+        "startLine": 858,
+        "startChar": 12,
+        "endLine": 858,
+        "endChar": 65
+      },
+      "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
