@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "22775548_ee68ff1a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-04T17:30:05Z",
+      "side": 1,
+      "message": "The latter seems a cleaner solution, we could wrapper the current instrumentation related methods (e.g. registerInstrumentationCallbacks) in the class and let proxy and stub code to inherit from it. I could do it in a separate cleanup CL.",
+      "parentUuid": "42b1a9f0_e61f1069",
+      "range": {
+        "startLine": 753,
+        "startChar": 42,
+        "endLine": 753,
+        "endChar": 47
+      },
+      "revId": "cc3d70bda7f299dd53c9ebc98a1b041df517c058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b1a9f0_570cec47",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
