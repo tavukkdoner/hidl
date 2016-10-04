@@ -94,6 +94,30 @@
       "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42ec493c_d371943a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-04T22:43:27Z",
+      "side": 1,
+      "message": "There\u0027s also:\n    out \u003c\u003c \"if (!_hidl_status.isOk()) { return _hidl_status; }\\n\\n\";\n\nThat brings it to three instances with explicit constructor from before and three without.",
+      "parentUuid": "42ec493c_c840c3f1",
+      "range": {
+        "startLine": 858,
+        "startChar": 12,
+        "endLine": 858,
+        "endChar": 65
+      },
+      "revId": "67f67b4e7a1f0d7d53703daa42d5cc07b375a577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
