@@ -95,6 +95,7 @@ bool AST::addImport(const char *import) {
     // LOG(INFO) << "importing " << fqName.string();
 
     if (fqName.name().empty()) {
+        // import a package
         std::vector<FQName> packageInterfaces;
 
         status_t err =
@@ -110,17 +111,35 @@ bool AST::addImport(const char *import) {
             if (ast == NULL) {
                 return false;
             }
+            // all previous single type imports are ignored.
+            mImportedTypes.erase(ast);
         }
 
         return true;
     }
 
-    AST *importAST = mCoordinator->parse(fqName, &mImportedASTs);
+    FQName interfaceName = fqName.getInterfaceFQName();
+    AST *importAST = mCoordinator->parse(interfaceName, &mImportedASTs);
 
     if (importAST == NULL) {
         return false;
     }
 
+    if (fqName == interfaceName) {
+        // import a single file.
+        // all previous single type imports are ignored.
+        mImportedTypes.erase(importAST);
+        return true;
+    }
+
+    // import a single type from this file
+    FQName matchingName;
+    Type *match = importAST->findDefinedType(fqName, &matchingName);
+    if (match == NULL) {
+        return false;
+    }
+    // will automatically create a set if not exist
+    mImportedTypes[importAST].insert(match);
     return true;
 }
 
@@ -237,10 +256,41 @@ Type *AST::lookupType(const FQName &fqName) {
     FQName resolvedName;
 
     for (const auto &importedAST : mImportedASTs) {
+        if (mImportedTypes.find(importedAST) != mImportedTypes.end()) {
+            // ignore single type imports
+            continue;
+        }
         FQName matchingName;
         Type *match = importedAST->findDefinedType(fqName, &matchingName);
 
         if (match != nullptr) {
+            if (resolvedType != nullptr) {
+                std::cerr << "ERROR: Unable to resolve type name '"
+                          << fqName.string()
+                          << "', multiple matches found:\n";
+
+                std::cerr << "  " << resolvedName.string() << "\n";
+                std::cerr << "  " << matchingName.string() << "\n";
+
+                return NULL;
+            }
+
+            resolvedType = match;
+            returnedType = resolvedType;
+            resolvedName = matchingName;
+
+            // Keep going even after finding a match.
+        }
+    }
+
+    for (const auto &pair : mImportedTypes) {
+        AST *importedAST = pair.first;
+        std::set<Type *> importedTypes = pair.second;
+
+        FQName matchingName;
+        Type *match = importedAST->findDefinedType(fqName, &matchingName);
+        if (match != nullptr &&
+                importedTypes.find(match) != importedTypes.end()) {
             if (resolvedType != nullptr) {
                 std::cerr << "ERROR: Unable to resolve type name '"
                           << fqName.string()
