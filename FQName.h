@@ -99,6 +99,12 @@ struct FQName {
     // -> Bar
     std::string getInterfaceBaseName() const;
 
+    // Must be called on an interface
+    // Assume mValueName.empty() and !mName.empty()
+    // android.hardware.foo@1.0::IBar.MyType.MyInternalType
+    // -> android.hardware.foo@1.0::IBar
+    FQName getInterfaceFQName() const;
+
     // the following comments all assume that the FQName
     // is ::android::hardware::Foo::V1_0::IBar::Baz
 
