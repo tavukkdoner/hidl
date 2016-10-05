@@ -241,6 +241,16 @@ std::string FQName::getInterfaceBaseName() const {
     return mName.substr(1);
 }
 
+FQName FQName::getInterfaceFQName() const {
+    CHECK(mValueName.empty() && !mName.empty());
+    std::vector<std::string> myNames = names();
+    return FQName(package(), version(), myNames[0]);
+}
+
+FQName FQName::getTypesForPackage() const {
+    return FQName(package(), version(), "types");
+}
+
 const FQName FQName::getTopLevelType() const {
     auto idx = mName.find('.');
 
