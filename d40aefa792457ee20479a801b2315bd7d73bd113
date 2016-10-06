@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f84dc25_ed77e1c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-06T23:26:07Z",
+      "side": 1,
+      "message": "Read the bug. There are other collisions right now as well (such as java uint32_t -\u003e int and int32_t -\u003e short)",
+      "parentUuid": "9f84dc25_ca6683ba",
+      "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f84dc25_8aabab74",
         "filename": "FQName.h",
         "patchSetId": 1
@@ -77,6 +95,24 @@
       "writtenOn": "2016-10-06T22:51:33Z",
       "side": 1,
       "message": "All that was a hell of a lot of effort to have a unique name for an enum value that doesn\u0027t matter when it comes down to it, in fact we could get rid of the Call enum and purely dispatch based on method index...",
+      "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_6d6cd1fe",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-06T23:26:07Z",
+      "side": 1,
+      "message": "If you read the bug, I was planning on just assigning indexes to each method and getting rid of the call enum. That was a much easier solution, but Yifan didn\u0027t like it, and I was iffy on it.",
+      "parentUuid": "9f84dc25_4a01b3e0",
       "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
