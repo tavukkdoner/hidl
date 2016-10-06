@@ -260,7 +260,11 @@ std::string FQName::tokenName() const {
 
     components.insert(components.end(), nameComponents.begin(), nameComponents.end());
 
-    return StringHelper::JoinStrings(components, "_");
+    // +1 for extra '_' in version.
+    size_t size = components.size() + 1;
+    std::string base = "F" + std::to_string(size) + "_";
+
+    return base + StringHelper::JoinStrings(components, "_");
 }
 
 std::string FQName::cppNamespace() const {

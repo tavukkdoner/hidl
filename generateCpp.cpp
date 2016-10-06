@@ -24,7 +24,6 @@
 #include "Scope.h"
 
 #include <algorithm>
-#include <hidl-util/StringHelper.h>
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
 #include <string>
@@ -368,7 +367,7 @@ status_t AST::generateHwBinderHeader(const std::string &outputPath) const {
 
     bool first = true;
     for (const auto &method : iface->methods()) {
-        out << StringHelper::Uppercase(method->name());
+        out << method->tokenName();
 
         if (first) {
             out << " = ";
@@ -1044,7 +1043,7 @@ status_t AST::generateProxySource(
                       << "::IHw"
                       << superInterface->getBaseName()
                       << "::Call::"
-                      << StringHelper::Uppercase(method->name())
+                      << method->tokenName()
                       << ", _hidl_data, &_hidl_reply";
             if (method->isOneway()) {
                 out << ", ::android::hardware::IBinder::FLAG_ONEWAY";
@@ -1210,7 +1209,7 @@ status_t AST::generateStubSource(
                 << "::IHw"
                 << superInterface->getBaseName()
                 << "::Call::"
-                << StringHelper::Uppercase(method->name())
+                << method->tokenName()
                 << ":\n{\n";
 
             out.indent();

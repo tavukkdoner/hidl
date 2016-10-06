@@ -26,6 +26,10 @@ void StringType::addNamedTypesToSet(std::set<const FQName> &) const {
     // do nothing
 }
 
+std::string StringType::tokenName() const {
+    return "string";
+}
+
 std::string StringType::getCppType(StorageMode mode,
                                    std::string *extra,
                                    bool specifyNamespaces) const {

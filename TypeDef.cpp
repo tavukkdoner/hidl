@@ -26,6 +26,13 @@ TypeDef::TypeDef(const char* localName, Type *type)
       mReferencedType(type) {
 }
 
+std::string TypeDef::tokenName() const {
+    // typedefs should all be resolved at this point
+    CHECK(!"Should be here");
+    // but this is what we'd do if they weren't
+    return mReferencedType->tokenName();
+}
+
 const ScalarType *TypeDef::resolveToScalarType() const {
     CHECK(!"Should not be here");
     return NULL;

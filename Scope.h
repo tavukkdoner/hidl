@@ -33,6 +33,8 @@ struct Scope : public NamedType {
     Scope(const char *localName);
     virtual ~Scope();
 
+    std::string tokenName() const override;
+
     bool addType(NamedType *type, std::string *errorMsg);
 
     // lookup a type given an FQName.
