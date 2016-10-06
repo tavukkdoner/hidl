@@ -24,6 +24,10 @@ namespace android {
 RefType::RefType() {
 }
 
+std::string RefType::tokenName() const {
+    return "ref_" + mElementType->tokenName();
+}
+
 /* return something like "T const *".
  * The reason we don't return "const T *" is to handle cases like
  * ref<ref<ref<T>>> t_3ptr;

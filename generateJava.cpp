@@ -21,7 +21,6 @@
 #include "Method.h"
 #include "Scope.h"
 
-#include <hidl-util/StringHelper.h>
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
 
@@ -231,7 +230,7 @@ status_t AST::generateJava(
     size_t index = 0;
     for (const auto &method : iface->methods()) {
         out << "public static final int kOp_"
-            << StringHelper::Uppercase(method->name())
+            << method->tokenName()
             << " = "
             << base;
 
@@ -374,7 +373,7 @@ status_t AST::generateJava(
 
             out << "\nHwParcel reply = new HwParcel();\n"
                 << "mRemote.transact(kOp_"
-                << StringHelper::Uppercase(method->name())
+                << method->tokenName()
                 << ", request, reply, ";
 
             if (method->isOneway()) {
@@ -478,8 +477,7 @@ status_t AST::generateJava(
             out << "case "
                 << superInterface->fullJavaName()
                 << ".kOp_"
-                <<
-                StringHelper::Uppercase(method->name())
+                << method->tokenName()
                 << ":\n{\n";
 
             out.indent();

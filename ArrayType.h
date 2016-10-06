@@ -41,6 +41,8 @@ struct ArrayType : public Type {
     void addDimension(ConstantExpression *size);
     size_t countDimensions() const;
 
+    std::string tokenName() const override;
+
     std::string getCppType(StorageMode mode,
                            std::string *extra,
                            bool specifyNamespaces) const override;

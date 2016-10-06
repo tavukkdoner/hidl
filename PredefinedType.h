@@ -23,9 +23,11 @@
 namespace android {
 
 struct PredefinedType : public Type {
-    PredefinedType(const char *name);
+    PredefinedType(std::string name, std::string space);
 
     void addNamedTypesToSet(std::set<const FQName> &set) const override;
+
+    std::string tokenName() const override;
 
     std::string getCppType(
             StorageMode mode,
@@ -60,6 +62,7 @@ struct PredefinedType : public Type {
 
 private:
     std::string mName;
+    std::string mSpace;
 
     DISALLOW_COPY_AND_ASSIGN(PredefinedType);
 };

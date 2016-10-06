@@ -264,8 +264,8 @@ Type *AST::lookupType(const FQName &fqName) {
             && fqName.package().empty()
             && fqName.version().empty()
             && fqName.name() == "MQDescriptorSync") {
-        return new PredefinedType(
-          "::android::hardware::MQDescriptorSync");
+        return new PredefinedType("MQDescriptorSync",
+                                  "::android::hardware");
     }
 
     if (resolvedType) {

@@ -37,6 +37,24 @@ void ScalarType::addNamedTypesToSet(std::set<const FQName> &) const {
     // do nothing
 }
 
+std::string ScalarType::tokenName() const {
+    static const char *const kToken[] = {
+        "bool",
+        "int8",
+        "uint8",
+        "int16",
+        "uint16",
+        "int32",
+        "uint32",
+        "int64",
+        "uint64",
+        "float",
+        "double"
+    };
+
+    return std::string("S") + kToken[mKind];
+}
+
 std::string ScalarType::getCppType(StorageMode, std::string *extra, bool) const {
     static const char *const kName[] = {
         "bool",

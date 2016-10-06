@@ -17,24 +17,30 @@
 #include "PredefinedType.h"
 
 #include <hidl-util/Formatter.h>
+#include <hidl-util/StringHelper.h>
 #include <android-base/logging.h>
 
 namespace android {
 
-PredefinedType::PredefinedType(const char *name)
-    : mName(name) {
+PredefinedType::PredefinedType(std::string name, std::string space)
+    : mName(name), mSpace(space) {
 }
 
 void PredefinedType::addNamedTypesToSet(std::set<const FQName> &) const {
     // do nothing
 }
+
+std::string PredefinedType::tokenName() const {
+    return "P" + mName;
+}
+
 std::string PredefinedType::getCppType(
         StorageMode mode,
         std::string *extra,
         bool) const {
     extra->clear();
 
-    const std::string base = mName;
+    const std::string base = mSpace + "::" + mName;
 
     switch (mode) {
         case StorageMode_Stack:
@@ -65,6 +71,8 @@ void PredefinedType::emitReaderWriter(
     if (isReader) {
         out << name
             << " = (const "
+            << mSpace
+            << "::"
             << mName
             << " *)"
             << parcelObjDeref
@@ -134,7 +142,7 @@ void PredefinedType::emitReaderWriterEmbedded(
             mode,
             parentName,
             offsetText,
-            mName,
+            mSpace + "::" + mName,
             "" /* childName */);
 }
 

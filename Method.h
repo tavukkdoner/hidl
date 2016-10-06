@@ -43,6 +43,8 @@ struct Method {
     bool isOneway() const { return mOneway; }
     const std::vector<Annotation *> &annotations() const;
 
+    std::string tokenName() const;
+
     void generateCppSignature(Formatter &out,
                               const std::string &className,
                               bool specifyNamespaces) const;
