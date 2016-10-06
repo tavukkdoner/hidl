@@ -21,6 +21,7 @@
 #include "Type.h"
 
 #include <hidl-util/Formatter.h>
+#include <sstream>
 
 namespace android {
 
@@ -50,6 +51,29 @@ const std::vector<TypedVar *> &Method::results() const {
 
 const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
+}
+
+std::string Method::tokenName() const {
+    std::stringstream ss;
+
+    ss << "M"
+       << mName
+       << "_"
+       << mArgs->size()
+       << "_"
+       << mResults->size();
+
+    for (auto &arg : *mArgs) {
+        ss << "_"
+           << arg->type().tokenName();
+    }
+
+    for (auto &res : *mResults) {
+        ss << "_"
+           << res->type().tokenName();
+    }
+
+    return ss.str();
 }
 
 void Method::generateCppSignature(Formatter &out,

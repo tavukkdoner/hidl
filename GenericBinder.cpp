@@ -30,6 +30,10 @@ void GenericBinder::addNamedTypesToSet(std::set<const FQName> &) const {
     // do nothing
 }
 
+std::string GenericBinder::tokenName() const {
+    return "binder";
+}
+
 std::string GenericBinder::getCppType(
         StorageMode mode,
         std::string *extra,

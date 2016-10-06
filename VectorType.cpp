@@ -30,6 +30,10 @@ void VectorType::addNamedTypesToSet(std::set<const FQName> &set) const {
     mElementType->addNamedTypesToSet(set);
 }
 
+std::string VectorType::tokenName() const {
+    return "vec_" + mElementType->tokenName();
+}
+
 std::string VectorType::getCppType(StorageMode mode,
                                    std::string *extra,
                                    bool specifyNamespaces) const {
