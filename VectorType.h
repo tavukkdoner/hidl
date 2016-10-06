@@ -27,6 +27,8 @@ struct VectorType : public TemplatedType {
 
     void addNamedTypesToSet(std::set<const FQName> &set) const override;
 
+    std::string tokenName() const override;
+
     std::string getCppType(
             StorageMode mode,
             std::string *extra,

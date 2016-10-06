@@ -25,6 +25,8 @@ namespace android {
 struct TypeDef : public NamedType {
     TypeDef(const char* localName, Type *type);
 
+    std::string tokenName() const override;
+
     const ScalarType *resolveToScalarType() const override;
 
     Type *referencedType() const;

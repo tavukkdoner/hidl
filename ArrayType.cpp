@@ -16,8 +16,9 @@
 
 #include "ArrayType.h"
 
-#include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
+#include <hidl-util/Formatter.h>
+#include <sstream>
 
 #include "ConstantExpression.h"
 
@@ -54,6 +55,21 @@ bool ArrayType::isArray() const {
 
 Type *ArrayType::getElementType() const {
     return mElementType;
+}
+
+std::string ArrayType::tokenName() const {
+    std::stringstream ss;
+
+    ss << "A"
+       << mElementType->tokenName()
+       << "_"
+       << mSizes.size();
+
+    for (size_t size : mSizes) {
+        ss << "_" << size;
+    }
+
+    return ss.str();
 }
 
 std::string ArrayType::getCppType(StorageMode mode,

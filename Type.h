@@ -73,6 +73,8 @@ struct Type {
      */
     virtual void addNamedTypesToSet(std::set<const FQName> &set) const = 0;
 
+    virtual std::string tokenName() const = 0;
+
     // Convenience, gets StorageMode_Stack type.
     std::string getCppType(
             std::string *extra, bool specifyNamespaces = true) const;

@@ -107,8 +107,8 @@ struct FQName {
     const FQName getTopLevelType() const;
 
     // returns an unambiguous fully qualified name which can be
-    // baked into a token, i.e.
-    // android_hardware_Foo_V1_0_IBar_Baz
+    // baked into a token, (includes size in tokenization) i.e.
+    // F7_android_hardware_Foo_V1_0_IBar_Baz
     std::string tokenName() const;
 
     // Returns an absolute C++ namespace prefix, i.e.

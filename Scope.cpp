@@ -29,6 +29,10 @@ Scope::Scope(const char *localName)
 }
 Scope::~Scope(){}
 
+std::string Scope::tokenName() const {
+    return fqName().tokenName();
+}
+
 bool Scope::addType(NamedType *type, std::string *errorMsg) {
     const std::string &localName = type->localName();
 

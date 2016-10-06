@@ -27,6 +27,10 @@ void HandleType::addNamedTypesToSet(std::set<const FQName> &) const {
     // do nothing
 }
 
+std::string HandleType::tokenName() const {
+    return "handle";
+}
+
 std::string HandleType::getCppType(StorageMode,
                                    std::string *extra,
                                    bool specifyNamespaces) const {
