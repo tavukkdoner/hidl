@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f84dc25_ca6683ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-06T22:51:33Z",
+      "side": 1,
+      "message": "One thing to maybe also consider since this is supposed to enable method polymorphism is to disallow cases that cannot be expressed in the target languages (c++ and java) such as \n\nfoo() generates (int32_t result);\nand\nfoo() generates(double result);\n\nwhich I believe will elide callbacks and have method signatures of\nReturn\u003cint32_t\u003e foo();\nand\nReturn\u003cdouble\u003e foo();\n\nand they would therefore only differ in return type which won\u0027t be allowed in C++ (and Java I believe).",
+      "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f84dc25_8aabab74",
         "filename": "FQName.h",
         "patchSetId": 1
@@ -43,6 +60,23 @@
         "endLine": 111,
         "endChar": 9
       },
+      "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_4a01b3e0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-06T22:51:33Z",
+      "side": 1,
+      "message": "All that was a hell of a lot of effort to have a unique name for an enum value that doesn\u0027t matter when it comes down to it, in fact we could get rid of the Call enum and purely dispatch based on method index...",
       "revId": "d40aefa792457ee20479a801b2315bd7d73bd113",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
