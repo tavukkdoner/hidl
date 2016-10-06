@@ -68,6 +68,30 @@
       "revId": "7fce4d9ade043e52b0065085c55eb04323d8398a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_ad5969ff",
+        "filename": "FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:51:46Z",
+      "side": 1,
+      "message": "good catch. I will remove getInterfaceFQName completely.\n\ngetTopLevelType actually returns an FQName.",
+      "parentUuid": "9f84dc25_aa430f3e",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "7fce4d9ade043e52b0065085c55eb04323d8398a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
