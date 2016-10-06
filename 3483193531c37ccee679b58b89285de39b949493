@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f84dc25_cd1e9d6d",
+        "filename": "GenericBinder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "\"B\"?",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_ad11695e",
+        "filename": "HandleType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "\"H\"?",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_6d15b152",
+        "filename": "RefType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "\"R\"?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_8d14a54f",
+        "filename": "Scope.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "Put it in NamedType?\n(I am not sure, since NamedType is only inherited by Scope and TypeDef, and TypeDef has its own tokenName that is never called...)",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_2d3499fc",
+        "filename": "StringType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "\"String\"? or even \"Str\"? or \"T\" for consistency (a capital letter)... idk",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_8d7025cf",
+        "filename": "VectorType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:35:41Z",
+      "side": 1,
+      "message": "\"V\"? as in ArrayType? Will any weird edge case break this if we change this to \"V\"?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "3483193531c37ccee679b58b89285de39b949493",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
