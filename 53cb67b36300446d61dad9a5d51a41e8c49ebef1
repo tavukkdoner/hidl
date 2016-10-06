@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f84dc25_8d0f4595",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:14:19Z",
+      "side": 1,
+      "message": "see below",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "53cb67b36300446d61dad9a5d51a41e8c49ebef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_6dfbf15c",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T23:14:19Z",
+      "side": 1,
+      "message": "I don\u0027t think this part will be needed, if the cases Andreas mentioned\nfoo() generates (int32_t a);\nfoo() generates (float b);\nshould even exist in the first place.\n\nSame for line 64 above",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "53cb67b36300446d61dad9a5d51a41e8c49ebef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
