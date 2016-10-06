@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf0e007b_d77a8c43",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-06T20:47:02Z",
+      "side": 1,
+      "message": "This should be NEEDS_DIR. I will upload a new CL for this.",
+      "range": {
+        "startLine": 899,
+        "startChar": 20,
+        "endLine": 899,
+        "endChar": 30
+      },
+      "revId": "019d21db821ee4ae6dd3858174a0a5cee4d33c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
