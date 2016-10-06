@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f84dc25_ca35a3dd",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-06T22:45:04Z",
+      "side": 1,
+      "message": "Be very careful before submitting this, Steven is currently removing the \"opaque\" type and you need to remove this entry if necessary. You probably will _not_ get a merge-failure if you miss this...",
+      "revId": "44dc744b6c56d699ff85d1f8db3e3d7099614a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
