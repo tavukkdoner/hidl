@@ -7,6 +7,10 @@
 #include <android/hardware/tests/pointer/1.0/BnGraph.h>
 #include <android/hardware/tests/pointer/1.0/BnPointer.h>
 
+#include <android/hardware/tests/foo/1.0/impl/Foo.h>
+#include <android/hardware/tests/foo/1.0/impl/FooCallback.h>
+#include <android/hardware/tests/bar/1.0/impl/Bar.h>
+
 #include <gtest/gtest.h>
 #include <inttypes.h>
 #if GTEST_IS_THREADSAFE
@@ -40,6 +44,9 @@
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::bar::V1_0::IBar;
+using ::android::hardware::tests::foo::V1_0::implementation::Foo;
+using ::android::hardware::tests::foo::V1_0::implementation::FooCallback;
+using ::android::hardware::tests::bar::V1_0::implementation::Bar;
 using ::android::hardware::tests::bar::V1_0::IHwBar;
 using ::android::hardware::tests::foo::V1_0::Abc;
 using ::android::hardware::tests::pointer::V1_0::IGraph;
@@ -484,337 +491,7 @@ public:
     }
 };
 
-struct FooCallback : public IFooCallback {
-    FooCallback() : mLock{}, mCond{} {}
-    Return<void> heyItsYou(const sp<IFooCallback> &cb) override;
-    Return<bool> heyItsYouIsntIt(const sp<IFooCallback> &cb) override;
-    Return<void> heyItsTheMeaningOfLife(uint8_t tmol) override;
-    Return<void> reportResults(int64_t ns, reportResults_cb cb) override;
-    Return<void> youBlockedMeFor(const hidl_array<int64_t, 3> &ns) override;
-
-    static constexpr nsecs_t DELAY_S = 1;
-    static constexpr nsecs_t DELAY_NS = seconds_to_nanoseconds(DELAY_S);
-    static constexpr nsecs_t TOLERANCE_NS = milliseconds_to_nanoseconds(10);
-    static constexpr nsecs_t ONEWAY_TOLERANCE_NS = milliseconds_to_nanoseconds(1);
-
-    hidl_array<InvokeInfo, 3> invokeInfo;
-    Mutex mLock;
-    Condition mCond;
-};
-
-Return<void> FooCallback::heyItsYou(
-        const sp<IFooCallback> &_cb) {
-    nsecs_t start = systemTime();
-    ALOGI("SERVER(FooCallback) heyItsYou cb = %p", _cb.get());
-    mLock.lock();
-    invokeInfo[0].invoked = true;
-    invokeInfo[0].timeNs = systemTime() - start;
-    mCond.signal();
-    mLock.unlock();
-    return Void();
-}
-
-Return<bool> FooCallback::heyItsYouIsntIt(const sp<IFooCallback> &_cb) {
-    nsecs_t start = systemTime();
-    ALOGI("SERVER(FooCallback) heyItsYouIsntIt cb = %p sleeping for %" PRId64 " seconds", _cb.get(), DELAY_S);
-    sleep(DELAY_S);
-    ALOGI("SERVER(FooCallback) heyItsYouIsntIt cb = %p responding", _cb.get());
-    mLock.lock();
-    invokeInfo[1].invoked = true;
-    invokeInfo[1].timeNs = systemTime() - start;
-    mCond.signal();
-    mLock.unlock();
-    return true;
-}
-
-Return<void> FooCallback::heyItsTheMeaningOfLife(uint8_t tmol) {
-    nsecs_t start = systemTime();
-    ALOGI("SERVER(FooCallback) heyItsTheMeaningOfLife = %d sleeping for %" PRId64 " seconds", tmol, DELAY_S);
-    sleep(DELAY_S);
-    ALOGI("SERVER(FooCallback) heyItsTheMeaningOfLife = %d done sleeping", tmol);
-    mLock.lock();
-    invokeInfo[2].invoked = true;
-    invokeInfo[2].timeNs = systemTime() - start;
-    mCond.signal();
-    mLock.unlock();
-    return Void();
-}
-
-Return<void> FooCallback::reportResults(int64_t ns, reportResults_cb cb) {
-    ALOGI("SERVER(FooCallback) reportResults(%" PRId64 " seconds)", nanoseconds_to_seconds(ns));
-    nsecs_t leftToWaitNs = ns;
-    mLock.lock();
-    while (!(invokeInfo[0].invoked && invokeInfo[1].invoked && invokeInfo[2].invoked) &&
-           leftToWaitNs > 0) {
-      nsecs_t start = systemTime();
-      ::android::status_t rc = mCond.waitRelative(mLock, leftToWaitNs);
-      if (rc != ::android::OK) {
-          ALOGI("SERVER(FooCallback)::reportResults(%" PRId64 " ns) Condition::waitRelative(%" PRId64 ") returned error (%d)", ns, leftToWaitNs, rc);
-          break;
-      }
-      ALOGI("SERVER(FooCallback)::reportResults(%" PRId64 " ns) Condition::waitRelative was signalled", ns);
-      leftToWaitNs -= systemTime() - start;
-    }
-    mLock.unlock();
-    cb(leftToWaitNs, invokeInfo);
-    return Void();
-}
-
-Return<void> FooCallback::youBlockedMeFor(const hidl_array<int64_t, 3> &ns) {
-    for (size_t i = 0; i < 3; i++) {
-        invokeInfo[i].callerBlockedNs = ns[i];
-    }
-    return Void();
-}
-
-struct Bar : public IBar {
-    Return<void> doThis(float param) override;
-
-    Return<int32_t> doThatAndReturnSomething(int64_t param) override;
-
-    Return<double> doQuiteABit(
-            int32_t a,
-            int64_t b,
-            float c,
-            double d) override;
-
-    Return<void> doSomethingElse(
-            const hidl_array<int32_t, 15> &param,
-            doSomethingElse_cb _cb) override;
-
-    Return<void> doStuffAndReturnAString(
-            doStuffAndReturnAString_cb _cb) override;
-
-    Return<void> mapThisVector(
-            const hidl_vec<int32_t> &param, mapThisVector_cb _cb) override;
-
-    Return<void> callMe(
-            const sp<IFooCallback> &cb) override;
-
-    Return<SomeEnum> useAnEnum(SomeEnum param) override;
-
-    Return<void> haveAGooberVec(const hidl_vec<Goober>& param) override;
-    Return<void> haveAGoober(const Goober &g) override;
-    Return<void> haveAGooberArray(const hidl_array<Goober, 20> &lots) override;
-
-    Return<void> haveATypeFromAnotherFile(const Abc &def) override;
-
-    Return<void> haveSomeStrings(
-            const hidl_array<hidl_string, 3> &array,
-            haveSomeStrings_cb _cb) override;
-
-    Return<void> haveAStringVec(
-            const hidl_vec<hidl_string> &vector,
-            haveAStringVec_cb _cb) override;
-
-    Return<void> transposeMe(
-            const hidl_array<float, 3, 5> &in, transposeMe_cb _cb) override;
-
-    Return<void> callingDrWho(
-            const MultiDimensional &in,
-            callingDrWho_cb _hidl_cb) override;
-
-    Return<void> transpose(
-            const StringMatrix5x3 &in, transpose_cb _hidl_cb) override;
-
-    Return<void> transpose2(
-            const hidl_array<hidl_string, 5, 3> &in,
-            transpose2_cb _hidl_cb) override;
-
-    Return<void> sendVec(
-            const hidl_vec<uint8_t> &data, sendVec_cb _hidl_cb) override;
-
-    Return<void> sendVecVec(sendVecVec_cb _hidl_cb) override;
-
-    Return<void> thisIsNew() override;
-};
-
-Return<void> Bar::doThis(float param) {
-    ALOGI("SERVER(Bar) doThis(%.2f)", param);
-
-    return Void();
-}
-
-Return<int32_t> Bar::doThatAndReturnSomething(
-        int64_t param) {
-    LOG(INFO) << "SERVER(Bar) doThatAndReturnSomething(" << param << ")";
-
-    return 666;
-}
-
-Return<double> Bar::doQuiteABit(
-        int32_t a,
-        int64_t b,
-        float c,
-        double d) {
-    LOG(INFO) << "SERVER(Bar) doQuiteABit("
-              << a
-              << ", "
-              << b
-              << ", "
-              << c
-              << ", "
-              << d
-              << ")";
-
-    return 666.5;
-}
-
-Return<void> Bar::doSomethingElse(
-        const hidl_array<int32_t, 15> &param, doSomethingElse_cb _cb) {
-    ALOGI("SERVER(Bar) doSomethingElse(...)");
-
-    hidl_array<int32_t, 32> result;
-    for (size_t i = 0; i < 15; ++i) {
-        result[i] = 2 * param[i];
-        result[15 + i] = param[i];
-    }
-    result[30] = 1;
-    result[31] = 2;
-
-    _cb(result);
-
-    return Void();
-}
-
-Return<void> Bar::doStuffAndReturnAString(
-        doStuffAndReturnAString_cb _cb) {
-    ALOGI("SERVER(Bar) doStuffAndReturnAString");
-
-    hidl_string s;
-    s = "Hello, world";
-
-    _cb(s);
-
-    return Void();
-}
-
-Return<void> Bar::mapThisVector(
-        const hidl_vec<int32_t> &param, mapThisVector_cb _cb) {
-    ALOGI("SERVER(Bar) mapThisVector");
-
-    hidl_vec<int32_t> out;
-    out.resize(param.size());
-
-    for (size_t i = 0; i < out.size(); ++i) {
-        out[i] = param[i] * 2;
-    }
-
-    _cb(out);
-
-    return Void();
-}
-
-Return<void> Bar::callMe(
-        const sp<IFooCallback> &cb) {
-    ALOGI("SERVER(Bar) callMe %p", cb.get());
-
-    if (cb != NULL) {
-
-        hidl_array<nsecs_t, 3> c;
-        ALOGI("SERVER(Bar) callMe %p calling IFooCallback::heyItsYou, " \
-              "should return immediately", cb.get());
-        c[0] = systemTime();
-        cb->heyItsYou(cb);
-        c[0] = systemTime() - c[0];
-        ALOGI("SERVER(Bar) callMe %p calling IFooCallback::heyItsYou " \
-              "returned after %" PRId64 "ns", cb.get(), c[0]);
-
-        ALOGI("SERVER(Bar) callMe %p calling IFooCallback::heyItsYouIsntIt, " \
-              "should block for %" PRId64 " seconds", cb.get(),
-              FooCallback::DELAY_S);
-        c[1] = systemTime();
-        bool answer = cb->heyItsYouIsntIt(cb);
-        c[1] = systemTime() - c[1];
-        ALOGI("SERVER(Bar) callMe %p IFooCallback::heyItsYouIsntIt " \
-              "responded with %d after %" PRId64 "ns", cb.get(), answer, c[1]);
-
-        ALOGI("SERVER(Bar) callMe %p calling " \
-              "IFooCallback::heyItsTheMeaningOfLife, " \
-              "should return immediately ", cb.get());
-        c[2] = systemTime();
-        cb->heyItsTheMeaningOfLife(42);
-        c[2] = systemTime() - c[2];
-        ALOGI("SERVER(Bar) callMe %p After call to " \
-              "IFooCallback::heyItsTheMeaningOfLife " \
-              "responded after %" PRId64 "ns", cb.get(), c[2]);
-
-        ALOGI("SERVER(Bar) callMe %p calling IFooCallback::youBlockedMeFor " \
-              "to report times", cb.get());
-        cb->youBlockedMeFor(c);
-        ALOGI("SERVER(Bar) callMe %p After call to " \
-              "IFooCallback::heyYouBlockedMeFor", cb.get());
-    }
-
-    return Void();
-}
-
-Return<Bar::SomeEnum> Bar::useAnEnum(SomeEnum param) {
-    ALOGI("SERVER(Bar) useAnEnum %d", (int)param);
-
-    return SomeEnum::goober;
-}
-
-Return<void> Bar::haveAGooberVec(const hidl_vec<Goober>& param) {
-    ALOGI("SERVER(Bar) haveAGooberVec &param = %p", &param);
-
-    return Void();
-}
-
-Return<void> Bar::haveAGoober(const Goober &g) {
-    ALOGI("SERVER(Bar) haveaGoober g=%p", &g);
-
-    return Void();
-}
-
-Return<void> Bar::haveAGooberArray(const hidl_array<Goober, 20> & /* lots */) {
-    ALOGI("SERVER(Bar) haveAGooberArray");
-
-    return Void();
-}
-
-Return<void> Bar::haveATypeFromAnotherFile(const Abc &def) {
-    ALOGI("SERVER(Bar) haveATypeFromAnotherFile def=%p", &def);
-
-    return Void();
-}
-
-Return<void> Bar::haveSomeStrings(
-        const hidl_array<hidl_string, 3> &array,
-        haveSomeStrings_cb _cb) {
-    ALOGI("SERVER(Bar) haveSomeStrings([\"%s\", \"%s\", \"%s\"])",
-          array[0].c_str(),
-          array[1].c_str(),
-          array[2].c_str());
-
-    hidl_array<hidl_string, 2> result;
-    result[0] = "Hello";
-    result[1] = "World";
-
-    _cb(result);
-
-    return Void();
-}
-
-Return<void> Bar::haveAStringVec(
-        const hidl_vec<hidl_string> &vector,
-        haveAStringVec_cb _cb) {
-    ALOGI("SERVER(Bar) haveAStringVec([\"%s\", \"%s\", \"%s\"])",
-          vector[0].c_str(),
-          vector[1].c_str(),
-          vector[2].c_str());
-
-    hidl_vec<hidl_string> result;
-    result.resize(2);
-
-    result[0] = "Hello";
-    result[1] = "World";
-
-    _cb(result);
-
-    return Void();
-}
-
+// NOTE: duplicated code in Foo.cpp
 using std::to_string;
 
 static std::string to_string(const IFoo::StringMatrix5x3 &M);
@@ -882,24 +559,6 @@ static std::string to_string(const hidl_string &s) {
     return std::string("'") + s.c_str() + "'";
 }
 
-Return<void> Bar::transposeMe(
-        const hidl_array<float, 3, 5> &in, transposeMe_cb _cb) {
-    ALOGI("SERVER(Bar) transposeMe(%s)", to_string(in).c_str());
-
-    hidl_array<float, 5, 3> out;
-    for (size_t i = 0; i < 5; ++i) {
-        for (size_t j = 0; j < 3; ++j) {
-            out[i][j] = in[j][i];
-        }
-    }
-
-    ALOGI("SERVER(Bar) transposeMe returning %s", to_string(out).c_str());
-
-    _cb(out);
-
-    return Void();
-}
-
 static std::string QuuxToString(const IFoo::Quux &val) {
     std::string s;
 
@@ -940,74 +599,7 @@ static std::string MultiDimensionalToString(const IFoo::MultiDimensional &val) {
 
     return s;
 }
-
-Return<void> Bar::callingDrWho(
-        const MultiDimensional &in, callingDrWho_cb _hidl_cb) {
-    ALOGI("SERVER(Bar) callingDrWho(%s)", MultiDimensionalToString(in).c_str());
-
-    MultiDimensional out;
-    for (size_t i = 0; i < 5; ++i) {
-        for (size_t j = 0; j < 3; ++j) {
-            out.quuxMatrix[i][j].first = in.quuxMatrix[4 - i][2 - j].last;
-            out.quuxMatrix[i][j].last = in.quuxMatrix[4 - i][2 - j].first;
-        }
-    }
-
-    _hidl_cb(out);
-
-    return Void();
-}
-
-Return<void> Bar::transpose(const StringMatrix5x3 &in, transpose_cb _hidl_cb) {
-    LOG(INFO) << "SERVER(Bar) transpose " << to_string(in);
-
-    StringMatrix3x5 out;
-    for (size_t i = 0; i < 3; ++i) {
-        for (size_t j = 0; j < 5; ++j) {
-            out.s[i][j] = in.s[j][i];
-        }
-    }
-
-    _hidl_cb(out);
-
-    return Void();
-}
-
-Return<void> Bar::transpose2(
-        const hidl_array<hidl_string, 5, 3> &in, transpose2_cb _hidl_cb) {
-    LOG(INFO) << "SERVER(Bar) transpose2 " << to_string(in);
-
-    hidl_array<hidl_string, 3, 5> out;
-    for (size_t i = 0; i < 3; ++i) {
-        for (size_t j = 0; j < 5; ++j) {
-            out[i][j] = in[j][i];
-        }
-    }
-
-    _hidl_cb(out);
-
-    return Void();
-}
-
-Return<void> Bar::sendVec(
-        const hidl_vec<uint8_t> &data, sendVec_cb _hidl_cb) {
-    _hidl_cb(data);
-
-    return Void();
-}
-
-Return<void> Bar::sendVecVec(sendVecVec_cb _hidl_cb) {
-    hidl_vec<hidl_vec<uint8_t>> data;
-    _hidl_cb(data);
-
-    return Void();
-}
-
-Return<void> Bar::thisIsNew() {
-    ALOGI("SERVER(Bar) thisIsNew");
-
-    return Void();
-}
+// end duplicated code
 
 template <class T>
 static void startServer(T server,
@@ -1790,7 +1382,7 @@ TEST_P(HidlTest, PointerReportErrorsTest) {
 
 INSTANTIATE_TEST_CASE_P(Binderized, HidlTest, ::testing::Values(false));
 
-INSTANTIATE_TEST_CASE_P(PassThrough, HidlTest, ::testing::Values(true));
+INSTANTIATE_TEST_CASE_P(Passthrough, HidlTest, ::testing::Values(true));
 
 int main(int argc, char **argv) {
     ::testing::AddGlobalTestEnvironment(new HidlEnvironment);
