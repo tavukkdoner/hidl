@@ -16,6 +16,24 @@
       "revId": "44dc744b6c56d699ff85d1f8db3e3d7099614a8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f84dc25_b038e0d6",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-07T00:44:11Z",
+      "side": 1,
+      "message": "Thanks a lot! Removed the entry.\nIt\u0027s kind of scary as it does not fail the build if I missed it..",
+      "parentUuid": "9f84dc25_ca35a3dd",
+      "revId": "44dc744b6c56d699ff85d1f8db3e3d7099614a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
