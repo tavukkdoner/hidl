@@ -1035,7 +1035,7 @@ static void killServer(pid_t pid, const char *serverName) {
 }
 
 
-class HidlTest : public ::testing::Test {
+class HidlTest : public ::testing::TestWithParam<bool> {
 public:
     sp<IFoo> foo;
     sp<IBar> bar;
@@ -1047,19 +1047,19 @@ public:
     virtual void SetUp() override {
         ALOGI("Test setup beginning...");
         using namespace android::hardware;
-        foo = IFoo::getService("foo");
+        foo = IFoo::getService("foo", GetParam() /* getStub */);
         ASSERT_NE(foo, nullptr);
 
-        bar = IBar::getService("foo");
+        bar = IBar::getService("foo", GetParam() /* getStub */);
         ASSERT_NE(bar, nullptr);
 
-        fooCb = IFooCallback::getService("foo callback");
+        fooCb = IFooCallback::getService("foo callback", GetParam() /* getStub */);
         ASSERT_NE(fooCb, nullptr);
 
-        graphInterface = IGraph::getService("graph");
+        graphInterface = IGraph::getService("graph", GetParam() /* getStub */);
         ASSERT_NE(graphInterface, nullptr);
 
-        pointerInterface = IPointer::getService("pointer");
+        pointerInterface = IPointer::getService("pointer", GetParam() /* getStub */);
         ASSERT_NE(graphInterface, nullptr);
 
         ALOGI("Test setup complete");
@@ -1117,28 +1117,28 @@ public:
     }
 };
 
-TEST_F(HidlTest, FooDoThisTest) {
+TEST_P(HidlTest, FooDoThisTest) {
     ALOGI("CLIENT call doThis.");
     EXPECT_OK(foo->doThis(1.0f));
     ALOGI("CLIENT doThis returned.");
     EXPECT_EQ(true, true);
 }
 
-TEST_F(HidlTest, FooDoThatAndReturnSomethingTest) {
+TEST_P(HidlTest, FooDoThatAndReturnSomethingTest) {
     ALOGI("CLIENT call doThatAndReturnSomething.");
     int32_t result = foo->doThatAndReturnSomething(2.0f);
     ALOGI("CLIENT doThatAndReturnSomething returned %d.", result);
     EXPECT_EQ(result, 666);
 }
 
-TEST_F(HidlTest, FooDoQuiteABitTest) {
+TEST_P(HidlTest, FooDoQuiteABitTest) {
     ALOGI("CLIENT call doQuiteABit");
     double something = foo->doQuiteABit(1, 2, 3.0f, 4.0);
     ALOGI("CLIENT doQuiteABit returned %f.", something);
     EXPECT_DOUBLE_EQ(something, 666.5);
 }
 
-TEST_F(HidlTest, FooDoSomethingElseTest) {
+TEST_P(HidlTest, FooDoSomethingElseTest) {
 
     ALOGI("CLIENT call doSomethingElse");
     hidl_array<int32_t, 15> param;
@@ -1154,7 +1154,7 @@ TEST_F(HidlTest, FooDoSomethingElseTest) {
         }));
 }
 
-TEST_F(HidlTest, FooDoStuffAndReturnAStringTest) {
+TEST_P(HidlTest, FooDoStuffAndReturnAStringTest) {
     ALOGI("CLIENT call doStuffAndReturnAString");
     EXPECT_OK(foo->doStuffAndReturnAString([&](const auto &something) {
             ALOGI("CLIENT doStuffAndReturnAString returned '%s'.",
@@ -1163,7 +1163,7 @@ TEST_F(HidlTest, FooDoStuffAndReturnAStringTest) {
         }));
 }
 
-TEST_F(HidlTest, FooMapThisVectorTest) {
+TEST_P(HidlTest, FooMapThisVectorTest) {
     hidl_vec<int32_t> vecParam;
     vecParam.resize(10);
     for (size_t i = 0; i < 10; ++i) {
@@ -1177,7 +1177,7 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
         }));
 }
 
-TEST_F(HidlTest, FooCallMeTest) {
+TEST_P(HidlTest, FooCallMeTest) {
     ALOGI("CLIENT call callMe.");
     // callMe is oneway, should return instantly.
     nsecs_t now;
@@ -1187,7 +1187,7 @@ TEST_F(HidlTest, FooCallMeTest) {
     ALOGI("CLIENT callMe returned.");
 }
 
-TEST_F(HidlTest, ForReportResultsTest) {
+TEST_P(HidlTest, ForReportResultsTest) {
 
     // Bar::callMe will invoke three methods on FooCallback; one will return
     // right away (even though it is a two-way method); the second one will
@@ -1238,14 +1238,14 @@ TEST_F(HidlTest, ForReportResultsTest) {
 
 
 
-TEST_F(HidlTest, FooUseAnEnumTest) {
+TEST_P(HidlTest, FooUseAnEnumTest) {
     ALOGI("CLIENT call useAnEnum.");
     IFoo::SomeEnum sleepy = foo->useAnEnum(IFoo::SomeEnum::quux);
     ALOGI("CLIENT useAnEnum returned %u", (unsigned)sleepy);
     EXPECT_EQ(sleepy, IFoo::SomeEnum::goober);
 }
 
-TEST_F(HidlTest, FooHaveAGooberTest) {
+TEST_P(HidlTest, FooHaveAGooberTest) {
     hidl_vec<IFoo::Goober> gooberVecParam;
     gooberVecParam.resize(2);
     gooberVecParam[0].name = "Hello";
@@ -1265,7 +1265,7 @@ TEST_F(HidlTest, FooHaveAGooberTest) {
     ALOGI("CLIENT haveAGooberArray returned.");
 }
 
-TEST_F(HidlTest, FooHaveATypeFromAnotherFileTest) {
+TEST_P(HidlTest, FooHaveATypeFromAnotherFileTest) {
     ALOGI("CLIENT call haveATypeFromAnotherFile.");
     Abc abcParam{};
     abcParam.x = "alphabet";
@@ -1277,7 +1277,7 @@ TEST_F(HidlTest, FooHaveATypeFromAnotherFileTest) {
     abcParam.z = NULL;
 }
 
-TEST_F(HidlTest, FooHaveSomeStringsTest) {
+TEST_P(HidlTest, FooHaveSomeStringsTest) {
     ALOGI("CLIENT call haveSomeStrings.");
     hidl_array<hidl_string, 3> stringArrayParam;
     stringArrayParam[0] = "What";
@@ -1294,7 +1294,7 @@ TEST_F(HidlTest, FooHaveSomeStringsTest) {
     ALOGI("CLIENT haveSomeStrings returned.");
 }
 
-TEST_F(HidlTest, FooHaveAStringVecTest) {
+TEST_P(HidlTest, FooHaveAStringVecTest) {
     ALOGI("CLIENT call haveAStringVec.");
     hidl_vec<hidl_string> stringVecParam;
     stringVecParam.resize(3);
@@ -1312,7 +1312,7 @@ TEST_F(HidlTest, FooHaveAStringVecTest) {
     ALOGI("CLIENT haveAStringVec returned.");
 }
 
-TEST_F(HidlTest, FooTransposeMeTest) {
+TEST_P(HidlTest, FooTransposeMeTest) {
     hidl_array<float, 3, 5> in;
     float k = 1.0f;
     for (size_t i = 0; i < 3; ++i) {
@@ -1337,7 +1337,7 @@ TEST_F(HidlTest, FooTransposeMeTest) {
                 }));
 }
 
-TEST_F(HidlTest, FooCallingDrWhoTest) {
+TEST_P(HidlTest, FooCallingDrWhoTest) {
     IFoo::MultiDimensional in;
 
     size_t k = 0;
@@ -1418,7 +1418,7 @@ static std::string numberToEnglish(int x) {
     return "positively huge!";
 }
 
-TEST_F(HidlTest, FooTransposeTest) {
+TEST_P(HidlTest, FooTransposeTest) {
     IFoo::StringMatrix5x3 in;
 
     for (int i = 0; i < 5; ++i) {
@@ -1438,7 +1438,7 @@ TEST_F(HidlTest, FooTransposeTest) {
                 }));
 }
 
-TEST_F(HidlTest, FooTranspose2Test) {
+TEST_P(HidlTest, FooTranspose2Test) {
     hidl_array<hidl_string, 5, 3> in;
 
     for (int i = 0; i < 5; ++i) {
@@ -1459,13 +1459,13 @@ TEST_F(HidlTest, FooTranspose2Test) {
 }
 
 
-TEST_F(HidlTest, FooNonNullCallbackTest) {
+TEST_P(HidlTest, FooNonNullCallbackTest) {
     hidl_array<hidl_string, 5, 3> in;
 
     EXPECT_FAIL(foo->transpose2(in, nullptr /* _hidl_cb */));
 }
 
-TEST_F(HidlTest, FooSendVecTest) {
+TEST_P(HidlTest, FooSendVecTest) {
     hidl_vec<uint8_t> in;
     in.resize(16);
     for (size_t i = 0; i < in.size(); ++i) {
@@ -1479,14 +1479,14 @@ TEST_F(HidlTest, FooSendVecTest) {
                 }));
 }
 
-TEST_F(HidlTest, BarThisIsNewTest) {
+TEST_P(HidlTest, BarThisIsNewTest) {
     // Now the tricky part, get access to the derived interface.
     ALOGI("CLIENT call thisIsNew.");
     EXPECT_OK(bar->thisIsNew());
     ALOGI("CLIENT thisIsNew returned.");
 }
 
-TEST_F(HidlTest, TestArrayDimensionality) {
+TEST_P(HidlTest, TestArrayDimensionality) {
     hidl_array<int, 2> oneDim;
     hidl_array<int, 2, 3> twoDim;
     hidl_array<int, 2, 3, 4> threeDim;
@@ -1498,7 +1498,7 @@ TEST_F(HidlTest, TestArrayDimensionality) {
 
 #if HIDL_RUN_POINTER_TESTS
 
-TEST_F(HidlTest, PassAGraphTest) {
+TEST_P(HidlTest, PassAGraphTest) {
     IGraph::Graph g;
     simpleGraph(g);
     logSimpleGraph("CLIENT", g);
@@ -1506,22 +1506,22 @@ TEST_F(HidlTest, PassAGraphTest) {
     EXPECT_OK(graphInterface->passAGraph(g));
 }
 
-TEST_F(HidlTest, GiveAGraphTest) {
+TEST_P(HidlTest, GiveAGraphTest) {
     EXPECT_OK(graphInterface->giveAGraph([&](const auto &newGraph) {
         logSimpleGraph("CLIENT", newGraph);
         EXPECT_TRUE(isSimpleGraph(newGraph));
     }));
 }
-TEST_F(HidlTest, PassANodeTest) {
+TEST_P(HidlTest, PassANodeTest) {
     IGraph::Node node; node.data = 10;
     EXPECT_OK(graphInterface->passANode(node));
 }
-TEST_F(HidlTest, PassTwoGraphsTest) {
+TEST_P(HidlTest, PassTwoGraphsTest) {
     IGraph::Graph g;
     simpleGraph(g);
     EXPECT_OK(graphInterface->passTwoGraphs(&g, &g));
 }
-TEST_F(HidlTest, PassAGammaTest) {
+TEST_P(HidlTest, PassAGammaTest) {
     IGraph::Theta s; s.data = 500;
     IGraph::Alpha a; a.s_ptr = &s;
     IGraph::Beta  b; b.s_ptr = &s;
@@ -1530,263 +1530,267 @@ TEST_F(HidlTest, PassAGammaTest) {
         c.a_ptr, c.b_ptr, c.a_ptr->s_ptr, c.b_ptr->s_ptr);
     EXPECT_OK(graphInterface->passAGamma(c));
 }
-TEST_F(HidlTest, PassNullTest) {
+TEST_P(HidlTest, PassNullTest) {
     IGraph::Gamma c;
     c.a_ptr = nullptr;
     c.b_ptr = nullptr;
     EXPECT_OK(graphInterface->passAGamma(c));
 }
-TEST_F(HidlTest, PassASimpleRefTest) {
+TEST_P(HidlTest, PassASimpleRefTest) {
     IGraph::Theta s;
     s.data = 500;
     IGraph::Alpha a;
     a.s_ptr = &s;
     EXPECT_OK(graphInterface->passASimpleRef(&a));
 }
-TEST_F(HidlTest, PassASimpleRefSTest) {
+TEST_P(HidlTest, PassASimpleRefSTest) {
     IGraph::Theta s;
     s.data = 500;
     ALOGI("CLIENT call passASimpleRefS with %p", &s);
     EXPECT_OK(graphInterface->passASimpleRefS(&s));
 }
-TEST_F(HidlTest, GiveASimpleRefTest) {
+TEST_P(HidlTest, GiveASimpleRefTest) {
     EXPECT_OK(graphInterface->giveASimpleRef([&](const auto & a_ptr) {
         EXPECT_EQ(a_ptr->s_ptr->data, 500);
     }));
 }
-TEST_F(HidlTest, GraphReportErrorsTest) {
+TEST_P(HidlTest, GraphReportErrorsTest) {
     Return<int32_t> ret = graphInterface->getErrors();
     EXPECT_OK(ret);
     EXPECT_EQ(int32_t(ret), 0);
 }
 
-TEST_F(HidlTest, PointerPassOldBufferTest) {
+TEST_P(HidlTest, PointerPassOldBufferTest) {
     EXPECT_OK(validationPointerInterface.bar1([&](const auto& sptr, const auto& s) {
         EXPECT_OK(pointerInterface->foo1(sptr, s));
     }));
 }
-TEST_F(HidlTest, PointerPassOldBufferTest2) {
+TEST_P(HidlTest, PointerPassOldBufferTest2) {
     EXPECT_OK(validationPointerInterface.bar2([&](const auto& s, const auto& a) {
         EXPECT_OK(pointerInterface->foo2(s, a));
     }));
 }
-TEST_F(HidlTest, PointerPassSameOldBufferPointerTest) {
+TEST_P(HidlTest, PointerPassSameOldBufferPointerTest) {
     EXPECT_OK(validationPointerInterface.bar3([&](const auto& s, const auto& a, const auto& b) {
         EXPECT_OK(pointerInterface->foo3(s, a, b));
     }));
 }
-TEST_F(HidlTest, PointerPassOnlyTest) {
+TEST_P(HidlTest, PointerPassOnlyTest) {
     EXPECT_OK(validationPointerInterface.bar4([&](const auto& s) {
         EXPECT_OK(pointerInterface->foo4(s));
     }));
 }
-TEST_F(HidlTest, PointerPassTwoEmbeddedTest) {
+TEST_P(HidlTest, PointerPassTwoEmbeddedTest) {
     EXPECT_OK(validationPointerInterface.bar5([&](const auto& a, const auto& b) {
         EXPECT_OK(pointerInterface->foo5(a, b));
     }));
 }
-TEST_F(HidlTest, PointerPassIndirectBufferHasDataTest) {
+TEST_P(HidlTest, PointerPassIndirectBufferHasDataTest) {
     EXPECT_OK(validationPointerInterface.bar6([&](const auto& a) {
         EXPECT_OK(pointerInterface->foo6(a));
     }));
 }
-TEST_F(HidlTest, PointerPassTwoIndirectBufferTest) {
+TEST_P(HidlTest, PointerPassTwoIndirectBufferTest) {
     EXPECT_OK(validationPointerInterface.bar7([&](const auto& a, const auto& b) {
         EXPECT_OK(pointerInterface->foo7(a, b));
     }));
 }
-TEST_F(HidlTest, PointerPassDeeplyIndirectTest) {
+TEST_P(HidlTest, PointerPassDeeplyIndirectTest) {
     EXPECT_OK(validationPointerInterface.bar8([&](const auto& d) {
         EXPECT_OK(pointerInterface->foo8(d));
     }));
 }
-TEST_F(HidlTest, PointerPassStringRefTest) {
+TEST_P(HidlTest, PointerPassStringRefTest) {
     EXPECT_OK(validationPointerInterface.bar9([&](const auto& str) {
         EXPECT_OK(pointerInterface->foo9(str));
     }));
 }
-TEST_F(HidlTest, PointerPassRefVecTest) {
+TEST_P(HidlTest, PointerPassRefVecTest) {
     EXPECT_OK(validationPointerInterface.bar10([&](const auto& v) {
         EXPECT_OK(pointerInterface->foo10(v));
     }));
 }
-TEST_F(HidlTest, PointerPassVecRefTest) {
+TEST_P(HidlTest, PointerPassVecRefTest) {
     EXPECT_OK(validationPointerInterface.bar11([&](const auto& v) {
         EXPECT_OK(pointerInterface->foo11(v));
     }));
 }
-TEST_F(HidlTest, PointerPassArrayRefTest) {
+TEST_P(HidlTest, PointerPassArrayRefTest) {
     EXPECT_OK(validationPointerInterface.bar12([&](const auto& array) {
         EXPECT_OK(pointerInterface->foo12(array));
     }));
 }
-TEST_F(HidlTest, PointerPassRefArrayTest) {
+TEST_P(HidlTest, PointerPassRefArrayTest) {
     EXPECT_OK(validationPointerInterface.bar13([&](const auto& array) {
         EXPECT_OK(pointerInterface->foo13(array));
     }));
 }
-TEST_F(HidlTest, PointerPass3RefTest) {
+TEST_P(HidlTest, PointerPass3RefTest) {
     EXPECT_OK(validationPointerInterface.bar14([&](const auto& p3) {
         EXPECT_OK(pointerInterface->foo14(p3));
     }));
 }
-TEST_F(HidlTest, PointerPassInt3RefTest) {
+TEST_P(HidlTest, PointerPassInt3RefTest) {
     EXPECT_OK(validationPointerInterface.bar15([&](const auto& p3) {
         EXPECT_OK(pointerInterface->foo15(p3));
     }));
 }
-TEST_F(HidlTest, PointerPassEmbeddedPointersTest) {
+TEST_P(HidlTest, PointerPassEmbeddedPointersTest) {
     EXPECT_OK(validationPointerInterface.bar16([&](const auto& p) {
         EXPECT_OK(pointerInterface->foo16(p));
     }));
 }
-TEST_F(HidlTest, PointerPassEmbeddedPointers2Test) {
+TEST_P(HidlTest, PointerPassEmbeddedPointers2Test) {
     EXPECT_OK(validationPointerInterface.bar17([&](const auto& p) {
         EXPECT_OK(pointerInterface->foo17(p));
     }));
 }
-TEST_F(HidlTest, PointerPassCopiedStringTest) {
+TEST_P(HidlTest, PointerPassCopiedStringTest) {
     EXPECT_OK(validationPointerInterface.bar18([&](const auto& str_ref, const auto& str_ref2, const auto& str) {
         EXPECT_OK(pointerInterface->foo18(str_ref, str_ref2, str));
     }));
 }
-TEST_F(HidlTest, PointerPassCopiedVecTest) {
+TEST_P(HidlTest, PointerPassCopiedVecTest) {
     EXPECT_OK(validationPointerInterface.bar19([&](const auto& a_vec_ref, const auto& a_vec, const auto& a_vec_ref2) {
         EXPECT_OK(pointerInterface->foo19(a_vec_ref, a_vec, a_vec_ref2));
     }));
 }
-TEST_F(HidlTest, PointerPassBigRefVecTest) {
+TEST_P(HidlTest, PointerPassBigRefVecTest) {
     EXPECT_OK(validationPointerInterface.bar20([&](const auto& v) {
         EXPECT_FAIL(pointerInterface->foo20(v));
     }));
 }
-TEST_F(HidlTest, PointerPassMultidimArrayRefTest) {
+TEST_P(HidlTest, PointerPassMultidimArrayRefTest) {
     EXPECT_OK(validationPointerInterface.bar21([&](const auto& v) {
         EXPECT_OK(pointerInterface->foo21(v));
     }));
 }
-TEST_F(HidlTest, PointerPassRefMultidimArrayTest) {
+TEST_P(HidlTest, PointerPassRefMultidimArrayTest) {
     EXPECT_OK(validationPointerInterface.bar22([&](const auto& v) {
         EXPECT_OK(pointerInterface->foo22(v));
     }));
 }
-TEST_F(HidlTest, PointerGiveOldBufferTest) {
+TEST_P(HidlTest, PointerGiveOldBufferTest) {
     EXPECT_OK(pointerInterface->bar1([&](const auto& sptr, const auto& s) {
         EXPECT_OK(validationPointerInterface.foo1(sptr, s));
     }));
 }
-TEST_F(HidlTest, PointerGiveOldBufferTest2) {
+TEST_P(HidlTest, PointerGiveOldBufferTest2) {
     EXPECT_OK(pointerInterface->bar2([&](const auto& s, const auto& a) {
         EXPECT_OK(validationPointerInterface.foo2(s, a));
     }));
 }
-TEST_F(HidlTest, PointerGiveSameOldBufferPointerTest) {
+TEST_P(HidlTest, PointerGiveSameOldBufferPointerTest) {
     EXPECT_OK(pointerInterface->bar3([&](const auto& s, const auto& a, const auto& b) {
         EXPECT_OK(validationPointerInterface.foo3(s, a, b));
     }));
 }
-TEST_F(HidlTest, PointerGiveOnlyTest) {
+TEST_P(HidlTest, PointerGiveOnlyTest) {
     EXPECT_OK(pointerInterface->bar4([&](const auto& s) {
         EXPECT_OK(validationPointerInterface.foo4(s));
     }));
 }
-TEST_F(HidlTest, PointerGiveTwoEmbeddedTest) {
+TEST_P(HidlTest, PointerGiveTwoEmbeddedTest) {
     EXPECT_OK(pointerInterface->bar5([&](const auto& a, const auto& b) {
         EXPECT_OK(validationPointerInterface.foo5(a, b));
     }));
 }
-TEST_F(HidlTest, PointerGiveIndirectBufferHasDataTest) {
+TEST_P(HidlTest, PointerGiveIndirectBufferHasDataTest) {
     EXPECT_OK(pointerInterface->bar6([&](const auto& a) {
         EXPECT_OK(validationPointerInterface.foo6(a));
     }));
 }
-TEST_F(HidlTest, PointerGiveTwoIndirectBufferTest) {
+TEST_P(HidlTest, PointerGiveTwoIndirectBufferTest) {
     EXPECT_OK(pointerInterface->bar7([&](const auto& a, const auto& b) {
         EXPECT_OK(validationPointerInterface.foo7(a, b));
     }));
 }
-TEST_F(HidlTest, PointerGiveDeeplyIndirectTest) {
+TEST_P(HidlTest, PointerGiveDeeplyIndirectTest) {
     EXPECT_OK(pointerInterface->bar8([&](const auto& d) {
         EXPECT_OK(validationPointerInterface.foo8(d));
     }));
 }
-TEST_F(HidlTest, PointerGiveStringRefTest) {
+TEST_P(HidlTest, PointerGiveStringRefTest) {
     EXPECT_OK(pointerInterface->bar9([&](const auto& str) {
         EXPECT_OK(validationPointerInterface.foo9(str));
     }));
 }
-TEST_F(HidlTest, PointerGiveRefVecTest) {
+TEST_P(HidlTest, PointerGiveRefVecTest) {
     EXPECT_OK(pointerInterface->bar10([&](const auto& v) {
         EXPECT_OK(validationPointerInterface.foo10(v));
     }));
 }
-TEST_F(HidlTest, PointerGiveVecRefTest) {
+TEST_P(HidlTest, PointerGiveVecRefTest) {
     EXPECT_OK(pointerInterface->bar11([&](const auto& v) {
         EXPECT_OK(validationPointerInterface.foo11(v));
     }));
 }
-TEST_F(HidlTest, PointerGiveArrayRefTest) {
+TEST_P(HidlTest, PointerGiveArrayRefTest) {
     EXPECT_OK(pointerInterface->bar12([&](const auto& array) {
         EXPECT_OK(validationPointerInterface.foo12(array));
     }));
 }
-TEST_F(HidlTest, PointerGiveRefArrayTest) {
+TEST_P(HidlTest, PointerGiveRefArrayTest) {
     EXPECT_OK(pointerInterface->bar13([&](const auto& array) {
         EXPECT_OK(validationPointerInterface.foo13(array));
     }));
 }
-TEST_F(HidlTest, PointerGive3RefTest) {
+TEST_P(HidlTest, PointerGive3RefTest) {
     EXPECT_OK(pointerInterface->bar14([&](const auto& p3) {
         EXPECT_OK(validationPointerInterface.foo14(p3));
     }));
 }
-TEST_F(HidlTest, PointerGiveInt3RefTest) {
+TEST_P(HidlTest, PointerGiveInt3RefTest) {
     EXPECT_OK(pointerInterface->bar15([&](const auto& p3) {
         EXPECT_OK(validationPointerInterface.foo15(p3));
     }));
 }
-TEST_F(HidlTest, PointerGiveEmbeddedPointersTest) {
+TEST_P(HidlTest, PointerGiveEmbeddedPointersTest) {
     EXPECT_OK(pointerInterface->bar16([&](const auto& p) {
         EXPECT_OK(validationPointerInterface.foo16(p));
     }));
 }
-TEST_F(HidlTest, PointerGiveEmbeddedPointers2Test) {
+TEST_P(HidlTest, PointerGiveEmbeddedPointers2Test) {
     EXPECT_OK(pointerInterface->bar17([&](const auto& p) {
         EXPECT_OK(validationPointerInterface.foo17(p));
     }));
 }
-TEST_F(HidlTest, PointerGiveCopiedStringTest) {
+TEST_P(HidlTest, PointerGiveCopiedStringTest) {
     EXPECT_OK(pointerInterface->bar18([&](const auto& str_ref, const auto& str_ref2, const auto& str) {
         EXPECT_OK(validationPointerInterface.foo18(str_ref, str_ref2, str));
     }));
 }
-TEST_F(HidlTest, PointerGiveCopiedVecTest) {
+TEST_P(HidlTest, PointerGiveCopiedVecTest) {
     EXPECT_OK(pointerInterface->bar19([&](const auto& a_vec_ref, const auto& a_vec, const auto& a_vec_ref2) {
         EXPECT_OK(validationPointerInterface.foo19(a_vec_ref, a_vec, a_vec_ref2));
     }));
 }
 // This cannot be enabled until _hidl_error is not ignored when
 // the remote writeEmbeddedReferencesToParcel.
-// TEST_F(HidlTest, PointerGiveBigRefVecTest) {
+// TEST_P(HidlTest, PointerGiveBigRefVecTest) {
 //     EXPECT_FAIL(pointerInterface->bar20([&](const auto& v) {
 //     }));
 // }
-TEST_F(HidlTest, PointerGiveMultidimArrayRefTest) {
+TEST_P(HidlTest, PointerGiveMultidimArrayRefTest) {
     EXPECT_OK(pointerInterface->bar21([&](const auto& v) {
         EXPECT_OK(validationPointerInterface.foo21(v));
     }));
 }
-TEST_F(HidlTest, PointerGiveRefMultidimArrayTest) {
+TEST_P(HidlTest, PointerGiveRefMultidimArrayTest) {
     EXPECT_OK(pointerInterface->bar22([&](const auto& v) {
         EXPECT_OK(validationPointerInterface.foo22(v));
     }));
 }
-TEST_F(HidlTest, PointerReportErrorsTest) {
+TEST_P(HidlTest, PointerReportErrorsTest) {
     Return<int32_t> ret = pointerInterface->getErrors();
     EXPECT_OK(ret);
     EXPECT_EQ(int32_t(ret), 0);
 }
 #endif
+
+INSTANTIATE_TEST_CASE_P(Binderized, HidlTest, ::testing::Values(false));
+
+INSTANTIATE_TEST_CASE_P(PassThrough, HidlTest, ::testing::Values(true));
 
 int main(int argc, char **argv) {
     ::testing::AddGlobalTestEnvironment(new HidlEnvironment);
