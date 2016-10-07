@@ -195,6 +195,9 @@ ConstantExpression::ConstantExpression(const char *value)
         tail--;
     }
     char *newVal = strndup(value, tail - head + 1);
+    if (isHex) {
+        newVal[1] = 'x';
+    }
     bool parseOK = base::ParseUint(newVal, &mValue);
     free(newVal);
     CHECK(parseOK) << "Could not parse as integer: " << value;
