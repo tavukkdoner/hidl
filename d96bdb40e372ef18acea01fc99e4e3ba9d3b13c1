@@ -22,6 +22,57 @@
       "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc72882_02bf70cc",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-07T15:53:34Z",
+      "side": 1,
+      "message": "Don\u0027t think this will work if supertype itself has a superInterface.",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc72882_e2d8fc47",
+        "filename": "Method.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-07T15:53:34Z",
+      "side": 1,
+      "message": "mSerial is not initialized.",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc72882_42e208f0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-07T15:53:34Z",
+      "side": 1,
+      "message": "It seems unnecessary to store the serialId with the method. The number you\u0027re looking for is local method index (index in Interface::mMethods) plus sum of all superInterfaces mMethods.size() + FIRST_CALL_TRANSACTION.",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
