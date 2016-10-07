@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fa008a6_b781b000",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-07T18:39:27Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "dff8148c_6caf9bec",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc72882_02bf70cc",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-10-07T15:53:34Z",
       "side": 1,
       "message": "Don\u0027t think this will work if supertype itself has a superInterface.",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbf34c0_3a53d96a",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-07T18:39:27Z",
+      "side": 1,
+      "message": "oh duh. yeah. Thought about it. Didn\u0027t do it.",
+      "parentUuid": "7fc72882_02bf70cc",
       "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "df949452_cf35c1dd",
+        "filename": "Method.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-07T18:39:27Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "7fc72882_e2d8fc47",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc72882_42e208f0",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2016-10-07T15:53:34Z",
       "side": 1,
       "message": "It seems unnecessary to store the serialId with the method. The number you\u0027re looking for is local method index (index in Interface::mMethods) plus sum of all superInterfaces mMethods.size() + FIRST_CALL_TRANSACTION.",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fc21c70_9d6e478d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-07T18:39:27Z",
+      "side": 1,
+      "message": "The benefit here is that this doesn\u0027t need to be calculated at every call site. I want to avoid as much bloat as possible.",
+      "parentUuid": "7fc72882_42e208f0",
       "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
