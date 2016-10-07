@@ -52,6 +52,15 @@ const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
 }
 
+size_t Method::getSerialId() const {
+    return mSerial;
+}
+
+void Method::setSerialId(size_t serial) {
+    mSerial = serial;
+}
+
+
 void Method::generateCppSignature(Formatter &out,
                                   const std::string &className,
                                   bool specifyNamespaces) const {
