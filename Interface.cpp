@@ -31,6 +31,14 @@ Interface::Interface(const char *localName, Interface *super)
 }
 
 void Interface::addMethod(Method *method) {
+    int serial = methods().size();
+
+    if (mSuperType != nullptr) {
+        serial += mSuperType->methods().size();
+    }
+
+    method->setSerialId(serial);
+
     mMethods.push_back(method);
 }
 
