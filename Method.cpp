@@ -52,6 +52,26 @@ const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
 }
 
+void Method::setSerialId(size_t serial) {
+    mSerial = serial;
+}
+
+void Method::generateCppSerial(Formatter &out) const {
+    out << "::android::hardware::IBinder::FIRST_CALL_TRANSACTION + "
+        << mSerial
+        << " /* "
+        << mName
+        << " */";
+}
+
+void Method::generateJavaSerial(Formatter &out) const {
+    out << "IHwBinder.FIRST_CALL_TRANSACTION + "
+        << mSerial
+        << " /* "
+        << mName
+        << " */";
+}
+
 void Method::generateCppSignature(Formatter &out,
                                   const std::string &className,
                                   bool specifyNamespaces) const {
