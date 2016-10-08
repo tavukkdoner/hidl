@@ -169,6 +169,24 @@
       "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f06e49f_0fe0c68a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-08T01:26:12Z",
+      "side": 1,
+      "message": "Well, it\u0027s more complicated than that since super can be null. I\u0027m just going to go ahead with the solution I posted on the other comment. Keep in mind that as it stands, the while loop will only loop once for every super interface an interface has (so far all interfaces currently checked in, this is one time). In fact, the total time it will take to run that while loop in the next ten years is likely a fraction of how long it took me to write this paragraph.",
+      "parentUuid": "5f06e49f_bd24536e",
+      "revId": "d96bdb40e372ef18acea01fc99e4e3ba9d3b13c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
