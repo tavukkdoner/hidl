@@ -16,6 +16,24 @@
       "revId": "92445e0e63936d3324e5f07cacbd87579bade0f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fd85cb1_be001111",
+        "filename": "Method.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-10T19:33:18Z",
+      "side": 1,
+      "message": "I guess it is because IBinder is in libhwbinder, which is not a dependency of hidl-gen?",
+      "parentUuid": "9fd85cb1_7e521932",
+      "revId": "92445e0e63936d3324e5f07cacbd87579bade0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
