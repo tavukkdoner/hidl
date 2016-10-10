@@ -34,6 +34,24 @@
       "revId": "92445e0e63936d3324e5f07cacbd87579bade0f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd3f097_509d8206",
+        "filename": "Method.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-10T22:57:57Z",
+      "side": 1,
+      "message": "I suppose I could depend on IBinder. Is this what you want?",
+      "parentUuid": "9fd85cb1_be001111",
+      "revId": "92445e0e63936d3324e5f07cacbd87579bade0f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
