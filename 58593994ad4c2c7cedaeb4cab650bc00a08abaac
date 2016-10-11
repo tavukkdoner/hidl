@@ -22,6 +22,30 @@
       "revId": "58593994ad4c2c7cedaeb4cab650bc00a08abaac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f7dbc55_bda3d898",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-11T20:55:25Z",
+      "side": 0,
+      "message": "Okay. This is done in the \"remove anon enum\" CL.",
+      "parentUuid": "9f7dbc55_fd756021",
+      "range": {
+        "startLine": 569,
+        "startChar": 39,
+        "endLine": 569,
+        "endChar": 62
+      },
+      "revId": "58593994ad4c2c7cedaeb4cab650bc00a08abaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
