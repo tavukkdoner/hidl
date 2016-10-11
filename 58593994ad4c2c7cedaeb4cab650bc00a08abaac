@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f7dbc55_fd756021",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-11T20:52:26Z",
+      "side": 0,
+      "message": "if this API isn\u0027t used anymore, we should remove it as well.",
+      "range": {
+        "startLine": 569,
+        "startChar": 39,
+        "endLine": 569,
+        "endChar": 62
+      },
+      "revId": "58593994ad4c2c7cedaeb4cab650bc00a08abaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
