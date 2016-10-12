@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ca192a9_90a034f2",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-12T21:58:24Z",
+      "side": 1,
+      "message": "change to c2hal_test",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "56d4b80adc55aea0967dc3239e307f3a6b783475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
