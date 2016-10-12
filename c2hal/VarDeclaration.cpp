@@ -42,8 +42,16 @@ Type* VarDeclaration::getType() const {
 }
 
 void VarDeclaration::generateSource(Formatter &out) const {
-    out << getType()->decorateName(getName())
-        << ";\n";
+    const std::string source = getType()->decorateName(getName());
+
+    // Conventional HALs were all required to have this common member struct.
+    // You're not needed in HIDL. Bye!
+    const std::string hwdevicetype = "/* struct */ HwDevice";
+    if(source.compare(0, hwdevicetype.size(), hwdevicetype) == 0) {
+        return;
+    }
+
+    out << source << ";\n";
 }
 
 void VarDeclaration::generateParameterSource(Formatter &out) const {
