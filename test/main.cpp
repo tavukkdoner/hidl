@@ -62,6 +62,8 @@ static enum TestMode {
 } gMode;
 static PassthroughEnvironment *gPassthroughEnvironment = nullptr;
 static BinderizedEnvironment *gBinderizedEnvironment = nullptr;
+// per process tag
+static std::string gServiceName;
 // end static storage
 
 using ::android::hardware::tests::foo::V1_0::IFoo;
@@ -240,18 +242,32 @@ static std::string MultiDimensionalToString(const IFoo::MultiDimensional &val) {
 
 // end duplicated code
 
+void signal_handler(int signal)
+{
+    using namespace android::hardware;
+    if (signal == SIGTERM) {
+        ALOGD("SERVER %s shutting down...", gServiceName.c_str());
+        IPCThreadState::shutdown();
+        ALOGD("SERVER %s shutdown.", gServiceName.c_str());
+        exit(0);
+    }
+}
+
 template <class T>
 static void startServer(sp<T> server,
                         const std::string &serviceName,
                         const char *tag) {
     using namespace android::hardware;
-    ALOGI("SERVER(%s) registering %s", tag, serviceName.c_str());
+    gServiceName = serviceName;
+    signal(SIGTERM, signal_handler);
+    ALOGD("SERVER(%s) registering %s", tag, serviceName.c_str());
     server->registerAsService(serviceName);
-    ALOGI("SERVER(%s) starting %s", tag, serviceName.c_str());
+    ALOGD("SERVER(%s) starting %s", tag, serviceName.c_str());
     ProcessState::self()->setThreadPoolMaxThreadCount(0);
     ProcessState::self()->startThreadPool();
-    IPCThreadState::self()->joinThreadPool(); // never ends. needs kill().
-    ALOGI("SERVER(%s) %s ends.", tag, serviceName.c_str());
+    IPCThreadState::self()->joinThreadPool();
+    // would not reach here.
+    ALOGD("SERVER(%s) %s ends.", tag, serviceName.c_str());
 }
 
 static void killServer(pid_t pid, const char *serverName) {
@@ -259,9 +275,12 @@ static void killServer(pid_t pid, const char *serverName) {
         ALOGE("Could not kill %s; errno = %d", serverName, errno);
     } else {
         int status;
-        ALOGI("Waiting for %s to exit...", serverName);
+        ALOGD("Waiting for %s to exit...", serverName);
         waitpid(pid, &status, 0);
-        ALOGI("Continuing...");
+        if (status != 0) {
+            ALOGE("%s terminates abnormally with status %d", serverName, status);
+        }
+        ALOGD("Continuing...");
     }
 }
 
