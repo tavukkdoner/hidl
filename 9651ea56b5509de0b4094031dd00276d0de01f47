@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "3c193e0f_203130a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-13T23:49:12Z",
+      "side": 1,
+      "message": "This is fixed in follow up CL.",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "9651ea56b5509de0b4094031dd00276d0de01f47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c193e0f_80591cff",
         "filename": "test/main.cpp",
         "patchSetId": 2
