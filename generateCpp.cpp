@@ -1698,7 +1698,9 @@ status_t AST::generateCppInstrumentationCall(
         << iface->localName()
         << "\", \""
         << method->name()
-        << "\", &args);\n";
+        << "\", "
+        << method->getSerialId()
+        << ", &args);\n";
     out.unindent();
     out << "}\n";
     out.unindent();
