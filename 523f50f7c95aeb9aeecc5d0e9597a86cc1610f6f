@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ca192a9_3933f317",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-13T00:42:36Z",
+      "side": 1,
+      "message": "you could also just say\nif (source \u003d\u003d \"/* struct */ HwDevice\")\n\nCleaner is to add \u0027isHwDevice\u0027 to Type. Right now, this could get out of sync if we changed what Type::DecorateName outputs.",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ca192a9_79449b72",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-13T00:42:36Z",
+      "side": 1,
+      "message": "should also be removed here, but only if it\u0027s the first one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ca192a9_3905b320",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-13T00:42:36Z",
+      "side": 1,
+      "message": "Better to modify FunctionDeclaration::processContents and CompositeDeclaration::processContents. generateSource should output exactly what\u0027s in the AST. processContents is used to modify the tree.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
