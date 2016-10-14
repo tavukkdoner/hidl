@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc0247f6_8511c879",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:59:48Z",
+      "side": 1,
+      "message": "Reported in b/32180055.\nDo you want me not to make this change here? Then hidl_test will be failing.",
+      "parentUuid": "fc0247f6_627a32e2",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 759,
+        "endChar": 5
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0247f6_02900ed6",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "fc0247f6_25f7941f",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:59:48Z",
+      "side": 1,
+      "message": "We have --gtest_filter\u003dHidlTest.FooMapThisVectorTest, for example. So we have to use getopt_long here (otherwise the \"p\" in \"Map\" will be matched, for example.)",
+      "parentUuid": "fc0247f6_8243fe85",
+      "range": {
+        "startLine": 1150,
+        "startChar": 47,
+        "endLine": 1150,
+        "endChar": 63
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0247f6_829c1efa",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2016-10-14T21:14:41Z",
       "side": 1,
       "message": "do not log test results that didn\u0027t run.",
+      "range": {
+        "startLine": 1181,
+        "startChar": 4,
+        "endLine": 1182,
+        "endChar": 50
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_4529809f",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:59:48Z",
+      "side": 1,
+      "message": "Will do. (will be done in the CL where these lines are modified)",
+      "parentUuid": "fc0247f6_829c1efa",
       "range": {
         "startLine": 1181,
         "startChar": 4,
