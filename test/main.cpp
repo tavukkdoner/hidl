@@ -683,6 +683,33 @@ TEST_F(HidlTest, FooHaveAVectorOfGenericInterfacesTest) {
                 }));
 }
 
+TEST_F(HidlTest, FooStructEmbeddedHandleTest) {
+    EXPECT_OK(foo->createMyHandle([&](const auto &myHandle) {
+        EXPECT_EQ(myHandle.guard, 666);
+        EXPECT_EQ(myHandle.h->numInts, 10);
+        EXPECT_EQ(myHandle.h->numFds, 0);
+        int data[] = {2,3,5,7,11,13,17,19,21,23};
+        EXPECT_TRUE(isArrayEqual(myHandle.h->data, data, 10));
+    }));
+
+    EXPECT_OK(foo->closeHandles());
+}
+
+TEST_F(HidlTest, FooHandleVecTest) {
+    EXPECT_OK(foo->createHandles(3, [&](const auto &handles) {
+        EXPECT_EQ(handles.size(), 3ull);
+        int data[] = {2,3,5,7,11,13,17,19,21,23};
+        for (size_t i = 0; i < 3; i++) {
+            const native_handle_t *h = handles[i];
+            EXPECT_EQ(h->numInts, 10) << " for element " << i;
+            EXPECT_EQ(h->numFds, 0) << " for element " << i;
+            EXPECT_TRUE(isArrayEqual(h->data, data, 10));
+        }
+    }));
+
+    EXPECT_OK(foo->closeHandles());
+}
+
 TEST_F(HidlTest, BarThisIsNewTest) {
     // Now the tricky part, get access to the derived interface.
     ALOGI("CLIENT call thisIsNew.");
