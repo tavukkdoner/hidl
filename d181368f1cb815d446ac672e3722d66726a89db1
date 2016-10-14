@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0247f6_024daede",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:11:03Z",
+      "side": 1,
+      "message": "please don\u0027t import a whole namespace, only single items (I guess they did it before. Why not add using ::android::hardware::IPCThreadState/ProcessState at the top of the file?)",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "d181368f1cb815d446ac672e3722d66726a89db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_a2539a80",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:11:03Z",
+      "side": 1,
+      "message": "would not before this CL, you mean?\n\nI think you can delete this comment",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "d181368f1cb815d446ac672e3722d66726a89db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
