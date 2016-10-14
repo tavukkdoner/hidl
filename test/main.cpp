@@ -33,7 +33,7 @@
 
 #define EXPECT_OK(__ret__) EXPECT_TRUE(isOk(__ret__))
 #define EXPECT_FAIL(__ret__) EXPECT_FALSE(isOk(__ret__))
-#define EXPECT_ARRAYEQ(__a1__, __a2__, __size__) EXPECT_TRUE(IsArrayEq(__a1__, __a2__, __size__))
+#define EXPECT_ARRAYEQ(__a1__, __a2__, __size__) EXPECT_TRUE(isArrayEqual(__a1__, __a2__, __size__))
 
 // TODO uncomment this when kernel is patched with pointer changes.
 //#define HIDL_RUN_POINTER_TESTS 1
@@ -89,12 +89,15 @@ static inline ::testing::AssertionResult isOk(::android::hardware::Return<T> ret
         : (::testing::AssertionFailure() << ret.getStatus());
 }
 
+template<typename T>
+static std::string to_string(const T elems, size_t n);
 template<typename T, typename S>
-static inline bool isArrayEqual(const T arr1, const S arr2, size_t size) {
+static inline ::testing::AssertionResult isArrayEqual(const T arr1, const S arr2, size_t size) {
     for(size_t i = 0; i < size; i++)
         if(arr1[i] != arr2[i])
-            return false;
-    return true;
+            return ::testing::AssertionFailure()
+                << to_string(arr1, size) << " vs " << to_string(arr2, size);
+    return ::testing::AssertionSuccess();
 }
 
 // NOTE: duplicated code in Graph.cpp
@@ -138,8 +141,8 @@ static std::string to_string(const IFoo::StringMatrix5x3 &M);
 static std::string to_string(const IFoo::StringMatrix3x5 &M);
 static std::string to_string(const hidl_string &s);
 
-template<typename T>
-static std::string to_string(const T *elems, size_t n) {
+template<typename T> // T is array-like
+static std::string to_string(const T elems, size_t n) {
     std::string out;
     out = "[";
     for (size_t i = 0; i < n; ++i) {
@@ -796,6 +799,33 @@ TEST_F(HidlTest, FooSendVecTest) {
                 [&](const auto &out) {
                     EXPECT_EQ(to_string(in), to_string(out));
                 }));
+}
+
+TEST_F(HidlTest, FooStructEmbeddedHandleTest) {
+    EXPECT_OK(foo->createMyHandle([&](const auto &myHandle) {
+        EXPECT_EQ(myHandle.guard, 666);
+        EXPECT_EQ(myHandle.h->numInts, 10);
+        EXPECT_EQ(myHandle.h->numFds, 0);
+        int data[] = {2,3,5,7,11,13,17,19,21,23};
+        EXPECT_ARRAYEQ(myHandle.h->data, data, 10);
+    }));
+
+    EXPECT_OK(foo->closeHandles());
+}
+
+TEST_F(HidlTest, FooHandleVecTest) {
+    EXPECT_OK(foo->createHandles(3, [&](const auto &handles) {
+        EXPECT_EQ(handles.size(), 3ull);
+        int data[] = {2,3,5,7,11,13,17,19,21,23};
+        for (size_t i = 0; i < 3; i++) {
+            const native_handle_t *h = handles[i];
+            EXPECT_EQ(h->numInts, 10) << " for element " << i;
+            EXPECT_EQ(h->numFds, 0) << " for element " << i;
+            EXPECT_ARRAYEQ(h->data, data, 10);
+        }
+    }));
+
+    EXPECT_OK(foo->closeHandles());
 }
 
 TEST_F(HidlTest, BarThisIsNewTest) {
