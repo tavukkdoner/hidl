@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0247f6_624b5277",
+        "filename": "test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:20:50Z",
+      "side": 1,
+      "message": "(even though this is from another CL)\n\nI think the guard should be removed altogether when the kernel is patched.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "d90b2dd08b80b8929db7a60b502a3351ba7b8802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_a2395aef",
+        "filename": "test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:20:50Z",
+      "side": 1,
+      "message": "can\u0027t we just import them?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "d90b2dd08b80b8929db7a60b502a3351ba7b8802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
