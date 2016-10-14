@@ -93,6 +93,30 @@
       "revId": "d181368f1cb815d446ac672e3722d66726a89db1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c8bb7e0_63a7bc5f",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T23:01:31Z",
+      "side": 1,
+      "message": "In this case, you should just do something like: CHECK(false) \u003c\u003c \"Never reached.\"; right?",
+      "parentUuid": "fc0247f6_a57e0485",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "d181368f1cb815d446ac672e3722d66726a89db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
