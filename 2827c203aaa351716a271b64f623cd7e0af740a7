@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc0247f6_65a11c30",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:55:04Z",
+      "side": 1,
+      "message": "The naming (\"graph\", \"pointer\") is super confusing to me.\n\nThere is an IGraph::Graph type. I simply name graphInterface for IGraph\u0027s and graph for IGraph::Graph\u0027s.",
+      "parentUuid": "fc0247f6_4224d6df",
+      "range": {
+        "startLine": 272,
+        "startChar": 20,
+        "endLine": 272,
+        "endChar": 29
+      },
+      "revId": "2827c203aaa351716a271b64f623cd7e0af740a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0247f6_c260e619",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-14T21:16:29Z",
       "side": 1,
       "message": "why exactly do you need both?",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 44
+      },
+      "revId": "2827c203aaa351716a271b64f623cd7e0af740a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_a5c164e8",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:55:04Z",
+      "side": 1,
+      "message": "IPointer is designed as such that barxx() will return the same arguments for fooxx(). so the first one is what I will test on (may run on binderzied or passthrough mode), and the second one is like a validation server (always in passthrough mode).\n\nOriginally I just create a Pointer object and validate against it. Now I cannot create a Pointer object, I dlopen one then.",
+      "parentUuid": "fc0247f6_c260e619",
       "range": {
         "startLine": 273,
         "startChar": 4,
