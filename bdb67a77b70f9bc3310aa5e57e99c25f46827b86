@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0247f6_627a32e2",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:14:41Z",
+      "side": 1,
+      "message": "no, this is exactly the thing that needs to be fixed. (i.e. this test should be failing, and passthrough mode code should be updated to accommodate).",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 759,
+        "endChar": 5
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_02900ed6",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:14:41Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 1140,
+        "startChar": 33,
+        "endLine": 1141,
+        "endChar": 57
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_8243fe85",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:14:41Z",
+      "side": 1,
+      "message": "could use getopt instead of getopt_long and drop last two parameters",
+      "range": {
+        "startLine": 1150,
+        "startChar": 47,
+        "endLine": 1150,
+        "endChar": 63
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc0247f6_829c1efa",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-14T21:14:41Z",
+      "side": 1,
+      "message": "do not log test results that didn\u0027t run.",
+      "range": {
+        "startLine": 1181,
+        "startChar": 4,
+        "endLine": 1182,
+        "endChar": 50
+      },
+      "revId": "bdb67a77b70f9bc3310aa5e57e99c25f46827b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
