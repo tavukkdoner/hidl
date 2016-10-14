@@ -215,7 +215,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
             haveCallbacks = true;
 
             out << "using "
-                << method->name()
+                << method->getCallbackPrefix()
                 << "_cb = std::function<void("
                 << Method::GetArgSignature(method->results(),
                                            true /* specify namespaces */)
@@ -250,7 +250,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
                     out << ", ";
                 }
 
-                out << method->name() << "_cb _hidl_cb";
+                out << method->getCallbackPrefix() << "_cb _hidl_cb";
             }
 
             out << ") = 0;\n";

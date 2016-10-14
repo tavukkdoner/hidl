@@ -60,6 +60,13 @@ size_t Method::getSerialId() const {
     return mSerial;
 }
 
+void Method::setCallbackPrefix(const std::string &prefix) {
+    mCallbackPrefix = prefix;
+}
+std::string Method::getCallbackPrefix() const {
+    return mCallbackPrefix;
+}
+
 void Method::generateCppSignature(Formatter &out,
                                   const std::string &className,
                                   bool specifyNamespaces) const {
@@ -92,7 +99,7 @@ void Method::generateCppSignature(Formatter &out,
             out << ", ";
         }
 
-        out << name() << "_cb _hidl_cb";
+        out << getCallbackPrefix() << "_cb _hidl_cb";
     }
 
     out << ") ";
