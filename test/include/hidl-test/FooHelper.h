@@ -20,8 +20,9 @@ std::string to_string(const IFoo::StringMatrix3x5 &M);
 // Add quotes around s. For testing purposes only.
 std::string to_string(const hidl_string &s);
 
+// T is array-like (can be indexed.)
 template<typename T>
-std::string to_string(const T *elems, size_t n) {
+std::string to_string(const T elems, size_t n) {
     std::string out;
     out = "[";
     for (size_t i = 0; i < n; ++i) {
