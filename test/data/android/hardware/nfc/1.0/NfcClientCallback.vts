@@ -9,6 +9,7 @@ import: "android.hardware.nfc@1.0::types"
 interface: {
     api: {
         name: "sendEvent"
+        serial_id: 1
         arg: {
             type: TYPE_ENUM
             predefined_type: "nfc_event_t"
@@ -21,6 +22,7 @@ interface: {
 
     api: {
         name: "sendData"
+        serial_id: 2
         arg: {
             type: TYPE_STRUCT
             predefined_type: "nfc_data_t"

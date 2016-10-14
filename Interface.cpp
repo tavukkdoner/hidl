@@ -213,6 +213,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         out << "api: {\n";
         out.indent();
         out << "name: \"" << method->name() << "\"\n";
+        out << "serial_id: " << method->getSerialId() << "\n";
         // Generate declaration for each return value.
         for (const auto &result : method->results()) {
             out << "return_type_hidl: {\n";
