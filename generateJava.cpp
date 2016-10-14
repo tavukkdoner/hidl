@@ -228,7 +228,7 @@ status_t AST::generateJava(
 
         if (needsCallback) {
             out << "\npublic abstract class "
-                << method->name()
+                << method->getCallbackPrefix()
                 << "Callback {\n";
 
             out.indent();
@@ -259,7 +259,7 @@ status_t AST::generateJava(
                 out << ", ";
             }
 
-            out << method->name()
+            out << method->getCallbackPrefix()
                 << "Callback cb";
         }
 
@@ -321,7 +321,7 @@ status_t AST::generateJava(
                     out << ", ";
                 }
 
-                out << method->name()
+                out << method->getCallbackPrefix()
                     << "Callback cb";
             }
 
@@ -496,7 +496,7 @@ status_t AST::generateJava(
                     out << ", ";
                 }
 
-                out << "new " << method->name() << "Callback() {\n";
+                out << "new " << method->getCallbackPrefix() << "Callback() {\n";
                 out.indent();
 
                 out << "@Override\n"

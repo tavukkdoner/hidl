@@ -74,6 +74,9 @@ private:
     std::vector<Method *> mMethods;
     mutable bool mIsJavaCompatibleInProgress;
 
+    std::string pickUniqueCallbackPrefix(const std::string &baseName) const;
+    bool isUniqueCallbackPrefix(const std::string &callbackPrefix) const;
+
     DISALLOW_COPY_AND_ASSIGN(Interface);
 };
 

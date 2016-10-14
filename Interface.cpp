@@ -51,6 +51,8 @@ void Interface::addMethod(Method *method) {
 
     method->setSerialId(serial);
 
+    method->setCallbackPrefix(pickUniqueCallbackPrefix(method->name()));
+
     mMethods.push_back(method);
 }
 
@@ -323,6 +325,30 @@ bool Interface::isJavaCompatible() const {
     }
 
     mIsJavaCompatibleInProgress = false;
+
+    return true;
+}
+
+std::string Interface::pickUniqueCallbackPrefix(const std::string &baseName) const {
+    std::string name = baseName;
+    int idx = 1;
+
+    while (!isUniqueCallbackPrefix(name)) {
+        name = baseName + std::to_string(idx);
+        ++idx;
+    }
+
+    return name;
+}
+bool Interface::isUniqueCallbackPrefix(const std::string &callbackPrefix) const {
+    const Interface *ancestor = mSuperType;
+    while (ancestor != nullptr) {
+        for (auto const &method : ancestor->methods()) {
+            if (method->getCallbackPrefix() == callbackPrefix) {
+                return false;
+            }
+        }
+    }
 
     return true;
 }
