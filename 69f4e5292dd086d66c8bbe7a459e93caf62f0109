@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0247f6_0205ae2d",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-14T21:17:56Z",
+      "side": 1,
+      "message": "actually, if we are just using getStub, then these suffixes should not matter either.",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "69f4e5292dd086d66c8bbe7a459e93caf62f0109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
