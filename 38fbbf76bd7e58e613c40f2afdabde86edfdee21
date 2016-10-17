@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1c6b9b00_15c6d455",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T21:01:16Z",
+      "side": 1,
+      "message": "I mainly just want to avoid a name collision if we add unit testing to libhidl.\n\nlibhidltest or libtesthidl would be fine, I think.",
+      "parentUuid": "1c6b9b00_759c68a7",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "38fbbf76bd7e58e613c40f2afdabde86edfdee21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c6b9b00_352af0af",
         "filename": "test/include/hidl-test/FooHelper.h",
         "patchSetId": 2
