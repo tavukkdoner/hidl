@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6b9b00_7b9c57a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T22:28:19Z",
+      "side": 1,
+      "message": "and verified the output?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "680d0cda53b17b6651a8e6eff58bd74aeb1c4f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_db7e4b86",
+        "filename": "c2hal/Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T22:28:19Z",
+      "side": 1,
+      "message": "just return this?",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 243,
+        "endChar": 47
+      },
+      "revId": "680d0cda53b17b6651a8e6eff58bd74aeb1c4f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_5b935ba5",
+        "filename": "c2hal/Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T22:28:19Z",
+      "side": 1,
+      "message": "4 spaces",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 6
+      },
+      "revId": "680d0cda53b17b6651a8e6eff58bd74aeb1c4f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
