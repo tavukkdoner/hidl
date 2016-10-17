@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7c8bb7e0_47787d6e",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T17:44:58Z",
+      "side": 1,
+      "message": "I can\u0027t construct HidlTest explicitly. It is created implicitly by the macro RUN_ALL_TESTS.",
+      "parentUuid": "7c8bb7e0_4715ddb0",
+      "range": {
+        "startLine": 269,
+        "startChar": 38,
+        "endLine": 269,
+        "endChar": 43
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8bb7e0_8759a5aa",
         "filename": "test/main.cpp",
         "patchSetId": 8
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7c8bb7e0_c7748d80",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T17:44:58Z",
+      "side": 1,
+      "message": "I did it in a different CL... makes the history dirtier though",
+      "parentUuid": "7c8bb7e0_8759a5aa",
+      "range": {
+        "startLine": 304,
+        "startChar": 48,
+        "endLine": 304,
+        "endChar": 52
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8bb7e0_c706cdf8",
         "filename": "test/main.cpp",
         "patchSetId": 8
@@ -106,6 +154,30 @@
       "writtenOn": "2016-10-17T17:39:29Z",
       "side": 1,
       "message": "Does it make sense to add these (other than just being convenient)?",
+      "range": {
+        "startLine": 1100,
+        "startChar": 11,
+        "endLine": 1100,
+        "endChar": 28
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c8bb7e0_472f1d56",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T17:44:58Z",
+      "side": 1,
+      "message": "Just being convenient.\nBut (pStatus || bStatus) is weird as well.",
+      "parentUuid": "7c8bb7e0_c706cdf8",
       "range": {
         "startLine": 1100,
         "startChar": 11,
