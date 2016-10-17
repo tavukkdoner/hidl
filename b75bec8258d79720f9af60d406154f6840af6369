@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c8bb7e0_c7dd6d58",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T17:40:46Z",
+      "side": 1,
+      "message": "The static variables above are consts.\n\nI probably want to say \"per-process storage\"\n\nDo you have other suggestions?",
+      "parentUuid": "7c8bb7e0_67cca154",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8bb7e0_4715ddb0",
         "filename": "test/main.cpp",
         "patchSetId": 8
