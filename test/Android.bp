@@ -1,3 +1,29 @@
+//
+// libhidltest
+//
+cc_library_shared {
+    name: "libhidltest",
+    cflags: [
+        "-O0",
+        "-g",
+    ],
+    srcs: ["TestHelper.cpp"],
+    shared_libs: [
+        "libbase",
+        "libhidl",
+        "libhwbinder",
+        "liblog",
+        "android.hardware.tests.foo@1.0",
+        "android.hardware.tests.pointer@1.0",
+    ],
+    local_include_dirs: ["include/hidl-test"],
+    export_include_dirs: ["include"],
+}
+
+
+//
+// hidl_test
+//
 cc_test {
     name: "hidl_test",
     gtest: false,
@@ -8,6 +34,7 @@ cc_test {
         "liblog",
         "libcutils",
         "libhidl",
+        "libhidltest",
         "libhwbinder",
         "libnativehelper",
         "libutils",
