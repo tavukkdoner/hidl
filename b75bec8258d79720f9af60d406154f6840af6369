@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1c6b9b00_351f9077",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T20:36:16Z",
+      "side": 1,
+      "message": "yeah, sounds good :)",
+      "parentUuid": "7c8bb7e0_6a20e8c2",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c8bb7e0_4715ddb0",
         "filename": "test/main.cpp",
         "patchSetId": 8
