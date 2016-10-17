@@ -189,6 +189,30 @@
       "revId": "2827c203aaa351716a271b64f623cd7e0af740a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_35f310ce",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T20:58:06Z",
+      "side": 1,
+      "message": "I still don\u0027t like it. And I\u0027m still not sure it makes sense since passthrough mode is slightly different from straight proxy calls (specifically with oneway mode)",
+      "parentUuid": "1c6b9b00_f5535828",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 44
+      },
+      "revId": "2827c203aaa351716a271b64f623cd7e0af740a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
