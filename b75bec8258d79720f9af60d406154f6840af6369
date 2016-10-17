@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c8bb7e0_67cca154",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T17:39:29Z",
+      "side": 1,
+      "message": "nit: are the wrapped comments really necessary? what about the static variables above?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c8bb7e0_4715ddb0",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T17:39:29Z",
+      "side": 1,
+      "message": "wouldn\u0027t it make more sense to pass this variable into the constructor of this class than making a global variable?",
+      "range": {
+        "startLine": 269,
+        "startChar": 38,
+        "endLine": 269,
+        "endChar": 43
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c8bb7e0_8759a5aa",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T17:39:29Z",
+      "side": 1,
+      "message": "true /* getStub */",
+      "range": {
+        "startLine": 304,
+        "startChar": 48,
+        "endLine": 304,
+        "endChar": 52
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c8bb7e0_c706cdf8",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-17T17:39:29Z",
+      "side": 1,
+      "message": "Does it make sense to add these (other than just being convenient)?",
+      "range": {
+        "startLine": 1100,
+        "startChar": 11,
+        "endLine": 1100,
+        "endChar": 28
+      },
+      "revId": "b75bec8258d79720f9af60d406154f6840af6369",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
