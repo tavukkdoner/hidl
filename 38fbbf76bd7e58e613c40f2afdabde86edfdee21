@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c6b9b00_759c68a7",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T20:44:49Z",
+      "side": 1,
+      "message": "or libhidltest?",
+      "parentUuid": "1c6b9b00_55520c52",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "38fbbf76bd7e58e613c40f2afdabde86edfdee21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c6b9b00_352af0af",
         "filename": "test/include/hidl-test/FooHelper.h",
         "patchSetId": 2
@@ -70,6 +94,30 @@
       "writtenOn": "2016-10-17T20:30:29Z",
       "side": 1,
       "message": "why not define this one in the header?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "38fbbf76bd7e58e613c40f2afdabde86edfdee21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_15a7f4f6",
+        "filename": "test/include/hidl-test/FooHelper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-17T20:44:49Z",
+      "side": 1,
+      "message": "what header? HidlSupport.h?\n\n(This one have quotes though and is only for testing)",
+      "parentUuid": "1c6b9b00_d55d7c5f",
       "range": {
         "startLine": 21,
         "startChar": 0,
