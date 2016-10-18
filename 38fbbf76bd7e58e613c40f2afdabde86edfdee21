@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "1c6b9b00_7eef2005",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-18T16:44:15Z",
+      "side": 1,
+      "message": "so one library for the default implementation of android.hardware.tests.foo@1.0 and one for android.hardware.tests.pointer@1.0?\n\nidk, but in fact, all these \"default implementations\" themselves are technically part of hidl_test (they won\u0027t be written that way if not for hidl_test). We even put these implementations directly in system/tools/hidl/test/main.cpp before, and we just moved them out. That\u0027s my rationale for making a \"libhidltest\", instead of \"libhidlfootest\" and \"libhidlpointertest\"",
+      "parentUuid": "9c9eab7b_613bd601",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "38fbbf76bd7e58e613c40f2afdabde86edfdee21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c6b9b00_352af0af",
         "filename": "test/include/hidl-test/FooHelper.h",
         "patchSetId": 2
