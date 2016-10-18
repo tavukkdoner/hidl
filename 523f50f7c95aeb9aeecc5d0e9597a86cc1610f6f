@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cd63a37_566c14c2",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1124149
+      },
+      "writtenOn": "2016-10-18T20:18:28Z",
+      "side": 1,
+      "message": "Actually source \u003d\u003d \"/* struct */ HwDevice common\". I believe HAL writers are not required to name it \"common\". How about instead I make Type::getHidlType() public? That way I can check here for getHidlType() \u003d\u003d \"/* struct */ HwDevice\" and getName() \u003d\u003d \"HwDevice\" which should be more stable than the decorator.",
+      "parentUuid": "5ca192a9_3933f317",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ca192a9_79449b72",
         "filename": "c2hal/VarDeclaration.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-13T00:42:36Z",
       "side": 1,
       "message": "should also be removed here, but only if it\u0027s the first one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cd63a37_16bfbc14",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1124149
+      },
+      "writtenOn": "2016-10-18T20:18:28Z",
+      "side": 1,
+      "message": "sg",
+      "parentUuid": "5ca192a9_79449b72",
       "range": {
         "startLine": 58,
         "startChar": 4,
