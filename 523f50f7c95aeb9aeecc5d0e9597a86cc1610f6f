@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1c6b9b00_63e4a1ca",
+        "filename": "c2hal/VarDeclaration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1124149
+      },
+      "writtenOn": "2016-10-18T21:44:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand. There are no changes to VarDeclaration in the latest patch set.",
+      "parentUuid": "1c6b9b00_0804eaed",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "523f50f7c95aeb9aeecc5d0e9597a86cc1610f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ca192a9_79449b72",
         "filename": "c2hal/VarDeclaration.cpp",
         "patchSetId": 1
