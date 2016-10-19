@@ -46,6 +46,30 @@
       "revId": "8f60c1ae5552b19e8ee478acca25ebb372b1bbe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_9b6dd8e9",
+        "filename": "Interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-19T21:48:09Z",
+      "side": 1,
+      "message": "Although, using \u0027lookupIdentifier\u0027 to lookup a method doesn\u0027t seem right to me. How about in a follow up CL?",
+      "parentUuid": "1c6b9b00_3be3e45c",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8f60c1ae5552b19e8ee478acca25ebb372b1bbe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
