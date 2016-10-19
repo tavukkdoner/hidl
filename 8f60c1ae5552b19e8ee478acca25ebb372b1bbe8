@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c6b9b00_7bf71c70",
+        "filename": "Interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-19T21:29:38Z",
+      "side": 1,
+      "message": "Can we somehow reuse lookupIdentifier? like make Method a subclass of LocalIdentifier. It\u0027s a bit like looking up the enum values.",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8f60c1ae5552b19e8ee478acca25ebb372b1bbe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
