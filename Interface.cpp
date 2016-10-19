@@ -18,44 +18,122 @@
 
 #include "Annotation.h"
 #include "Method.h"
+#include "StringType.h"
+#include "VectorType.h"
 
 #include <hidl-util/Formatter.h>
+#include <hidl-util/StringHelper.h>
 #include <iostream>
+#include <sstream>
 
 namespace android {
+
+/* It is very important that these values NEVER change. These values
+ * must remain unchanged over the lifetime of android. This is
+ * because the framework on a device will be updated independently of
+ * the hals on a device. If the hals are compiled with one set of
+ * transaction values, and the framework with another, then the
+ * interface between them will be destroyed, and the device will not
+ * work.
+ */
+enum {
+    // These values are defined in hardware::IBinder.
+    FIRST_CALL_TRANSACTION  = 0x00000001,
+    /////////////////// HIDL reserved
+    FIRST_HIDL_TRANSACTION  = 0x00f00000,
+    HIDL_DESCRIPTOR_CHAIN_TRANSACTION = FIRST_HIDL_TRANSACTION,
+    /////////////////// end HIDL reserved
+    LAST_CALL_TRANSACTION   = 0x00ffffff,
+};
 
 Interface::Interface(const char *localName, Interface *super)
     : Scope(localName),
       mSuperType(super),
       mIsJavaCompatibleInProgress(false) {
+    mDescriptorChain = createDescriptorChainMethod();
+    if (isRootType()) {
+        // automatically add this method to a root type.
+        // no need to add it to child type (because child types
+        // inherit this method from root type.)
+        addMethod(mDescriptorChain);
+    }
+}
+
+Method *Interface::createDescriptorChainMethod() const {
+    VectorType *vecType = new VectorType();
+    vecType->setElementType(new StringType());
+    std::vector<TypedVar *> *results = new std::vector<TypedVar *>();
+    results->push_back(new TypedVar("indicator", vecType));
+
+    return new Method("hidlDescriptorChain",
+        new std::vector<TypedVar *>() /* args */,
+        results,
+        false /* oneway */,
+        new std::vector<Annotation *>(),
+        HIDL_DESCRIPTOR_CHAIN_TRANSACTION,
+        [this](auto &out) { /* cppImpl */
+            std::vector<const Interface *> chain = typeChain();
+            out << "::android::hardware::hidl_vec<::android::hardware::hidl_string> _hidl_return;\n";
+            out << "_hidl_return.resize(" << chain.size() << ");\n";
+            for (size_t i = 0; i < chain.size(); ++i) {
+                out << "_hidl_return[" << i << "] = \"" << chain[i]->fqName().string() << "\";\n";
+            }
+            out << "_hidl_cb(_hidl_return);\n";
+            out << "return ::android::hardware::Void();";
+        },
+        [this](auto &out) { /* javaImpl */
+            std::vector<const Interface *> chain = typeChain();
+            out << "return new ArrayList<String>(Arrays.asList(\n";
+            out.indent(); out.indent();
+            for (size_t i = 0; i < chain.size(); ++i) {
+                if (i != 0)
+                    out << ",\n";
+                out << "\"" << chain[i]->fqName().string() << "\"";
+            }
+            out << "));";
+            out.unindent(); out.unindent();
+        });
+}
+
+Method *Interface::descriptorChainMethod() const {
+    return mDescriptorChain;
 }
 
 void Interface::addMethod(Method *method) {
-    /* It is very important that these values NEVER change. These values
-     * must remain unchanged over the lifetime of android. This is
-     * because the framework on a device will be updated independently of
-     * the hals on a device. If the hals are compiled with one set of
-     * transaction values, and the framework with another, then the
-     * interface between them will be destroyed, and the device will not
-     * work.
-     */
-    size_t serial = 1; // hardware::IBinder::FIRST_CALL_TRANSACTION;
+    if (!method->isHidlReserved()) {
+        size_t serial = FIRST_CALL_TRANSACTION;
 
-    serial += methods().size();
+        serial += numUserDefinedMethods();
 
-    const Interface *ancestor = mSuperType;
-    while (ancestor != nullptr) {
-        serial += ancestor->methods().size();
-        ancestor = ancestor->superType();
+        const Interface *ancestor = mSuperType;
+        while (ancestor != nullptr) {
+            serial += ancestor->numUserDefinedMethods();
+            ancestor = ancestor->superType();
+        }
+
+        method->setSerialId(serial);
     }
-
-    method->setSerialId(serial);
 
     mMethods.push_back(method);
 }
 
+
 const Interface *Interface::superType() const {
     return mSuperType;
+}
+
+std::vector<const Interface *> Interface::typeChain() const {
+    std::vector<const Interface *> v;
+    const Interface *iface = this;
+    while (iface != nullptr) {
+        v.push_back(iface);
+        iface = iface->mSuperType;
+    }
+    return v;
+}
+
+std::vector<const Interface *> Interface::superTypeChain() const {
+    return mSuperType->typeChain(); // works even if mSuperType is nullptr
 }
 
 bool Interface::isInterface() const {
@@ -68,6 +146,16 @@ bool Interface::isBinder() const {
 
 const std::vector<Method *> &Interface::methods() const {
     return mMethods;
+}
+
+size_t Interface::numUserDefinedMethods() const {
+    size_t size = 0;
+    for (Method *method : methods()) {
+        if (!method->isHidlReserved()) {
+            size++;
+        }
+    }
+    return size;
 }
 
 std::string Interface::getBaseName() const {
