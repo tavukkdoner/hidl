@@ -22,6 +22,30 @@
       "revId": "8f60c1ae5552b19e8ee478acca25ebb372b1bbe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c6b9b00_3be3e45c",
+        "filename": "Interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-19T21:47:27Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good idea. I\u0027ll do it.",
+      "parentUuid": "1c6b9b00_7bf71c70",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8f60c1ae5552b19e8ee478acca25ebb372b1bbe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
