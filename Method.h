@@ -19,6 +19,8 @@
 #define METHOD_H_
 
 #include <android-base/macros.h>
+#include <functional>
+#include <hidl-util/Formatter.h>
 #include <string>
 #include <vector>
 
@@ -30,17 +32,24 @@ struct ScalarType;
 struct Type;
 struct TypedVar;
 
+using MethodImpl = std::function<void(Formatter &)>;
+
 struct Method {
     Method(const char *name,
            std::vector<TypedVar *> *args,
            std::vector<TypedVar *> *results,
            bool oneway,
-           std::vector<Annotation *> *annotations);
+           std::vector<Annotation *> *annotations,
+           MethodImpl cppImpl = nullptr,
+           MethodImpl javaImpl = nullptr);
 
     std::string name() const;
     const std::vector<TypedVar *> &args() const;
     const std::vector<TypedVar *> &results() const;
     bool isOneway() const { return mOneway; }
+    void cppImpl(Formatter &out) const;
+    void javaImpl(Formatter &out) const;
+    bool isHidlReserved() const { return mCppImpl != nullptr && mJavaImpl != nullptr; }
     const std::vector<Annotation *> &annotations() const;
 
     void setSerialId(size_t serial);
@@ -67,6 +76,9 @@ private:
     std::vector<TypedVar *> *mResults;
     bool mOneway;
     std::vector<Annotation *> *mAnnotations;
+    // hard-coded implementation for HIDL reserved methods.
+    MethodImpl mCppImpl;
+    MethodImpl mJavaImpl;
 
     DISALLOW_COPY_AND_ASSIGN(Method);
 };
