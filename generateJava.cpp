@@ -286,11 +286,7 @@ status_t AST::generateJava(
     out.unindent();
     out << "}\n\n";
 
-    std::vector<const Interface *> chain;
-    while (iface != NULL) {
-        chain.push_back(iface);
-        iface = iface->superType();
-    }
+    std::vector<const Interface *> chain = iface->inheritPath();
 
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const Interface *superInterface = *it;
@@ -417,6 +413,20 @@ status_t AST::generateJava(
     out << "return this;\n";
     out.unindent();
     out << "}\n\n";
+
+    // hardcode the _hidl_indicator method for stub.
+    Method *indicatorMethod = iface->indicatorMethod();
+    std::string extra;
+    out << "public final "
+        << indicatorMethod->results()[0]->type().getJavaType(&extra)
+        << extra
+        << " "
+        << indicatorMethod->name()
+        << "() {\n";
+    out.indent();
+    iface->indicatorMethod()->javaImpl(out);
+    out.unindent();
+    out << "\n}\n\n";
 
     out << "public IHwInterface queryLocalInterface(String descriptor) {\n";
     out.indent();

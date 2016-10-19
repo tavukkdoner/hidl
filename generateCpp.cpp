@@ -169,7 +169,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         const Interface *superType = iface->superType();
 
         if (superType == NULL) {
-            out << " : virtual public RefBase";
+            out << " : virtual public IHidlInterfaceBase";
         } else {
             out << " : public "
                 << superType->fullName();
@@ -201,7 +201,12 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         out << "}\n\n";
         out << "virtual bool isRemote() const { return false; }\n\n";
         bool haveCallbacks = false;
-        for (const auto &method : iface->methods()) {
+        std::vector<Method *> methods(iface->methods());
+        if (!iface->isRootType()) {
+            // root types have their indicator method at the front already.
+            methods.insert(methods.begin(), iface->indicatorMethod());
+        }
+        for (const auto &method : methods) {
             const bool returnsValue = !method->results().empty();
 
             if (!returnsValue) {
@@ -226,7 +231,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
             out << "\n";
         }
 
-        for (const auto &method : iface->methods()) {
+        for (const auto &method : methods) {
             const bool returnsValue = !method->results().empty();
 
             method->dumpAnnotations(out);
@@ -253,7 +258,17 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
                 out << method->name() << "_cb _hidl_cb";
             }
 
-            out << ") = 0;\n";
+            out << ")";
+            if (method->isHidlReserved()) {
+                out << " override";
+                out << " {\n";
+                out.indent();
+                method->cppImpl(out);
+                out.unindent();
+                out << "\n}\n";
+            } else {
+                out << " = 0;\n";
+            }
         }
 
         out << "DECLARE_REGISTER_AND_GET_SERVICE(" << baseName << ")\n";
@@ -504,11 +519,7 @@ status_t AST::generateMethods(
 
     const Interface *iface = mRootScope->getInterface();
 
-    std::vector<const Interface *> chain;
-    while (iface != NULL) {
-        chain.push_back(iface);
-        iface = iface->superType();
-    }
+    std::vector<const Interface *> chain = iface->inheritPath();
 
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const Interface *superInterface = *it;
