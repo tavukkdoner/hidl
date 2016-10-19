@@ -4,6 +4,10 @@
 #include <android/hardware/tests/foo/1.0/BnFoo.h>
 #include <android/hardware/tests/foo/1.0/BnFooCallback.h>
 #include <android/hardware/tests/bar/1.0/BnBar.h>
+#include <android/hardware/tests/bar/1.0/BnMyPrecious.h>
+#include <android/hardware/tests/bar/1.0/BpMyPrecious.h> // FIXME should not import this
+#include <android/hardware/tests/bar/1.0/BnYourPrecious.h>
+#include <android/hardware/tests/bar/1.0/BpYourPrecious.h> // FIXME should not import this
 #include <android/hardware/tests/pointer/1.0/BnGraph.h>
 #include <android/hardware/tests/pointer/1.0/BnPointer.h>
 
@@ -59,6 +63,11 @@ static std::string gServiceName;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::bar::V1_0::IBar;
+using ::android::hardware::tests::bar::V1_0::IMyPrecious;
+using ::android::hardware::tests::bar::V1_0::BpMyPrecious; // FIXME should not import this
+using ::android::hardware::tests::bar::V1_0::IYourPrecious;
+using ::android::hardware::tests::bar::V1_0::BpYourPrecious; // FIXME should not import this
+using ::android::hardware::tests::bar::V1_0::IHwYourPrecious; // FIXME should not import this
 using ::android::hardware::tests::bar::V1_0::IHwBar;
 using ::android::hardware::tests::foo::V1_0::Abc;
 using ::android::hardware::tests::pointer::V1_0::IGraph;
@@ -632,6 +641,21 @@ TEST_F(HidlTest, BarThisIsNewTest) {
     ALOGI("CLIENT call thisIsNew.");
     EXPECT_OK(bar->thisIsNew());
     ALOGI("CLIENT thisIsNew returned.");
+}
+
+TEST_F(HidlTest, BarPreciousTest) {
+    EXPECT_OK(bar->getMyPrecious([&](const sp<IMyPrecious>& myPrecious) {
+        sp<BpMyPrecious> bpMyPrecious(static_cast<BpMyPrecious *>(myPrecious.get()));
+        EXPECT_OK(bpMyPrecious->myPrecious());
+        sp<IYourPrecious> yourPrecious;
+        if (gMode == BINDERIZED) {
+            yourPrecious = sp<IYourPrecious>(new BpYourPrecious(bpMyPrecious->remote()));
+        } else {
+            yourPrecious = static_cast<IYourPrecious *>(myPrecious.get());
+        }
+        EXPECT_OK(yourPrecious->myPrecious());
+        EXPECT_OK(yourPrecious->dontYouTakeMyPrecious());
+    }));
 }
 
 TEST_F(HidlTest, TestArrayDimensionality) {
