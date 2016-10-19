@@ -137,12 +137,7 @@ status_t AST::generateStubImplHeader(const std::string &outputPath) const {
     // this is namespace aware code and doesn't require post-processing
     out.setNamespace("");
 
-    const Interface *ancestor = iface;
-    std::vector<const Interface *> chain;
-    while (ancestor != NULL) {
-        chain.push_back(ancestor);
-        ancestor = ancestor->superType();
-    }
+    std::vector<const Interface *> chain = iface->typeChain();
 
     std::set<const FQName> usedTypes{};
 

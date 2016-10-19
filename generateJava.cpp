@@ -286,11 +286,7 @@ status_t AST::generateJava(
     out.unindent();
     out << "}\n\n";
 
-    std::vector<const Interface *> chain;
-    while (iface != NULL) {
-        chain.push_back(iface);
-        iface = iface->superType();
-    }
+    std::vector<const Interface *> chain = iface->typeChain();
 
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const Interface *superInterface = *it;
@@ -417,6 +413,20 @@ status_t AST::generateJava(
     out << "return this;\n";
     out.unindent();
     out << "}\n\n";
+
+    // hardcode the hidlDescriptorChain method for stub.
+    Method *descriptorChainMethod = iface->descriptorChainMethod();
+    std::string extra;
+    out << "public final "
+        << descriptorChainMethod->results()[0]->type().getJavaType(&extra)
+        << extra
+        << " "
+        << descriptorChainMethod->name()
+        << "() {\n";
+    out.indent();
+    iface->descriptorChainMethod()->javaImpl(out);
+    out.unindent();
+    out << "\n}\n\n";
 
     out << "public IHwInterface queryLocalInterface(String descriptor) {\n";
     out.indent();

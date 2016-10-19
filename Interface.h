@@ -19,6 +19,7 @@
 #define INTERFACE_H_
 
 #include "Scope.h"
+#include <vector>
 
 namespace android {
 
@@ -29,12 +30,24 @@ struct Interface : public Scope {
 
     void addMethod(Method *method);
 
+    Method *descriptorChainMethod() const;
+
     bool isInterface() const override;
     bool isBinder() const override;
 
+    bool isRootType() const { return mSuperType == nullptr; }
     const Interface *superType() const;
+    // Super type chain to root type, not including myself.
+    // First element is superType().
+    std::vector<const Interface *> superTypeChain() const;
+    // Super type chain to root type, including myself.
+    // First element is this.
+    std::vector<const Interface *> typeChain() const;
 
     const std::vector<Method *> &methods() const;
+
+    // methods.size() - # of HIDL reserved methods.
+    size_t numUserDefinedMethods() const;
 
     std::string getBaseName() const;
 
@@ -72,7 +85,9 @@ struct Interface : public Scope {
 private:
     Interface *mSuperType;
     std::vector<Method *> mMethods;
+    Method *mDescriptorChain;
     mutable bool mIsJavaCompatibleInProgress;
+    Method *createDescriptorChainMethod() const;
 
     DISALLOW_COPY_AND_ASSIGN(Interface);
 };
