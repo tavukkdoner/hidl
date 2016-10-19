@@ -4,6 +4,10 @@
 #include <android/hardware/tests/foo/1.0/BnFoo.h>
 #include <android/hardware/tests/foo/1.0/BnFooCallback.h>
 #include <android/hardware/tests/bar/1.0/BnBar.h>
+#include <android/hardware/tests/bar/1.0/BnMyPrecious.h>
+#include <android/hardware/tests/bar/1.0/BpMyPrecious.h> // FIXME should not import this
+#include <android/hardware/tests/bar/1.0/BnYourPrecious.h>
+#include <android/hardware/tests/bar/1.0/BpYourPrecious.h> // FIXME should not import this
 #include <android/hardware/tests/pointer/1.0/BnGraph.h>
 #include <android/hardware/tests/pointer/1.0/BnPointer.h>
 
@@ -33,6 +37,8 @@
 
 #define EXPECT_OK(__ret__) EXPECT_TRUE(isOk(__ret__))
 #define EXPECT_FAIL(__ret__) EXPECT_FALSE(isOk(__ret__))
+#define ASSERT_OK(__ret__) ASSERT_TRUE(isOk(__ret__))
+#define ASSERT_FAIL(__ret__) ASSERT_FALSE(isOk(__ret__))
 #define EXPECT_ARRAYEQ(__a1__, __a2__, __size__) EXPECT_TRUE(IsArrayEq(__a1__, __a2__, __size__))
 
 // TODO uncomment this when kernel is patched with pointer changes.
@@ -62,6 +68,11 @@ static std::string gServiceName;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::bar::V1_0::IBar;
+using ::android::hardware::tests::bar::V1_0::IMyPrecious;
+using ::android::hardware::tests::bar::V1_0::BpMyPrecious; // FIXME should not import this
+using ::android::hardware::tests::bar::V1_0::IYourPrecious;
+using ::android::hardware::tests::bar::V1_0::BpYourPrecious; // FIXME should not import this
+using ::android::hardware::tests::bar::V1_0::IHwYourPrecious; // FIXME should not import this
 using ::android::hardware::tests::bar::V1_0::IHwBar;
 using ::android::hardware::tests::foo::V1_0::Abc;
 using ::android::hardware::tests::pointer::V1_0::IGraph;
@@ -287,6 +298,11 @@ static void killServer(pid_t pid, const char *serverName) {
 }
 
 class HidlEnvironmentBase : public ::testing::Environment {
+protected:
+    std::vector<pid_t> mPids;
+    const char * const serverNames[5] = {
+        "YourPrecious", "Bar", "FooCallback", "Graph", "Pointer"
+    };
 public:
     sp<IFoo> foo;
     sp<IBar> bar;
@@ -322,47 +338,48 @@ public:
         validationPointerInterface = IPointer::getService("pointer", true /* getStub */);
         ASSERT_NE(validationPointerInterface, nullptr);
     }
+
+    virtual void TearDown() {
+        // clean up by killing server processes.
+        ALOGI("Environment tear-down beginning...");
+        ALOGI("Killing servers...");
+        size_t i = 0;
+        for (pid_t pid : mPids) {
+            killServer(pid, serverNames[i++]);
+        }
+        ALOGI("Servers all killed.");
+        ALOGI("Environment tear-down complete.");
+    }
 };
 
 class PassthroughEnvironment : public HidlEnvironmentBase {
 private:
-    pid_t fooCallbackServerPid, barServerPid, graphServerPid, pointerServerPid;
-
     virtual void SetUp() {
         ALOGI("Environment setup beginning...");
+        // starts this even for passthrough mode.
+        // this is used in Bar's default implementation
+        mPids.push_back(forkServer<IYourPrecious>("your precious", serverNames[0]));
+        sleep(1);
         getServices();
         ALOGI("Environment setup complete.");
     }
 };
 
 class BinderizedEnvironment : public HidlEnvironmentBase {
-private:
-    pid_t fooCallbackServerPid, barServerPid, graphServerPid, pointerServerPid;
 public:
     virtual void SetUp() {
         ALOGI("Environment setup beginning...");
 
-        barServerPid = forkServer<IBar>("foo", "Bar");
-        fooCallbackServerPid = forkServer<IFooCallback>("foo callback", "FooCallback");
-        graphServerPid = forkServer<IGraph>("graph", "Graph");
-        pointerServerPid = forkServer<IPointer>("pointer", "Pointer");
+        size_t i = 0;
+        mPids.push_back(forkServer<IYourPrecious>("your precious", serverNames[i++]));
+        mPids.push_back(forkServer<IBar>("foo", serverNames[i++]));
+        mPids.push_back(forkServer<IFooCallback>("foo callback", serverNames[i++]));
+        mPids.push_back(forkServer<IGraph>("graph", serverNames[i++]));
+        mPids.push_back(forkServer<IPointer>("pointer", serverNames[i++]));
 
         sleep(1);
-
         getServices();
         ALOGI("Environment setup complete.");
-    }
-
-    virtual void TearDown() {
-        // clean up by killing server processes.
-        ALOGI("Environment tear-down beginning...");
-        ALOGI("Killing servers...");
-        killServer(barServerPid, "barServer");
-        killServer(fooCallbackServerPid, "fooCallbackServer");
-        killServer(graphServerPid, "graphServer");
-        killServer(pointerServerPid, "pointerServer");
-        ALOGI("Servers all killed.");
-        ALOGI("Environment tear-down complete.");
     }
 };
 
@@ -773,6 +790,44 @@ TEST_F(HidlTest, BarThisIsNewTest) {
     ALOGI("CLIENT call thisIsNew.");
     EXPECT_OK(bar->thisIsNew());
     ALOGI("CLIENT thisIsNew returned.");
+}
+
+TEST_F(HidlTest, BarRemoteMyPreciousTest) {
+    EXPECT_OK(bar->getMyPrecious(true, [&](const sp<IMyPrecious>& myPrecious) {
+        ASSERT_NE(myPrecious.get(), nullptr);
+        EXPECT_OK(myPrecious->myPrecious());
+        sp<IYourPrecious> yourPrecious = IYourPrecious::castFrom(myPrecious);
+        ASSERT_NE(yourPrecious.get(), nullptr);
+        EXPECT_OK(yourPrecious->myPrecious());
+        EXPECT_OK(yourPrecious->dontYouTakeMyPrecious());
+    }));
+}
+
+TEST_F(HidlTest, BarLocalMyPreciousTest) {
+    EXPECT_OK(bar->getMyPrecious(false, [&](const sp<IMyPrecious>& myPrecious) {
+        ASSERT_NE(myPrecious.get(), nullptr);
+        EXPECT_OK(myPrecious->myPrecious());
+        sp<IYourPrecious> yourPrecious = IYourPrecious::castFrom(myPrecious);
+        ASSERT_NE(yourPrecious.get(), nullptr);
+        EXPECT_OK(yourPrecious->myPrecious());
+        EXPECT_OK(yourPrecious->dontYouTakeMyPrecious());
+    }));
+}
+
+TEST_F(HidlTest, BarRemoteYourPreciousTest) {
+    EXPECT_OK(bar->getYourPrecious(true, [&](const sp<IYourPrecious>& yourPrecious) {
+        ASSERT_NE(yourPrecious.get(), nullptr);
+        EXPECT_OK(yourPrecious->myPrecious());
+        EXPECT_OK(yourPrecious->dontYouTakeMyPrecious());
+    }));
+}
+
+TEST_F(HidlTest, BarLocalYourPreciousTest) {
+    EXPECT_OK(bar->getYourPrecious(false, [&](const sp<IYourPrecious>& yourPrecious) {
+        ASSERT_NE(yourPrecious.get(), nullptr);
+        EXPECT_OK(yourPrecious->myPrecious());
+        EXPECT_OK(yourPrecious->dontYouTakeMyPrecious());
+    }));
 }
 
 TEST_F(HidlTest, TestArrayDimensionality) {
