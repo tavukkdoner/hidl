@@ -20,6 +20,7 @@
 #include "ScalarType.h"
 #include "Type.h"
 
+#include <android-base/logging.h>
 #include <hidl-util/Formatter.h>
 
 namespace android {
@@ -28,12 +29,17 @@ Method::Method(const char *name,
        std::vector<TypedVar *> *args,
        std::vector<TypedVar *> *results,
        bool oneway,
-       std::vector<Annotation *> *annotations)
+       std::vector<Annotation *> *annotations,
+       MethodImpl cppImpl,
+       MethodImpl javaImpl)
     : mName(name),
       mArgs(args),
       mResults(results),
       mOneway(oneway),
-      mAnnotations(annotations) {
+      mAnnotations(annotations),
+      mCppImpl(cppImpl),
+      mJavaImpl(javaImpl) {
+    CHECK((mCppImpl == nullptr) == (mJavaImpl == nullptr));
 }
 
 std::string Method::name() const {
@@ -50,6 +56,18 @@ const std::vector<TypedVar *> &Method::results() const {
 
 const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
+}
+
+void Method::cppImpl(Formatter &out) const {
+    if (mCppImpl) {
+        mCppImpl(out);
+    }
+}
+
+void Method::javaImpl(Formatter &out) const {
+     if (mJavaImpl) {
+        mJavaImpl(out);
+    }
 }
 
 void Method::setSerialId(size_t serial) {
