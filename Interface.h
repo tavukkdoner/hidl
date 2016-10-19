@@ -19,6 +19,7 @@
 #define INTERFACE_H_
 
 #include "Scope.h"
+#include <vector>
 
 namespace android {
 
@@ -29,10 +30,15 @@ struct Interface : public Scope {
 
     void addMethod(Method *method);
 
+    Method *indicatorMethod() const;
+
     bool isInterface() const override;
     bool isBinder() const override;
 
+    bool isRootType() const { return mSuperType == nullptr; }
     const Interface *superType() const;
+    // FIXME search for superType and replace with inheritPath if possible
+    std::vector<const Interface *> inheritPath() const;
 
     const std::vector<Method *> &methods() const;
 
@@ -72,7 +78,9 @@ struct Interface : public Scope {
 private:
     Interface *mSuperType;
     std::vector<Method *> mMethods;
+    Method *mIndicator;
     mutable bool mIsJavaCompatibleInProgress;
+    Method *createIndicatorMethod() const;
 
     DISALLOW_COPY_AND_ASSIGN(Interface);
 };

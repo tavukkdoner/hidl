@@ -286,11 +286,7 @@ status_t AST::generateJava(
     out.unindent();
     out << "}\n\n";
 
-    std::vector<const Interface *> chain;
-    while (iface != NULL) {
-        chain.push_back(iface);
-        iface = iface->superType();
-    }
+    std::vector<const Interface *> chain = iface->inheritPath();
 
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const Interface *superInterface = *it;
@@ -417,6 +413,12 @@ status_t AST::generateJava(
     out << "return this;\n";
     out.unindent();
     out << "}\n\n";
+
+    out << "public final ArrayList<String> _hidl_indicator() {\n";
+    out.indent();
+    out << iface->indicatorMethod()->javaImpl();
+    out.unindent();
+    out << "\n}\n\n";
 
     out << "public IHwInterface queryLocalInterface(String descriptor) {\n";
     out.indent();

@@ -18,9 +18,13 @@
 
 #include "Annotation.h"
 #include "Method.h"
+#include "StringType.h"
+#include "VectorType.h"
 
 #include <hidl-util/Formatter.h>
+#include <hidl-util/StringHelper.h>
 #include <iostream>
+#include <sstream>
 
 namespace android {
 
@@ -28,6 +32,56 @@ Interface::Interface(const char *localName, Interface *super)
     : Scope(localName),
       mSuperType(super),
       mIsJavaCompatibleInProgress(false) {
+    mIndicator = createIndicatorMethod();
+    if (isRootType()) {
+        // automatically add this method to a root type.
+        // indicator method is always the first method for any interface
+        // (serialId == hardware::IBinder::FIRST_CALL_TRANSACTION)
+        // won't do the same to child types, because if so its serial id is
+        // not the first one.
+        addMethod(mIndicator);
+    }
+}
+
+Method *Interface::createIndicatorMethod() const {
+    VectorType *vecType = new VectorType();
+    vecType->setElementType(new StringType());
+    std::vector<TypedVar *> *results = new std::vector<TypedVar *>();
+    results->push_back(new TypedVar("indicator", vecType));
+    return new Method("_hidl_indicator",
+        new std::vector<TypedVar *>() /* args */,
+        results,
+        false /* oneway */,
+        new std::vector<Annotation *>(),
+        [this]() { /* cppImpl */
+            std::ostringstream os;
+            std::vector<const Interface *> chain = inheritPath();
+            os << "::android::hardware::hidl_vec<::android::hardware::hidl_string> _hidl_return;\n";
+            os << "_hidl_return.resize(" << chain.size() << ");\n";
+            for (size_t i = 0; i < chain.size(); ++i) {
+                os << "_hidl_return[" << i << "] = \"" << chain[i]->fqName().string() << "\";\n";
+            }
+            os << "_hidl_cb(_hidl_return);\n";
+            os << "return ::android::hardware::Void();";
+            return os.str();
+        },
+        [this]() { /* javaImpl */
+            std::ostringstream os;
+            std::vector<const Interface *> chain = inheritPath();
+            os << "return new ArrayList<String>(Arrays.asList(\n";
+            // FIXME indent is wrong here.
+            for (size_t i = 0; i < chain.size(); ++i) {
+                if (i != 0)
+                    os << ",\n";
+                os << "\"" << chain[i]->fqName().string() << "\"";
+            }
+            os << "));";
+            return os.str();
+        });
+}
+
+Method *Interface::indicatorMethod() const {
+    return mIndicator;
 }
 
 void Interface::addMethod(Method *method) {
@@ -56,6 +110,17 @@ void Interface::addMethod(Method *method) {
 
 const Interface *Interface::superType() const {
     return mSuperType;
+}
+
+// inheritance path. 1st element is myself.
+std::vector<const Interface *> Interface::inheritPath() const {
+    std::vector<const Interface *> v;
+    const Interface *iface = this;
+    while (iface != nullptr) {
+        v.push_back(iface);
+        iface = iface->mSuperType;
+    }
+    return v;
 }
 
 bool Interface::isInterface() const {
