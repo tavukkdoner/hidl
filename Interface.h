@@ -19,10 +19,12 @@
 #define INTERFACE_H_
 
 #include "Scope.h"
+#include <vector>
 
 namespace android {
 
 struct Method;
+struct InterfaceAndMethod;
 
 struct Interface : public Scope {
     Interface(const char *localName, Interface *super);
@@ -32,9 +34,23 @@ struct Interface : public Scope {
     bool isInterface() const override;
     bool isBinder() const override;
 
+    bool isRootType() const { return mSuperType == nullptr; }
     const Interface *superType() const;
+    // Super type chain to root type, not including myself.
+    // First element is superType().
+    std::vector<const Interface *> superTypeChain() const;
+    // Super type chain to root type, including myself.
+    // First element is this.
+    std::vector<const Interface *> typeChain() const;
 
-    const std::vector<Method *> &methods() const;
+    // user defined methods (explicit definition in HAL files)
+    const std::vector<Method *> &userDefinedMethods() const;
+    // HIDL reserved methods (every interface has these implicitly defined)
+    const std::vector<Method *> &hidlReservedMethods() const;
+    // the sum of the above two.
+    std::vector<Method *> methods() const;
+    // userDefinedMethods() for all super type + methods()
+    std::vector<InterfaceAndMethod> allMethodsFromRoot() const;
 
     std::string getBaseName() const;
 
@@ -71,10 +87,25 @@ struct Interface : public Scope {
 
 private:
     Interface *mSuperType;
-    std::vector<Method *> mMethods;
+    std::vector<Method *> mUserMethods;
+    std::vector<Method *> mReservedMethods;
     mutable bool mIsJavaCompatibleInProgress;
+    Method *createDescriptorChainMethod() const;
 
     DISALLOW_COPY_AND_ASSIGN(Interface);
+};
+
+// An interface / method tuple.
+struct InterfaceAndMethod {
+    InterfaceAndMethod(const Interface *iface, const Method *method)
+        : mInterface(iface),
+          mMethod(method) {}
+    const Method *method() const { return mMethod; }
+    const Interface *interface() const { return mInterface; }
+private:
+    // do not own these objects.
+    const Interface *mInterface;
+    const Method *mMethod;
 };
 
 }  // namespace android
