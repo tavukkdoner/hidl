@@ -267,6 +267,23 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         }
 
         out << "\nstatic const ::android::String16 descriptor;\n\n";
+        if (!iface->isRootType()) {
+            out << "// cast static functions\n";
+            std::string childTypeExtra;
+            std::string childTypeResult = iface->getCppResultType(&childTypeExtra);
+            childTypeResult += childTypeExtra;
+
+            for (const Interface *superType : iface->superTypeChain()) {
+                std::string superTypeExtra;
+                out << "static "
+                    << childTypeResult
+                    << " castFrom("
+                    << superType->getCppArgumentType(&superTypeExtra)
+                    << " parent"
+                    << superTypeExtra
+                    << ");\n";
+            }
+        }
 
         out << "DECLARE_REGISTER_AND_GET_SERVICE(" << baseName << ")\n";
     }
@@ -724,6 +741,23 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
 
     out << "virtual bool isRemote() const override { return true; }\n\n";
 
+    // FIXME remove
+    // for (const Interface *superType : iface->typeChain()) {
+    //     if (superType == iface)
+    //         continue;
+    //     std::string superNamespace = superType->fqName().cppNamespace();
+    //     out << "explicit Bp"
+    //         << baseName
+    //         << "(const ::android::sp<"
+    //         << (superNamespace.empty() ? "" : (superNamespace + "::"))
+    //         << "Bp"
+    //         << superType->fqName().getInterfaceBaseName()
+    //         << "> &parent"
+    //         << ") : Bp"
+    //         << baseName
+    //         << "(parent->remote()) {}\n\n";
+    // }
+
     status_t err = generateMethods(out,
                                    "" /* class name */,
                                    MethodLocation::PROXY_HEADER,
@@ -752,12 +786,13 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     std::string ifaceName;
     std::string baseName;
 
+    const Interface *iface = nullptr;
     bool isInterface = true;
     if (!AST::isInterface(&ifaceName)) {
         baseName = "types";
         isInterface = false;
     } else {
-        const Interface *iface = mRootScope->getInterface();
+        iface = mRootScope->getInterface();
         baseName = iface->getBaseName();
     }
 
@@ -792,6 +827,21 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
         out << "#include <" << prefix << "/Bp" << baseName << ".h>\n";
         out << "#include <" << prefix << "/Bn" << baseName << ".h>\n";
         out << "#include <" << prefix << "/Bs" << baseName << ".h>\n";
+
+        for (const Interface *superType : iface->typeChain()) {
+            if (superType == iface)
+                continue;
+            std::vector<std::string> superPackageComponents;
+            superType->fqName().getPackageAndVersionComponents(&superPackageComponents, false /* cpp_compatible */);
+            std::string superPrefix;
+            for (const auto &component : superPackageComponents) {
+                superPrefix += component;
+                superPrefix += "/";
+            }
+            out << "#include <" << superPrefix << "/Bp" << superType->getBaseName() << ".h>\n";
+        }
+
+        out << "#include <cutils/properties.h>\n";
     } else {
         out << "#include <" << prefix << "types.h>\n";
     }
@@ -823,6 +873,10 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
 
     if (err == OK && isInterface) {
         err = generatePassthroughSource(out);
+    }
+
+    if (err == OK && isInterface) {
+        err = generateInterfaceSource(out);
     }
 
     if (err == OK && isInterface) {
@@ -1575,6 +1629,49 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
     return OK;
 }
 
+status_t AST::generateInterfaceSource(Formatter &out) const {
+    const Interface *iface = mRootScope->getInterface();
+
+    if (!iface->isRootType()) {
+        std::string childTypeExtra;
+        std::string childTypeResult = iface->getCppResultType(&childTypeExtra);
+        childTypeResult += childTypeExtra;
+
+        for (const Interface *superType : iface->typeChain()) {
+            if (superType == iface) {
+                continue;
+            }
+            std::string superTypeExtra;
+            out << "// static \n"
+                << childTypeResult
+                << " I"
+                << iface->getBaseName()
+                << "::castFrom("
+                << superType->getCppArgumentType(&superTypeExtra)
+                << " parent"
+                << superTypeExtra
+                << ")";
+            out << " {\n";
+            out.indent();
+            out << "return ::android::hardware::castInterface<";
+            out << "I" << iface->getBaseName() << ", "
+                << superType->fqName().cppName() << ", "
+                << "Bp" << iface->getBaseName()
+                << ">(\n";
+            out.indent();
+            out.indent();
+            out << "parent, \""
+                << iface->fqName().string()
+                << "\");\n";
+            out.unindent();
+            out.unindent();
+            out.unindent();
+            out << "}\n\n";
+        }
+    }
+
+    return OK;
+}
 
 status_t AST::generatePassthroughSource(Formatter &out) const {
     const Interface *iface = mRootScope->getInterface();
