@@ -200,6 +200,8 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         out.unindent();
         out << "}\n\n";
         out << "virtual bool isRemote() const { return false; }\n\n";
+        out << "virtual ::android::sp<::android::hardware::IBinder> "
+            << "toBinder() override;\n\n";
         bool haveCallbacks = false;
         std::vector<Method *> methods(iface->methods());
         if (!iface->isRootType()) {
@@ -870,6 +872,10 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
 
     if (err == OK && isInterface) {
         out << "constexpr hidl_version " << ifaceName << "::version;\n\n";
+        err = generateInterfaceSource(out);
+    }
+
+    if (err == OK && isInterface) {
         err = generateProxySource(out, baseName);
     }
 
@@ -881,9 +887,7 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
         err = generatePassthroughSource(out);
     }
 
-    if (err == OK && isInterface) {
-        err = generateCastSource(out);
-    }
+
 
     if (err == OK && isInterface) {
         const Interface *iface = mRootScope->getInterface();
@@ -1633,14 +1637,35 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
     return OK;
 }
 
-status_t AST::generateCastSource(Formatter &out) const {
+status_t AST::generateInterfaceSource(Formatter &out) const {
     const Interface *iface = mRootScope->getInterface();
 
+
+    // generate asBinder functions
+    out << "::android::sp<::android::hardware::IBinder> I"
+        << iface->getBaseName()
+        << "::toBinder() {\n";
+    out.indent();
+    out << "if (isRemote()) {\n";
+    out.indent();
+    out << "return ::android::hardware::IInterface::asBinder("
+        << "static_cast<IHw"
+        << iface->getBaseName()
+        << " *>(this));\n";
+    out.unindent();
+    out << "} else {\n";
+    out.indent();
+    out << "return new Bn" << iface->getBaseName() << "(this);\n";
+    out.unindent();
+    out << "}\n";
+    out.unindent();
+    out << "}\n\n";
+
+    // generate castFrom functions
     if (!iface->isRootType()) {
         std::string childTypeExtra;
         std::string childTypeResult = iface->getCppResultType(&childTypeExtra);
         childTypeResult += childTypeExtra;
-
         for (const Interface *superType : iface->inheritPath()) {
             if (superType == iface) {
                 continue;

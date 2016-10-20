@@ -201,6 +201,13 @@ void Interface::emitReaderWriter(
         out.unindent();
         out << "}\n\n";
     } else {
+        out << "_hidl_err = "
+            << parcelObjDeref
+            << "writeStrongBinder("
+            << name
+            << "->toBinder());\n";
+
+        out.setLinePrefix("//");
 
         out << "if (" << name << "->isRemote()) {\n";
         out.indent();
@@ -228,6 +235,9 @@ void Interface::emitReaderWriter(
             << "(" << name <<"));\n";
         out.unindent();
         out << "}\n";
+
+        out.unsetLinePrefix();
+
         handleError(out, mode);
     }
 }
