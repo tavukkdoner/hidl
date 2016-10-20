@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cce57f1_c8a6efa6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-20T23:27:33Z",
+      "side": 1,
+      "message": "needs cleanup",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 26
+      },
+      "revId": "5655299c93a96621fae72e915494699de9b8f31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cce57f1_289ceb53",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-20T23:27:33Z",
+      "side": 1,
+      "message": "needs cleanup",
+      "range": {
+        "startLine": 1636,
+        "startChar": 14,
+        "endLine": 1636,
+        "endChar": 32
+      },
+      "revId": "5655299c93a96621fae72e915494699de9b8f31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
