@@ -270,7 +270,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
 status_t Interface::emitVtsAttributeType(Formatter &out) const {
     out << "type: TYPE_HIDL_CALLBACK\n"
         << "predefined_type: \""
-        << localName()
+        << fullName()
         << "\"\n"
         << "is_callback: true\n";
     return OK;
