@@ -270,6 +270,42 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
             }
         }
 
+        if (!iface->isRootType()) {
+            out << "// cast static functions\n";
+            std::string childTypeExtra;
+            std::string childTypeResult = iface->getCppResultType(&childTypeExtra);
+            childTypeResult += childTypeExtra;
+
+            for (const Interface *superType : iface->inheritPath()) {
+                std::string superTypeExtra;
+                out << "static "
+                    << childTypeResult
+                    << " castFrom("
+                    << superType->getCppArgumentType(&superTypeExtra)
+                    << " parent"
+                    << superTypeExtra
+                    << ") {\n";
+                out.indent();
+                if (superType != iface) {
+                    out << "return ::android::hardware::castInterface<";
+                    out << iface->fqName().cppName() << ", "
+                        << superType->fqName().cppName()
+                        << ">(\n";
+                    out.indent();
+                    out.indent();
+                    out << "parent, \""
+                        << iface->fqName().string()
+                        << "\");\n";
+                    out.unindent();
+                    out.unindent();
+                } else {
+                    out << "return parent;\n";
+                }
+                out.unindent();
+                out << "}\n";
+            }
+        }
+
         out << "DECLARE_REGISTER_AND_GET_SERVICE(" << baseName << ")\n";
     }
 
