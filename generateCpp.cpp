@@ -615,7 +615,7 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
         << baseName
         << " : public ::android::hardware::BnInterface<I"
         << baseName << ", IHw" << baseName
-        << "> {\n";
+        << ">, public ::android::hardware::HidlInstrumentor {\n";
 
     out.indent();
     out << "explicit Bn"
@@ -644,12 +644,6 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
 
 
     out.unindent();
-    out << "private:\n";
-
-    out.indent();
-    emitCppInstrumentationDecl(out);
-    out.unindent();
-
     out << "};\n\n";
 
     enterLeaveNamespace(out, false /* enter */);
@@ -708,7 +702,7 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
         << baseName
         << " : public ::android::hardware::BpInterface<IHw"
         << baseName
-        << "> {\n";
+        << ">, public ::android::hardware::HidlInstrumentor {\n";
 
     out.indent();
 
@@ -729,13 +723,6 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
     }
 
     out.unindent();
-    out << "private:\n";
-
-    out.indent();
-    emitCppInstrumentationDecl(out);
-
-    out.unindent();
-
     out << "};\n\n";
 
     enterLeaveNamespace(out, false /* enter */);
@@ -931,9 +918,12 @@ status_t AST::generateProxySource(
     out << ": BpInterface"
         << "<IHw"
         << baseName
-        << ">(_hidl_impl) {\n";
-
-    emitCppInstrumentationInit(out, baseName);
+        << ">(_hidl_impl), \n"
+        << "  HidlInstrumentor(\""
+        << mPackage.string()
+        << "::I"
+        << baseName
+        << "\") {\n";
 
     out.unindent();
     out.unindent();
@@ -1144,9 +1134,13 @@ status_t AST::generateStubSource(
         << baseName
         << ", IHw"
         << baseName
-        << ">(_hidl_impl) {\n";
+        << ">(_hidl_impl), \n"
+        << "  HidlInstrumentor(\""
+        << mPackage.string()
+        << "::I"
+        << baseName
+        << "\") {\n";
 
-    emitCppInstrumentationInit(out, baseName);
     out.unindent();
     out.unindent();
     out << "}\n\n";
@@ -1705,24 +1699,6 @@ status_t AST::generateCppInstrumentationCall(
     out << "}\n\n";
 
     return OK;
-}
-
-void AST::emitCppInstrumentationDecl(
-        Formatter &out) const {
-    out << "// for hidl instrumentation.\n";
-    out << "std::vector<InstrumentationCallback> mInstrumentationCallbacks;\n";
-    out << "bool mEnableInstrumentation;\n";
-}
-
-void AST::emitCppInstrumentationInit(
-        Formatter &out, const std::string &baseName) const {
-    out << "mEnableInstrumentation = "
-        "property_get_bool(\"hal.instrumentation.enable\", false);\n";
-    out << "registerInstrumentationCallbacks(\""
-        << mPackage.string()
-        << "::I"
-        << baseName
-        << "\", &mInstrumentationCallbacks);\n";
 }
 
 }  // namespace android
