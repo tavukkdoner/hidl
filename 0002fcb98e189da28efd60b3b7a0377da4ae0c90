@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c1b9b2a_fe60d5bd",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-21T21:21:20Z",
+      "side": 1,
+      "message": "why aren\u0027t these part of the superclass?",
+      "range": {
+        "startLine": 1699,
+        "startChar": 4,
+        "endLine": 1705,
+        "endChar": 48
+      },
+      "revId": "0002fcb98e189da28efd60b3b7a0377da4ae0c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
