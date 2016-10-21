@@ -149,7 +149,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
     }
 
     out << "#include <hidl/HidlSupport.h>\n";
-    out << "#include <hidl/IServiceManager.h>\n";
+    out << "#include <hidl/ServiceManagement.h>\n";
     out << "#include <hidl/MQDescriptor.h>\n";
 
     if (isInterface) {
