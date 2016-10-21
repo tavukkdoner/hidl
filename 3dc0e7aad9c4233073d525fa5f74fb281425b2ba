@@ -22,6 +22,30 @@
       "revId": "3dc0e7aad9c4233073d525fa5f74fb281425b2ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6ca3ba_36e9b63e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-21T17:47:30Z",
+      "side": 1,
+      "message": "No. We want IChild to override the toBinder method in IParent. So we cannot make it final.\n(We could probably make it protected)",
+      "parentUuid": "bc352f64_e59b5000",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 35
+      },
+      "revId": "3dc0e7aad9c4233073d525fa5f74fb281425b2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
