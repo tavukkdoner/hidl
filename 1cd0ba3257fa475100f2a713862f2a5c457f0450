@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc352f64_a539c83c",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T13:19:43Z",
+      "side": 1,
+      "message": "I think you could do this:\n\nusing ::android::hardware::tests::foo::V1_0::IHwSimple;\n...\nsp\u003cIHwSimple\u003e simple \u003d IHwSimple::asInterface(in[i]);\n\nand then use simple as ISimple.\n\nWe don\u0027t expose IHw* to clients, but for test purposes I think it\u0027s ok (the \"interface\" type is currently anyway only meant for hwservicemanager, which is hwbinder-aware).",
+      "range": {
+        "startLine": 807,
+        "startChar": 4,
+        "endLine": 808,
+        "endChar": 55
+      },
+      "revId": "1cd0ba3257fa475100f2a713862f2a5c457f0450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
