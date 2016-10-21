@@ -133,12 +133,11 @@ void CompoundType::emitReaderWriter(
             << name
             << " == nullptr) {\n";
 
-        out.indent();
+        out.indentBlock([&]{
+            out << "_hidl_err = ::android::UNKNOWN_ERROR;\n";
+            handleError2(out, mode);
+        });
 
-        out << "_hidl_err = ::android::UNKNOWN_ERROR;\n";
-        handleError2(out, mode);
-
-        out.unindent();
         out << "}\n\n";
     } else {
         out << "_hidl_err = "
@@ -313,19 +312,14 @@ void CompoundType::emitResolveReferencesEmbedded(
             << "writeEmbeddedReferenceToParcel(\n";
     }
 
-    out.indent();
-    out.indent();
-
-    out << (isReader ? parcelObjDeref : parcelObjPointer);
-    out << ",\n"
-        << parentName
-        << ",\n"
-        << offsetText;
-
-    out << ");\n\n";
-
-    out.unindent();
-    out.unindent();
+    out.indentBlock(2, [&]{
+        out << (isReader ? parcelObjDeref : parcelObjPointer)
+            << ",\n"
+            << parentName
+            << ",\n"
+            << offsetText
+            << ");\n\n";
+    });
 
     handleError(out, mode);
 }
