@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1c8e3bb3_d7a6c4f8",
+        "filename": "Interface.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-21T20:12:44Z",
+      "side": 1,
+      "message": "Added a new CL for this.",
+      "parentUuid": "dc6ca3ba_76708ef9",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cce57f1_eb780d39",
         "filename": "Interface.h",
         "patchSetId": 6
