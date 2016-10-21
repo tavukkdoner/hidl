@@ -524,6 +524,14 @@ static void generateAndroidBpGenSection(
         << coordinator->getPackageRootPath(packageFQName)
         << " " << packageFQName.string() << "\",\n";
 
+    out << "export_shared_lib_headers: [\n";
+    out.indent();
+    out << "\"libhidl\",\n"
+        << "\"libhwbinder\",\n"
+        << "\"libutils\",\n"
+        << "],\n";
+    out.unindent();
+
     out << "srcs: [\n";
     out.indent();
     for (const auto &fqName : packageInterfaces) {
