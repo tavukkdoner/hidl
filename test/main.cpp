@@ -23,7 +23,8 @@
 #include <sstream>
 #include <vector>
 
-#include <hidl/IServiceManager.h>
+// TODO(smoreland) remove
+// #include <hidl/IServiceManager.h>
 #include <hidl/Status.h>
 #include <hwbinder/IPCThreadState.h>
 #include <hwbinder/ProcessState.h>
