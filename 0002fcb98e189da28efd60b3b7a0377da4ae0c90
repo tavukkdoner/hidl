@@ -22,6 +22,30 @@
       "revId": "0002fcb98e189da28efd60b3b7a0377da4ae0c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcf74308_4f079dc6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-10-21T21:23:57Z",
+      "side": 1,
+      "message": "The problem is I need to pass the package and interface name to register the callbacks. The superclass does not have such info..",
+      "parentUuid": "1c1b9b2a_fe60d5bd",
+      "range": {
+        "startLine": 1699,
+        "startChar": 4,
+        "endLine": 1705,
+        "endChar": 48
+      },
+      "revId": "0002fcb98e189da28efd60b3b7a0377da4ae0c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
