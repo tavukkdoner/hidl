@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc352f64_c59accfa",
+        "filename": "test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:50:10Z",
+      "side": 1,
+      "message": "just a suggestion, use IMyPrecious and IMyPreciousChild to make this relationship more clear?",
+      "range": {
+        "startLine": 796,
+        "startChar": 52,
+        "endLine": 796,
+        "endChar": 63
+      },
+      "revId": "539f80d68b6d727140d196a9e0c14cecd78b7733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
