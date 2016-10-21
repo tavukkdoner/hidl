@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc352f64_05ac3440",
+        "filename": "Interface.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:42:06Z",
+      "side": 1,
+      "message": "\"createInterfaceChainMethod\"? Dunno:)\n\nI wish there was a way to constexpr a list of strings...well there are ways, but not very clean ones.",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc352f64_a57ea8d1",
+        "filename": "Interface.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:42:06Z",
+      "side": 1,
+      "message": "do you need this property for some reason?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cce57f1_eb780d39",
         "filename": "Interface.h",
         "patchSetId": 6
@@ -18,6 +64,75 @@
         "startChar": 4,
         "endLine": 40,
         "endChar": 74
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc352f64_a5b0e896",
+        "filename": "Interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:42:06Z",
+      "side": 1,
+      "message": "superTypeChain() ?",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc352f64_85b8447d",
+        "filename": "Method.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:42:06Z",
+      "side": 1,
+      "message": "We might some day have reserved methods that are only implemented in either language. But we could change it then.",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 85
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc352f64_c5b5ec85",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:42:06Z",
+      "side": 1,
+      "message": "I like \"IHidlInterface\" (it seems my comments are always about naming :( )",
+      "range": {
+        "startLine": 172,
+        "startChar": 38,
+        "endLine": 172,
+        "endChar": 56
       },
       "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
