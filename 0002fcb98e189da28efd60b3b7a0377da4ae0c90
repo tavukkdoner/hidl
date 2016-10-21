@@ -46,6 +46,30 @@
       "revId": "0002fcb98e189da28efd60b3b7a0377da4ae0c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0f8be2_53929c71",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-21T22:22:52Z",
+      "side": 1,
+      "message": "Add these parameters to the super constructor, then these arguments can be passed in. A subclass shouldn\u0027t know it needs to call registerInstrumentationCallbacks.",
+      "parentUuid": "dcf74308_4f079dc6",
+      "range": {
+        "startLine": 1699,
+        "startChar": 4,
+        "endLine": 1705,
+        "endChar": 48
+      },
+      "revId": "0002fcb98e189da28efd60b3b7a0377da4ae0c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
