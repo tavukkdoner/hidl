@@ -185,8 +185,7 @@ static void generateMakefileSectionForType(
 
     out << "\n$(GEN): PRIVATE_OUTPUT_DIR := $(intermediates)"
         << "\n$(GEN): PRIVATE_CUSTOM_TOOL = \\";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "\n$(PRIVATE_HIDL) -o $(PRIVATE_OUTPUT_DIR) \\"
         << "\n-Ljava"
         << " -r"
@@ -203,8 +202,7 @@ static void generateMakefileSectionForType(
 
     out << "\n";
 
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     out << "\n$(GEN): $(LOCAL_PATH)/" << fqName.name() << ".hal";
     out << "\n\t$(transform-generated-source)";

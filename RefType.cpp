@@ -141,8 +141,7 @@ void RefType::emitResolveReferencesEmbedded(
             << ",";
     }
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << (isReader ? parcelObjDeref : parcelObjPointer);
     if(isEmbedded)
@@ -155,8 +154,7 @@ void RefType::emitResolveReferencesEmbedded(
     out << ",\n&" + resolveBufName;
     out << ");\n\n";
 
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     handleError(out, mode);
 

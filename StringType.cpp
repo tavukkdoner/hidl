@@ -168,16 +168,14 @@ void StringType::emitJavaFieldReaderWriter(
             << parcelName
             << ".readEmbeddedBuffer(\n";
 
-        out.indent();
-        out.indent();
+        out.indent(2);
 
         out << blobName
             << ".handle(),\n"
             << offset
             << " + 0 /* offsetof(hidl_string, mBuffer) */);\n\n";
 
-        out.unindent();
-        out.unindent();
+        out.unindent(2);
 
         out << fieldName
             << " = "

@@ -623,15 +623,13 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
         << "(const ::android::sp<" << ifaceName << "> &_hidl_impl);"
         << "\n\n";
     out << "::android::status_t onTransact(\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "uint32_t _hidl_code,\n";
     out << "const ::android::hardware::Parcel &_hidl_data,\n";
     out << "::android::hardware::Parcel *_hidl_reply,\n";
     out << "uint32_t _hidl_flags = 0,\n";
     out << "TransactCallback _hidl_cb = nullptr) override;\n\n";
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     status_t err = generateMethods(out,
                                    "" /* class name */,
@@ -839,11 +837,9 @@ void AST::generateCheckNonNull(Formatter &out, const std::string &nonNull) {
     out << "if (" << nonNull << " == nullptr) {\n";
     out.indent();
     out << "return ::android::hardware::Status::fromExceptionCode(\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "::android::hardware::Status::EX_ILLEGAL_ARGUMENT);\n";
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
     out.unindent();
     out << "}\n\n";
 }
@@ -925,8 +921,7 @@ status_t AST::generateProxySource(
         << klassName
         << "(const ::android::sp<::android::hardware::IBinder> &_hidl_impl)\n";
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << ": BpInterface"
         << "<IHw"
@@ -935,8 +930,7 @@ status_t AST::generateProxySource(
 
     emitCppInstrumentationInit(out, baseName);
 
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
     out << "}\n\n";
 
     const Interface *iface = mRootScope->getInterface();
@@ -1136,8 +1130,7 @@ status_t AST::generateStubSource(
         << klassName
         << "(const ::android::sp<I" << baseName <<"> &_hidl_impl)\n";
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << ": BnInterface"
         << "<I"
@@ -1147,14 +1140,12 @@ status_t AST::generateStubSource(
         << ">(_hidl_impl) {\n";
 
     emitCppInstrumentationInit(out, baseName);
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
     out << "}\n\n";
 
     out << "::android::status_t " << klassName << "::onTransact(\n";
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << "uint32_t _hidl_code,\n"
         << "const ::android::hardware::Parcel &_hidl_data,\n"
@@ -1207,14 +1198,12 @@ status_t AST::generateStubSource(
         << baseName << ", IHw" << baseName
         << ">::onTransact(\n";
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << "_hidl_code, _hidl_data, _hidl_reply, "
         << "_hidl_flags, _hidl_cb);\n";
 
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     out.unindent();
     out << "}\n";
@@ -1225,16 +1214,12 @@ status_t AST::generateStubSource(
     out << "if (_hidl_err == ::android::UNEXPECTED_NULL) {\n";
     out.indent();
     out << "_hidl_err = ::android::hardware::Status::fromExceptionCode(\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "::android::hardware::Status::EX_NULL_POINTER)\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << ".writeToParcel(_hidl_reply);\n";
-    out.unindent();
-    out.unindent();
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
+    out.unindent(2);
 
     out.unindent();
     out << "}\n\n";
@@ -1599,11 +1584,9 @@ status_t AST::generatePassthroughSource(Formatter &out) const {
         out << "if (mOnewayQueue.size() > kOnewayQueueMaxSize) {\n";
         out.indent();
         out << "return ::android::hardware::Status::fromExceptionCode(\n";
-        out.indent();
-        out.indent();
+        out.indent(2);
         out << "::android::hardware::Status::EX_TRANSACTION_FAILED);\n";
-        out.unindent();
-        out.unindent();
+        out.unindent(2);
         out.unindent();
         out << "} else {\n";
         out.indent();

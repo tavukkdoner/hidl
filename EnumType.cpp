@@ -201,8 +201,7 @@ void EnumType::emitEnumBitwiseOrOperator(Formatter &out, bool mutating) const {
         << (mutating ? "=" : "")
         << "(\n";
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << fullName()
         << (mutating ? " &" : " ")
@@ -219,15 +218,13 @@ void EnumType::emitEnumBitwiseOrOperator(Formatter &out, bool mutating) const {
     out << "static_cast<"
         << fullName()
         << ">(\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "static_cast<"
         << storageType
         << ">(lhs) | static_cast<"
         << storageType
         << ">(rhs));\n";
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     if (mutating) {
         out << "return lhs;\n";

@@ -295,8 +295,7 @@ void Type::emitReaderWriterEmbeddedForTypeName(
             << "writeEmbeddedToParcel(\n";
     }
 
-    out.indent();
-    out.indent();
+    out.indent(2);
 
     out << (isReader ? parcelObjDeref : parcelObjPointer)
         << ",\n"
@@ -311,8 +310,7 @@ void Type::emitReaderWriterEmbeddedForTypeName(
 
     out << ");\n\n";
 
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     handleError(out, mode);
 }

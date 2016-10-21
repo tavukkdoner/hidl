@@ -99,16 +99,14 @@ void HandleType::emitReaderWriterEmbedded(
             << (parcelObjIsPointer ? "->" : ".")
             << "readEmbeddedNativeHandle(\n";
 
-        out.indent();
-        out.indent();
+        out.indent(2);
 
         out << parentName
             << ",\n"
             << offsetText
             << ");\n\n";
 
-        out.unindent();
-        out.unindent();
+        out.unindent(2);
 
         out << "if ("
             << ptrName
@@ -125,8 +123,7 @@ void HandleType::emitReaderWriterEmbedded(
             << (parcelObjIsPointer ? "->" : ".")
             << "writeEmbeddedNativeHandle(\n";
 
-        out.indent();
-        out.indent();
+        out.indent(2);
 
         out << (nameIsPointer ? ("*" + name) : name)
             << ",\n"
@@ -135,8 +132,7 @@ void HandleType::emitReaderWriterEmbedded(
             << offsetText
             << ");\n\n";
 
-        out.unindent();
-        out.unindent();
+        out.unindent(2);
 
         handleError(out, mode);
     }

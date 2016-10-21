@@ -195,11 +195,9 @@ status_t AST::generateJava(
     out << "}\n\n";
 
     out << "IHwInterface iface =\n";
-    out.indent();
-    out.indent();
+    out.indent(2);
     out << "binder.queryLocalInterface(kInterfaceName);\n\n";
-    out.unindent();
-    out.unindent();
+    out.unindent(2);
 
     out << "if ((iface != null) && (iface instanceof "
         << ifaceName
@@ -519,8 +517,7 @@ status_t AST::generateJava(
                 out << "reply.send();\n"
                           << "}}";
 
-                out.unindent();
-                out.unindent();
+                out.unindent(2);
             }
 
             out << ");\n";

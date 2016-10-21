@@ -561,16 +561,14 @@ void VectorType::EmitJavaFieldReaderWriterForElementType(
             << parcelName
             << ".readEmbeddedBuffer(\n";
 
-        out.indent();
-        out.indent();
+        out.indent(2);
 
         out << blobName
             << ".handle(),\n"
             << offset
             << " + 0 /* offsetof(hidl_vec<T>, mBuffer) */);\n\n";
 
-        out.unindent();
-        out.unindent();
+        out.unindent(2);
 
         out << fieldName << ".clear();\n";
         out << "long _hidl_vec_size = "
