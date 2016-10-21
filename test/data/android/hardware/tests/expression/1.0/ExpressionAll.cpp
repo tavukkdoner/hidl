@@ -39,7 +39,7 @@ BpExpression::BpExpression(const ::android::sp<::android::hardware::IBinder> &_h
     _hidl_err = _hidl_data.writeBuffer(array.data(), 1 * sizeof(int32_t), &_hidl_array_parent);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
-    _hidl_err = remote()->transact(::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO1, _hidl_data, &_hidl_reply);
+    _hidl_err = remote()->transact(1 /* foo1 */, _hidl_data, &_hidl_reply);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
     _hidl_err = _hidl_status.readFromParcel(_hidl_reply);
@@ -84,7 +84,7 @@ _hidl_error:
     _hidl_err = _hidl_data.writeBuffer(array.data(), 13 * sizeof(int32_t), &_hidl_array_parent);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
-    _hidl_err = remote()->transact(::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO2, _hidl_data, &_hidl_reply);
+    _hidl_err = remote()->transact(2 /* foo2 */, _hidl_data, &_hidl_reply);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
     _hidl_err = _hidl_status.readFromParcel(_hidl_reply);
@@ -129,7 +129,7 @@ _hidl_error:
     _hidl_err = _hidl_data.writeBuffer(array.data(), 20 * sizeof(int32_t), &_hidl_array_parent);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
-    _hidl_err = remote()->transact(::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO3, _hidl_data, &_hidl_reply);
+    _hidl_err = remote()->transact(3 /* foo3 */, _hidl_data, &_hidl_reply);
     if (_hidl_err != ::android::OK) { goto _hidl_error; }
 
     _hidl_err = _hidl_status.readFromParcel(_hidl_reply);
@@ -169,7 +169,7 @@ BnExpression::BnExpression(const ::android::sp<IExpression> &_hidl_impl)
     ::android::status_t _hidl_err = ::android::OK;
 
     switch (_hidl_code) {
-        case ::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO1:
+        case 1 /* foo1 */:
         {
             if (!_hidl_data.enforceInterface(::android::hardware::tests::expression::V1_0::IHwExpression::descriptor)) {
                 _hidl_err = ::android::BAD_TYPE;
@@ -201,7 +201,7 @@ BnExpression::BnExpression(const ::android::sp<IExpression> &_hidl_impl)
             break;
         }
 
-        case ::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO2:
+        case 2 /* foo2 */:
         {
             if (!_hidl_data.enforceInterface(::android::hardware::tests::expression::V1_0::IHwExpression::descriptor)) {
                 _hidl_err = ::android::BAD_TYPE;
@@ -233,7 +233,7 @@ BnExpression::BnExpression(const ::android::sp<IExpression> &_hidl_impl)
             break;
         }
 
-        case ::android::hardware::tests::expression::V1_0::IHwExpression::Call::FOO3:
+        case 3 /* foo3 */:
         {
             if (!_hidl_data.enforceInterface(::android::hardware::tests::expression::V1_0::IHwExpression::descriptor)) {
                 _hidl_err = ::android::BAD_TYPE;

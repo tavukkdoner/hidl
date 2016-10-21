@@ -615,7 +615,7 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
         << baseName
         << " : public ::android::hardware::BnInterface<I"
         << baseName << ", IHw" << baseName
-        << "> {\n";
+        << ">, public ::android::hardware::HidlInstrumentor {\n";
 
     out.indent();
     out << "explicit Bn"
@@ -644,12 +644,6 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
 
 
     out.unindent();
-    out << "private:\n";
-
-    out.indent();
-    emitCppInstrumentationDecl(out);
-    out.unindent();
-
     out << "};\n\n";
 
     enterLeaveNamespace(out, false /* enter */);
@@ -708,7 +702,7 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
         << baseName
         << " : public ::android::hardware::BpInterface<IHw"
         << baseName
-        << "> {\n";
+        << ">, public ::android::hardware::HidlInstrumentor {\n";
 
     out.indent();
 
@@ -729,13 +723,6 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
     }
 
     out.unindent();
-    out << "private:\n";
-
-    out.indent();
-    emitCppInstrumentationDecl(out);
-
-    out.unindent();
-
     out << "};\n\n";
 
     enterLeaveNamespace(out, false /* enter */);
@@ -1705,13 +1692,6 @@ status_t AST::generateCppInstrumentationCall(
     out << "}\n\n";
 
     return OK;
-}
-
-void AST::emitCppInstrumentationDecl(
-        Formatter &out) const {
-    out << "// for hidl instrumentation.\n";
-    out << "std::vector<InstrumentationCallback> mInstrumentationCallbacks;\n";
-    out << "bool mEnableInstrumentation;\n";
 }
 
 void AST::emitCppInstrumentationInit(
