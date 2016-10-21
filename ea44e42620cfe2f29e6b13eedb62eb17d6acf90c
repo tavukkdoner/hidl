@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "dc6ca3ba_d3f1742b",
+        "filename": "Interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-21T23:23:13Z",
+      "side": 1,
+      "message": "I prefer \u0027ancestors()\u0027.",
+      "parentUuid": "bc352f64_a5b0e896",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc352f64_85b8447d",
         "filename": "Method.h",
         "patchSetId": 6
