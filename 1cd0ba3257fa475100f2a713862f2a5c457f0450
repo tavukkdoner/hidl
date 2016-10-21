@@ -22,6 +22,30 @@
       "revId": "1cd0ba3257fa475100f2a713862f2a5c457f0450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cce57f1_e2178a27",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-21T15:14:16Z",
+      "side": 1,
+      "message": "That\u0027s the information I was looking for, thanks, I\u0027ll try this and update the CL accordingly.",
+      "parentUuid": "bc352f64_a539c83c",
+      "range": {
+        "startLine": 807,
+        "startChar": 4,
+        "endLine": 808,
+        "endChar": 55
+      },
+      "revId": "1cd0ba3257fa475100f2a713862f2a5c457f0450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
