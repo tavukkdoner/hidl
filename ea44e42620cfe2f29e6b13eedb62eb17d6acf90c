@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "dc6ca3ba_f633bebf",
+        "filename": "Interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-21T18:28:12Z",
+      "side": 1,
+      "message": "It is actually typeChain() though, because current interface is also added.\n\nOr inheritChain?",
+      "parentUuid": "dc6ca3ba_f69adef9",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc352f64_85b8447d",
         "filename": "Method.h",
         "patchSetId": 6
