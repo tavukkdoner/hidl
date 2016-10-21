@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c51f7f3_30b38839",
+        "filename": "Interface.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-21T20:45:18Z",
+      "side": 1,
+      "message": "Ah. really hard to name things. I am open to new names. If you don\u0027t like it I can change it.\n\nI now call it \"descriptor chain\" because it is a \"descriptor\" (from the name IHwFoo::descriptor) and it is a \"chain\"",
+      "parentUuid": "bc352f64_05ac3440",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc352f64_a57ea8d1",
         "filename": "Interface.cpp",
         "patchSetId": 6
