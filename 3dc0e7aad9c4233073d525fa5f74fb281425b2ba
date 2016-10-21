@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc352f64_e59b5000",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-21T14:47:20Z",
+      "side": 1,
+      "message": "could we make this \u0027final\u0027 to prevent children overriding?",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 35
+      },
+      "revId": "3dc0e7aad9c4233073d525fa5f74fb281425b2ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
