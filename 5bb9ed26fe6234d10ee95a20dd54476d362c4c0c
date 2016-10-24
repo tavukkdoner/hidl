@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c1881f_e97e351f",
+        "filename": "Interface.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T21:50:47Z",
+      "side": 1,
+      "message": "So taking a step back - why are we allocating a transaction code for this in the first place? Currently this is not going over (binder) IPC at all.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1bcbc99_4abc13a4",
+        "filename": "Interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T21:50:47Z",
+      "side": 1,
+      "message": "is this still used?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a6d48e_a4886203",
+        "filename": "Interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T21:50:47Z",
+      "side": 1,
+      "message": "no const is intentional here?",
+      "range": {
+        "startLine": 99,
+        "startChar": 47,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a6d48e_848be6ff",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T21:50:47Z",
+      "side": 1,
+      "message": "flattening all methods seems kind of fragile - especially because you also depend on the ordering here (eg all methods of an interface should be in the vector in-order). I was ok with walking the interface chain, but if you prefer to keep this, can you document the ordering in the declaration of allMethodsFromRoot()?",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 529,
+        "endChar": 42
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a6d48e_e47e5a1f",
+        "filename": "generateJava.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T21:50:47Z",
+      "side": 1,
+      "message": "can you file a bug for this?",
+      "range": {
+        "startLine": 416,
+        "startChar": 7,
+        "endLine": 416,
+        "endChar": 11
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
