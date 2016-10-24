@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "bc352f64_6592e072",
+        "filename": "Interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-24T14:34:14Z",
+      "side": 1,
+      "message": "I think it is \u0027Path\u0027 that threw me off initially, so\n+1 for typeChain() or inheritChain(). I don\u0027t read ancestors to include myself :)",
+      "parentUuid": "9c0f8be2_02b60b91",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ea44e42620cfe2f29e6b13eedb62eb17d6acf90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc352f64_85b8447d",
         "filename": "Method.h",
         "patchSetId": 6
