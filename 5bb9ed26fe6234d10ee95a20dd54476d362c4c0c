@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8164840b_726e9874",
+        "filename": "Interface.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-24T22:49:44Z",
+      "side": 1,
+      "message": "Yes it is. For a remote object (a Bp*) it needs to go over IPC. It needs the remote to tell it what is the true backend on the remote side.",
+      "parentUuid": "a1c1881f_e97e351f",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1bcbc99_4abc13a4",
         "filename": "Interface.h",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-24T21:50:47Z",
       "side": 1,
       "message": "is this still used?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8164840b_f28148e3",
+        "filename": "Interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-24T22:49:44Z",
+      "side": 1,
+      "message": "good catch. it is not. will be removed.",
+      "parentUuid": "c1bcbc99_4abc13a4",
       "range": {
         "startLine": 37,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8164840b_72bc58a4",
+        "filename": "Interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-24T22:49:44Z",
+      "side": 1,
+      "message": "Yes. LookupMethod returns a non-const Method*.\n\nActually the question is that the const in \"const Interface *\" is intentional here; allMethodsFromRoot return tuples that contain pointers to this, but allMethodsFromRoot is marked as a const function.\n\n(If you don\u0027t like this asymmetry I can remove the const from allMethodsFromRoot, then both iface and method are not const)",
+      "parentUuid": "01a6d48e_a4886203",
+      "range": {
+        "startLine": 99,
+        "startChar": 47,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a6d48e_848be6ff",
         "filename": "generateCpp.cpp",
         "patchSetId": 12
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8164840b_521914eb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-24T22:49:44Z",
+      "side": 1,
+      "message": "will do the document.\n\nThe reason I don\u0027t walk the interface chain here is that all these for loops (including others in this CL) should go through these methods:\nall parent-\u003euserDefinedMehods();\n// skip all parent\u0027s hidlReservedMethods();\niface-\u003euserDefinedMethods();\niface-\u003ehidlReservedMethods();\n\nbut checking iface !\u003d superInterface is a bit awkward (as if AST knows that hidlReservedMethods should only be walked for iface not superInterface) and the things in the for loop is super long, and I don\u0027t want to create a new method for the internal code in each of these for loops.",
+      "parentUuid": "01a6d48e_848be6ff",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 529,
+        "endChar": 42
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a6d48e_e47e5a1f",
         "filename": "generateJava.cpp",
         "patchSetId": 12
@@ -105,6 +201,30 @@
       "writtenOn": "2016-10-24T21:50:47Z",
       "side": 1,
       "message": "can you file a bug for this?",
+      "range": {
+        "startLine": 416,
+        "startChar": 7,
+        "endLine": 416,
+        "endChar": 11
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8164840b_5267d464",
+        "filename": "generateJava.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-24T22:49:44Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "01a6d48e_e47e5a1f",
       "range": {
         "startLine": 416,
         "startChar": 7,
