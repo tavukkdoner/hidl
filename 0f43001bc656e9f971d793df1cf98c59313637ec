@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a19ee87a_64ec04dd",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T19:53:51Z",
+      "side": 1,
+      "message": "Can we also SCALAR -\u003e TYPE/PRIMITIVE or something? This probably should have been done when it was added for handle/string, but it wasn\u0027t.",
+      "range": {
+        "startLine": 113,
+        "startChar": 111,
+        "endLine": 113,
+        "endChar": 117
+      },
+      "revId": "0f43001bc656e9f971d793df1cf98c59313637ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
