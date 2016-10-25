@@ -70,6 +70,30 @@
       "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e147008e_f5ad18d0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-25T16:57:36Z",
+      "side": 1,
+      "message": "For other methods it is IHwFoo::descriptor, and IInterface is the parent for IHwFoo. IFoo doesn\u0027t have a ::descriptor, and if I put this descriptor in IHidlInterfaceBase, then IFoo will have a wrong descriptor (unless I generate a descriptor for IFoo as well)",
+      "parentUuid": "c1cd9c7a_e238e603",
+      "range": {
+        "startLine": 1246,
+        "startChar": 7,
+        "endLine": 1247,
+        "endChar": 33
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
