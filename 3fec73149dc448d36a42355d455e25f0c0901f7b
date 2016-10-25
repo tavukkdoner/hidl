@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e147008e_0497bc30",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T01:49:31Z",
+      "side": 1,
+      "message": "still required hidl-gen, right?",
+      "revId": "3fec73149dc448d36a42355d455e25f0c0901f7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e147008e_a499a864",
+        "filename": "c2hal/test/Android.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T01:49:31Z",
+      "side": 1,
+      "message": "Can you please explain this workaround in b/31930023?",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "3fec73149dc448d36a42355d455e25f0c0901f7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
