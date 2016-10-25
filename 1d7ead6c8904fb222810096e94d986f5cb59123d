@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a19ee87a_f0e9eea1",
+        "filename": "Interface.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T23:41:51Z",
+      "side": 1,
+      "message": "edit: I\u0027m honestly all for the ruby style\n\nvoid Interface::methods(function\u003cvoid(Method*)\u003e lambda) {...}\n\napproach.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "1d7ead6c8904fb222810096e94d986f5cb59123d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
