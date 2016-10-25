@@ -40,6 +40,7 @@ VERSION                 {AT}{D}+{DOT}{D}+
 #include "StringType.h"
 #include "VectorType.h"
 #include "RefType.h"
+#include "PredefinedType.h"
 
 #include "hidl-gen_y.h"
 
@@ -108,6 +109,9 @@ int check_type(yyscan_t yyscanner, struct yyguts_t *yyg);
 
 "handle"		{ yylval->type = new HandleType; return token::SCALAR; }
 "string"		{ yylval->type = new StringType; return token::SCALAR; }
+
+"MQDescriptorSync" { yylval->type = new PredefinedType("::android::hardware::MQDescriptorSync"); return token::SCALAR; }
+"MQDescriptorUnsync" { yylval->type = new PredefinedType("::android::hardware::MQDescriptorUnsync"); return token::SCALAR; }
 
 "("			{ return('('); }
 ")"			{ return(')'); }
