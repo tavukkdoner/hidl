@@ -46,6 +46,30 @@
       "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cd9c7a_e238e603",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-25T14:24:11Z",
+      "side": 1,
+      "message": "Why IInterface::descriptor instead of IHidlInterfaceBase::descriptor? The latter seems cleaner, as those methods are not available on IInterface.",
+      "parentUuid": "e147008e_0fa51589",
+      "range": {
+        "startLine": 1246,
+        "startChar": 7,
+        "endLine": 1247,
+        "endChar": 33
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
