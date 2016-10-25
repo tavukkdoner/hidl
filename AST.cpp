@@ -346,6 +346,13 @@ Type *AST::lookupType(const FQName &fqName) {
           "::android::hardware::MQDescriptorSync");
     }
 
+    if (resolvedType == nullptr
+            && fqName.package().empty()
+            && fqName.version().empty()
+            && fqName.name() == "MQDescriptorUnsync") {
+        return new PredefinedType("::android::hardware::MQDescriptorUnsync");
+    }
+
     if (resolvedType) {
 #if 0
         LOG(INFO) << "found '"
