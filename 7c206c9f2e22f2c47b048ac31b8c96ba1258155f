@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a19ee87a_15a9e479",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T23:41:51Z",
+      "side": 1,
+      "message": "side note\n\nI really should have made these so that you pass in a lambda to this method instead :(\n\nWe should do that eventually since I think that there are still a couple of method definitions that don\u0027t use this code and instead have duplicated code.",
+      "range": {
+        "startLine": 534,
+        "startChar": 16,
+        "endLine": 537,
+        "endChar": 60
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e147008e_64da0033",
         "filename": "generateCpp.cpp",
         "patchSetId": 15
