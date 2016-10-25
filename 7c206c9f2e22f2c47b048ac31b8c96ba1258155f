@@ -22,6 +22,30 @@
       "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e147008e_0fa51589",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-25T02:03:06Z",
+      "side": 1,
+      "message": "done. It is now using ::android::hardware::IInterface::descriptor persistently.",
+      "parentUuid": "e147008e_64da0033",
+      "range": {
+        "startLine": 1246,
+        "startChar": 7,
+        "endLine": 1247,
+        "endChar": 33
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
