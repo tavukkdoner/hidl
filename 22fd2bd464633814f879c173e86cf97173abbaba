@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e147008e_7583c89c",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T16:34:59Z",
+      "side": 1,
+      "message": "I think these checks belong nearer to the top of this method. As it stands, someone could define the type MQDescriptorUnsync and use it, and this code would never get executed.\n\nActually, how about parsing them with the lexer? I think that\u0027s the only way to prevent someone from saying \u0027struct MQDescriptrUnsync { ... }\u0027. Look at SCALAR_TYPE/SCALAR in the flex/bison code.",
+      "range": {
+        "startLine": 349,
+        "startChar": 4,
+        "endLine": 349,
+        "endChar": 6
+      },
+      "revId": "22fd2bd464633814f879c173e86cf97173abbaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e147008e_15c404f8",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-25T16:34:59Z",
+      "side": 1,
+      "message": "This will start being a lot of code. Also, it has gotten out of sync with FQName (mValueName).\n\nIt might be better to use fqName.string() or add FQName::operator\u003d\u003d(string)",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 352,
+        "endChar": 53
+      },
+      "revId": "22fd2bd464633814f879c173e86cf97173abbaba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
