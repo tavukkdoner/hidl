@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "211918c1_a55fde27",
+        "filename": "Interface.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-25T14:24:11Z",
+      "side": 1,
+      "message": "Oh yes, I must have been sleeping.",
+      "parentUuid": "8164840b_726e9874",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1bcbc99_4abc13a4",
         "filename": "Interface.h",
         "patchSetId": 12
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "617f90e7_07f33686",
+        "filename": "Interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-25T14:24:11Z",
+      "side": 1,
+      "message": "I don\u0027t mind, just curious.",
+      "parentUuid": "8164840b_72bc58a4",
+      "range": {
+        "startLine": 99,
+        "startChar": 47,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a6d48e_848be6ff",
         "filename": "generateCpp.cpp",
         "patchSetId": 12
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "will do the document.\n\nThe reason I don\u0027t walk the interface chain here is that all these for loops (including others in this CL) should go through these methods:\nall parent-\u003euserDefinedMehods();\n// skip all parent\u0027s hidlReservedMethods();\niface-\u003euserDefinedMethods();\niface-\u003ehidlReservedMethods();\n\nbut checking iface !\u003d superInterface is a bit awkward (as if AST knows that hidlReservedMethods should only be walked for iface not superInterface) and the things in the for loop is super long, and I don\u0027t want to create a new method for the internal code in each of these for loops.",
       "parentUuid": "01a6d48e_848be6ff",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 529,
+        "endChar": 42
+      },
+      "revId": "5bb9ed26fe6234d10ee95a20dd54476d362c4c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c184bc26_8a556b3b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-25T14:24:11Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "8164840b_521914eb",
       "range": {
         "startLine": 526,
         "startChar": 11,
