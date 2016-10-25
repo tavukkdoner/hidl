@@ -36,6 +36,7 @@
 
 #define EXPECT_OK(__ret__) EXPECT_TRUE(isOk(__ret__))
 #define EXPECT_FAIL(__ret__) EXPECT_FALSE(isOk(__ret__))
+#define ASSERT_OK(__ret__) ASSERT_TRUE(isOk(__ret__))
 #define EXPECT_ARRAYEQ(__a1__, __a2__, __size__) EXPECT_TRUE(IsArrayEq(__a1__, __a2__, __size__))
 
 // TODO uncomment this when kernel is patched with pointer changes.
@@ -173,10 +174,12 @@ public:
         foo = IFoo::getService("foo", gMode == PASSTHROUGH /* getStub */);
         ASSERT_NE(foo, nullptr);
         ASSERT_EQ(foo->isRemote(), gMode == BINDERIZED);
+        ASSERT_OK(foo->initOnewayQueue());
 
         bar = IBar::getService("foo", gMode == PASSTHROUGH /* getStub */);
         ASSERT_NE(bar, nullptr);
         ASSERT_EQ(bar->isRemote(), gMode == BINDERIZED);
+        ASSERT_OK(bar->initOnewayQueue());
 
         fooCb = IFooCallback::getService("foo callback", gMode == PASSTHROUGH /* getStub */);
         ASSERT_NE(fooCb, nullptr);
@@ -1021,8 +1024,8 @@ int forkAndRunTests(TestMode mode) {
         exit(failed);
     }
     waitpid(child, &status, 0 /* options */);
-    ALOGI("All tests finished in %s mode.", modeText);
-    fprintf(stdout, "All tests finished in %s mode.\n", modeText);
+    ALOGI("All tests finished in %s mode (%d).", modeText, status);
+    fprintf(stdout, "All tests finished in %s mode (%d).\n", modeText, status);
     fflush(stdout);
     return status;
 }
