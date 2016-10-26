@@ -117,6 +117,30 @@
       "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "417a8c69_f69bc0fb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-26T13:48:50Z",
+      "side": 1,
+      "message": "Ok, but this still feels wrong to me. The HIDL reserved methods aren\u0027t present on IInterface, and this may make merging back to libbinder hard. Do we ever actually use IFoo::descriptor? If we do, I think we shouldn\u0027t - ::descriptor is only for Binder transport use. In that sense, having it in IHidlInterfaceBase is slightly weird also, and IFoo::descriptor will be wrong, but I don\u0027t know of a better solution.",
+      "parentUuid": "e147008e_f5ad18d0",
+      "range": {
+        "startLine": 1246,
+        "startChar": 7,
+        "endLine": 1247,
+        "endChar": 33
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
