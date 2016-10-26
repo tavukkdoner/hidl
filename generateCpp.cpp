@@ -1522,6 +1522,9 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
         << "(const sp<"
         << ifaceName
         << "> impl);\n";
+    out << "~"
+        << klassName
+        << "();\n";
 
     status_t err = generateMethods(out,
                                    "" /* class name */,
@@ -1540,6 +1543,7 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
     if (supportOneway) {
         out << "SynchronizedQueue<std::function<void(void)>> mOnewayQueue;\n";
         out << "std::thread *mOnewayThread = nullptr;\n";
+        out << "bool mThreadRunning; // only modified in mOnewayThread\n";
 
         out << "\n";
 
@@ -1572,23 +1576,47 @@ status_t AST::generatePassthroughSource(Formatter &out) const {
         << klassName
         << "(const sp<"
         << iface->fullName()
-        << "> impl) : mImpl(impl) {}\n\n";
+        << "> impl) : mImpl(impl) {\n";
+
+    if (iface->hasOnewayMethods()) {
+        out.indentBlock([&]{
+            out << "if (mOnewayThread == nullptr) {\n";
+            out.indentBlock([&] {
+                out << "std::thread* t = mOnewayThread = new std::thread([this, &t]() {\n";
+                out.indentBlock([&] {
+                    out << "this->mThreadRunning = true;\n";
+                    out << "while(this->mThreadRunning) { (this->mOnewayQueue.wait_pop())(); }\n";
+                    out << "delete t;\n";
+                });
+                out << "});\n";
+            });
+            out << "}\n";
+        });
+    }
+
+    out << "}\n\n";
+
+    out << klassName
+        << "::~"
+        << klassName
+        << "() {\n";
+
+    if (iface->hasOnewayMethods()) {
+        out.indentBlock([&] {
+            out << "if (mOnewayThread != nullptr) {\n";
+            out.indentBlock([&] {
+                out << "addOnewayTask([this]() { this->mThreadRunning = false; });\n";
+            });
+            out << "}\n";
+        });
+    }
+    out << "}\n\n";
 
     if (iface->hasOnewayMethods()) {
         out << "::android::hardware::Return<void> "
             << klassName
             << "::addOnewayTask(std::function<void(void)> fun) {\n";
         out.indent();
-        out << "if (mOnewayThread == nullptr) {\n";
-        out.indent();
-        out << "mOnewayThread = new std::thread([this]() {\n";
-        out.indent();
-        out << "while(true) { (this->mOnewayQueue.wait_pop())(); }";
-        out.unindent();
-        out << "});\n";
-        out.unindent();
-        out << "}\n\n";
-
         out << "if (mOnewayQueue.size() > kOnewayQueueMaxSize) {\n";
         out.indent();
         out << "return ::android::hardware::Status::fromExceptionCode(\n";
