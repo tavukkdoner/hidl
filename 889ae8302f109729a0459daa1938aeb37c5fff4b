@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810004b4_ac147b68",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-26T17:45:13Z",
+      "side": 1,
+      "message": "can you also test that on the other side, the expected nullptr is passed through as well?",
+      "range": {
+        "startLine": 622,
+        "startChar": 26,
+        "endLine": 622,
+        "endChar": 33
+      },
+      "revId": "889ae8302f109729a0459daa1938aeb37c5fff4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
