@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810004b4_81e7c068",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-26T16:52:43Z",
+      "side": 1,
+      "message": "you no longer need this \u0027if\u0027",
+      "range": {
+        "startLine": 1583,
+        "startChar": 20,
+        "endLine": 1583,
+        "endChar": 53
+      },
+      "revId": "4bb1011505dc16ffbb8f458b6690cfc4f74ed9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
