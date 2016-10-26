@@ -249,7 +249,13 @@ void Interface::emitReaderWriter(
         out << "}\n\n";
     } else {
 
-        out << "if (" << name << "->isRemote()) {\n";
+        out << "if (" << name << " == nullptr) {\n";
+        out.indent();
+        out << "_hidl_err = ";
+        out << parcelObjDeref
+            << "writeStrongBinder(nullptr);\n";
+        out.unindent();
+        out << "} else if (" << name << "->isRemote()) {\n";
         out.indent();
         out << "_hidl_err = ";
         out << parcelObjDeref
