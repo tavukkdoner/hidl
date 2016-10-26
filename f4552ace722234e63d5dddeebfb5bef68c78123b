@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810004b4_7871768d",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-26T23:58:10Z",
+      "side": 1,
+      "message": "needs removal.",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 30
+      },
+      "revId": "f4552ace722234e63d5dddeebfb5bef68c78123b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810004b4_f87d865d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-26T23:58:10Z",
+      "side": 1,
+      "message": "toBinder",
+      "range": {
+        "startLine": 1638,
+        "startChar": 16,
+        "endLine": 1638,
+        "endChar": 24
+      },
+      "revId": "f4552ace722234e63d5dddeebfb5bef68c78123b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
