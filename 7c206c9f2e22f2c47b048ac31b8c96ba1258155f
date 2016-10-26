@@ -141,6 +141,30 @@
       "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810004b4_0c28079b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-26T17:49:01Z",
+      "side": 1,
+      "message": "You bring up a good point: IInterface don\u0027t even have those methods.\n\nIt make sense to me to put it in IHidlInterfaceBase now. I guess the question is now whether I should emit IFoo::descriptor (so that it falls back to IHidlInterfaceBase).\n\nIt make sense to emit IFoo::descriptor, because it does have those methods that only IFoo has; it \"describes\" itself as an IFoo. Of course we are not using IFoo::descriptor anywhere now; but in this CL, in the interfaceChain() method, I should probably use it instead of hardcoding the output strings.",
+      "parentUuid": "417a8c69_f69bc0fb",
+      "range": {
+        "startLine": 1246,
+        "startChar": 7,
+        "endLine": 1247,
+        "endChar": 33
+      },
+      "revId": "7c206c9f2e22f2c47b048ac31b8c96ba1258155f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
