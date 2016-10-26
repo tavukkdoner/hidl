@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810004b4_416008eb",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-26T17:00:24Z",
+      "side": 1,
+      "message": "This is breaking the mac build now, as you\u0027re probably aware.",
+      "revId": "985d48e8c7f56737563163176746a7bddd6e1061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810004b4_215d142f",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-10-26T17:00:24Z",
+      "side": 1,
+      "message": "This, too.",
+      "revId": "985d48e8c7f56737563163176746a7bddd6e1061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
