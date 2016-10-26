@@ -618,6 +618,10 @@ TEST_F(HidlTest, FooNullNativeHandleTest) {
     }
 }
 
+TEST_F(HidlTest, FooNullCallbackTest) {
+    EXPECT_OK(foo->callMe(nullptr));
+}
+
 TEST_F(HidlTest, FooNonNullCallbackTest) {
     hidl_array<hidl_string, 5, 3> in;
 
