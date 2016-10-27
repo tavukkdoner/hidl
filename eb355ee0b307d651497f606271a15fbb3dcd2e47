@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Zhuoyao Zhang <zhuoyao@google.com>
+Verified+1: Zhuoyao Zhang <zhuoyao@google.com>
+Submitted-by: Zhuoyao Zhang <zhuoyao@google.com>
+Submitted-at: Thu, 27 Oct 2016 01:26:27 +0000
+Reviewed-on: https://android-review.googlesource.com/293185
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
