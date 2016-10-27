@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "810004b4_302a6eac",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-27T17:15:02Z",
+      "side": 1,
+      "message": "If you use EXPECT_ARRAYEQ, change this to isArrayEqual as well",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "bf2ab3b0ae6ff4cc756fb8743a63d03d5490e8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810004b4_d060521b",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-27T17:15:02Z",
+      "side": 1,
+      "message": "Can we test fds somehow as well?",
+      "range": {
+        "startLine": 690,
+        "startChar": 18,
+        "endLine": 690,
+        "endChar": 39
+      },
+      "revId": "bf2ab3b0ae6ff4cc756fb8743a63d03d5490e8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810004b4_b05dde5e",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-27T17:15:02Z",
+      "side": 1,
+      "message": "EXPECT_ARRAYEQ",
+      "range": {
+        "startLine": 692,
+        "startChar": 8,
+        "endLine": 692,
+        "endChar": 32
+      },
+      "revId": "bf2ab3b0ae6ff4cc756fb8743a63d03d5490e8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
