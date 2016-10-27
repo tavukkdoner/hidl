@@ -22,6 +22,30 @@
       "revId": "889ae8302f109729a0459daa1938aeb37c5fff4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "011ed449_c496fed6",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-10-27T09:55:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "810004b4_ac147b68",
+      "range": {
+        "startLine": 622,
+        "startChar": 26,
+        "endLine": 622,
+        "endChar": 33
+      },
+      "revId": "889ae8302f109729a0459daa1938aeb37c5fff4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
