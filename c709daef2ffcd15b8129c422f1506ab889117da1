@@ -22,6 +22,30 @@
       "revId": "c709daef2ffcd15b8129c422f1506ab889117da1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a974f7_62fc37c8",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-28T17:02:32Z",
+      "side": 1,
+      "message": "I agree, this is indeed very annoying",
+      "parentUuid": "21259891_28b4031f",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "c709daef2ffcd15b8129c422f1506ab889117da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
