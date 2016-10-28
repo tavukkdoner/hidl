@@ -844,10 +844,10 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
 void AST::generateCheckNonNull(Formatter &out, const std::string &nonNull) {
     out << "if (" << nonNull << " == nullptr) {\n";
     out.indent();
-    out << "return ::android::hardware::Status::fromExceptionCode(\n";
+    out << "return ::android::hardware::Return<void>::fromExceptionCode(\n";
     out.indent();
     out.indent();
-    out << "::android::hardware::Status::EX_ILLEGAL_ARGUMENT);\n";
+    out << "::android::hardware::Exception::EX_ILLEGAL_ARGUMENT);\n";
     out.unindent();
     out.unindent();
     out.unindent();
@@ -977,10 +977,19 @@ status_t AST::generateProxySource(
             return status;
         }
 
+        std::string elidedExtra;
+        std::string elidedType = (elidedReturn != nullptr)
+                ? (method->results().at(0)->type().getCppResultType(&elidedExtra))
+                : "void";
+
         out << "::android::hardware::Parcel _hidl_data;\n";
         out << "::android::hardware::Parcel _hidl_reply;\n";
         out << "::android::status_t _hidl_err;\n";
-        out << "::android::hardware::Status _hidl_status;\n\n";
+        out << "::android::hardware::Return<"
+            << elidedType
+            << "> _hidl_return = ::android::hardware::Return<"
+            << elidedType
+            << ">::empty();\n\n";
 
         declareCppReaderLocals(
                 out, method->results(), true /* forResults */);
@@ -1035,9 +1044,9 @@ status_t AST::generateProxySource(
         out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
 
         if (!method->isOneway()) {
-            out << "_hidl_err = _hidl_status.readFromParcel(_hidl_reply);\n";
+            out << "_hidl_err = _hidl_return.readStatusFromParcel(_hidl_reply);\n";
             out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
-            out << "if (!_hidl_status.isOk()) { return _hidl_status; }\n\n";
+            out << "if (!_hidl_return.isOk()) { return _hidl_return; }\n\n";
 
 
             // First DFS: write all buffers and resolve pointers for parent
@@ -1095,27 +1104,20 @@ status_t AST::generateProxySource(
 
         if (elidedReturn != nullptr) {
             std::string extra;
-            out << "_hidl_status.setFromStatusT(_hidl_err);\n";
+            out << "_hidl_return.setFromStatusT(_hidl_err);\n";
             out << "return ::android::hardware::Return<";
             out << elidedReturn->type().getCppResultType(&extra)
                 << ">(_hidl_out_" << elidedReturn->name() << ");\n\n";
         } else {
-            out << "_hidl_status.setFromStatusT(_hidl_err);\n";
+            out << "_hidl_return.setFromStatusT(_hidl_err);\n";
             out << "return ::android::hardware::Return<void>();\n\n";
         }
 
         out.unindent();
         out << "_hidl_error:\n";
         out.indent();
-        out << "_hidl_status.setFromStatusT(_hidl_err);\n";
-        out << "return ::android::hardware::Return<";
-        if (elidedReturn != nullptr) {
-            std::string extra;
-            out << method->results().at(0)->type().getCppResultType(&extra);
-        } else {
-            out << "void";
-        }
-        out << ">(_hidl_status);\n";
+        out << "_hidl_return.setFromStatusT(_hidl_err);\n";
+        out << "return _hidl_return;\n";
 
         out.unindent();
         out << "}\n\n";
@@ -1226,13 +1228,13 @@ status_t AST::generateStubSource(
 
     out << "if (_hidl_err == ::android::UNEXPECTED_NULL) {\n";
     out.indent();
-    out << "_hidl_err = ::android::hardware::Status::fromExceptionCode(\n";
+    out << "_hidl_err = ::android::hardware::Return<void>::fromExceptionCode(\n";
     out.indent();
     out.indent();
-    out << "::android::hardware::Status::EX_NULL_POINTER)\n";
+    out << "::android::hardware::Exception::EX_NULL_POINTER)\n";
     out.indent();
     out.indent();
-    out << ".writeToParcel(_hidl_reply);\n";
+    out << ".writeStatusToParcel(_hidl_reply);\n";
     out.unindent();
     out.unindent();
     out.unindent();
@@ -1330,8 +1332,8 @@ status_t AST::generateStubSourceForMethod(
         }
 
         out << ");\n\n";
-        out << "::android::hardware::Status::ok()"
-            << ".writeToParcel(_hidl_reply);\n\n";
+        out << "::android::hardware::Void()"
+            << ".writeStatusToParcel(_hidl_reply);\n\n";
 
         elidedReturn->type().emitReaderWriter(
                 out,
@@ -1404,8 +1406,8 @@ status_t AST::generateStubSourceForMethod(
             out.indent();
             out << "_hidl_callbackCalled = true;\n\n";
 
-            out << "::android::hardware::Status::ok()"
-                      << ".writeToParcel(_hidl_reply);\n\n";
+            out << "::android::hardware::Void()"
+                      << ".writeStatusToParcel(_hidl_reply);\n\n";
 
             // First DFS: buffers
             for (const auto &arg : method->results()) {
@@ -1460,8 +1462,8 @@ status_t AST::generateStubSourceForMethod(
             out.indent();
         }
 
-        out << "::android::hardware::Status::ok()"
-            << ".writeToParcel(_hidl_reply);\n";
+        out << "::android::hardware::Void()"
+            << ".writeStatusToParcel(_hidl_reply);\n";
 
         if (returnsValue) {
             out.unindent();
@@ -1606,10 +1608,10 @@ status_t AST::generatePassthroughSource(Formatter &out) const {
 
         out << "if (mOnewayQueue.size() > kOnewayQueueMaxSize) {\n";
         out.indent();
-        out << "return ::android::hardware::Status::fromExceptionCode(\n";
+        out << "return ::android::hardware::Return<void>::fromExceptionCode(\n";
         out.indent();
         out.indent();
-        out << "::android::hardware::Status::EX_TRANSACTION_FAILED);\n";
+        out << "::android::hardware::Exception::EX_TRANSACTION_FAILED);\n";
         out.unindent();
         out.unindent();
         out.unindent();
@@ -1619,7 +1621,7 @@ status_t AST::generatePassthroughSource(Formatter &out) const {
         out.unindent();
         out << "}\n";
 
-        out << "return ::android::hardware::Status();\n";
+        out << "return ::android::hardware::Void();\n";
 
         out.unindent();
         out << "}\n\n";
