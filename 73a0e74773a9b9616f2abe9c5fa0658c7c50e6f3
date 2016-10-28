@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "663c06f3_9f8e73bb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-28T17:43:46Z",
+      "side": 1,
+      "message": "Why not depend on the value exactly? This seems like it could lead to some confusing results.",
+      "range": {
+        "startLine": 1590,
+        "startChar": 42,
+        "endLine": 1590,
+        "endChar": 72
+      },
+      "revId": "73a0e74773a9b9616f2abe9c5fa0658c7c50e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

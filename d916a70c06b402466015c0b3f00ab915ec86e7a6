@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "663c06f3_5f506b46",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-28T17:43:46Z",
+      "side": 0,
+      "message": "yeah, why get rid of this?",
+      "range": {
+        "startLine": 1564,
+        "startChar": 8,
+        "endLine": 1564,
+        "endChar": 64
+      },
+      "revId": "d916a70c06b402466015c0b3f00ab915ec86e7a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
