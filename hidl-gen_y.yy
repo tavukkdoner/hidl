@@ -98,6 +98,7 @@ extern int yylex(yy::parser::semantic_type *, yy::parser::location_type *, void 
 /* Precedence level 3, RTL; but we have to use %left here */
 %left UNARY_MINUS UNARY_PLUS '!' '~'
 
+%type<str> error_stmt opt_error_stmt error
 %type<str> package
 %type<fqName> fqname
 %type<type> fqtype
@@ -249,8 +250,24 @@ annotation_const_expr_values
       }
     ;
 
+error_stmt
+  : error ';'
+    {
+      $$ = $1; ast->addSyntaxError();
+      // std::cerr << "WARNING: skipping errors until " << @2 << ".\n";
+    }
+  ;
+
+opt_error_stmt
+  : /* empty */ { $$ = NULL; }
+  | error_stmt  { $$ = $1; }
+  ;
+
 program
-    : package imports body
+    : opt_error_stmt
+      package
+      imports
+      body
     ;
 
 fqname
@@ -307,6 +324,7 @@ package
 
 imports
     : /* empty */
+    // putting error_stmt here introduce shift/reduce errors.
     | imports IMPORT FQNAME ';'
       {
           if (!ast->addImport($3)) {
@@ -340,18 +358,28 @@ interface_declarations
     | interface_declarations type_declaration
     | interface_declarations method_declaration
       {
-          Interface *iface = static_cast<Interface *>(ast->scope());
-          if (!iface->addMethod($2)) {
-              std::cerr << "ERROR: Unable to add method '" << $2->name()
-                        << "' at " << @2 << "\n";
+          if ($2 != nullptr) {
+            if (!ast->scope()->isInterface()) {
+                std::cerr << "ERROR: unknown error in interface declaration at "
+                    << @2 << "\n";
+                YYERROR;
+            }
 
-              YYERROR;
+            Interface *iface = static_cast<Interface *>(ast->scope());
+            if (!iface->addMethod($2)) {
+                std::cerr << "ERROR: Unable to add method '" << $2->name()
+                          << "' at " << @2 << "\n";
+
+                YYERROR;
+            }
           }
+          // ignore if $2 is nullptr (from error recovery)
       }
     ;
 
 type_declarations
     : /* empty */
+    | error_stmt { }
     | type_declarations type_declaration
     ;
 
@@ -410,6 +438,12 @@ interface_declaration
       }
       '{' interface_declarations '}'
       {
+          if (!ast->scope()->isInterface()) {
+              std::cerr << "ERROR: unknown error in interface declaration at "
+                  << @5 << "\n";
+              YYERROR;
+          }
+
           Interface *iface = static_cast<Interface *>(ast->scope());
 
           ast->leaveScope();
@@ -445,13 +479,13 @@ const_expr
               std::string identifier = $1->name();
               LocalIdentifier *iden = ast->scope()->lookupIdentifier(identifier);
               if(!iden) {
-                  std::cerr << "ERROR: at " << @1 << ", identifier " << $1->string()
-                            << " could not be found.\n";
+                  std::cerr << "ERROR: identifier " << $1->string()
+                            << " could not be found at " << @1 << ".\n";
                   YYERROR;
               }
               if(!iden->isEnumValue()) {
-                  std::cerr << "ERROR: at " << @1 << ", identifier " << $1->string()
-                            << " is not an enum value.\n";
+                  std::cerr << "ERROR: identifier " << $1->string()
+                            << " is not an enum value at " << @1 << ".\n";
                   YYERROR;
               }
               $$ = new ConstantExpression(
@@ -496,7 +530,8 @@ const_expr
     ;
 
 method_declaration
-    : opt_annotations IDENTIFIER '(' typed_vars ')' ';'
+    : error_stmt { $$ = nullptr; }
+    | opt_annotations IDENTIFIER '(' typed_vars ')' ';'
       {
           $$ = new Method($2, $4, new std::vector<TypedVar *>, false, $1);
       }
@@ -544,6 +579,11 @@ named_struct_or_union_declaration
       }
       struct_or_union_body
       {
+          if (!ast->scope()->isCompoundType()) {
+              std::cerr << "ERROR: unknown error in struct or union declaration at "
+                  << @4 << "\n";
+              YYERROR;
+          }
           CompoundType *container = static_cast<CompoundType *>(ast->scope());
 
           std::string errorMsg;
@@ -580,7 +620,8 @@ field_declarations
     ;
 
 field_declaration
-    : type IDENTIFIER ';' { $$ = new CompoundField($2, $1); }
+    : error_stmt { $$ = nullptr; }
+    | type IDENTIFIER ';' { $$ = new CompoundField($2, $1); }
     | annotated_compound_declaration ';' { $$ = NULL; }
     ;
 
@@ -624,6 +665,12 @@ named_enum_declaration
       }
       enum_declaration_body
       {
+          if (!ast->scope()->isEnum()) {
+              std::cerr << "ERROR: unknown error in enum declaration at "
+                  << @5 << "\n";
+              YYERROR;
+          }
+
           EnumType *enumType = static_cast<EnumType *>(ast->scope());
           ast->leaveScope();
 
@@ -651,10 +698,22 @@ enum_values
       { /* do nothing */ }
     | enum_value
       {
+          if (!ast->scope()->isEnum()) {
+              std::cerr << "ERROR: unknown error in enum declaration at "
+                  << @1 << "\n";
+              YYERROR;
+          }
+
           static_cast<EnumType *>(ast->scope())->addValue($1);
       }
     | enum_values ',' enum_value
       {
+          if (!ast->scope()->isEnum()) {
+              std::cerr << "ERROR: unknown error in enum declaration at "
+                  << @3 << "\n";
+              YYERROR;
+          }
+
           static_cast<EnumType *>(ast->scope())->addValue($3);
       }
     ;
