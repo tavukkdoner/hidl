@@ -162,7 +162,7 @@ std::vector<InterfaceAndMethod> Interface::allMethodsFromRoot() const {
             v.push_back(InterfaceAndMethod(iface, userMethod));
         }
     }
-    for (Method *reservedMethod : hidlReservedMethods()) {
+    for (Method *reservedMethod : mReservedMethods) {
         v.push_back(InterfaceAndMethod(this, reservedMethod));
     }
     return v;
