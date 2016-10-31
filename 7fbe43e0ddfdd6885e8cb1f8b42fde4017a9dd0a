@@ -417,6 +417,30 @@
       "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_741b8834",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T22:07:09Z",
+      "side": 1,
+      "message": "actually let me do it.",
+      "parentUuid": "2675ae07_1a42a9ac",
+      "range": {
+        "startLine": 529,
+        "startChar": 10,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
