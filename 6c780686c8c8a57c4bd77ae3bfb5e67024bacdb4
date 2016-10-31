@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06cc2aaa_37e632ff",
+        "filename": "Method.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-10-31T23:18:24Z",
+      "side": 1,
+      "message": "why not use default arguments?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "6c780686c8c8a57c4bd77ae3bfb5e67024bacdb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
