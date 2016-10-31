@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2675ae07_5ae0a1b5",
+        "filename": "AST.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "hidl-gen_y.yy and hidl-gen_l.ll does not import stdint. I think this is intentional.",
+      "parentUuid": "2675ae07_74ef3697",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_944e72dc",
         "filename": "errorhal/error/1.0/IEx1.hal",
         "patchSetId": 3
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "2675ae07_7a41dda3",
+        "filename": "errorhal/error/1.0/IEx1.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "2675ae07_34605e4e",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_b4d60ed8",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -76,6 +124,30 @@
       "writtenOn": "2016-10-31T18:29:54Z",
       "side": 1,
       "message": "\"This is a terminal symbol that is always defined (you need not declare it) and reserved for error handling.\"\n\n(and I don\u0027t see you accessing its str)",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2675ae07_5a1341cc",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "will put the comment.\nIt is just to specify a type for error so that there will not be \"Error: $x of xxx has no type\"",
+      "parentUuid": "2675ae07_b4d60ed8",
       "range": {
         "startLine": 101,
         "startChar": 37,
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "2675ae07_ba1995eb",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "2675ae07_b4b52e83",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 37
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_34aa1e29",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -122,6 +218,30 @@
       "writtenOn": "2016-10-31T18:29:54Z",
       "side": 1,
       "message": "this is because it\u0027s not sure if the error statement is the last import or if it is the first declaration.\n\nJust use \"import error \u0027;\u0027\" here instead",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 61
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2675ae07_ba00b567",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "yeah.\nStill this won\u0027t be detected\nhttps://android-review.googlesource.com/#/c/297617/3/errorhal/error/1.0/IEx1.hal@21",
+      "parentUuid": "2675ae07_34aa1e29",
       "range": {
         "startLine": 327,
         "startChar": 4,
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "2675ae07_3a60454e",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "it seems to cause error without it (something about type mismatch)",
+      "parentUuid": "2675ae07_54131acc",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 20
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_34477ebd",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -168,6 +312,30 @@
       "writtenOn": "2016-10-31T18:29:54Z",
       "side": 1,
       "message": "did you try things like:\n\n\u0027(\u0027 error \u0027)\u0027 ?",
+      "range": {
+        "startLine": 529,
+        "startChar": 10,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2675ae07_1a42a9ac",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T20:18:49Z",
+      "side": 1,
+      "message": "yeah I should\nWill do in a different CL. This CL is for \u0027;\u0027s.",
+      "parentUuid": "2675ae07_34477ebd",
       "range": {
         "startLine": 529,
         "startChar": 10,
