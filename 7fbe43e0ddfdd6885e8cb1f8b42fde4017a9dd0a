@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_54b08cc0",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T21:35:03Z",
+      "side": 1,
+      "message": "So I mean, if I omit this,\n\"system/tools/hidl/hidl-gen_y.yy:256.12-13: error: $1 of ‘error_stmt’ has no declared type\"",
+      "parentUuid": "2675ae07_5a1341cc",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_b4b52e83",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -254,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_f408b89e",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T21:35:03Z",
+      "side": 1,
+      "message": "Wait. Do you mean\nimports IMPORT error_stmt\n?\nI tried\nimports error_stmt\nor\nIMPORT error_stmt\nboth will introduce shift/reduce conflicts.\nIf I do imports IMPORT error_stmt, I still cannot recover from cases like\nimport IGood;\nimport 1233; // bad identifier\nimport IBad; // IBad does not exist\nimport IGood2;",
+      "parentUuid": "2675ae07_34aa1e29",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 61
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_54131acc",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -289,6 +337,30 @@
       "side": 1,
       "message": "it seems to cause error without it (something about type mismatch)",
       "parentUuid": "2675ae07_54131acc",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 20
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_345f5057",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-10-31T21:35:03Z",
+      "side": 1,
+      "message": "NVM I actually can do that",
+      "parentUuid": "2675ae07_3a60454e",
       "range": {
         "startLine": 382,
         "startChar": 16,
