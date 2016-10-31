@@ -1,0 +1,10 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+1: Keun Soo Yim <yim@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Zhuoyao Zhang <zhuoyao@google.com>
+Verified+1: Zhuoyao Zhang <zhuoyao@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 31 Oct 2016 18:36:01 +0000
+Reviewed-on: https://android-review.googlesource.com/296812
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
