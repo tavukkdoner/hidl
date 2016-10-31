@@ -61,6 +61,11 @@ struct Method {
     void setSerialId(size_t serial);
     size_t getSerialId() const;
 
+    inline void generateCppSignature(Formatter &out) const {
+        return generateCppSignature(out,
+                "" /* className */,
+                true /* specifyNamespaces */);
+    }
     void generateCppSignature(Formatter &out,
                               const std::string &className,
                               bool specifyNamespaces) const;
