@@ -212,6 +212,30 @@
       "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_d176e347",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-11-01T20:33:42Z",
+      "side": 0,
+      "message": "There will be compiler warnings, right?",
+      "parentUuid": "06cc2aaa_bbf8e80c",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
