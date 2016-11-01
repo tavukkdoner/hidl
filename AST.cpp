@@ -232,7 +232,7 @@ EnumValue *AST::lookupEnumValue(const FQName &fqName, std::string *errorMsg) {
     FQName enumTypeName = fqName.typeName();
     std::string enumValueName = fqName.valueName();
 
-    CHECK(enumTypeName.isValid());
+    CHECK(enumTypeName.isValid()) << enumTypeName.dump();
     CHECK(!enumValueName.empty());
 
     Type *type = lookupType(enumTypeName);
