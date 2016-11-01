@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_bb94688b",
+        "filename": "Location.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T18:57:09Z",
+      "side": 1,
+      "message": "1ull/1ul ? just seems weird to cast a literal",
+      "parentUuid": "06cc2aaa_2e0c9be8",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "6e2be3d0b0a99af1c855c1628a8b4617ea711ef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc2aaa_4e6d97e1",
         "filename": "NamedType.cpp",
         "patchSetId": 3
