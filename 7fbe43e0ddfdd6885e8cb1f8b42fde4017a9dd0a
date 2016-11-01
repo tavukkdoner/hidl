@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_0e41df7f",
+        "filename": "AST.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T16:51:05Z",
+      "side": 1,
+      "message": "It imports things that import size_t (for instance std::vector uses it). I think it\u0027s fine.",
+      "parentUuid": "2675ae07_5ae0a1b5",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_944e72dc",
         "filename": "errorhal/error/1.0/IEx1.hal",
         "patchSetId": 3
@@ -184,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_4eda37cf",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T16:51:05Z",
+      "side": 1,
+      "message": "Use %token\u003cvoid\u003e then",
+      "parentUuid": "06cc2aaa_54b08cc0",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_b4b52e83",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -290,6 +338,30 @@
       "side": 1,
       "message": "Wait. Do you mean\nimports IMPORT error_stmt\n?\nI tried\nimports error_stmt\nor\nIMPORT error_stmt\nboth will introduce shift/reduce conflicts.\nIf I do imports IMPORT error_stmt, I still cannot recover from cases like\nimport IGood;\nimport 1233; // bad identifier\nimport IBad; // IBad does not exist\nimport IGood2;",
       "parentUuid": "2675ae07_34aa1e29",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 61
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_ae854ba2",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T16:51:05Z",
+      "side": 1,
+      "message": "I meant\nimports :\n   ...\n   | imports IMPORT error \u0027;\u0027\n\nUsing error_stmt here doesn\u0027t seem right.\n\n\"import IBad; // IBad does not exist\"\nshould be caught by \"imports IMPORT IDENTIFIER \u0027;\u0027\"\n\nthis should at least catch things like \"import @;\"",
+      "parentUuid": "06cc2aaa_f408b89e",
       "range": {
         "startLine": 327,
         "startChar": 4,
