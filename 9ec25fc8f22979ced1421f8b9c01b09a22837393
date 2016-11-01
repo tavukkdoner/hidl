@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_1d70f785",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T02:04:14Z",
+      "side": 0,
+      "message": "Nope. canElideCallback just returns the first argument unchanged if there is only one argument and that argument is a scalar or an enum in value.",
+      "parentUuid": "06cc2aaa_bd2103d4",
+      "range": {
+        "startLine": 1745,
+        "startChar": 28,
+        "endLine": 1745,
+        "endChar": 40
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc2aaa_5d39cf04",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-01T01:12:55Z",
       "side": 0,
       "message": "I remember last time Andreas suggests to explicitly specify all enums in case we missed handler for some cases by accident.",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_fd7bfb69",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T02:04:14Z",
+      "side": 0,
+      "message": "Default is better as it will also catch if someone adds an InstrumentationEvent but doesn\u0027t add it here. You could have (all of the cases and default) or just have default.",
+      "parentUuid": "06cc2aaa_5d39cf04",
       "range": {
         "startLine": 1781,
         "startChar": 32,
