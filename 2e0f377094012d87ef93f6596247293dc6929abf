@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06cc2aaa_b47a3563",
+        "filename": "FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T21:51:06Z",
+      "side": 1,
+      "message": "can we get rid of this function now?",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 1
+      },
+      "revId": "2e0f377094012d87ef93f6596247293dc6929abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
