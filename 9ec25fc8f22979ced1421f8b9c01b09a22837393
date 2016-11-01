@@ -93,6 +93,30 @@
       "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_2ed7fba4",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T16:46:53Z",
+      "side": 0,
+      "message": "I think Zhuoyao just suggests a style issue",
+      "parentUuid": "06cc2aaa_fd7bfb69",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
