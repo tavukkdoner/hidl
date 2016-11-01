@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06cc2aaa_6f096a0a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T22:40:25Z",
+      "side": 1,
+      "message": "wait, args are copied here? not \nout \u003c\u003c \", \u0026\" \u003c\u003c arg-\u003ename();\n?",
+      "range": {
+        "startLine": 478,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 9
+      },
+      "revId": "9b1cbdf6c37600aeb0cfb93ac260a814036539e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
