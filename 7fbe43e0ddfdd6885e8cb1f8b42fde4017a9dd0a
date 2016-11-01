@@ -232,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_8e3ccff7",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T16:54:22Z",
+      "side": 1,
+      "message": "Okay.",
+      "parentUuid": "06cc2aaa_4eda37cf",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_b4b52e83",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -362,6 +386,30 @@
       "side": 1,
       "message": "I meant\nimports :\n   ...\n   | imports IMPORT error \u0027;\u0027\n\nUsing error_stmt here doesn\u0027t seem right.\n\n\"import IBad; // IBad does not exist\"\nshould be caught by \"imports IMPORT IDENTIFIER \u0027;\u0027\"\n\nthis should at least catch things like \"import @;\"",
       "parentUuid": "06cc2aaa_f408b89e",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 61
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_ee17c367",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T16:54:22Z",
+      "side": 1,
+      "message": "Please see PS 6, how does it look now?",
+      "parentUuid": "06cc2aaa_ae854ba2",
       "range": {
         "startLine": 327,
         "startChar": 4,
