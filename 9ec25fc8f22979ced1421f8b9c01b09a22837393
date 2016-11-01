@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_7b049032",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T18:49:14Z",
+      "side": 0,
+      "message": "yes, it should all be iface. This is explained in the commit message.",
+      "parentUuid": "06cc2aaa_8e6baf11",
+      "range": {
+        "startLine": 1011,
+        "startChar": 16,
+        "endLine": 1011,
+        "endChar": 30
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc2aaa_bd2103d4",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
@@ -155,6 +179,30 @@
       "side": 0,
       "message": "Steven: That\u0027s the good part, but it could also hide potential errors (e.g. we added another InstrumentationEvent and forget to handle the case here).\nYifan: that\u0027s also one reason, seems we do not use default for enum switch in this code base.",
       "parentUuid": "06cc2aaa_2ed7fba4",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_bbf8e80c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T18:49:14Z",
+      "side": 0,
+      "message": "No, the way it was before, if you added a new InstrumentationEvent, you would get neither a compiler warning or a runtime error. Here you at least get a runtime error.",
+      "parentUuid": "06cc2aaa_0e443f66",
       "range": {
         "startLine": 1781,
         "startChar": 32,
