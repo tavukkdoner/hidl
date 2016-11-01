@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06cc2aaa_2ff01275",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T22:14:45Z",
+      "side": 1,
+      "message": "delete comment",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 358,
+        "endChar": 61
+      },
+      "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_cfee3e9a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T22:14:45Z",
+      "side": 1,
+      "message": "Should these be YYABORT instead? Do these cause the executable to return an error code? I thought this just calls yyerror but doesn\u0027t actually do anything else.",
+      "range": {
+        "startLine": 691,
+        "startChar": 14,
+        "endLine": 691,
+        "endChar": 21
+      },
+      "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
