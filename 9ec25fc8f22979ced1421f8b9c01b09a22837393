@@ -356,6 +356,30 @@
       "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_50390c93",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-11-01T23:24:44Z",
+      "side": 0,
+      "message": "It could not be any values as the callback should match the function signature: https://cs.corp.google.com/android/system/libhidl/include/hidl/HidlSupport.h?rcl\u003dd2dc8e8d5898d38557bb37b281535ca78e166979\u0026l\u003d707",
+      "parentUuid": "06cc2aaa_af8ae267",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
