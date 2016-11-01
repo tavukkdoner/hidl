@@ -22,6 +22,30 @@
       "revId": "9b1cbdf6c37600aeb0cfb93ac260a814036539e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_90a9b436",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T22:50:14Z",
+      "side": 1,
+      "message": "Yeah, so my reasoning for that is that they\u0027re all passed by reference and there is no guarantee that they live after this method returns while the oneway task is still running.",
+      "parentUuid": "06cc2aaa_6f096a0a",
+      "range": {
+        "startLine": 478,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 9
+      },
+      "revId": "9b1cbdf6c37600aeb0cfb93ac260a814036539e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
