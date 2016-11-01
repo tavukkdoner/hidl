@@ -22,6 +22,30 @@
       "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_8e072f38",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T16:54:22Z",
+      "side": 1,
+      "message": "There is one place I cannot replace \u0027;\u0027 with it\n(in field_declaration in line 645)",
+      "parentUuid": "06cc2aaa_ce21a7d3",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 17
+      },
+      "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
