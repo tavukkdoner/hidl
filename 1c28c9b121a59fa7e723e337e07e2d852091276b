@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "06cc2aaa_7bb010c1",
+        "filename": "AST.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T18:20:10Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you need these.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc2aaa_ce21a7d3",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 6
@@ -42,6 +65,29 @@
         "startChar": 0,
         "endLine": 267,
         "endChar": 17
+      },
+      "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cc2aaa_9bdaccfe",
+        "filename": "test/errorhal/syntax/1.0/README",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T18:20:10Z",
+      "side": 1,
+      "message": "nit: can you do \"-rtests:system/tools/hidl/test\" and errorhal -\u003e errors?",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 4,
+        "endChar": 23
       },
       "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
