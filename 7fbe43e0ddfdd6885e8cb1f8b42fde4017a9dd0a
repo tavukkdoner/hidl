@@ -256,6 +256,30 @@
     },
     {
       "key": {
+        "uuid": "06cc2aaa_c9e9a194",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-01T17:29:26Z",
+      "side": 1,
+      "message": "%token\u003cvoid\u003e doesn\u0027t work. Neither does %type\u003cvoid\u003e.\n\nsystem/tools/hidl/hidl-gen_y.yy:257:105: error: expected unqualified-id\n      ((*yyvalp).str) \u003d (((yyGLRStackItem const *)yyvsp)[YYFILL ((1) - (2))].yystate.yysemantics.yysval.void);",
+      "parentUuid": "06cc2aaa_4eda37cf",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "7fbe43e0ddfdd6885e8cb1f8b42fde4017a9dd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2675ae07_b4b52e83",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
