@@ -380,6 +380,30 @@
       "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_93989e53",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T23:32:44Z",
+      "side": 0,
+      "message": "You can static_cast\u003cInstrumentationEvent\u003e(42). We\u0027re not doing anything like that here, but you never know when a function is passed bad input (whether by programmer error or something else). It\u0027s just good practice to catch everything.",
+      "parentUuid": "86b57a46_50390c93",
+      "range": {
+        "startLine": 1781,
+        "startChar": 32,
+        "endLine": 1781,
+        "endChar": 33
+      },
+      "revId": "9ec25fc8f22979ced1421f8b9c01b09a22837393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
