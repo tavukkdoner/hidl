@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06cc2aaa_ce21a7d3",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-01T16:52:45Z",
+      "side": 1,
+      "message": "this doesn\u0027t cause s/r? wow :)",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 17
+      },
+      "revId": "1c28c9b121a59fa7e723e337e07e2d852091276b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
