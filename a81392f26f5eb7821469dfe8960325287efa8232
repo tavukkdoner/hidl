@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86b57a46_b3c20243",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-02T00:21:47Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "06cc2aaa_2ff01275",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 358,
+        "endChar": 61
+      },
+      "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06cc2aaa_cfee3e9a",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-01T22:14:45Z",
       "side": 1,
       "message": "Should these be YYABORT instead? Do these cause the executable to return an error code? I thought this just calls yyerror but doesn\u0027t actually do anything else.",
+      "range": {
+        "startLine": 691,
+        "startChar": 14,
+        "endLine": 691,
+        "endChar": 21
+      },
+      "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_d3d6a60a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-02T00:21:47Z",
+      "side": 1,
+      "message": "My guessing is no. \nFirst YYERROR immediately quits the current action.\nThen hopefully they will fall back to the \"error\" token. If no rules with \"error\" can recover this, it will abort the whole thing and return to https://android-review.googlesource.com/#/c/297617/9/hidl-gen_l.ll@188 with res !\u003d 0. Then it will cause hidl-gen to return an error code.",
+      "parentUuid": "06cc2aaa_cfee3e9a",
       "range": {
         "startLine": 691,
         "startChar": 14,
