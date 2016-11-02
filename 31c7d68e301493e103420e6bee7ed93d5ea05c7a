@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b57a46_2a185335",
+        "filename": "test/java_test/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-11-02T18:02:57Z",
+      "side": 1,
+      "message": "How about you format this in such a way that it\u0027s actually clear what you\u0027ve changed?",
+      "revId": "31c7d68e301493e103420e6bee7ed93d5ea05c7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
