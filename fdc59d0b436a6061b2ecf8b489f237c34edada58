@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b57a46_6bcd3ac0",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-02T22:56:57Z",
+      "side": 1,
+      "message": "nit: break this into multiple lines.\n\nMaybe:\nout \u003c\u003c ...\n    \u003c\u003c ...\n    ...\n    \u003c\u003c ...;",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "fdc59d0b436a6061b2ecf8b489f237c34edada58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_8bd4de47",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-02T22:56:57Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1260,
+        "startChar": 8,
+        "endLine": 1260,
+        "endChar": 12
+      },
+      "revId": "fdc59d0b436a6061b2ecf8b489f237c34edada58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_eb9f6a99",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-02T22:56:57Z",
+      "side": 1,
+      "message": "delete and nit: split lines",
+      "range": {
+        "startLine": 1261,
+        "startChar": 8,
+        "endLine": 1261,
+        "endChar": 12
+      },
+      "revId": "fdc59d0b436a6061b2ecf8b489f237c34edada58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_cba426f5",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-02T22:56:57Z",
+      "side": 1,
+      "message": "merge strings",
+      "range": {
+        "startLine": 1551,
+        "startChar": 27,
+        "endLine": 1552,
+        "endChar": 20
+      },
+      "revId": "fdc59d0b436a6061b2ecf8b489f237c34edada58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_2b9a12aa",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-02T22:56:57Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1552,
+        "startChar": 21,
+        "endLine": 1553,
+        "endChar": 20
+      },
+      "revId": "fdc59d0b436a6061b2ecf8b489f237c34edada58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
