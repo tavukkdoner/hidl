@@ -117,6 +117,30 @@
       "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_b7dca72e",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 9
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-02T19:54:44Z",
+      "side": 1,
+      "message": "There is one YYABORT. It is replaced.",
+      "parentUuid": "86b57a46_a4dc7a2e",
+      "range": {
+        "startLine": 691,
+        "startChar": 14,
+        "endLine": 691,
+        "endChar": 21
+      },
+      "revId": "a81392f26f5eb7821469dfe8960325287efa8232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
