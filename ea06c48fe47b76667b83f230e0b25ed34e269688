@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b57a46_5a364247",
+        "filename": "VectorType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-02T20:14:42Z",
+      "side": 1,
+      "message": "The only caveat when removing extra is here.\nI think I double checked, and the sementic should be the same.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "ea06c48fe47b76667b83f230e0b25ed34e269688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
