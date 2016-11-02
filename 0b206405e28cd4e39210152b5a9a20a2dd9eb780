@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b57a46_7f521b26",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2016-11-02T17:12:21Z",
+      "side": 1,
+      "message": "This is causing intermittent build failures because it has no dependency on the hidl-gen tool.",
+      "revId": "0b206405e28cd4e39210152b5a9a20a2dd9eb780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
