@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "86b57a46_9a8a6a36",
+        "filename": "Location.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-02T20:48:48Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "061eea49_846c067e",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "875e685ba1644f6385ad8e5ddca0c9adac07b604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "061eea49_a4710253",
         "filename": "Location.h",
         "patchSetId": 6
