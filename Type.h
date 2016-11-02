@@ -85,8 +85,7 @@ struct Type {
     // For an array type, "extra" accumulates dimensionality information,
     // if forInitializer == true, actual dimensions are included, i.e. [3][5],
     // otherwise (and by default), they are omitted, i.e. [][].
-    virtual std::string getJavaType(
-            std::string *extra, bool forInitializer = false) const;
+    virtual std::string getJavaType(bool forInitializer = false) const;
 
     virtual std::string getJavaWrapperType() const;
     virtual std::string getJavaSuffix() const;
