@@ -22,6 +22,30 @@
       "revId": "365b0793ef44a56881d76f24f3e7fb113049bf7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_7a722601",
+        "filename": "test/java_test/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2016-11-02T20:22:27Z",
+      "side": 1,
+      "message": "Then make sure that the diff in gerrit looks like it.",
+      "parentUuid": "86b57a46_6a225b6b",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "365b0793ef44a56881d76f24f3e7fb113049bf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
