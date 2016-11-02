@@ -68,9 +68,11 @@ std::string ArrayType::getCppType(StorageMode mode,
         arrayType += ", ";
         arrayType += std::to_string(mSizes[i]);
 
-        arrayType += " /* ";
-        arrayType += mSizeComments[i];
-        arrayType += " */";
+        if (std::to_string(mSizes[i]) != mSizeComments[i]) {
+            arrayType += " /* ";
+            arrayType += mSizeComments[i];
+            arrayType += " */";
+        }
     }
 
     arrayType += ">";
@@ -105,10 +107,13 @@ std::string ArrayType::getJavaType(
 
         if (forInitializer) {
             *extra += std::to_string(mSizes[i]);
-            *extra += " ";
         }
 
-        *extra += "/* " + mSizeComments[i] + " */";
+        if (!forInitializer || std::to_string(mSizes[i]) != mSizeComments[i]) {
+            if (forInitializer)
+                *extra += " ";
+            *extra += "/* " + mSizeComments[i] + " */";
+        }
 
         *extra += "]";
     }
