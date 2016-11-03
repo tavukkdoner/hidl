@@ -1,0 +1,10 @@
+Code-Review+2: Andreas Huber <andih@google.com>
+Code-Review+2: Iliyan Malchev <malchev@google.com>
+Verified+1: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 03 Nov 2016 18:03:43 +0000
+Reviewed-on: https://android-review.googlesource.com/298880
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
