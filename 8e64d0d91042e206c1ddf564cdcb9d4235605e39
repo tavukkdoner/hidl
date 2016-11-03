@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b57a46_d67b22e1",
+        "filename": "Type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-03T20:52:52Z",
+      "side": 1,
+      "message": "I\u0027m okay with renaming this, but I\u0027m not sure it\u0027s necessary/desired.",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "8e64d0d91042e206c1ddf564cdcb9d4235605e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b57a46_766b5612",
+        "filename": "VectorType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-03T20:52:52Z",
+      "side": 1,
+      "message": "why did you split this up?",
+      "range": {
+        "startLine": 196,
+        "startChar": 29,
+        "endLine": 197,
+        "endChar": 16
+      },
+      "revId": "8e64d0d91042e206c1ddf564cdcb9d4235605e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
