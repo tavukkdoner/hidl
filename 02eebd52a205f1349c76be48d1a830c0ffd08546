@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb47df8d_c4878f5f",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2016-11-04T23:49:21Z",
+      "side": 1,
+      "message": "Since hidl_gen is parameterized above, it should be here as well (or just remove the parameterization above -- it\u0027s not going to be simple to change now anyways)",
+      "range": {
+        "startLine": 587,
+        "startChar": 30,
+        "endLine": 587,
+        "endChar": 38
+      },
+      "revId": "02eebd52a205f1349c76be48d1a830c0ffd08546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
