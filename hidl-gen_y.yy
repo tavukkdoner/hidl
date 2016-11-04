@@ -291,6 +291,7 @@ fqname
 fqtype
     : fqname
       {
+          // FIXME move to validation phase
           $$ = ast->lookupType(*($1));
           if ($$ == NULL) {
               std::cerr << "ERROR: Failed to lookup type '" << $1->string() << "' at "
@@ -321,6 +322,7 @@ imports
     : /* empty */
     | imports IMPORT FQNAME ';'
       {
+          // FIXME should also do in validation phase
           if (!ast->addImport($3)) {
               std::cerr << "ERROR: Unable to import '" << $3 << "' at " << @3
                         << "\n";
@@ -330,6 +332,7 @@ imports
       }
     | imports IMPORT IDENTIFIER ';'
       {
+          // FIXME should also do in validation phase
           if (!ast->addImport($3)) {
               std::cerr << "ERROR: Unable to import '" << $3 << "' at " << @3
                         << "\n";
@@ -353,6 +356,7 @@ interface_declarations
     | interface_declarations method_declaration
       {
           Interface *iface = static_cast<Interface *>(ast->scope());
+          // FIXME move to validation phase
           if (!iface->addMethod($2)) {
               std::cerr << "ERROR: Unable to add method '" << $2->name()
                         << "' at " << @2 << "\n";
@@ -457,13 +461,15 @@ const_expr
               std::string identifier = $1->name();
               LocalIdentifier *iden = ast->scope()->lookupIdentifier(identifier);
               if(!iden) {
-                  std::cerr << "ERROR: at " << @1 << ", identifier " << $1->string()
-                            << " could not be found.\n";
+                  // FIXME move to validation phase
+                  std::cerr << "ERROR: identifier " << $1->string()
+                            << " could not be found at " << @1 << "\n";
                   YYERROR;
               }
               if(!iden->isEnumValue()) {
-                  std::cerr << "ERROR: at " << @1 << ", identifier " << $1->string()
-                            << " is not an enum value.\n";
+                  // FIXME move to validation phase
+                  std::cerr << "ERROR: identifier " << $1->string()
+                            << " is not an enum value at " << @1 << "\n";
                   YYERROR;
               }
               $$ = new ConstantExpression(
@@ -472,6 +478,7 @@ const_expr
               std::string errorMsg;
               EnumValue *v = ast->lookupEnumValue(*($1), &errorMsg);
               if(v == nullptr) {
+                  // FIXME move to validation phase
                   std::cerr << "ERROR: " << errorMsg << " at " << @1 << ".\n";
                   YYERROR;
               }

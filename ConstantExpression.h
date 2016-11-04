@@ -76,6 +76,9 @@ struct ConstantExpression {
 
     size_t castSizeT() const;
 
+    // True if validation is successful. errorMsg will be set if false.
+    bool validateParse(std::string *errorMsg) const;
+
 private:
     /* The formatted expression. */
     std::string mExpr;

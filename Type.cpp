@@ -115,6 +115,10 @@ std::string Type::getVtsType() const {
     return std::string();
 }
 
+bool Type::validateParse(std::string *errorMsg) const {
+    return true;
+}
+
 void Type::emitReaderWriter(
         Formatter &,
         const std::string &,

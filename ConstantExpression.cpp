@@ -404,6 +404,10 @@ size_t ConstantExpression::castSizeT() const {
     return this->cast<size_t>();
 }
 
+bool ConstantExpression::validateParse(std::string *errorMsg) const {
+    return true; // FIXME
+}
+
 /*
 
 Evaluating expressions in HIDL language

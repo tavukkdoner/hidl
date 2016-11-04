@@ -98,6 +98,10 @@ struct Type {
         ErrorMode_Break,
         ErrorMode_Return,
     };
+
+    // True if validation is successful. errorMsg will be set if false.
+    virtual bool validateParse(std::string *errorMsg) const;
+
     virtual void emitReaderWriter(
             Formatter &out,
             const std::string &name,
