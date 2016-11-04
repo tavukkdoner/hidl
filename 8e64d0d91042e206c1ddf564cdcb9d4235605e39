@@ -141,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "86b57a46_6c1386cd",
+        "filename": "Type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-04T01:50:34Z",
+      "side": 1,
+      "message": "No, I see that you used it there, I\u0027m just not sure of the value. I\u0027m okay with it.",
+      "parentUuid": "86b57a46_31cd5873",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "8e64d0d91042e206c1ddf564cdcb9d4235605e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b57a46_766b5612",
         "filename": "VectorType.cpp",
         "patchSetId": 9
