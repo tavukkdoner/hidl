@@ -166,6 +166,9 @@ private:
 
     static void generateCheckNonNull(Formatter &out, const std::string &nonNull);
 
+    static void generateAtraceBegin(Formatter &out, const std::string &tag);
+    static void generateAtraceEnd(Formatter &out);
+
     status_t generateInterfaceHeader(const std::string &outputPath) const;
     status_t generateHwBinderHeader(const std::string &outputPath) const;
     status_t generateStubHeader(const std::string &outputPath) const;
@@ -191,6 +194,7 @@ private:
                                     const std::string &className,
                                     const Method *method) const;
     status_t generatePassthroughMethod(Formatter &out,
+                                       const Interface *iface,
                                        const Method *method) const;
     status_t generateProxyMethodSource(Formatter &out,
                                        const std::string &className,

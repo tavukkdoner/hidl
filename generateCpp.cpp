@@ -443,6 +443,7 @@ status_t AST::generateStubMethod(Formatter &out,
 }
 
 status_t AST::generatePassthroughMethod(Formatter &out,
+                                        const Interface *iface,
                                         const Method *method) const {
     method->generateCppSignature(out);
 
@@ -460,6 +461,9 @@ status_t AST::generatePassthroughMethod(Formatter &out,
             out,
             InstrumentationEvent::PASSTHROUGH_ENTRY,
             method);
+
+    std::string atrace_tag = "I" + iface->getBaseName() + "::" + method->name() + "()::server::impl";
+    generateAtraceBegin(out, atrace_tag);
 
     out << "auto _hidl_return = ";
 
@@ -494,6 +498,7 @@ status_t AST::generatePassthroughMethod(Formatter &out,
     }
     out << ");\n\n";
 
+    generateAtraceEnd(out);
     generateCppInstrumentationCall(
         out,
         InstrumentationEvent::PASSTHROUGH_EXIT,
@@ -735,6 +740,8 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
 
     Formatter out(file);
 
+
+    out << "#include <cutils/trace.h>\n\n";
     if (isInterface) {
         // This is a no-op for IServiceManager itself.
         out << "#include <android/hidl/manager/1.0/IServiceManager.h>\n";
@@ -838,6 +845,17 @@ void AST::generateCheckNonNull(Formatter &out, const std::string &nonNull) {
     out << "}\n\n";
 }
 
+//static
+void AST::generateAtraceBegin(Formatter &out, const std::string &tag) {
+    out << "atrace_begin(ATRACE_TAG_HIDL, "
+        << "\"HIDL::" << tag << "\");\n";
+}
+
+//static
+void AST::generateAtraceEnd(Formatter &out) {
+        out << "atrace_end(ATRACE_TAG_HIDL);\n";
+}
+
 status_t AST::generateTypeSource(
         Formatter &out, const std::string &ifaceName) const {
     return mRootScope->emitTypeDefinitions(out, ifaceName);
@@ -931,6 +949,9 @@ status_t AST::generateProxyMethodSource(Formatter &out,
         return status;
     }
 
+    std::string atrace_tag = "I" + superInterface->getBaseName() + "::" + method->name() + "()::client";
+    generateAtraceBegin(out, atrace_tag);
+
     out << "::android::hardware::Parcel _hidl_data;\n";
     out << "::android::hardware::Parcel _hidl_reply;\n";
     out << "::android::status_t _hidl_err;\n";
@@ -975,6 +996,7 @@ status_t AST::generateProxyMethodSource(Formatter &out,
                 false /* addPrefixToName */);
     }
 
+    generateAtraceBegin(out, atrace_tag + "::RPC");
     out << "_hidl_err = remote()->transact("
         << method->getSerialId()
         << " /* "
@@ -985,6 +1007,8 @@ status_t AST::generateProxyMethodSource(Formatter &out,
         out << ", ::android::hardware::IBinder::FLAG_ONEWAY";
     }
     out << ");\n";
+
+    generateAtraceEnd(out);
 
     out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
 
@@ -1037,13 +1061,14 @@ status_t AST::generateProxyMethodSource(Formatter &out,
 
             out << ");\n\n";
         }
-        status_t status = generateCppInstrumentationCall(
-                out,
-                InstrumentationEvent::CLIENT_API_EXIT,
-                method);
-        if (status != OK) {
-            return status;
-        }
+    }
+    generateAtraceEnd(out);
+    status = generateCppInstrumentationCall(
+            out,
+            InstrumentationEvent::CLIENT_API_EXIT,
+            method);
+    if (status != OK) {
+        return status;
     }
 
     if (elidedReturn != nullptr) {
@@ -1232,6 +1257,8 @@ status_t AST::generateStubSource(
 
 status_t AST::generateStubSourceForMethod(
         Formatter &out, const Interface *iface, const Method *method) const {
+    std::string atrace_tag = "I" + iface->getBaseName() + "::" + method->name() + "()::server";
+    generateAtraceBegin(out, atrace_tag);
     out << "if (!_hidl_data.enforceInterface(";
 
     if (!method->isHidlReserved()) {
@@ -1288,6 +1315,7 @@ status_t AST::generateStubSourceForMethod(
     const TypedVar *elidedReturn = method->canElideCallback();
 
     if (elidedReturn != nullptr) {
+        generateAtraceBegin(out, atrace_tag + "::impl");
         out << elidedReturn->type().getCppResultType()
             << " "
             << elidedReturn->name()
@@ -1310,7 +1338,9 @@ status_t AST::generateStubSourceForMethod(
             first = false;
         }
 
-        out << ");\n\n";
+        out << ");\n";
+        generateAtraceEnd(out); // impl
+        out << "\n";
         out << "::android::hardware::Status::ok()"
             << ".writeToParcel(_hidl_reply);\n\n";
 
@@ -1338,9 +1368,11 @@ status_t AST::generateStubSourceForMethod(
         if (status != OK) {
             return status;
         }
-
+        generateAtraceBegin(out, atrace_tag + "::RPC");
         out << "_hidl_cb(*_hidl_reply);\n";
+        generateAtraceEnd(out); // RPC
     } else {
+        generateAtraceBegin(out, atrace_tag + "::impl");
         if (returnsValue) {
             out << "bool _hidl_callbackCalled = false;\n\n";
         }
@@ -1419,13 +1451,16 @@ status_t AST::generateStubSourceForMethod(
                 return status;
             }
 
+            generateAtraceBegin(out, atrace_tag + "::RPC");
             out << "_hidl_cb(*_hidl_reply);\n";
+            generateAtraceEnd(out); // RPC
 
             out.unindent();
             out << "}\n";
         }
-
-        out << ");\n\n";
+        out << ");\n";
+        generateAtraceEnd(out); // impl
+        out << "\n";
 
         // What to do if the stub implementation has a synchronous callback
         // which does not get invoked?  This is not a transport error but a
@@ -1448,6 +1483,7 @@ status_t AST::generateStubSourceForMethod(
         }
     }
 
+    generateAtraceEnd(out);
     out << "break;\n";
 
     return OK;
@@ -1516,7 +1552,7 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
         << "> impl);\n";
 
     status_t err = generateMethods(out, [&](const Method *method, const Interface *) {
-        return generatePassthroughMethod(out, method);
+        return generatePassthroughMethod(out, iface, method);
     });
 
     if (err != OK) {
