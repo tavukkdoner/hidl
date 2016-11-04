@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1c6baf_66996e03",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-04T15:27:15Z",
+      "side": 0,
+      "message": "oops...",
+      "range": {
+        "startLine": 795,
+        "startChar": 43,
+        "endLine": 795,
+        "endChar": 56
+      },
+      "revId": "bd33e3854555589f312c4d6d89491e2f5cc2f782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
