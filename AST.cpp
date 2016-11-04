@@ -280,8 +280,8 @@ Type *AST::lookupType(const FQName &fqName) {
         }
     }
 
-    Type *resolvedType = nullptr;
-    Type *returnedType = nullptr;
+    NamedType *resolvedNamedType = nullptr;
+    NamedType *returnedNamedType = nullptr;
     FQName resolvedName;
 
     for (const auto &importedAST : mImportedASTs) {
@@ -290,22 +290,24 @@ Type *AST::lookupType(const FQName &fqName) {
             continue;
         }
         FQName matchingName;
-        Type *match = importedAST->findDefinedType(fqName, &matchingName);
+        NamedType *match = importedAST->findDefinedType(fqName, &matchingName);
 
         if (match != nullptr) {
-            if (resolvedType != nullptr) {
+            if (resolvedNamedType != nullptr) {
                 std::cerr << "ERROR: Unable to resolve type name '"
                           << fqName.string()
                           << "', multiple matches found:\n";
 
-                std::cerr << "  " << resolvedName.string() << "\n";
-                std::cerr << "  " << matchingName.string() << "\n";
+                std::cerr << "  " << resolvedName.string()
+                          << " at " << resolvedNamedType->location() << "\n";
+                std::cerr << "  " << matchingName.string()
+                          << " at " << match->location() << "\n";
 
                 return nullptr;
             }
 
-            resolvedType = match;
-            returnedType = resolvedType;
+            resolvedNamedType = match;
+            returnedNamedType = resolvedNamedType;
             resolvedName = matchingName;
 
             // Keep going even after finding a match.
@@ -317,29 +319,34 @@ Type *AST::lookupType(const FQName &fqName) {
         std::set<Type *> importedTypes = pair.second;
 
         FQName matchingName;
-        Type *match = importedAST->findDefinedType(fqName, &matchingName);
+        NamedType *match = importedAST->findDefinedType(fqName, &matchingName);
         if (match != nullptr &&
                 importedTypes.find(match) != importedTypes.end()) {
-            if (resolvedType != nullptr) {
+            if (resolvedNamedType != nullptr) {
                 std::cerr << "ERROR: Unable to resolve type name '"
                           << fqName.string()
                           << "', multiple matches found:\n";
 
-                std::cerr << "  " << resolvedName.string() << "\n";
-                std::cerr << "  " << matchingName.string() << "\n";
+                std::cerr << "  " << resolvedName.string()
+                          << " at " << resolvedNamedType->location() << "\n";
+                std::cerr << "  " << matchingName.string()
+                          << " at " << match->location() << "\n";
 
                 return nullptr;
             }
 
-            resolvedType = match;
-            returnedType = resolvedType;
+            resolvedNamedType = match;
+            returnedNamedType = resolvedNamedType;
             resolvedName = matchingName;
 
             // Keep going even after finding a match.
         }
     }
 
-    if (resolvedType) {
+    Type *resolvedType = nullptr;
+    Type *returnedType = nullptr;
+
+    if (resolvedNamedType) {
 #if 0
         LOG(INFO) << "found '"
                   << resolvedName.string()
@@ -348,6 +355,7 @@ Type *AST::lookupType(const FQName &fqName) {
                   << "'.";
 #endif
 
+        resolvedType = resolvedNamedType;
         // Resolve typeDefs to the target type.
         while (resolvedType->isTypeDef()) {
             resolvedType =
@@ -421,10 +429,10 @@ Type *AST::lookupType(const FQName &fqName) {
     return returnedType;
 }
 
-Type *AST::findDefinedType(const FQName &fqName, FQName *matchingName) const {
+NamedType *AST::findDefinedType(const FQName &fqName, FQName *matchingName) const {
     for (const auto &pair : mDefinedTypesByFullName) {
         const FQName &key = pair.first;
-        Type* type = pair.second;
+        NamedType* type = pair.second;
 
         if (key.endsWith(fqName)) {
             *matchingName = key;

@@ -132,7 +132,7 @@ private:
     std::map<AST *, std::set<Type *>> mImportedTypes;
 
     // Types keyed by full names defined in this AST.
-    std::map<FQName, Type *> mDefinedTypesByFullName;
+    std::map<FQName, NamedType *> mDefinedTypesByFullName;
 
     bool addScopedTypeInternal(
             NamedType *type,
@@ -141,7 +141,7 @@ private:
     // Find a type matching fqName (which may be partial) and if found
     // return the associated type and fill in the full "matchingName".
     // Only types defined in this very AST are considered.
-    Type *findDefinedType(const FQName &fqName, FQName *matchingName) const;
+    NamedType *findDefinedType(const FQName &fqName, FQName *matchingName) const;
 
     void getPackageComponents(std::vector<std::string> *components) const;
 
