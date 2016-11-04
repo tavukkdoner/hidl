@@ -810,6 +810,7 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
         prefix += "/";
     }
 
+    out << "#include <cutils/trace.h>\n\n";
     if (isInterface) {
         out << "#include <" << prefix << "/Bp" << baseName << ".h>\n";
         out << "#include <" << prefix << "/Bn" << baseName << ".h>\n";
@@ -889,6 +890,17 @@ void AST::generateCheckNonNull(Formatter &out, const std::string &nonNull) {
     out.unindent();
     out.unindent();
     out << "}\n\n";
+}
+
+//static
+void AST::generateAtraceBegin(Formatter &out, const std::string &tag) {
+    out << "atrace_begin(ATRACE_TAG_HIDL, "
+        << "\"HIDL::" << tag << "\");\n";
+}
+
+//static
+void AST::generateAtraceEnd(Formatter &out) {
+        out << "atrace_end(ATRACE_TAG_HIDL);\n";
 }
 
 status_t AST::generateTypeSource(
@@ -1005,6 +1017,9 @@ status_t AST::generateProxySource(
             generateCheckNonNull(out, "_hidl_cb");
         }
 
+        std::string atrace_tag = "I" + iface->getBaseName() + "::" + method->name() + "()::client";
+        generateAtraceBegin(out, atrace_tag);
+
         status_t status = generateCppInstrumentationCall(
                 out,
                 InstrumentationEvent::CLIENT_API_ENTRY,
@@ -1058,6 +1073,8 @@ status_t AST::generateProxySource(
                     false /* addPrefixToName */);
         }
 
+        generateAtraceBegin(out, atrace_tag + "::RPC");
+
         out << "_hidl_err = remote()->transact("
             << method->getSerialId()
             << " /* "
@@ -1069,6 +1086,8 @@ status_t AST::generateProxySource(
         }
         out << ");\n";
 
+        generateAtraceEnd(out); // RPC
+        out << "\n";
         out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
 
         if (!method->isOneway()) {
@@ -1102,6 +1121,7 @@ status_t AST::generateProxySource(
             }
 
             if (returnsValue && elidedReturn == nullptr) {
+                generateAtraceBegin(out, atrace_tag + "::callback");
                 out << "_hidl_cb(";
 
                 bool first = true;
@@ -1118,7 +1138,9 @@ status_t AST::generateProxySource(
                     first = false;
                 }
 
-                out << ");\n\n";
+                out << ");\n";
+                generateAtraceEnd(out); // callback
+                out << "\n";
             }
             status_t status = generateCppInstrumentationCall(
                     out,
@@ -1130,6 +1152,7 @@ status_t AST::generateProxySource(
             }
         }
 
+        generateAtraceEnd(out); // client
         if (elidedReturn != nullptr) {
             std::string extra;
             out << "_hidl_status.setFromStatusT(_hidl_err);\n";
@@ -1144,6 +1167,7 @@ status_t AST::generateProxySource(
         out.unindent();
         out << "_hidl_error:\n";
         out.indent();
+        generateAtraceEnd(out); // client
         out << "_hidl_status.setFromStatusT(_hidl_err);\n";
         out << "return ::android::hardware::Return<";
         if (elidedReturn != nullptr) {
@@ -1288,6 +1312,8 @@ status_t AST::generateStubSource(
 
 status_t AST::generateStubSourceForMethod(
         Formatter &out, const Interface *iface, const Method *method) const {
+    std::string atrace_tag = "I" + iface->getBaseName() + "::" + method->name() + "()::server";
+    generateAtraceBegin(out, atrace_tag);
     out << "if (!_hidl_data.enforceInterface(";
 
     if (!method->isHidlReserved()) {
@@ -1345,6 +1371,7 @@ status_t AST::generateStubSourceForMethod(
     const TypedVar *elidedReturn = method->canElideCallback();
 
     if (elidedReturn != nullptr) {
+        generateAtraceBegin(out, atrace_tag + "::impl");
         std::string extra;
 
         out << elidedReturn->type().getCppResultType(&extra) << " ";
@@ -1366,7 +1393,9 @@ status_t AST::generateStubSourceForMethod(
             first = false;
         }
 
-        out << ");\n\n";
+        out << ");\n";
+        generateAtraceEnd(out); // impl
+        out << "\n";
         out << "::android::hardware::Status::ok()"
             << ".writeToParcel(_hidl_reply);\n\n";
 
@@ -1395,9 +1424,11 @@ status_t AST::generateStubSourceForMethod(
         if (status != OK) {
             return status;
         }
-
+        generateAtraceBegin(out, atrace_tag + "::RPC");
         out << "_hidl_cb(*_hidl_reply);\n";
+        generateAtraceEnd(out); // RPC
     } else {
+        generateAtraceBegin(out, atrace_tag + "::impl");
         if (returnsValue) {
             out << "bool _hidl_callbackCalled = false;\n\n";
         }
@@ -1477,13 +1508,16 @@ status_t AST::generateStubSourceForMethod(
                 return status;
             }
 
+            generateAtraceBegin(out, atrace_tag + "::RPC");
             out << "_hidl_cb(*_hidl_reply);\n";
+            generateAtraceEnd(out); // RPC
 
             out.unindent();
             out << "}\n";
         }
-
-        out << ");\n\n";
+        out << ");\n";
+        generateAtraceEnd(out); // impl
+        out << "\n";
 
         // What to do if the stub implementation has a synchronous callback
         // which does not get invoked?  This is not a transport error but a
@@ -1506,6 +1540,7 @@ status_t AST::generateStubSourceForMethod(
         }
     }
 
+    generateAtraceEnd(out);
     out << "break;\n";
 
     return OK;
