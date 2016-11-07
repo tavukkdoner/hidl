@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abd88709_7da4425d",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-07T18:23:16Z",
+      "side": 1,
+      "message": "yeah. It is exactly why I removed extra (because only ArrayType is using it)",
+      "parentUuid": "4b1c6baf_06f87acb",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 14
+      },
+      "revId": "ea06c48fe47b76667b83f230e0b25ed34e269688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b57a46_5a364247",
         "filename": "VectorType.cpp",
         "patchSetId": 3
