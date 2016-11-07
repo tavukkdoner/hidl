@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1c6baf_26f3f6f4",
+        "filename": "Type.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-07T08:54:26Z",
+      "side": 1,
+      "message": "update comments.",
+      "range": {
+        "startLine": 85,
+        "startChar": 26,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "a2ff990da69ad54759a8cc413287d4a0e74306f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
