@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b1c6baf_06f87acb",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-07T08:54:26Z",
+      "side": 1,
+      "message": "so this is one place where the old code would *not* emit extra (eg array dimensions), but this code would. It looks like ArrayType overrides this so it should be fine.",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 14
+      },
+      "revId": "ea06c48fe47b76667b83f230e0b25ed34e269688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b57a46_5a364247",
         "filename": "VectorType.cpp",
         "patchSetId": 3
