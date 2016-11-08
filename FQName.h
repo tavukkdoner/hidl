@@ -107,6 +107,10 @@ struct FQName {
     // -> android.hardware.foo@1.0::types
     FQName getTypesForPackage() const;
 
+    // android.hardware.foo@1.0::IAbc.Type:VALUE
+    // -> android.hardware.foo@1.0::IHwAbc
+    FQName getTopLevelHwType() const;
+
     // the following comments all assume that the FQName
     // is android.hardware.foo@1.0::IBar.Baz.Bam
 

@@ -281,6 +281,10 @@ FQName FQName::getTypesForPackage() const {
     return FQName(package(), version(), "types");
 }
 
+FQName FQName::getTopLevelHwType() const {
+    return FQName(package(), version(), "IHw" + getInterfaceBaseName());
+}
+
 const FQName FQName::getTopLevelType() const {
     auto idx = mName.find('.');
 
