@@ -22,6 +22,30 @@
       "revId": "8dcc74c1745c25e7d1897f9b99a68a51d6acfd27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd3c31c_60de8727",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2016-11-08T19:19:35Z",
+      "side": 1,
+      "message": "You can use:\n\n   \"...\" +\n   \"...\"",
+      "parentUuid": "8bd3c31c_60a687fe",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "8dcc74c1745c25e7d1897f9b99a68a51d6acfd27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
