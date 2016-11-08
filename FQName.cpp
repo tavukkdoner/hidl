@@ -278,7 +278,11 @@ std::string FQName::getInterfaceBaseName() const {
 }
 
 FQName FQName::getTypesForPackage() const {
-    return FQName(package(), version(), "types");
+    return withName("types");
+}
+
+FQName FQName::withName(const std::string &newName) const {
+    return FQName(package(), version(), newName);
 }
 
 const FQName FQName::getTopLevelType() const {
