@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9f4379_66b2ca34",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-11-09T05:17:32Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of IFoo::hidlStaticBlock?",
+      "range": {
+        "startLine": 777,
+        "startChar": 18,
+        "endLine": 777,
+        "endChar": 33
+      },
+      "revId": "158655a90308d8e5f03dc28b8330d5b0cce038f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
