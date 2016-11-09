@@ -70,6 +70,30 @@
       "revId": "10c855ec80e7a5d998cdaa70a47911e0176ee33d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b9f4379_80edb6dd",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-11-09T01:10:54Z",
+      "side": 1,
+      "message": "+1 for U \u003d 0, V \u003d 1",
+      "parentUuid": "8b9f4379_c0d29e19",
+      "range": {
+        "startLine": 312,
+        "startChar": 16,
+        "endLine": 312,
+        "endChar": 48
+      },
+      "revId": "10c855ec80e7a5d998cdaa70a47911e0176ee33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
