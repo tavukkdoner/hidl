@@ -2,6 +2,7 @@
 #include <android-base/logging.h>
 
 #include <android/hidl/manager/1.0/IServiceManager.h>
+#include <android/hidl/manager/1.0/IServiceNotification.h>
 
 #include <android/hardware/tests/foo/1.0/BnFoo.h>
 #include <android/hardware/tests/foo/1.0/BnFooCallback.h>
@@ -28,8 +29,10 @@
 #include <utils/String8.h>
 
 #include <algorithm>
+#include <condition_variable>
 #include <getopt.h>
 #include <inttypes.h>
+#include <mutex>
 #include <set>
 #include <sstream>
 #include <vector>
@@ -86,6 +89,7 @@ using ::android::hardware::hidl_array;
 using ::android::hardware::hidl_vec;
 using ::android::hardware::hidl_string;
 using ::android::hidl::manager::V1_0::IServiceManager;
+using ::android::hidl::manager::V1_0::IServiceNotification;
 using ::android::sp;
 using ::android::to_string;
 using ::android::Mutex;
@@ -145,6 +149,30 @@ struct Simple : public ISimple {
 private:
     int32_t mCookie;
 };
+
+struct ServiceNotification : public IServiceNotification {
+    std::mutex mutex;
+    std::condition_variable condition;
+
+    Return<void> onRegistration(const hidl_string& fqInstanceName) override {
+        std::unique_lock<std::mutex> lock(mutex);
+
+        mRegistered.push_back(fqInstanceName);
+
+        lock.unlock();
+        condition.notify_one();
+
+        return Void();
+    }
+
+    const std::vector<std::string> &getRegistrations() const {
+        return mRegistered;
+    }
+
+private:
+    std::vector<std::string> mRegistered{};
+};
+
 void signal_handler(int signal)
 {
     if (signal == SIGTERM) {
@@ -408,6 +436,37 @@ TEST_F(HidlTest, ServiceParentTest) {
         sp<IParent> parent = IParent::getService("child");
 
         EXPECT_NE(parent, nullptr);
+    }
+}
+
+// passthrough TODO(b/32747392)
+TEST_F(HidlTest, ServiceNotificationTest) {
+    if (gMode == BINDERIZED) {
+        ServiceNotification *notification = new ServiceNotification();
+
+        std::string instanceName = "test-instance";
+        ISimple::registerForNotifications(instanceName, notification);
+
+        ProcessState::self()->setThreadPoolMaxThreadCount(0);
+        ProcessState::self()->startThreadPool();
+
+        Simple* instance = new Simple(1);
+        instance->registerAsService(instanceName);
+
+        std::unique_lock<std::mutex> lock(notification->mutex);
+
+        notification->condition.wait_for(
+                lock,
+                std::chrono::milliseconds(2),
+                [&notification]() {
+                   return notification->getRegistrations().size() > 0;
+                });
+
+        std::vector<std::string> registrations = notification->getRegistrations();
+
+        EXPECT_EQ(registrations.size(), 1u);
+        EXPECT_EQ(registrations[0],
+                  std::string(::android::String8(ISimple::descriptor)) + "/" + instanceName);
     }
 }
 
