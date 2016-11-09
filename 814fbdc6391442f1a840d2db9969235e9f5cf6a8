@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab888773_606adc0e",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T23:19:13Z",
+      "side": 1,
+      "message": "relevant: b/32778024",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "814fbdc6391442f1a840d2db9969235e9f5cf6a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab888773_a098c400",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T23:19:13Z",
+      "side": 1,
+      "message": "We can\u0027t exactly wait indefinitely. I suppose the best solution would be to have a condition variable and wait_for(max_timeout). duh.",
+      "range": {
+        "startLine": 446,
+        "startChar": 14,
+        "endLine": 446,
+        "endChar": 15
+      },
+      "revId": "814fbdc6391442f1a840d2db9969235e9f5cf6a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
