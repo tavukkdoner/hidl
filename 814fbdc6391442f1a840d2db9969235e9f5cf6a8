@@ -45,6 +45,30 @@
       "revId": "814fbdc6391442f1a840d2db9969235e9f5cf6a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab888773_8051004c",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T23:21:10Z",
+      "side": 1,
+      "message": "(but the problem with that is that sometimes onRegistration is executed before registerAsService returns).",
+      "parentUuid": "ab888773_a098c400",
+      "range": {
+        "startLine": 446,
+        "startChar": 14,
+        "endLine": 446,
+        "endChar": 15
+      },
+      "revId": "814fbdc6391442f1a840d2db9969235e9f5cf6a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
