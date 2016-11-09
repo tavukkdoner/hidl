@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca39c_10a6ea98",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T00:25:51Z",
+      "side": 1,
+      "message": "yim@ why does vts need the values anyway? shouldn\u0027t it already know what they are from the cpp generated files?",
+      "range": {
+        "startLine": 312,
+        "startChar": 16,
+        "endLine": 312,
+        "endChar": 48
+      },
+      "revId": "10c855ec80e7a5d998cdaa70a47911e0176ee33d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
