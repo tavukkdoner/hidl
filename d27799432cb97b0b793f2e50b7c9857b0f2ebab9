@@ -46,6 +46,30 @@
       "revId": "d27799432cb97b0b793f2e50b7c9857b0f2ebab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b9f4379_b4d7d807",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1124149
+      },
+      "writtenOn": "2016-11-09T17:20:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bad4bb0_e7493080",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "d27799432cb97b0b793f2e50b7c9857b0f2ebab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
