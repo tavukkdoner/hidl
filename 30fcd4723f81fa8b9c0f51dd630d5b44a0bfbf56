@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb35316_dc7a8ddd",
+        "filename": "FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T01:18:46Z",
+      "side": 1,
+      "message": "this method would be better on Interface",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "30fcd4723f81fa8b9c0f51dd630d5b44a0bfbf56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9ec77a_e4c25424",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T01:18:46Z",
+      "side": 1,
+      "message": "getTopLevelHwType? or similar?",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 32
+      },
+      "revId": "30fcd4723f81fa8b9c0f51dd630d5b44a0bfbf56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
