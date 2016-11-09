@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bad4bb0_473a24e2",
+        "filename": "c2hal/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T16:21:40Z",
+      "side": 1,
+      "message": "hmmm, out -\u003e SimpleAll.cpp ?",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "d27799432cb97b0b793f2e50b7c9857b0f2ebab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
