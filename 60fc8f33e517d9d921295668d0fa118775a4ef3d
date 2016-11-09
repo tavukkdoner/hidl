@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbdafe5_faf0a578",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T02:47:11Z",
+      "side": 1,
+      "message": "nit: Better to put a \\n before using, otherwise the output looks really clobbered",
+      "range": {
+        "startLine": 226,
+        "startChar": 24,
+        "endLine": 226,
+        "endChar": 29
+      },
+      "revId": "60fc8f33e517d9d921295668d0fa118775a4ef3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
