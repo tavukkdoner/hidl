@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9f4379_60b51281",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T00:28:10Z",
+      "side": 1,
+      "message": "One thing I wonder here is if I will break ref counting for sp\u0027s and RefBases here (by reinterpret_cast from and to void*). I\u0027ll need to read the docs for RefBase to confirm.",
+      "range": {
+        "startLine": 783,
+        "startChar": 16,
+        "endLine": 783,
+        "endChar": 60
+      },
+      "revId": "17b95f6a4a2f7233e547d15c384c1a23eb2edf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
