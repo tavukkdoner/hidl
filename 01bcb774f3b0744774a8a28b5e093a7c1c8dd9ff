@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4be1cbe3_929afe47",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-09T00:04:15Z",
+      "side": 1,
+      "message": "After b/32745840, these can be replaced with:\n\nIPointer::descriptor + \"/pointer\"",
+      "range": {
+        "startLine": 334,
+        "startChar": 8,
+        "endLine": 334,
+        "endChar": 53
+      },
+      "revId": "01bcb774f3b0744774a8a28b5e093a7c1c8dd9ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
