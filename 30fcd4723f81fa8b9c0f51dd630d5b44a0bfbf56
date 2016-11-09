@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ebafdfaa_3ed5e5cc",
+        "filename": "FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T02:26:59Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "0bb35316_dc7a8ddd",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "30fcd4723f81fa8b9c0f51dd630d5b44a0bfbf56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab9ec77a_e4c25424",
         "filename": "Interface.cpp",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2bd3b749_d5a37c3b",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T02:26:59Z",
+      "side": 1,
+      "message": "Oh of course, will do",
+      "parentUuid": "ab9ec77a_e4c25424",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 32
+      },
+      "revId": "30fcd4723f81fa8b9c0f51dd630d5b44a0bfbf56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bb823f7_38ff4942",
         "filename": "generateCpp.cpp",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2016-11-09T01:20:59Z",
       "side": 1,
       "message": "_hidl_staticBlock or _hidl_static_block",
+      "range": {
+        "startLine": 301,
+        "startChar": 36,
+        "endLine": 301,
+        "endChar": 51
+      },
+      "revId": "30fcd4723f81fa8b9c0f51dd630d5b44a0bfbf56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebafdfaa_be11f5c6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T02:26:59Z",
+      "side": 1,
+      "message": "we should use camel case for variable names right?\n\nNot sure what others think",
+      "parentUuid": "8bb823f7_38ff4942",
       "range": {
         "startLine": 301,
         "startChar": 36,
