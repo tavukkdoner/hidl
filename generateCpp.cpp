@@ -324,7 +324,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 status_t AST::generateHwBinderHeader(const std::string &outputPath) const {
     std::string ifaceName;
     if(!AST::isInterface(&ifaceName)) {
-        // types.hal does not get an HwBinder header.
+        // types.hal does not get an android.os.HwBinder header.
         return OK;
     }
 

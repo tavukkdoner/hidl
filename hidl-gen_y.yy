@@ -780,7 +780,7 @@ array_type
     : array_type_base '[' const_expr ']'
       {
           if ($1->isBinder()) {
-              std::cerr << "ERROR: Arrays of interface types are not supported."
+              std::cerr << "ERROR: java.util.Arrays of interface types are not supported."
                         << " at " << @1 << "\n";
 
               YYERROR;
