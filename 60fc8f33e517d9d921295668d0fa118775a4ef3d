@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b9f4379_e6c6da57",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T07:25:46Z",
+      "side": 1,
+      "message": "yeah. methods-\u003eresults().empty() needs to be checked as well (I thought it was covered by the single test on method-\u003ecanElideCallback())",
+      "revId": "60fc8f33e517d9d921295668d0fa118775a4ef3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bbdafe5_faf0a578",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
