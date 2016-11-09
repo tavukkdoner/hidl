@@ -22,6 +22,30 @@
       "revId": "158655a90308d8e5f03dc28b8330d5b0cce038f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bad4bb0_24d836d2",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-09T07:20:07Z",
+      "side": 1,
+      "message": "The value (return 1) doesn\u0027t matter. It is just to run some static code before everything kicks off. A bit like this in java:\n\nclass IFoo {\n    static {\n    }\n}\n\nAnd this is what I am doing: http://stackoverflow.com/a/19228206",
+      "parentUuid": "8b9f4379_66b2ca34",
+      "range": {
+        "startLine": 777,
+        "startChar": 18,
+        "endLine": 777,
+        "endChar": 33
+      },
+      "revId": "158655a90308d8e5f03dc28b8330d5b0cce038f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
