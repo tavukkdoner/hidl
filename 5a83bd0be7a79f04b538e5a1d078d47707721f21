@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "0bfb53f7_3c3d31f2",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-10T21:55:03Z",
+      "side": 1,
+      "message": "Ah I was wondering about that, then saw the unlock() at line 190 and thought it was manual. C++11 is so nice for programmers these days...",
+      "parentUuid": "0b97d3c5_2206ca3d",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_5e0d9553",
         "filename": "test/main.cpp",
         "patchSetId": 4
