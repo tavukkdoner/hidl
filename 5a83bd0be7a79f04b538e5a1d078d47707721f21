@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb935fd8_845b2c67",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-10T22:49:13Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "0b97d3c5_c2444692",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b56f3b8_44ed6eda",
         "filename": "test/main.cpp",
         "patchSetId": 4
@@ -78,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "2b773781_1eccd1c2",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-10T22:49:13Z",
+      "side": 1,
+      "message": "it\u0027s so nice :)",
+      "parentUuid": "0bfb53f7_3c3d31f2",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb935fd8_044f1caa",
         "filename": "test/main.cpp",
         "patchSetId": 4
@@ -89,6 +131,24 @@
       "writtenOn": "2016-11-10T22:46:08Z",
       "side": 1,
       "message": "Can you add a registerAsService call here and EXPECT that the notification callback is notified with preexisting\u003dtrue? (or if previous runs of hidl_test affects this, just EXPECT that it doesn\u0027t get notified with preexisting \u003d false)",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b97d3c5_a544a469",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-10T22:49:13Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary. I only care about new registrations (non-preexisting) for this test since I registerAsService after it registerForNotifications.",
+      "parentUuid": "eb935fd8_044f1caa",
       "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
