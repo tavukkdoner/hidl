@@ -1,4 +1,7 @@
 #define LOG_TAG "hidl_test"
+
+#include "FooCallback.h"
+
 #include <android-base/logging.h>
 
 #include <android/hidl/manager/1.0/IServiceManager.h>
@@ -8,13 +11,11 @@
 #include <android/hidl/memory/1.0/IMemory.h>
 
 #include <android/hardware/tests/foo/1.0/IFoo.h>
-#include <android/hardware/tests/foo/1.0/IFooCallback.h>
 #include <android/hardware/tests/foo/1.0/BnSimple.h>
 // TODO(b/33669138): remove
 #include <cutils/trace.h>
 #include <android/hardware/tests/foo/1.0/BsSimple.h>
 #include <android/hardware/tests/foo/1.0/BpSimple.h>
-
 #include <android/hardware/tests/bar/1.0/IBar.h>
 #include <android/hardware/tests/bar/1.0/IComplicated.h>
 #include <android/hardware/tests/inheritance/1.0/IFetcher.h>
@@ -83,6 +84,7 @@ using ::android::hardware::tests::foo::V1_0::Abc;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::foo::V1_0::ISimple;
+using ::android::hardware::tests::foo::V1_0::implementation::FooCallback;
 using ::android::hardware::tests::bar::V1_0::IBar;
 using ::android::hardware::tests::bar::V1_0::IComplicated;
 using ::android::hardware::tests::inheritance::V1_0::IFetcher;
@@ -362,9 +364,7 @@ public:
         ASSERT_NE(bar, nullptr);
         ASSERT_EQ(bar->isRemote(), gMode == BINDERIZED);
 
-        fooCb = IFooCallback::getService("foo callback", gMode == PASSTHROUGH /* getStub */);
-        ASSERT_NE(fooCb, nullptr);
-        ASSERT_EQ(fooCb->isRemote(), gMode == BINDERIZED);
+        fooCb = new FooCallback();
 
         graphInterface = IGraph::getService("graph", gMode == PASSTHROUGH /* getStub */);
         ASSERT_NE(graphInterface, nullptr);
@@ -417,7 +417,6 @@ public:
         addServer<IParent>("parent");
         addServer<IFetcher>("fetcher");
         addServer<IBar>("foo");
-        addServer<IFooCallback>("foo callback");
         addServer<IGraph>("graph");
         addServer<IPointer>("pointer");
 
@@ -467,7 +466,6 @@ TEST_F(HidlTest, ServiceListTest) {
         "android.hardware.tests.pointer@1.0::IPointer/pointer",
         "android.hardware.tests.bar@1.0::IBar/foo",
         "android.hardware.tests.inheritance@1.0::IFetcher/fetcher",
-        "android.hardware.tests.foo@1.0::IFooCallback/foo callback",
         "android.hardware.tests.inheritance@1.0::IParent/parent",
         "android.hardware.tests.inheritance@1.0::IParent/child",
         "android.hardware.tests.inheritance@1.0::IChild/child",
