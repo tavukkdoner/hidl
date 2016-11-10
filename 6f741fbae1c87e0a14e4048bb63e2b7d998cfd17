@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab888773_2b31154d",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-10T00:23:36Z",
+      "side": 1,
+      "message": "Note that this will not like\nhttps://android-review.googlesource.com/#/c/301021/1/manager/1.0/IServiceManager.hal@66\nand generate a warning on that.",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "6f741fbae1c87e0a14e4048bb63e2b7d998cfd17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
