@@ -1,0 +1,8 @@
+Verified+1: Diego Wilson <diegowilson@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Submitted-by: Diego Wilson <diegowilson@google.com>
+Submitted-at: Thu, 10 Nov 2016 00:05:47 +0000
+Reviewed-on: https://android-review.googlesource.com/300749
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
