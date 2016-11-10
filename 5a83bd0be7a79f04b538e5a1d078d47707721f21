@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b97d3c5_c2444692",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-10T21:44:33Z",
+      "side": 1,
+      "message": "just use to_string(set, set.size())\n(defined in FooHelper.h in hardware/interfaces/tests/foo/1.0/default/lib/include/hidl-test)",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
