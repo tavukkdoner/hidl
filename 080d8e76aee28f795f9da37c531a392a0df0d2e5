@@ -46,6 +46,30 @@
       "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb935fd8_e41b1093",
+        "filename": "test/data/android/hardware/nfc/1.0/Nfc.vts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-11-10T22:50:47Z",
+      "side": 0,
+      "message": "this bool variable is also used for other non-hidl components. yes, removing makes it simple in case of hidl. considering the other types of components, the logic looks more complex than now.",
+      "parentUuid": "4b7aab69_1f1a0f2f",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
