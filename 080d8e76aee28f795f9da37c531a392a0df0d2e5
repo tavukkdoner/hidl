@@ -22,6 +22,30 @@
       "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_1f1a0f2f",
+        "filename": "test/data/android/hardware/nfc/1.0/Nfc.vts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-11-10T22:48:24Z",
+      "side": 0,
+      "message": "Given we have different type for Callback interface and normal interface, shouldn\u0027t we be able to remove this flag?",
+      "parentUuid": "4b91cbcd_b2b7882e",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
