@@ -70,6 +70,30 @@
       "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b97d3c5_a525847a",
+        "filename": "test/data/android/hardware/nfc/1.0/Nfc.vts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-11-10T23:03:35Z",
+      "side": 0,
+      "message": "I added back the flag. but I think it could be cleaner to refactor vts to get rid of it later.",
+      "parentUuid": "eb935fd8_e41b1093",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "080d8e76aee28f795f9da37c531a392a0df0d2e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
