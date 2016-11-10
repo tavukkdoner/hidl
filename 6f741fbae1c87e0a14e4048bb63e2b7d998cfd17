@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ab888773_cb2089c8",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-10T00:30:16Z",
+      "side": 1,
+      "message": "I should be banning this category in a more strict way.",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "6f741fbae1c87e0a14e4048bb63e2b7d998cfd17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab888773_2b31154d",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 7
