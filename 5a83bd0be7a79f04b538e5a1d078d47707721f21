@@ -78,6 +78,23 @@
     },
     {
       "key": {
+        "uuid": "eb935fd8_044f1caa",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-10T22:46:08Z",
+      "side": 1,
+      "message": "Can you add a registerAsService call here and EXPECT that the notification callback is notified with preexisting\u003dtrue? (or if previous runs of hidl_test affects this, just EXPECT that it doesn\u0027t get notified with preexisting \u003d false)",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_5e0d9553",
         "filename": "test/main.cpp",
         "patchSetId": 4
