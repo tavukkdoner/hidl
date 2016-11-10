@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "0b97d3c5_2206ca3d",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-10T21:47:13Z",
+      "side": 1,
+      "message": "it is a unique_lock, so will be unlocked automatically, right?",
+      "parentUuid": "0b56f3b8_44ed6eda",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_5e0d9553",
         "filename": "test/main.cpp",
         "patchSetId": 4
