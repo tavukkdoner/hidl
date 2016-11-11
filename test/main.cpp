@@ -24,9 +24,6 @@
 #error "GTest did not detect pthread library."
 #endif
 
-// TODO(b/32745840)
-#include <utils/String8.h>
-
 #include <algorithm>
 #include <getopt.h>
 #include <inttypes.h>
@@ -381,7 +378,7 @@ TEST_F(HidlTest, ServiceListTest) {
 // passthrough TODO(b/32747392)
 TEST_F(HidlTest, ServiceListByInterfaceTest) {
     if (gMode == BINDERIZED) {
-        EXPECT_OK(manager->listByInterface(::android::String8(IParent::descriptor).string(),
+        EXPECT_OK(manager->listByInterface(IParent::descriptor,
             [](const hidl_vec<hidl_string> &registered) {
                 std::set<std::string> registeredSet;
 
