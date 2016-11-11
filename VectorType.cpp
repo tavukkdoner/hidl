@@ -254,7 +254,7 @@ void VectorType::emitReaderWriterEmbedded(
     const std::string childName = "_hidl_" + sanitizedName + "_child";
     out << "size_t " << childName << ";\n\n";
 
-    emitReaderWriterEmbeddedForTypeName(
+    emitExternalReaderWriterEmbeddedForTypeName(
             out,
             name,
             nameIsPointer,
@@ -265,7 +265,8 @@ void VectorType::emitReaderWriterEmbedded(
             parentName,
             offsetText,
             baseType,
-            childName);
+            childName,
+            "::android::hardware::details");
 
     if (!mElementType->needsEmbeddedReadWrite()) {
         return;
