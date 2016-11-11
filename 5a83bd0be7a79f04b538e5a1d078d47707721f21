@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "6b884fa5_5f100b6d",
+        "filename": "test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-11T00:03:01Z",
+      "side": 1,
+      "message": "nit: yeah, so I mean that we should probably also test the behavior if you registerAsService before registerForNotifications.",
+      "parentUuid": "0b97d3c5_a544a469",
+      "revId": "5a83bd0be7a79f04b538e5a1d078d47707721f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bf54bfd_5e0d9553",
         "filename": "test/main.cpp",
         "patchSetId": 4
