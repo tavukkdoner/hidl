@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b97d3c5_8bd899d4",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-11T02:28:02Z",
+      "side": 1,
+      "message": "I suggest changing this to (mutating ? fullName() : scalarType-\u003egetCppType())\nReasoning: \n\nenum E : uint32_t {\n    U \u003d 1,\n    V \u003d 2,\n    W \u003d 4\n};\n\n(E::U | E::V) should have type uint32_t, not E (because fundamentally the result 3 is not any value of E?)\n\nThis should also fix the presubmit test [yeah C++ support of enum is so broken :( ]",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 21
+      },
+      "revId": "f72100369b67d9e93da719e529c8822d72f1e380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
