@@ -129,7 +129,7 @@ void StringType::emitReaderWriterEmbedded(
         ErrorMode mode,
         const std::string &parentName,
         const std::string &offsetText) const {
-    emitReaderWriterEmbeddedForTypeName(
+    emitExternalReaderWriterEmbeddedForTypeName(
             out,
             name,
             nameIsPointer,
@@ -140,7 +140,8 @@ void StringType::emitReaderWriterEmbedded(
             parentName,
             offsetText,
             "::android::hardware::hidl_string",
-            "" /* childName */);
+            "" /* childName */,
+            "::android::hardware::details");
 }
 
 void StringType::emitJavaFieldInitializer(

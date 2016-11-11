@@ -154,7 +154,11 @@ void Type::emitResolveReferencesEmbedded(
 }
 
 bool Type::useParentInEmitResolveReferencesEmbedded() const {
-    return true;
+    return needsResolveReferences();
+}
+
+bool Type::useNameInEmitReaderWriterEmbedded(bool) const {
+    return needsEmbeddedReadWrite();
 }
 
 void Type::emitReaderWriterEmbedded(
@@ -318,11 +322,79 @@ void Type::emitReaderWriterEmbeddedForTypeName(
     handleError(out, mode);
 }
 
+void Type::emitExternalReaderWriterEmbeddedForTypeName(
+        Formatter &out,
+        const std::string &name,
+        bool nameIsPointer,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode,
+        const std::string &parentName,
+        const std::string &offsetText,
+        const std::string &typeName,
+        const std::string &childName,
+        const std::string &funcNamespace) const {
+
+        const std::string parcelObjDeref =
+        parcelObjIsPointer ? ("*" + parcelObj) : parcelObj;
+
+    const std::string parcelObjPointer =
+        parcelObjIsPointer ? parcelObj : ("&" + parcelObj);
+
+    const std::string nameDerefed = nameIsPointer ? ("*" + name) : name;
+    const std::string namePointer = nameIsPointer ? name : ("&" + name);
+
+    out << "_hidl_err = ";
+
+    if (!funcNamespace.empty()) {
+        out << funcNamespace << "::";
+    }
+
+    out << (isReader ? "readEmbeddedFromParcel(\n" : "writeEmbeddedToParcel(\n");
+
+    out.indent();
+    out.indent();
+
+    if (isReader) {
+        out << "const_cast<"
+            << typeName
+            << " *>("
+            << namePointer
+            << "),\n";
+    } else {
+        out << nameDerefed
+            << ",\n";
+    }
+
+    out << (isReader ? parcelObjDeref : parcelObjPointer)
+        << ",\n"
+        << parentName
+        << ",\n"
+        << offsetText;
+
+    if (!childName.empty()) {
+        out << ", &"
+            << childName;
+    }
+
+    out << ");\n\n";
+
+    out.unindent();
+    out.unindent();
+
+    handleError(out, mode);
+}
+
 status_t Type::emitTypeDeclarations(Formatter &) const {
     return OK;
 }
 
 status_t Type::emitGlobalTypeDeclarations(Formatter &) const {
+    return OK;
+}
+
+status_t Type::emitGlobalHwDeclarations(Formatter &) const {
     return OK;
 }
 
