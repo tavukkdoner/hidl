@@ -22,6 +22,30 @@
       "revId": "f72100369b67d9e93da719e529c8822d72f1e380",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b97d3c5_cba3813b",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-11T02:29:28Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0b97d3c5_8bd899d4",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 21
+      },
+      "revId": "f72100369b67d9e93da719e529c8822d72f1e380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
