@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "505b3c3f_27921ae7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-12T01:48:01Z",
+      "side": 1,
+      "message": "nit:\n\nconst std::string deref(isReader ? \"-\u003e\" : \".\")\n\nbelow:\n\"obj\" + deref + field-\u003ename()",
+      "range": {
+        "startLine": 714,
+        "startChar": 4,
+        "endLine": 714,
+        "endChar": 9
+      },
+      "revId": "838b01cff76c8baf3426b11d5340419965ffe024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
