@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b97d3c5_282860b4",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-12T00:29:05Z",
+      "side": 1,
+      "message": "LOL :)",
+      "revId": "d39133bff0a3df357226f33b424cdf99299cc40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
