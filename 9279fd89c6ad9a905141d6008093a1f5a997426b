@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b97d3c5_c89e1cee",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-12T00:22:51Z",
+      "side": 1,
+      "message": "add the text \"b/32756130\" to track this? because when we have IBase instead of IBinder in foo-\u003ehaveAVectorOfGenericInterfaces, we should be able to get rid of this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "9279fd89c6ad9a905141d6008093a1f5a997426b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
