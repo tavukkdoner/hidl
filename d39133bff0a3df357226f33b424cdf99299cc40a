@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b612fbb_3419a95b",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-12T00:50:51Z",
+      "side": 1,
+      "message": "I don\u0027t know we have that! :)\nI remember that\u0027s why I hardcoded the string here and above, because I don\u0027t know there is a Java equivalent of ::descriptor",
+      "range": {
+        "startLine": 89,
+        "startChar": 53,
+        "endLine": 89,
+        "endChar": 67
+      },
+      "revId": "d39133bff0a3df357226f33b424cdf99299cc40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b97d3c5_282860b4",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
