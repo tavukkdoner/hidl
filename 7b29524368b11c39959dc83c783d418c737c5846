@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10ad446a_e48def53",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-11-15T15:40:46Z",
+      "side": 1,
+      "message": "is there any reason those can\u0027t be supported?\n\n        SYNC_CALLBACK_ENTRY,\n        SYNC_CALLBACK_EXIT,\n        ASYNC_CALLBACK_ENTRY,\n        ASYNC_CALLBACK_EXIT,",
+      "range": {
+        "startLine": 1667,
+        "startChar": 13,
+        "endLine": 1667,
+        "endChar": 28
+      },
+      "revId": "7b29524368b11c39959dc83c783d418c737c5846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
