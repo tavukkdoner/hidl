@@ -410,8 +410,10 @@ status_t AST::generateJava(
 
     // b/32383557 this is a hack. We need to change this if we have more reserved methods.
     for (Method *method : iface->hidlReservedMethods()) {
+        std::string resultType = method->results().size() == 0 ? "void" :
+                method->results()[0]->type().getJavaType();
         out << "public final "
-            << method->results()[0]->type().getJavaType()
+            << resultType
             << " "
             << method->name()
             << "() {\n";
