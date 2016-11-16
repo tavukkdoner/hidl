@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "10ad446a_f0b35b30",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-16T19:07:13Z",
+      "side": 1,
+      "message": "nit remove",
+      "range": {
+        "startLine": 177,
+        "startChar": 45,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "08be4d3ea639c0fb8d1cf98e3ffb4cc713d79784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0e3acee_1b48db2d",
         "filename": "generateJava.cpp",
         "patchSetId": 1
