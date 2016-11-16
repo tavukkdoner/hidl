@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e3acee_1b48db2d",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-16T15:11:39Z",
+      "side": 1,
+      "message": "I just saw this and noticed I perpetuated the hack, though it\u0027s somewhat more correct now ;)",
+      "range": {
+        "startLine": 411,
+        "startChar": 7,
+        "endLine": 411,
+        "endChar": 17
+      },
+      "revId": "08be4d3ea639c0fb8d1cf98e3ffb4cc713d79784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
