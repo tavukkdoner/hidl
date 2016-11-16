@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "10ad446a_9047871b",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-16T19:11:26Z",
+      "side": 1,
+      "message": "I am not sure if this is sufficient to say \"not used in Java\".\n\nDid you take a look at the Java code? Right now, it seems to me that the Java code will generate the method signature for notifySyspropsChanged, but the implementation is empty.\n\nAlso, notice that this method would have isJavaCompatible() \u003d\u003d true.",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "08be4d3ea639c0fb8d1cf98e3ffb4cc713d79784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10ad446a_f0b35b30",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
