@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0e3acee_5e67b160",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-17T10:48:30Z",
+      "side": 1,
+      "message": "Yeah I did look at the code - this works because this is a oneway method, which has return type \u0027void\u0027 in Java. So the generated implementation is empty, but that builds ok.\n\nThat said, oneway returning void seems inconsistent with C++, where oneway returns a Return\u003cVoid\u003e instead, allowing us to return a transport error. Filed b/32961206 for that.",
+      "parentUuid": "10ad446a_9047871b",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "08be4d3ea639c0fb8d1cf98e3ffb4cc713d79784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10ad446a_f0b35b30",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
