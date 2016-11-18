@@ -163,7 +163,9 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
     }
 
     if (isInterface) {
-        out << "#include <android/hidl/manager/1.0/IServiceNotification.h>\n\n";
+        // FIXME fix this hack
+        if (!isIBase())
+            out << "#include <android/hidl/manager/1.0/IServiceNotification.h>\n\n";
     }
 
     // TODO b/32756130 change back to HidlSupport.h
@@ -189,7 +191,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         const Interface *superType = iface->superType();
 
         if (superType == NULL) {
-            out << " : virtual public ::android::hardware::IBase";
+            out << " : virtual public ::android::RefBase";
         } else {
             out << " : public "
                 << superType->fullName();
@@ -220,7 +222,8 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         out << "return version;\n";
         out.unindent();
         out << "}\n\n";
-        out << "virtual bool isRemote() const override { return false; }\n\n";
+        // FIXME restore the override properly
+        out << "virtual bool isRemote() const /* override */ { return false; }\n\n";
 
         for (const auto &method : iface->methods()) {
             out << "\n";
@@ -261,7 +264,8 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
             out << ")";
             if (method->isHidlReserved()) {
-                out << " override";
+                // FIXME fix this override
+                out << " /* override */";
                 out << " {\n";
                 out.indent();
                 method->cppImpl(out);
@@ -288,7 +292,10 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
         out << "\nstatic const char* descriptor;\n\n";
 
-        out << "DECLARE_SERVICE_MANAGER_INTERACTIONS(" << baseName << ")\n\n";
+        // FIXME fix this hack
+        if (!isIBase()) {
+            out << "DECLARE_SERVICE_MANAGER_INTERACTIONS(" << baseName << ")\n\n";
+        }
 
         out << "private: static int hidlStaticBlock;\n";
     }
@@ -867,11 +874,13 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     if (err == OK && isInterface) {
         const Interface *iface = mRootScope->getInterface();
 
-        out << "IMPLEMENT_SERVICE_MANAGER_INTERACTIONS("
-            << baseName << ", "
-            << "\"" << iface->fqName().package()
-            << iface->fqName().atVersion()
-            << "\")\n";
+        if (!isIBase()) {
+            out << "IMPLEMENT_SERVICE_MANAGER_INTERACTIONS("
+                << baseName << ", "
+                << "\"" << iface->fqName().package()
+                << iface->fqName().atVersion()
+                << "\")\n";
+        }
     }
 
     enterLeaveNamespace(out, false /* enter */);
@@ -996,7 +1005,8 @@ status_t AST::generateProxyMethodSource(Formatter &out,
 
     out << "_hidl_err = _hidl_data.writeInterfaceToken(";
     if (method->isHidlReserved()) {
-        out << "::android::hardware::IBase";
+        // FIXME fix this hardcode
+        out << "::android::hidl::base::V1_0::IBase";
     } else {
         out << superInterface->fqName().cppNamespace()
             << "::I"
@@ -1285,7 +1295,8 @@ status_t AST::generateStubSourceForMethod(
     out << "if (!_hidl_data.enforceInterface(";
 
     if (method->isHidlReserved()) {
-        out << "::android::hardware::IBase";
+        // FIXME fix this hardcode
+        out << "::android::hidl::base::V1_0::IBase";
     } else {
         out << iface->fqName().cppNamespace()
             << "::I"

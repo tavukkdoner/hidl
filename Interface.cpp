@@ -115,7 +115,14 @@ Method *Interface::createDescriptorChainMethod() const {
 
 bool Interface::addMethod(Method *method) {
     CHECK(!method->isHidlReserved());
-    if (lookupMethod(method->name()) != nullptr) {
+
+    Method *previous = lookupMethod(method->name());
+    if (previous != nullptr) {
+        if (previous->isHidlReserved()) {
+            // FIXME fix this hack of hidl reserved methods
+            // pretend that it was added.
+            return true;
+        }
         LOG(ERROR) << "Redefinition of method " << method->name();
         return false;
     }

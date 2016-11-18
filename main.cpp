@@ -191,7 +191,9 @@ static void generateMakefileSectionForType(
         << "\n-Ljava"
         << " -r"
         << coordinator->getPackageRoot(packageFQName) << ":"
-        << coordinator->getPackageRootPath(packageFQName) << " \\\n";
+        << coordinator->getPackageRootPath(packageFQName) << " \\"
+        // FIXME do not hardcode this.
+        << "\n -randroid.hidl:system/libhidl/transport \\\n";
 
     out << packageFQName.string()
         << "::"
@@ -589,6 +591,8 @@ static void generateAndroidBpGenSection(
         << " -r"
         << coordinator->getPackageRoot(packageFQName) << ":"
         << coordinator->getPackageRootPath(packageFQName)
+        // FIXME do not hardcode this.
+        << " -randroid.hidl:system/libhidl/transport"
         << " " << packageFQName.string() << "\",\n";
 
     out << "srcs: [\n";
