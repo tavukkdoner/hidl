@@ -46,6 +46,30 @@
       "revId": "085a8c3cccaedceb39b06c58a335a019253e7312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700680a0_5caafd4f",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-18T22:53:16Z",
+      "side": 1,
+      "message": "If we are going to clean it up, please put a comment on b/32559427 so that we can trace this.",
+      "parentUuid": "50b17cf0_6aa81a2a",
+      "range": {
+        "startLine": 451,
+        "startChar": 14,
+        "endLine": 451,
+        "endChar": 39
+      },
+      "revId": "085a8c3cccaedceb39b06c58a335a019253e7312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
