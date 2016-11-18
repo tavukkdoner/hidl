@@ -108,6 +108,8 @@ struct AST {
     void addSyntaxError();
     size_t syntaxErrors() const;
 
+    bool isIBase() const;
+
 private:
     Coordinator *mCoordinator;
     std::string mPath;
