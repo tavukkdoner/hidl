@@ -191,7 +191,10 @@ static void generateMakefileSectionForType(
         << "\n-Ljava"
         << " -r"
         << coordinator->getPackageRoot(packageFQName) << ":"
-        << coordinator->getPackageRootPath(packageFQName) << " \\\n";
+        << coordinator->getPackageRootPath(packageFQName) << " \\\n"
+        << " -r"
+        << coordinator->getPackageRoot(gIBasePackageFqName) << ":"
+        << coordinator->getPackageRootPath(gIBasePackageFqName) << " \\\n";
 
     out << packageFQName.string()
         << "::"
@@ -589,6 +592,9 @@ static void generateAndroidBpGenSection(
         << " -r"
         << coordinator->getPackageRoot(packageFQName) << ":"
         << coordinator->getPackageRootPath(packageFQName)
+        << " -r"
+        << coordinator->getPackageRoot(gIBasePackageFqName) << ":"
+        << coordinator->getPackageRootPath(gIBasePackageFqName)
         << " " << packageFQName.string() << "\",\n";
 
     out << "srcs: [\n";
