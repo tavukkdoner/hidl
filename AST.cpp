@@ -478,4 +478,12 @@ void AST::appendToExportedTypesVector(
     mRootScope->appendToExportedTypesVector(exportedTypes);
 }
 
+bool AST::isIBase() const {
+    // FIXME fix this hack
+    std::string ifaceName;
+    return package() == FQName("android.hidl.base@1.0") &&
+           isInterface(&ifaceName) &&
+           ifaceName == "IBase";
+}
+
 }  // namespace android;

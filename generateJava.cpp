@@ -137,7 +137,8 @@ status_t AST::generateJava(
     out << "package " << mPackage.javaPackage() << ";\n\n";
 
     for (const auto &item : mImportedNamesForJava) {
-        out << "import " << item.javaName() << ";\n";
+        // FIXME should I just silence it like so?
+        // out << "import " << item.javaName() << ";\n";
     }
 
     if (!mImportedNamesForJava.empty()) {
