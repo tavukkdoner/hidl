@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "700680a0_54d889da",
+        "filename": "generateJava.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-21T21:03:48Z",
+      "side": 1,
+      "message": "Can you add a CHECK here that 0 \u003c\u003d results().size() \u003c\u003d 1\n\nand then move the hack comment here",
+      "range": {
+        "startLine": 413,
+        "startChar": 8,
+        "endLine": 414,
+        "endChar": 59
+      },
+      "revId": "2abe5de50a36de01935834dc2c58f47c6aeb6a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
