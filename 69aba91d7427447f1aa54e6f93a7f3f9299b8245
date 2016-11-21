@@ -22,6 +22,30 @@
       "revId": "69aba91d7427447f1aa54e6f93a7f3f9299b8245",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f25ce7_12834a95",
+        "filename": "HandleType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-21T18:59:50Z",
+      "side": 1,
+      "message": "interesting. So the question is what is cheaper, the copy or the dereference? I guess you could end up dereferencing it multiple times depending on how client/server code is implemented.",
+      "parentUuid": "700680a0_9e5d0237",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "69aba91d7427447f1aa54e6f93a7f3f9299b8245",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
