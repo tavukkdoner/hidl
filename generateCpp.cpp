@@ -1390,7 +1390,7 @@ status_t AST::generateStubSourceForMethod(
         out << "_hidl_cb(*_hidl_reply);\n";
     } else {
         if (returnsValue) {
-            out << "bool _hidl_callbackCalled = false;\n\n";
+            out << "size_t _hidl_callbackCalled = 0;\n\n";
         }
 
         out << method->name() << "(";
@@ -1430,7 +1430,12 @@ status_t AST::generateStubSourceForMethod(
 
             out << ") {\n";
             out.indent();
-            out << "_hidl_callbackCalled = true;\n\n";
+            out << "if (_hidl_callbackCalled > 0) {\n";
+            out.indent();
+            out << "return;\n"; // don't write data to the parcel multiple times
+            out.unindent();
+            out << "}\n";
+            out << "_hidl_callbackCalled++;\n\n";
 
             out << "::android::hardware::writeToParcel(::android::hardware::Status::ok(), "
                 << "_hidl_reply);\n\n";
@@ -1474,24 +1479,19 @@ status_t AST::generateStubSourceForMethod(
         }
         out << ");\n\n";
 
-        // What to do if the stub implementation has a synchronous callback
-        // which does not get invoked?  This is not a transport error but a
-        // service error of sorts. For now, return OK to the caller, as this is
-        // not a transport error.
-        //
-        // TODO(b/31365311) Figure out how to deal with this later.
-
         if (returnsValue) {
-            out << "if (!_hidl_callbackCalled) {\n";
+            out << "if (_hidl_callbackCalled != 1) {\n";
             out.indent();
-        }
-
-        out << "::android::hardware::writeToParcel(::android::hardware::Status::ok(), "
-            << "_hidl_reply);\n\n";
-
-        if (returnsValue) {
+            out << "LOG_ALWAYS_FATAL(\""
+                << method->name()
+                << ": _hidl_cb called %zu times, but must be called once."
+                << "\", _hidl_callbackCalled);\n";
             out.unindent();
             out << "}\n\n";
+        } else {
+            out << "::android::hardware::writeToParcel("
+                << "::android::hardware::Status::ok(), "
+                << "_hidl_reply);\n\n";
         }
     }
 
