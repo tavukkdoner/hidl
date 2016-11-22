@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50f25ce7_f2a566ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-22T13:04:00Z",
+      "side": 1,
+      "message": "update description with the latest and greatest :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "3953f75ec2f62d5809be2b82e8c497ba6420953e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f25ce7_d2aa62ba",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-11-22T13:04:00Z",
+      "side": 1,
+      "message": "LOG_FATAL here already: since LOG_FATAL dumps thread stacks, this immediately tells you where the offending callback happened.",
+      "range": {
+        "startLine": 1434,
+        "startChar": 12,
+        "endLine": 1434,
+        "endChar": 80
+      },
+      "revId": "3953f75ec2f62d5809be2b82e8c497ba6420953e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
