@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "700680a0_1d4c75b8",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-22T00:12:28Z",
+      "side": 1,
+      "message": "ideally we could move this out of the lambda to be called after the function returns, however this doesn\u0027t work (something to do with strong pointers, still investigating)",
+      "range": {
+        "startLine": 1474,
+        "startChar": 12,
+        "endLine": 1474,
+        "endChar": 47
+      },
+      "revId": "fe16da6e88d9f3ef3c21422e5673fb328c3331a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700680a0_5d2f8de4",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-22T00:12:28Z",
+      "side": 1,
+      "message": "ideally, this would be\n\nif (_hidl_callbackCalledCount !\u003d 1) { emit error }\n\nhowever, we can\u0027t really do that because\n\nhidl_cb called first time\n- status ok written to parcel\n- return data written to parcel\nhidl_cb called second time\n- nothing written\nhere:\n- we can\u0027t just write an exception code to the parcel.\n\nPerhaps we should go ahead and LOG_ALWAYS_FATAL in both places (notice this will require adding some logging dependency to all hidl-generated classes)",
+      "range": {
+        "startLine": 1482,
+        "startChar": 25,
+        "endLine": 1482,
+        "endChar": 45
+      },
+      "revId": "fe16da6e88d9f3ef3c21422e5673fb328c3331a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
