@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "700680a0_a0b42083",
+        "filename": "generateJava.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-22T01:15:44Z",
+      "side": 1,
+      "message": "nit: CHECK_LE",
+      "range": {
+        "startLine": 413,
+        "startChar": 8,
+        "endLine": 413,
+        "endChar": 13
+      },
+      "revId": "52653fb89eb9e3a9a50bd97bd619cd8dce07f64f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
