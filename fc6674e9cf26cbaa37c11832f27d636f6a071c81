@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3077a848_2e1cc72c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-22T18:01:16Z",
+      "side": 1,
+      "message": "include log.h",
+      "range": {
+        "startLine": 1435,
+        "startChar": 20,
+        "endLine": 1435,
+        "endChar": 36
+      },
+      "revId": "fc6674e9cf26cbaa37c11832f27d636f6a071c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
