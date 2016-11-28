@@ -10,6 +10,7 @@
 #include <android/hardware/tests/foo/1.0/IFoo.h>
 #include <android/hardware/tests/foo/1.0/IFooCallback.h>
 #include <android/hardware/tests/bar/1.0/IBar.h>
+#include <android/hardware/tests/bar/1.0/IComplicated.h>
 #include <android/hardware/tests/inheritance/1.0/IFetcher.h>
 #include <android/hardware/tests/inheritance/1.0/IGrandparent.h>
 #include <android/hardware/tests/inheritance/1.0/IParent.h>
@@ -74,6 +75,7 @@ using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::foo::V1_0::ISimple;
 using ::android::hardware::tests::bar::V1_0::IBar;
+using ::android::hardware::tests::bar::V1_0::IComplicated;
 using ::android::hardware::tests::inheritance::V1_0::IFetcher;
 using ::android::hardware::tests::inheritance::V1_0::IGrandparent;
 using ::android::hardware::tests::inheritance::V1_0::IParent;
@@ -143,6 +145,29 @@ struct Simple : public ISimple {
 
     Return<int32_t> getCookie() override {
         return mCookie;
+    }
+
+    Return<void> customChain(customChain_cb _cb) override {
+        _cb(hidl_vec<hidl_string>());
+        return Void();
+    }
+
+private:
+    int32_t mCookie;
+};
+
+struct Complicated : public IComplicated {
+    Complicated(int32_t cookie)
+        : mCookie(cookie) {
+    }
+
+    Return<int32_t> getCookie() override {
+        return mCookie;
+    }
+
+    Return<void> customChain(customChain_cb _cb) override {
+        _cb(hidl_vec<hidl_string>());
+        return Void();
     }
 
 private:
@@ -1000,6 +1025,26 @@ static void expectGoodGrandparent(const sp<IGrandparent> &grandparent) {
     EXPECT_OK(grandparent->doGrandparent());
     sp<IParent> parent = IParent::castFrom(grandparent);
     expectGoodParent(parent);
+}
+
+TEST_F(HidlTest, FooHaveAnInterfaceTest) {
+
+    int32_t magic = 42;
+
+    sp<ISimple> in = new Complicated(magic);
+
+    EXPECT_OK(bar->haveAInterface(
+                in,
+                [&](const auto &out) {
+                    ASSERT_NE(out.get(), nullptr);
+
+                    EXPECT_OK(out->customChain([&](const auto &) {
+                    }));
+
+                    EXPECT_OK(out->interfaceChain([&](const auto &chain) {
+                        EXPECT_STREQ(chain[0].c_str(), IComplicated::descriptor);
+                    }));
+                }));
 }
 
 TEST_F(HidlTest, InheritRemoteGrandparentTest) {
