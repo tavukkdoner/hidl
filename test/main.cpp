@@ -35,6 +35,7 @@
 #include <mutex>
 #include <set>
 #include <sstream>
+#include <utility>
 #include <vector>
 
 #include <hidl-test/FooHelper.h>
@@ -230,10 +231,8 @@ static void killServer(pid_t pid, const char *serverName) {
 
 class HidlEnvironmentBase : public ::testing::Environment {
 protected:
-    std::vector<pid_t> mPids;
-    const char * const serverNames[6] = {
-        "Child", "Fetcher", "Bar", "FooCallback", "Graph", "Pointer"
-    };
+    std::vector<std::pair<std::string, pid_t>> mPids;
+
 public:
     sp<IServiceManager> manager;
     sp<IFetcher> fetcher;
@@ -291,8 +290,8 @@ public:
         ALOGI("Environment tear-down beginning...");
         ALOGI("Killing servers...");
         size_t i = 0;
-        for (pid_t pid : mPids) {
-            killServer(pid, serverNames[i++]);
+        for (const auto &pair : mPids) {
+            killServer(pair.second, pair.first.c_str());
         }
         ALOGI("Servers all killed.");
         ALOGI("Environment tear-down complete.");
@@ -305,7 +304,7 @@ private:
         ALOGI("Environment setup beginning...");
         // starts this even for passthrough mode.
         // this is used in Bar's default implementation
-        mPids.push_back(forkServer<IChild>("child", serverNames[0]));
+        mPids.push_back({"Child", forkServer<IChild>("child", "Child")});
         sleep(1);
         getServices();
         ALOGI("Environment setup complete.");
@@ -318,13 +317,13 @@ public:
         ALOGI("Environment setup beginning...");
 
         size_t i = 0;
-        mPids.push_back(forkServer<IChild>("child", serverNames[i++]));
-        mPids.push_back(forkServer<IParent>("parent", serverNames[i++]));
-        mPids.push_back(forkServer<IFetcher>("fetcher", serverNames[i++]));
-        mPids.push_back(forkServer<IBar>("foo", serverNames[i++]));
-        mPids.push_back(forkServer<IFooCallback>("foo callback", serverNames[i++]));
-        mPids.push_back(forkServer<IGraph>("graph", serverNames[i++]));
-        mPids.push_back(forkServer<IPointer>("pointer", serverNames[i++]));
+        mPids.push_back({"Child", forkServer<IChild>("child", "Child")});
+        mPids.push_back({"Parent", forkServer<IParent>("child", "Parent")});
+        mPids.push_back({"Fetcher", forkServer<IFetcher>("fetcher", "Fetcher")});
+        mPids.push_back({"Bar", forkServer<IBar>("foo", "Bar")});
+        mPids.push_back({"FooCallback", forkServer<IFooCallback>("foo callback", "FooCallback")});
+        mPids.push_back({"Graph", forkServer<IGraph>("graph", "Graph")});
+        mPids.push_back({"Pointer", forkServer<IPointer>("pointer", "Pointer")});
 
         sleep(1);
         getServices();
