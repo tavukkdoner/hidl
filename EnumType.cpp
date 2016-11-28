@@ -468,7 +468,11 @@ status_t EnumType::emitExportedHeader(Formatter &out, bool forJava) const {
         out << "typedef ";
     }
 
-    out << "enum {\n";
+    const std::string storageType = scalarType->getCppStackType();
+
+    out << "enum : "
+        << storageType
+        << " {\n";
 
     out.indent();
 
