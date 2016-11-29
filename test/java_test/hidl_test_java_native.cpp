@@ -835,7 +835,7 @@ TEST_F(HidlTest, BazTranspose2Test) {
 TEST_F(HidlTest, BazSomeBoolMethodTest) {
     auto result = baz->someBoolMethod(true);
     EXPECT_OK(result);
-    EXPECT_EQ(to_string(result), "false");
+    EXPECT_EQ(to_string(result.get()), "false");
 }
 
 TEST_F(HidlTest, BazSomeBoolArrayMethodTest) {
@@ -877,14 +877,14 @@ TEST_F(HidlTest, BazDoThisMethodTest) {
 TEST_F(HidlTest, BazDoThatAndReturnSomethingMethodTest) {
     auto result = baz->doThatAndReturnSomething(1);
     EXPECT_OK(result);
-    EXPECT_EQ(to_string(result), "666");
+    EXPECT_EQ(to_string(result.get()), "666");
 }
 
 TEST_F(HidlTest, BazDoQuiteABitMethodTest) {
     auto result = baz->doQuiteABit(1, 2ll, 3.0f, 4.0);
 
     EXPECT_OK(result);
-    EXPECT_EQ(to_string(result), "666.500000");
+    EXPECT_EQ(to_string(result.get()), "666.500000");
 }
 
 TEST_F(HidlTest, BazDoSomethingElseMethodTest) {
@@ -939,7 +939,7 @@ TEST_F(HidlTest, BazUseAnEnumMethodTest) {
     auto result = baz->useAnEnum(IBaz::SomeEnum::bar);
 
     EXPECT_OK(result);
-    EXPECT_TRUE(result == IBaz::SomeEnum::quux);
+    EXPECT_TRUE(result.get() == IBaz::SomeEnum::quux);
 }
 
 TEST_F(HidlTest, BazHaveSomeStringsMethodTest) {
