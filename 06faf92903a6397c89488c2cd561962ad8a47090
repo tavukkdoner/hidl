@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "903934bb_81ece5d9",
+        "filename": "Interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T19:06:14Z",
+      "side": 1,
+      "message": "and these are no longer required, right?\n\nAlso, one thing that we are giving up if this is the case is the ability to add new functions to IBase.\n\nPerhaps we should add the ability to reserve some. Otherwise, we\u0027ll have to have minor version upgrades in IBase.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903934bb_e14be1a0",
         "filename": "Interface.cpp",
         "patchSetId": 7
