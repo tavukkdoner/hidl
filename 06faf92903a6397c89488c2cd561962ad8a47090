@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "903934bb_8113057e",
+        "filename": "Interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-29T18:43:30Z",
+      "side": 1,
+      "message": "IFoo x \u003d ...;\nIBase y \u003d (IBase) x;\ny.getInterfaceChain()\nThis is allowed, and will correctly return IFoo as the first element.\n\nThe idea is that the methods for IBase are not from the HAL file, but are added programmatically to mHidlReservedMethods()",
+      "parentUuid": "903934bb_e14be1a0",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903934bb_01671561",
         "filename": "main.cpp",
         "patchSetId": 7
