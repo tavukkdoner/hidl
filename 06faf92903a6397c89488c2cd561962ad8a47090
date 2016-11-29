@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "903934bb_e14be1a0",
+        "filename": "Interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T18:38:35Z",
+      "side": 1,
+      "message": "why? Don\u0027t we want to be able to something like:\n\nIFoo x \u003d ...;\nIBase y \u003d (IBase) x;\ny.getInterfaceChain() ?\n\nFor instance, after this chain is in and we start passing IBase into hwservicemanager instead of IBinder, we won\u0027t need to pass interfaceChain as well.\n\nb/32742469",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903934bb_01671561",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T18:38:35Z",
+      "side": 1,
+      "message": "nit: create getPackageRootOption(FqName)",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 75
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
