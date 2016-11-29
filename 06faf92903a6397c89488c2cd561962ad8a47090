@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "903934bb_7c65d822",
+        "filename": "Interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T19:28:11Z",
+      "side": 1,
+      "message": "Why don\u0027t we just get rid of the other FIRST_HIDL_TRANSACTION, etc.. and add them here? I think that makes the most sense.\n\nThen \u0027hidl reserved\u0027 -\u003e something like \u0027hidl specified\u0027\nand we would just autogenerate the implementations in IBase",
+      "parentUuid": "903934bb_dca7a457",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903934bb_01671561",
         "filename": "main.cpp",
         "patchSetId": 7
