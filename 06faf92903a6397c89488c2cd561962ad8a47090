@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "903934bb_e1c9216b",
+        "filename": "Interface.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-29T19:07:01Z",
+      "side": 1,
+      "message": "Oh wait, I see them. Why specify them in the IBase hal file then? Wouldn\u0027t it be cleaner to only specify them in one place (specifically in the .hal file)",
+      "parentUuid": "903934bb_8113057e",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "06faf92903a6397c89488c2cd561962ad8a47090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903934bb_01671561",
         "filename": "main.cpp",
         "patchSetId": 7
