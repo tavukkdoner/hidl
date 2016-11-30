@@ -22,6 +22,30 @@
       "revId": "c623904c0f4f63aa409df0872bd99a75360072dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903934bb_b4a03b75",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-11-30T18:58:37Z",
+      "side": 1,
+      "message": "(commented on bug)",
+      "parentUuid": "903934bb_5678e7a1",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 59
+      },
+      "revId": "c623904c0f4f63aa409df0872bd99a75360072dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
