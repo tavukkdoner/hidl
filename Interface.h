@@ -34,6 +34,7 @@ struct Interface : public Scope {
     bool isInterface() const override;
     bool isBinder() const override;
     bool isRootType() const { return mSuperType == nullptr; }
+    std::string typeName() const override;
 
     const Interface *superType() const;
 
