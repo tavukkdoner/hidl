@@ -69,7 +69,6 @@ struct StringHelper {
     /* removes prefix repeatedly from in if in starts with prefix */
     static std::string LTrimAll(const std::string &in, const std::string &prefix);
 
-
     static void SplitString(
         const std::string &s,
         char c,
