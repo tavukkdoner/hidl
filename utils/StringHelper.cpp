@@ -216,6 +216,7 @@ std::string StringHelper::LTrimAll(const std::string &in, const std::string &pre
     return copy;
 }
 
+
 // static
 void StringHelper::SplitString(
         const std::string &s, char c, std::vector<std::string> *components) {
