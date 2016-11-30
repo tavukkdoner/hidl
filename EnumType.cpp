@@ -191,7 +191,7 @@ void EnumType::emitEnumBitwiseOperator(
 
     const std::string storageType = scalarType->getCppStackType();
 
-    out << "inline "
+    out << "constexpr "
         << (mutating ? fullName() : storageType)
         << (mutating ? " &" : "")
         << " operator"
@@ -202,9 +202,10 @@ void EnumType::emitEnumBitwiseOperator(
     out.indent();
     out.indent();
 
-    out << fullName()
+    out << (mutating ? "" : "const ")
+        << fullName()
         << (mutating ? " &" : " ")
-        << "lhs, "
+        << "lhs, const "
         << fullName()
         << " rhs) {\n";
     out.unindent();
