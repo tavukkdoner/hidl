@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "903934bb_5678e7a1",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-11-30T17:27:41Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of mutating operators as well.\n\nAnd add:\n\nconstexpr uint8_t operator|(const IFoo::SomeBaseEnum lhs, const uint8_t)\nand\nconstexpr uint8_t operator|(const uint8_t, const IFoo::SomeBaseEnum rhs)\n\netc or equivalent. Thoughts?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 59
+      },
+      "revId": "c623904c0f4f63aa409df0872bd99a75360072dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
