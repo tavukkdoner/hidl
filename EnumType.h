@@ -40,6 +40,7 @@ struct EnumType : public Scope {
 
     const ScalarType *resolveToScalarType() const override;
 
+    std::string typeName() const override;
     bool isEnum() const override;
 
     std::string getCppType(StorageMode mode,
@@ -92,7 +93,8 @@ private:
 
     void emitEnumBitwiseOperator(
             Formatter &out,
-            bool mutating,
+            bool lhsIsEnum,
+            bool rhsIsEnum,
             const std::string &op) const;
 
     std::vector<EnumValue *> mValues;
@@ -121,6 +123,40 @@ struct EnumValue : public LocalIdentifier {
     bool mIsAutoFill;
 
     DISALLOW_COPY_AND_ASSIGN(EnumValue);
+};
+
+struct MaskType : public TemplatedType {
+
+    std::string typeName() const override;
+
+    void addNamedTypesToSet(std::set<const FQName> &set) const override;
+
+    bool isCompatibleElementType(Type *elementType) const override;
+
+    const ScalarType *resolveToScalarType() const override;
+
+    std::string getCppType(StorageMode mode,
+                           bool specifyNamespaces) const override;
+
+    std::string getJavaType(bool forInitializer) const override;
+
+    std::string getJavaSuffix() const override;
+
+    std::string getJavaWrapperType() const override;
+
+    std::string getVtsType() const override;
+
+    status_t emitVtsTypeDeclarations(Formatter &out) const override;
+
+    status_t emitVtsAttributeType(Formatter &out) const override;
+
+    void emitReaderWriter(
+        Formatter &out,
+        const std::string &name,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode) const override;
 };
 
 }  // namespace android
