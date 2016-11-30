@@ -35,6 +35,7 @@ struct Type {
     Type();
     virtual ~Type();
 
+    virtual std::string typeName() const;
     virtual bool isScope() const;
     virtual bool isInterface() const;
     virtual bool isEnum() const;
@@ -240,6 +241,7 @@ private:
 /* Base type for VectorType and RefType. */
 struct TemplatedType : public Type {
     void setElementType(Type *elementType);
+    virtual bool isCompatibleElementType(Type *elementType) const = 0;
 protected:
     TemplatedType();
     Type *mElementType;
