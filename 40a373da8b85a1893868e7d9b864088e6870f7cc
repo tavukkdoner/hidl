@@ -22,6 +22,30 @@
       "revId": "40a373da8b85a1893868e7d9b864088e6870f7cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd47938e_44a704f4",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-01T01:12:58Z",
+      "side": 1,
+      "message": "I do have comments on AST.h that describes what this function do.\nDo you want me to put comments to explain the actual implementation here?",
+      "parentUuid": "cd47938e_e401f06c",
+      "range": {
+        "startLine": 460,
+        "startChar": 10,
+        "endLine": 460,
+        "endChar": 38
+      },
+      "revId": "40a373da8b85a1893868e7d9b864088e6870f7cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
