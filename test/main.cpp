@@ -4,6 +4,7 @@
 #include <android/hidl/manager/1.0/IServiceManager.h>
 #include <android/hidl/manager/1.0/IServiceNotification.h>
 
+#include <android/hardware/allocator/1.0/IAllocator.h>
 // TODO(b/32756130): remove
 #include <android/hardware/tests/foo/1.0/BnSimple.h>
 
@@ -14,6 +15,7 @@
 #include <android/hardware/tests/inheritance/1.0/IGrandparent.h>
 #include <android/hardware/tests/inheritance/1.0/IParent.h>
 #include <android/hardware/tests/inheritance/1.0/IChild.h>
+#include <android/hardware/tests/memory/1.0/IMemory.h>
 #include <android/hardware/tests/pointer/1.0/IGraph.h>
 #include <android/hardware/tests/pointer/1.0/IPointer.h>
 
@@ -70,6 +72,7 @@ static BinderizedEnvironment *gBinderizedEnvironment = nullptr;
 static std::string gServiceName;
 // end static storage
 
+using ::android::hardware::allocator::V1_0::IAllocator;
 using ::android::hardware::tests::foo::V1_0::Abc;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
@@ -79,6 +82,7 @@ using ::android::hardware::tests::inheritance::V1_0::IFetcher;
 using ::android::hardware::tests::inheritance::V1_0::IGrandparent;
 using ::android::hardware::tests::inheritance::V1_0::IParent;
 using ::android::hardware::tests::inheritance::V1_0::IChild;
+using ::android::hardware::tests::memory::V1_0::IMemory;
 using ::android::hardware::tests::pointer::V1_0::IGraph;
 using ::android::hardware::tests::pointer::V1_0::IPointer;
 using ::android::hardware::IPCThreadState;
@@ -86,6 +90,7 @@ using ::android::hardware::ProcessState;
 using ::android::hardware::Return;
 using ::android::hardware::Void;
 using ::android::hardware::hidl_array;
+using ::android::hardware::hidl_memory;
 using ::android::hardware::hidl_vec;
 using ::android::hardware::hidl_string;
 using ::android::hidl::manager::V1_0::IServiceManager;
@@ -240,6 +245,8 @@ protected:
 
 public:
     sp<IServiceManager> manager;
+    sp<IAllocator> allocator;
+    sp<IMemory> memory;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
     sp<IBar> bar;
@@ -265,6 +272,14 @@ public:
 
         // getStub is true if we are in passthrough mode to skip checking
         // binderized server, false for binderized mode.
+
+        allocator = IAllocator::getService("allocator", gMode == PASSTHROUGH /* getStub */);
+        ASSERT_NE(allocator, nullptr);
+        ASSERT_EQ(allocator->isRemote(), gMode == BINDERIZED);
+
+        memory = IMemory::getService("memory", gMode == PASSTHROUGH /* getStub */);
+        ASSERT_NE(memory, nullptr);
+        ASSERT_EQ(memory->isRemote(), gMode == BINDERIZED);
 
         fetcher = IFetcher::getService("fetcher", gMode == PASSTHROUGH /* getStub */);
         ASSERT_NE(fetcher, nullptr);
@@ -334,6 +349,8 @@ public:
         addServer<IFooCallback>("foo callback");
         addServer<IGraph>("graph");
         addServer<IPointer>("pointer");
+        addServer<IAllocator>("allocator");
+        addServer<IMemory>("memory");
 
         sleep(1);
         getServices();
@@ -344,6 +361,8 @@ public:
 class HidlTest : public ::testing::Test {
 public:
     sp<IServiceManager> manager;
+    sp<IAllocator> allocator;
+    sp<IMemory> memory;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
     sp<IBar> bar;
@@ -361,6 +380,8 @@ public:
             env = gPassthroughEnvironment;
         }
         manager = env->manager;
+        allocator = env->allocator;
+        memory = env->memory;
         fetcher = env->fetcher;
         foo = env->foo;
         bar = env->bar;
@@ -1062,6 +1083,27 @@ TEST_F(HidlTest, TestArrayDimensionality) {
     EXPECT_EQ(threeDim.size(), std::make_tuple(2u, 3u, 4u));
 }
 
+TEST_F(HidlTest, TestSharedMemory) {
+    hidl_string test_string("test allocation");
+    hidl_memory mem_copy;
+    EXPECT_OK(allocator->allocate(1024, test_string, [&](const auto& status, const hidl_memory& mem) {
+        EXPECT_EQ(status, IAllocator::Status::OK);
+        uint8_t* data = static_cast<uint8_t*>(mem.getPointer());
+        EXPECT_NE(data, nullptr);
+        memset(data, 0, mem.size());
+        mem_copy = mem;
+        memory->fillMemory(mem, 0xCA);
+        for (size_t i = 0; i < mem.size(); i++) {
+            EXPECT_EQ(data[i], 0xCA);
+        }
+    }));
+    // Test the memory persists after the call
+    uint8_t* data = static_cast<uint8_t*>(mem_copy.getPointer());
+    EXPECT_NE(data, nullptr);
+    for (size_t i = 0; i < mem_copy.size(); i++) {
+        EXPECT_EQ(data[i], 0xCA);
+    }
+}
 #if HIDL_RUN_POINTER_TESTS
 
 TEST_F(HidlTest, PassAGraphTest) {

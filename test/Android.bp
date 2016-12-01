@@ -18,9 +18,11 @@ cc_test {
         "libnativehelper",
         "libpointertest",
         "libutils",
+        "android.hardware.allocator@1.0",
         "android.hardware.tests.foo@1.0",
         "android.hardware.tests.bar@1.0",
         "android.hardware.tests.inheritance@1.0",
+        "android.hardware.tests.memory@1.0",
         "android.hardware.tests.pointer@1.0",
     ],
     static_libs: ["libgtest"],
@@ -31,9 +33,11 @@ cc_test {
         // by what is specified/available in a device.mk. However, this test
         // actually depends on these test implementations (which should never be
         // included on a device.mk).
+        "android.hardware.allocator@1.0-impl", // TODO removeme
         "android.hardware.tests.foo@1.0-impl",
         "android.hardware.tests.bar@1.0-impl",
         "android.hardware.tests.inheritance@1.0-impl",
+        "android.hardware.tests.memory@1.0-impl",
         "android.hardware.tests.pointer@1.0-impl",
     ],
 
