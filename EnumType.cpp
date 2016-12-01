@@ -185,65 +185,57 @@ status_t EnumType::emitTypeDeclarations(Formatter &out) const {
 
 void EnumType::emitEnumBitwiseOperator(
         Formatter &out,
-        bool mutating,
+        bool lhsIsEnum,
+        bool rhsIsEnum,
         const std::string &op) const {
     const ScalarType *scalarType = mStorageType->resolveToScalarType();
     CHECK(scalarType != nullptr);
 
     const std::string storageType = scalarType->getCppStackType();
 
-    out << "inline "
-        << (mutating ? fullName() : storageType)
-        << (mutating ? " &" : "")
+    out << "constexpr "
+        << storageType
         << " operator"
         << op
-        << (mutating ? "=" : "")
-        << "(\n";
-
-    out.indent();
-    out.indent();
-
-    out << fullName()
-        << (mutating ? " &" : " ")
-        << "lhs, "
-        << fullName()
+        << "(const "
+        << (lhsIsEnum ? fullName() : storageType)
+        << " lhs, const "
+        << (rhsIsEnum ? fullName() : storageType)
         << " rhs) {\n";
-    out.unindent();
 
-    if (mutating) {
-        out << "lhs = ";
-    } else {
-        out << "return ";
-    }
-    out << "static_cast<"
-        << (mutating ? fullName() : storageType)
-        << ">(\n";
-    out.indent();
-    out.indent();
-    out << "static_cast<"
-        << storageType
-        << ">(lhs) "
-        << op
-        <<" static_cast<"
-        << storageType
-        << ">(rhs));\n";
-    out.unindent();
-    out.unindent();
+    out.indentBlock([&] {
+        out << "return static_cast<"
+            << storageType
+            << ">(";
 
-    if (mutating) {
-        out << "return lhs;\n";
-    }
-
-    out.unindent();
+        if (lhsIsEnum) {
+            out << "static_cast<"
+                << storageType
+                << ">(lhs)";
+        } else {
+            out << "lhs";
+        }
+        out << " " << op << " ";
+        if (rhsIsEnum) {
+            out << "static_cast<"
+                << storageType
+                << ">(rhs)";
+        } else {
+            out << "rhs";
+        }
+        out << ");\n";
+    });
 
     out << "}\n\n";
 }
 
 status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
-    emitEnumBitwiseOperator(out, false /* mutating */, "|");
-    emitEnumBitwiseOperator(out, true /* mutating */, "|");
-    emitEnumBitwiseOperator(out, false /* mutating */, "&");
-    emitEnumBitwiseOperator(out, true /* mutating */, "&");
+    emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, true  /* rhsIsEnum */, "|");
+    emitEnumBitwiseOperator(out, false /* lhsIsEnum */, true  /* rhsIsEnum */, "|");
+    emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, false /* rhsIsEnum */, "|");
+    emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, true  /* rhsIsEnum */, "&");
+    emitEnumBitwiseOperator(out, false /* lhsIsEnum */, true  /* rhsIsEnum */, "&");
+    emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, false /* rhsIsEnum */, "&");
 
     return OK;
 }
@@ -565,6 +557,85 @@ bool EnumValue::isAutoFill() const {
 
 bool EnumValue::isEnumValue() const {
     return true;
+}
+
+std::string MaskType::typeName() const {
+    return "mask" + (mElementType == nullptr ? "" : (" of " + mElementType->typeName()));
+}
+
+void MaskType::addNamedTypesToSet(std::set<const FQName> &) const {
+}
+
+bool MaskType::isCompatibleElementType(Type *elementType) const {
+    return elementType->isEnum();
+}
+
+const ScalarType *MaskType::resolveToScalarType() const {
+    return mElementType->resolveToScalarType();
+}
+
+std::string MaskType::getCppType(StorageMode mode,
+                                 bool specifyNamespaces) const {
+    return resolveToScalarType()->getCppType(mode, specifyNamespaces);
+}
+
+std::string MaskType::getJavaType(bool forInitializer) const {
+    return resolveToScalarType()->getJavaType(forInitializer);
+}
+
+std::string MaskType::getJavaSuffix() const {
+    return resolveToScalarType()->getJavaSuffix();
+}
+
+std::string MaskType::getJavaWrapperType() const {
+    return resolveToScalarType()->getJavaWrapperType();
+}
+
+std::string MaskType::getVtsType() const {
+    return "TYPE_MASK";
+}
+
+status_t MaskType::emitVtsTypeDeclarations(Formatter &out) const {
+    out << "type: " << getVtsType() << "\n";
+    out << "enum_value: {\n";
+    out.indent();
+    status_t err = mElementType->emitVtsTypeDeclarations(out);
+    if (err != OK) {
+        return err;
+    }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t MaskType::emitVtsAttributeType(Formatter &out) const {
+    out << "type: " << getVtsType() << "\n";
+    out << "enum_value: {\n";
+    out.indent();
+    status_t err = mElementType->emitVtsAttributeType(out);
+    if (err != OK) {
+        return err;
+    }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+void MaskType::emitReaderWriter(
+        Formatter &out,
+        const std::string &name,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode) const {
+    resolveToScalarType()->emitReaderWriterWithCast(
+            out,
+            name,
+            parcelObj,
+            parcelObjIsPointer,
+            isReader,
+            mode,
+            true /* needsCast */);
 }
 
 }  // namespace android
