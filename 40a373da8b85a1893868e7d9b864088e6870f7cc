@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd47938e_e401f06c",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-01T00:47:49Z",
+      "side": 1,
+      "message": "Please add some comments for clarity. It wasn\u0027t immediately obvious why you can\u0027t just pass importSet into getImportedPackagesHierarchy on line 465.",
+      "range": {
+        "startLine": 460,
+        "startChar": 10,
+        "endLine": 460,
+        "endChar": 38
+      },
+      "revId": "40a373da8b85a1893868e7d9b864088e6870f7cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
