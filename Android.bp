@@ -38,6 +38,7 @@ cc_library_shared {
         "GenericBinder.cpp",
         "HandleType.cpp",
         "Interface.cpp",
+        "MemoryType.cpp",
         "Method.cpp",
         "NamedType.cpp",
         "PredefinedType.cpp",
