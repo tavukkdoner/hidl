@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db02fbe_893c5df3",
+        "filename": "test/java_test/Android.mk",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-02T09:57:20Z",
+      "side": 1,
+      "message": "fix for java test here",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "2511a9ece50b4d7b20f84d0bec97db1fe33c4381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db02fbe_a9391902",
+        "filename": "test/java_test/hidl_test_java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-02T09:57:20Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 2,
+        "startChar": 107,
+        "endLine": 2,
+        "endChar": 154
+      },
+      "revId": "2511a9ece50b4d7b20f84d0bec97db1fe33c4381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
