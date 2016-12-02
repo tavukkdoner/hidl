@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd47938e_676dd0e0",
+        "filename": "MemoryType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-02T16:28:58Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right. I did this for the wrong type. I wonder why this worked.",
+      "parentUuid": "2db02fbe_89e21d14",
+      "range": {
+        "startLine": 153,
+        "startChar": 60,
+        "endLine": 153,
+        "endChar": 71
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2db02fbe_a9dfd950",
         "filename": "PointerType.cpp",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2016-12-02T14:55:53Z",
       "side": 1,
       "message": "how about local_pointer to make it explicit that this can only be used to represent local pointers?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 8
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd47938e_a777d8b1",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-02T16:28:58Z",
+      "side": 1,
+      "message": "That could be confusing when we add in the idea of local vs remote hal implementations.\n\nI\u0027m in favor of leaving it as pointer for the time being -- it should only be used in one place anyway.",
+      "parentUuid": "2db02fbe_c98ed54e",
       "range": {
         "startLine": 115,
         "startChar": 1,
