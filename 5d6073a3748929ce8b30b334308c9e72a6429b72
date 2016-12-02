@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd47938e_e758c044",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-02T16:30:51Z",
+      "side": 1,
+      "message": "I have an action item on a sticky note to change these ALL to spaces. The file is already mixed :(",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 11
+      },
+      "revId": "5d6073a3748929ce8b30b334308c9e72a6429b72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd47938e_4766d402",
+        "filename": "test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-02T16:30:51Z",
+      "side": 1,
+      "message": "I\u0027ll change it here as well. This was just supposed to be for testing. I hope it still worked... ;)",
+      "range": {
+        "startLine": 587,
+        "startChar": 27,
+        "endLine": 587,
+        "endChar": 48
+      },
+      "revId": "5d6073a3748929ce8b30b334308c9e72a6429b72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
