@@ -22,6 +22,30 @@
       "revId": "74a3d59b2c58b1a0fa2f61cc6ad254e20d14bd9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8decbb0b_2584c69a",
+        "filename": "VectorType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-02T21:35:29Z",
+      "side": 1,
+      "message": "What do you mean? do you mean vec\u003cIFoo\u003e instead of \"vector of interface IFoo\"?\nI like the latter one, because typeName() is for error printing purposes. I think it should sound more like natural language.",
+      "parentUuid": "8decbb0b_05a2e24b",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "74a3d59b2c58b1a0fa2f61cc6ad254e20d14bd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
