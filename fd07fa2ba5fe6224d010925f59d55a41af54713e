@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db02fbe_89e21d14",
+        "filename": "MemoryType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-02T14:55:53Z",
+      "side": 1,
+      "message": "the object this represents (hidl_memory) can be passed over IPC, right? Changed back to 8 for now, let me know if I got this wrong.",
+      "range": {
+        "startLine": 153,
+        "startChar": 60,
+        "endLine": 153,
+        "endChar": 71
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db02fbe_a9dfd950",
+        "filename": "PointerType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-02T14:55:53Z",
+      "side": 1,
+      "message": "probably meant that change here - we never want a plain pointer cross IPC.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db02fbe_c98ed54e",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-02T14:55:53Z",
+      "side": 1,
+      "message": "how about local_pointer to make it explicit that this can only be used to represent local pointers?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 8
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
