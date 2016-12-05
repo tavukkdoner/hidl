@@ -116,6 +116,30 @@
       "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdf6b3e5_03d66eae",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-05T08:00:58Z",
+      "side": 1,
+      "message": "Even with a remote HAL, this type would still return a pointer that you could only use locally. I liked making this implicit so HAL writers understand this type can never be used for actual IPC. But I\u0027m fine with this also.",
+      "parentUuid": "cd47938e_a777d8b1",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 8
+      },
+      "revId": "fd07fa2ba5fe6224d010925f59d55a41af54713e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
