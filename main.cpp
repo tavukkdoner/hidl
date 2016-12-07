@@ -755,27 +755,27 @@ static status_t generateAndroidBpForPackage(
     return OK;
 }
 
-static status_t generateMakefileImplForPackage(
+static status_t generateMakefileImplForPackageHelper(
         const FQName &packageFQName,
-        const char *,
         Coordinator *coordinator,
-        const std::string &outputDir) {
+        const std::string &outputDir,
+        const std::string &fileName,
+        std::string *libraryName,
+        std::vector<FQName> *packageInterfaces,
+        std::set<FQName> *importedPackages,
+        FILE **file) {
 
-    const std::string libraryName = makeLibraryName(packageFQName) + "-impl";
-
-    std::vector<FQName> packageInterfaces;
+    *libraryName = makeLibraryName(packageFQName) + "-impl";
 
     status_t err =
         coordinator->appendPackageInterfacesToVector(packageFQName,
-                                                     &packageInterfaces);
+                                                     packageInterfaces);
 
     if (err != OK) {
         return err;
     }
 
-    std::set<FQName> importedPackages;
-
-    for (const auto &fqName : packageInterfaces) {
+    for (const auto &fqName : *packageInterfaces) {
         AST *ast = coordinator->parse(fqName);
 
         if (ast == NULL) {
@@ -786,16 +786,39 @@ static status_t generateMakefileImplForPackage(
             return UNKNOWN_ERROR;
         }
 
-        ast->getImportedPackages(&importedPackages);
+        ast->getImportedPackages(importedPackages);
     }
 
-    std::string path = outputDir + "Android.mk";
+    std::string path = outputDir + fileName;
 
     CHECK(Coordinator::MakeParentHierarchy(path));
-    FILE *file = fopen(path.c_str(), "w");
 
-    if (file == NULL) {
+    *file = fopen(path.c_str(), "w");
+
+    if (*file == NULL) {
         return -errno;
+    }
+
+    return OK;
+}
+
+static status_t generateMakefileImplForPackage(
+        const FQName &packageFQName,
+        const char *,
+        Coordinator *coordinator,
+        const std::string &outputDir) {
+
+    std::string libraryName;
+    std::vector<FQName> packageInterfaces;
+    std::set<FQName> importedPackages;
+    FILE *file;
+
+    status_t err = generateMakefileImplForPackageHelper(
+            packageFQName, coordinator, outputDir, "Android.mk",
+            &libraryName, &packageInterfaces, &importedPackages, &file);
+
+    if (err != OK) {
+        return err;
     }
 
     Formatter out(file);
@@ -833,6 +856,61 @@ static status_t generateMakefileImplForPackage(
 
     return OK;
 }
+
+static status_t generateAndroidBpImplForPackage(
+        const FQName &packageFQName,
+        const char *,
+        Coordinator *coordinator,
+        const std::string &outputDir) {
+
+    std::string libraryName;
+    std::vector<FQName> packageInterfaces;
+    std::set<FQName> importedPackages;
+    FILE *file;
+
+    status_t err = generateMakefileImplForPackageHelper(
+            packageFQName, coordinator, outputDir, "Android.bp",
+            &libraryName, &packageInterfaces, &importedPackages, &file);
+
+    if (err != OK) {
+        return err;
+    }
+
+    Formatter out(file);
+
+    out << "cc_library_shared {\n";
+    out.indentBlock([&] {
+        out << "name: \"" << libraryName << "\",\n"
+            << "relative_install_path: \"hw\",\n"
+            << "srcs: [\n";
+        out.indentBlock([&] {
+            for (const auto &fqName : packageInterfaces) {
+                if (fqName.name() == "types") {
+                    continue;
+                }
+                out << "\"" << fqName.getInterfaceBaseName() << ".cpp\",\n";
+            }
+        });
+        out << "],\n"
+            << "shared_libs: [\n";
+        out.indentBlock([&] {
+            out << "\"libhidlbase\",\n"
+                << "\"libhidltransport\",\n"
+                << "\"libhwbinder\",\n"
+                << "\"libutils\",\n"
+                << "\"" << makeLibraryName(packageFQName) << "\",\n";
+
+            for (const auto &importedPackage : importedPackages) {
+                out << "\"" << makeLibraryName(importedPackage) << "\",\n";
+            }
+        });
+        out << "],\n";
+    });
+    out << "}\n";
+
+    return OK;
+}
+
 
 OutputHandler::ValRes validateForSource(
         const FQName &fqName, const std::string &language) {
@@ -1125,6 +1203,12 @@ static std::vector<OutputHandler> formats = {
      OutputHandler::NEEDS_DIR /* mOutputMode */,
      validateForMakefile,
      generateMakefileImplForPackage,
+    },
+
+    {"androidbp-impl",
+     OutputHandler::NEEDS_DIR /* mOutputMode */,
+     validateForMakefile,
+     generateAndroidBpImplForPackage,
     }
 };
 
