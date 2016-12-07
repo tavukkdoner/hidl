@@ -20,6 +20,7 @@
 
 #include "Scope.h"
 #include <vector>
+#include <set>
 
 namespace android {
 
@@ -99,6 +100,8 @@ struct Interface : public Scope {
     bool hasOnewayMethods() const;
 
     bool isJavaCompatible() const override;
+
+    std::set<FQName> getPassthroughIncludes() const;
 
 private:
     Interface *mSuperType;
