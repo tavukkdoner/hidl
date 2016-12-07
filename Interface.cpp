@@ -215,10 +215,6 @@ std::string Interface::getBaseName() const {
     return fqName().getInterfaceBaseName();
 }
 
-FQName Interface::getHwName() const {
-    return FQName(fqName().package(), fqName().version(), "IHw" + getBaseName());
-}
-
 FQName Interface::getProxyName() const {
     return FQName(fqName().package(), fqName().version(), "Bp" + getBaseName());
 }
@@ -291,10 +287,17 @@ void Interface::emitReaderWriter(
 
         out << name
             << " = "
+            << "::android::hardware::fromBinder<"
+            << fqName().cppName()
+            << ","
             << fqName().cppNamespace()
-            << "::IHw"
+            << "::Bp"
             << getBaseName()
-            << "::asInterface("
+            << ","
+            << fqName().cppNamespace()
+            << "::Bn"
+            << getBaseName()
+            << ">("
             << binderName
             << ");\n";
 
@@ -317,7 +320,7 @@ void Interface::emitReaderWriter(
                 << getBaseName()
                 << ", "
                 << fqName().cppNamespace()
-                << "::IHw"
+                << "::Bp"
                 << getBaseName()
                 << ">("
                 << name
