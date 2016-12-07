@@ -52,7 +52,7 @@ status_t AST::generateCpp(const std::string &outputPath) const {
     }
 
     if (err == OK) {
-        generatePassthroughHeader(outputPath);
+        err = generatePassthroughHeader(outputPath);
     }
 
     return err;
@@ -460,6 +460,14 @@ status_t AST::generateStubMethod(Formatter &out,
     return OK;
 }
 
+static std::string wrapPassthroughArg(const TypedVar *arg) {
+    if (!arg->type().isInterface()) {
+        return arg->name();
+    }
+    const Interface &argIface = static_cast<const Interface &>(arg->type());
+    return "::android::hardware::wrapBsIfNecessary(" + arg->name() + ")";
+}
+
 status_t AST::generatePassthroughMethod(Formatter &out,
                                         const Method *method) const {
     method->generateCppSignature(out);
@@ -501,7 +509,7 @@ status_t AST::generatePassthroughMethod(Formatter &out,
             out << ", ";
         }
         first = false;
-        out << arg->name();
+        out << wrapPassthroughArg(arg);
     }
     if (returnsValue && elidedReturn == nullptr) {
         if (!method->args().empty()) {
@@ -535,10 +543,8 @@ status_t AST::generatePassthroughMethod(Formatter &out,
             if (!first) {
                 out << ", ";
             }
-
-            out << arg->name();
-
             first = false;
+            out << wrapPassthroughArg(arg);
         }
         out << ");\n";
         out.unindent();
@@ -847,6 +853,22 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
                 out << "= [](void *iIntf) -> ::android::sp<::android::hardware::IBinder> {\n";
                 out.indentBlock([&] {
                     out << "return new Bn"
+                        << iface->getBaseName()
+                        << "(reinterpret_cast<I"
+                        << iface->getBaseName()
+                        << " *>(iIntf));\n";
+                });
+                out << "};\n";
+            });
+            out << "::android::hardware::gBsConstructorMap[I"
+                << iface->getBaseName()
+                << "::descriptor]\n";
+            out.indentBlock(2, [&] {
+                out << "= [](uintptr_t iIntf) -> ::android::sp<"
+                    << gIBaseFqName.cppName()
+                    << "> {\n";
+                out.indentBlock([&] {
+                    out << "return new Bs"
                         << iface->getBaseName()
                         << "(reinterpret_cast<I"
                         << iface->getBaseName()
@@ -1542,14 +1564,14 @@ status_t AST::generatePassthroughHeader(const std::string &outputPath) const {
     out << "#ifndef " << guard << "\n";
     out << "#define " << guard << "\n\n";
 
-    std::vector<std::string> packageComponents;
-    getPackageAndVersionComponents(
-            &packageComponents, false /* cpp_compatible */);
-
     out << "#include <future>\n";
 
     generateCppPackageInclude(out, mPackage, ifaceName);
     out << "\n";
+
+    for (const auto &fqName : iface->getPassthroughIncludes()) {
+        generateCppPackageInclude(out, fqName, fqName.name());
+    }
 
     if (supportOneway) {
         out << "#include <hidl/TaskRunner.h>\n";
