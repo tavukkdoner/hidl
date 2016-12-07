@@ -502,5 +502,25 @@ bool Interface::isJavaCompatible() const {
     return true;
 }
 
+std::set<FQName> Interface::getPassthroughIncludes() const {
+    std::set<FQName> v;
+    for (const auto &pair : allMethodsFromRoot()) {
+        const Method *method = pair.method();
+        for (const auto &arg : method->args()) {
+            if (arg->type().isInterface()) {
+                const Interface &argIface = static_cast<const Interface &>(arg->type());
+                v.insert(argIface.getPassthroughName());
+            }
+        }
+        for (const auto &arg : method->results()) {
+            if (arg->type().isInterface()) {
+                const Interface &argIface = static_cast<const Interface &>(arg->type());
+                v.insert(argIface.getPassthroughName());
+            }
+        }
+    }
+    return v;
+}
+
 }  // namespace android
 
