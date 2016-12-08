@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0df28b18_a0e594c3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-08T15:32:31Z",
+      "side": 1,
+      "message": "I guess there\u0027s a reason you didn\u0027t use mImportedNames for this? :)",
+      "range": {
+        "startLine": 1572,
+        "startChar": 30,
+        "endLine": 1572,
+        "endChar": 61
+      },
+      "revId": "94facac369d676855c92e724bbf8629178a497a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
