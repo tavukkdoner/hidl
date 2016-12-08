@@ -22,6 +22,24 @@
       "revId": "8a8e65561082d2a07aaceeddbba1c862c96fc45d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2da3cf16_2eb6a78d",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-08T01:22:59Z",
+      "side": 1,
+      "message": "It doesn\u0027t cause too many. Removing the previously generated Android.mk file would be good, but better will be to push for more soong and less make. This is just a temporary fix to make things more clear to users of hidl-gen.\n\nDeleting the makefile won\u0027t work very well, because if hidl-gen doesn\u0027t generate one, people are creating ones which just has \u0027call all-subdirs-under\u0027 in it. We don\u0027t want to delete those.",
+      "parentUuid": "ad1edff1_e59ecf4e",
+      "revId": "8a8e65561082d2a07aaceeddbba1c862c96fc45d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
