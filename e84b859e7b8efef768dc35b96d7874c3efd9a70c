@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a081f1c_f87cb124",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-08T23:23:04Z",
+      "side": 1,
+      "message": "why not use getProxyName() (same for other places that you\u0027ve changed)",
+      "range": {
+        "startLine": 1596,
+        "startChar": 40,
+        "endLine": 1596,
+        "endChar": 51
+      },
+      "revId": "e84b859e7b8efef768dc35b96d7874c3efd9a70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
