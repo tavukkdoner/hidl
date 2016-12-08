@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad1edff1_e59ecf4e",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-08T00:31:37Z",
+      "side": 1,
+      "message": "What happen to comment #2 in this bug? Do we want to remove that previously generated Android.mk file?\nAlso I think adding this warning will cause a lot of warning messages when you run update_makefiles.sh, right?",
+      "range": {
+        "startLine": 439,
+        "startChar": 16,
+        "endLine": 439,
+        "endChar": 26
+      },
+      "revId": "8a8e65561082d2a07aaceeddbba1c862c96fc45d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
