@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2da3cf16_6ec0afe9",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-08T01:28:17Z",
+      "side": 1,
+      "message": "I think we should only support one (as in get rid of the makefile one). Otherwise, we\u0027re helping people to not use soong.",
+      "range": {
+        "startLine": 1202,
+        "startChar": 4,
+        "endLine": 1206,
+        "endChar": 6
+      },
+      "revId": "6aeee135137ca411a1b9f96bdc99a9118fdbd8c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
