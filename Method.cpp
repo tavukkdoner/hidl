@@ -22,6 +22,7 @@
 
 #include <android-base/logging.h>
 #include <hidl-util/Formatter.h>
+#include <sstream>
 
 namespace android {
 
@@ -69,6 +70,47 @@ const std::vector<TypedVar *> &Method::results() const {
 
 const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
+}
+
+bool Method::isValid(std::string *errorMsg) const {
+    std::set<std::string> identifiers;
+    std::set<std::string> invalidArgs;
+    identifiers.insert(mName);
+    for (const auto &arg : args()) {
+        if (identifiers.find(arg->name()) != identifiers.end()) {
+            invalidArgs.insert(arg->name());
+        }
+        identifiers.insert(arg->name());
+    }
+    for (const auto &arg : results()) {
+        if (identifiers.find(arg->name()) != identifiers.end()) {
+            invalidArgs.insert(arg->name());
+        }
+        identifiers.insert(arg->name());
+    }
+    if (invalidArgs.empty() && invalidArgs.empty()) {
+        return true;
+    }
+    std::ostringstream oss;
+    if (!invalidArgs.empty()) {
+        oss << "name"
+            << (invalidArgs.size() != 1u ? "s " : " ");
+        bool first = true;
+        for (const auto &argName : invalidArgs) {
+            if (!first) {
+                oss << ", ";
+            }
+            first = false;
+            oss << "\"" << argName << "\"";
+        }
+    }
+    oss << (invalidArgs.size() + invalidArgs.size() == 1u ? " is " : " are ")
+        << "not valid because"
+        << (invalidArgs.size() + invalidArgs.size() == 1u ? " it is " : " they are ")
+        << "used in the same method.";
+
+    *errorMsg = oss.str();
+    return false;
 }
 
 void Method::cppImpl(Formatter &out) const {

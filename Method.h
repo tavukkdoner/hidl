@@ -56,6 +56,11 @@ struct Method {
     void cppImpl(Formatter &out) const;
     void javaImpl(Formatter &out) const;
     bool isHidlReserved() const { return mIsHidlReserved; }
+
+    // return true if this is a valid method declaration, assuming no
+    // parser errors.
+    bool isValid(std::string *errorMsg) const;
+
     const std::vector<Annotation *> &annotations() const;
 
     void setSerialId(size_t serial);

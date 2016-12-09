@@ -523,28 +523,35 @@ interface_declarations
       }
     | interface_declarations method_declaration
       {
-          std::string errorMsg;
-          if ($2 != nullptr &&
-              !isValidInterfaceField($2->name().c_str(), &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
-              YYERROR;
-          }
-
           if ($2 != nullptr) {
-            if (!ast->scope()->isInterface()) {
-                std::cerr << "ERROR: unknown error in interface declaration at "
-                    << @2 << "\n";
-                YYERROR;
-            }
+              std::string errorMsg;
+              if (!isValidInterfaceField($2->name().c_str(), &errorMsg)) {
+                  std::cerr << "ERROR: " << errorMsg << " at "
+                            << @2 << "\n";
+                  ast->addSyntaxError();
+                  // falls through
+              }
+              if (!$2->isValid(&errorMsg)) {
+                  std::cerr << "ERROR: " << errorMsg << " at "
+                            << @2 << "\n";
+                  ast->addSyntaxError();
+                  // falls through
+              }
+              if (!ast->scope()->isInterface()) {
+                  std::cerr << "ERROR: unknown error in interface declaration at "
+                      << @2 << "\n";
 
-            Interface *iface = static_cast<Interface *>(ast->scope());
-            if (!iface->addMethod($2)) {
-                std::cerr << "ERROR: Unable to add method '" << $2->name()
-                          << "' at " << @2 << "\n";
+                  YYERROR;
+              }
 
-                YYERROR;
-            }
+              Interface *iface = static_cast<Interface *>(ast->scope());
+              if (!iface->addMethod($2)) {
+                  std::cerr << "ERROR: Unable to add method '" << $2->name()
+                            << "' at " << @2 << "\n";
+
+                  ast->addSyntaxError();
+                  // falls through;
+              }
           }
           // ignore if $2 is nullptr (from error recovery)
       }
