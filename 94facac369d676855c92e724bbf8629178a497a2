@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7a081f1c_f8395133",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-10T03:09:37Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be though. We should move everything over to the new functions.",
+      "parentUuid": "3a26a7ad_5dc26cef",
+      "range": {
+        "startLine": 863,
+        "startChar": 59,
+        "endLine": 864,
+        "endChar": 39
+      },
+      "revId": "94facac369d676855c92e724bbf8629178a497a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0df28b18_a0e594c3",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
