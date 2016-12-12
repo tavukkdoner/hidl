@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fa632f25_ddd75f4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-12T22:48:41Z",
+      "side": 1,
+      "message": "No, this test checks a simpler issue. (but please keep that revert)\n\nDid you cherry-pick https://android-review.googlesource.com/#/q/topic:tmp_interface_echo+(status:open+OR+status:merged) and test?",
+      "parentUuid": "9aeeb371_6464845f",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "694df268e79655f804dd8c154f0b4ea7c6796c21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa632f25_d7b57eac",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
