@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9aeeb371_6464845f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-12T22:10:30Z",
+      "side": 1,
+      "message": "Yep. I reverted https://android-review.googlesource.com/#/c/308007/, and the test passes now. That test does check this specific usecase, right?",
+      "parentUuid": "fa632f25_5a2b55ae",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "694df268e79655f804dd8c154f0b4ea7c6796c21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa632f25_d7b57eac",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
