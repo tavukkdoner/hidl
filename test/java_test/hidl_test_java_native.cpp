@@ -108,6 +108,8 @@ struct Baz : public IBaz {
 
     Return<void> takeAMask(IBase::BitField bf, uint8_t first,
             const IBase::MyMask& second, uint8_t third, takeAMask_cb _hidl_cb) override;
+
+    Return<uint32_t> size(uint32_t size) override;
 };
 
 Return<void> Baz::someBaseMethod() {
@@ -556,6 +558,10 @@ Return<void> Baz::takeAMask(IBase::BitField bf, uint8_t first,
         const IBase::MyMask& second, uint8_t third, takeAMask_cb _hidl_cb) {
     _hidl_cb(bf, bf | first, second.value & bf, (bf | bf) & third);
     return Void();
+}
+
+Return<uint32_t> Baz::size(uint32_t size) {
+    return size;
 }
 
 static void usage(const char *me) {

@@ -856,6 +856,10 @@ public final class HidlTestJava {
                     (byte)(second.value & bf), (byte)((bf | bf) & third));
         }
 
+        public int size(int size) {
+            return size;
+        }
+
         class BazCallback extends IBazCallback.Stub {
             public void heyItsMe(IBazCallback cb) {
                 Log.d(TAG, "SERVER: heyItsMe");
