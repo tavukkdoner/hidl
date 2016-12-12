@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa632f25_a855033b",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-12T23:20:00Z",
+      "side": 1,
+      "message": "Forget that canElideCallback is true here as well :(",
+      "revId": "9df5244c1dd4508cc2e25f8a04d363903912d19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
