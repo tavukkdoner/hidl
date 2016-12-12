@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a179337_fcaee564",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-12T13:45:19Z",
+      "side": 1,
+      "message": "ah I\u0027ll remove this one as part of my CLs.",
+      "range": {
+        "startLine": 119,
+        "startChar": 49,
+        "endLine": 119,
+        "endChar": 82
+      },
+      "revId": "1b02343b987761f83fbbbba23240f3bff85e9da9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
