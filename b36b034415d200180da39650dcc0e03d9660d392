@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba845725_704588b4",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-13T23:03:14Z",
+      "side": 1,
+      "message": "Steven suggest that I should use out.indent, etc., but I like it this way because it is easier to know the auto-generated code directly by looking at this text. \n\nIliyan, Martijn, what do you think?",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "b36b034415d200180da39650dcc0e03d9660d392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
