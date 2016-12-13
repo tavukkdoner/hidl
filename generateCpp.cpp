@@ -125,6 +125,104 @@ void AST::enterLeaveNamespace(Formatter &out, bool enter) const {
     }
 }
 
+static void declareServiceManagerInteractions(Formatter &out, const std::string &baseName) {
+    out <<
+
+"static ::android::sp<I" << baseName << "> getService(\n"
+"        const std::string &serviceName, bool getStub=false);\n"
+"::android::status_t registerAsService(const std::string &serviceName);\n"
+"static bool registerForNotifications(\n"
+"    const std::string &serviceName,\n"
+"    const ::android::sp<::android::hidl::manager::V1_0::IServiceNotification>\n"
+"              &notification);\n"
+
+    ;
+
+}
+
+static void implementServiceManagerInteractions(Formatter &out,
+        const std::string &baseName, const std::string &package) {
+    out <<
+
+"::android::sp<I" << baseName << "> I" << baseName << "::getService(\n"
+"        const std::string &serviceName, bool getStub) {\n"
+"    using ::android::sp;\n"
+"    using ::android::hardware::defaultServiceManager;\n"
+"    sp<I" << baseName << "> iface;\n"
+"    const sp<::android::hidl::manager::V1_0::IServiceManager> sm = defaultServiceManager();\n"
+"    if (sm != nullptr && !getStub) {\n"
+"        sp<::android::hidl::base::V1_0::IBase> base;\n"
+"        ::android::hardware::Return<void> ret =\n"
+"            sm->get(" << package << " \"::I" << baseName << "\", serviceName.c_str(),\n"
+"                [&base](sp<::android::hidl::base::V1_0::IBase> found) {\n"
+"                    base = found;\n"
+"                });\n"
+"        if (ret.getStatus().isOk()) {\n"
+"            iface = I" << baseName << "::castFrom(base);\n"
+"            if (iface != nullptr) {\n"
+"                return iface;\n"
+"            }\n"
+"        }\n"
+"    }\n"
+"    int dlMode = RTLD_LAZY;\n"
+"    void *handle = dlopen(HAL_LIBRARY_PATH_ODM " << package << " \"-impl.so\", dlMode);\n"
+"    if (handle == nullptr) {\n"
+"        handle = dlopen(HAL_LIBRARY_PATH_VENDOR " << package << " \"-impl.so\", dlMode);\n"
+"    }\n"
+"    if (handle == nullptr) {\n"
+"        handle = dlopen(HAL_LIBRARY_PATH_SYSTEM " << package << " \"-impl.so\", dlMode);\n"
+"    }\n"
+"    if (handle == nullptr) {\n"
+"        return iface;\n"
+"    }\n"
+"    I" << baseName << "* (*generator)(const char* name);\n"
+"    *(void **)(&generator) = dlsym(handle, \"HIDL_FETCH_I" << baseName << "\");\n"
+"    if (generator) {\n"
+"        iface = (*generator)(serviceName.c_str());\n"
+"        if (iface != nullptr) {\n"
+"            iface = new Bs" << baseName << "(iface);\n"
+"        }\n"
+"    }\n"
+"    return iface;\n"
+"}\n"
+"::android::status_t I" << baseName << "::registerAsService(\n"
+"        const std::string &serviceName) {\n"
+"    using ::android::sp;\n"
+"    using ::android::hardware::defaultServiceManager;\n"
+"    sp<Bn" << baseName << "> binderIface = new Bn" << baseName << "(this);\n"
+"    const sp<::android::hidl::manager::V1_0::IServiceManager> sm = defaultServiceManager();\n"
+"    bool success = false;\n"
+"    ::android::hardware::Return<void> ret =\n"
+"        this->interfaceChain(\n"
+"            [&success, &sm, &serviceName, &binderIface](const auto &chain) {\n"
+"                ::android::hardware::Return<bool> addRet =\n"
+"                        sm->add(chain, serviceName.c_str(), binderIface);\n"
+"                success = addRet.isOk() && addRet;\n"
+"            });\n"
+"    success = success && ret.getStatus().isOk();\n"
+"    return success ? ::android::OK : ::android::UNKNOWN_ERROR;\n"
+"}\n"
+"bool I" << baseName << "::registerForNotifications(\n"
+"        const std::string &serviceName,\n"
+"        const ::android::sp<::android::hidl::manager::V1_0::IServiceNotification>\n"
+"                  &notification) {\n"
+"    using ::android::sp;\n"
+"    using ::android::hardware::defaultServiceManager;\n"
+"    const sp<::android::hidl::manager::V1_0::IServiceManager> sm = defaultServiceManager();\n"
+"    if (sm == nullptr) {\n"
+"        return false;\n"
+"    }\n"
+"    ::android::hardware::Return<bool> success =\n"
+"            sm->registerForNotifications(" << package << " \"::I" << baseName << "\",\n"
+"                                         serviceName,\n"
+"                                         notification);\n"
+"    return success.isOk() && success;\n"
+"}\n"
+
+    ;
+
+}
+
 status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
     std::string path = outputPath;
@@ -295,9 +393,9 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         out << "\nstatic const char* descriptor;\n\n";
 
         if (isIBase()) {
-            out << "// skipped DECLARE_SERVICE_MANAGER_INTERACTIONS\n\n";
+            out << "// skipped getService, registerAsService, registerForNotifications\n\n";
         } else {
-            out << "DECLARE_SERVICE_MANAGER_INTERACTIONS(" << baseName << ")\n\n";
+            declareServiceManagerInteractions(out, baseName);
         }
 
         out << "private: static int hidlStaticBlock;\n";
@@ -878,13 +976,13 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
         const Interface *iface = mRootScope->getInterface();
 
         if (isIBase()) {
-            out << "// skipped IMPLEMENT_SERVICE_MANAGER_INTERACTIONS\n";
+            out << "// skipped getService, registerAsService, registerForNotifications\n";
         } else {
-            out << "IMPLEMENT_SERVICE_MANAGER_INTERACTIONS("
-                << baseName << ", "
-                << "\"" << iface->fqName().package()
-                << iface->fqName().atVersion()
-                << "\")\n";
+            std::string package = "\"" + iface->fqName().package()
+                    + iface->fqName().atVersion()
+                    + "\"";
+
+            implementServiceManagerInteractions(out, baseName, package);
         }
     }
 
