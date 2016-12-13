@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "5aa6fbc4_4fab8d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-13T19:33:49Z",
+      "side": 1,
+      "message": "Ah let me cherry-pick that one to try it out.",
+      "parentUuid": "fa632f25_aaf85009",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "694df268e79655f804dd8c154f0b4ea7c6796c21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa632f25_3df653df",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
