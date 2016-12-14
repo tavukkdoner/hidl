@@ -70,6 +70,30 @@
       "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_2a92b4a6",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-14T18:31:36Z",
+      "side": 1,
+      "message": "I\u0027ll remove operator() if you still don\u0027t like it. I thought of adding a \nFormatter \u0026 $(string) {...}\nmethod before, and add $ to all these chain methods, so you would\nout.$if(...).$(...).$brace(...)...\netc.",
+      "parentUuid": "ba845725_ca5bd83c",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
