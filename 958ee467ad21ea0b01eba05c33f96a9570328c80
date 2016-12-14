@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba845725_fb14f065",
+        "filename": "main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-14T20:52:49Z",
+      "side": 1,
+      "message": "Overlooked this! :(",
+      "range": {
+        "startLine": 796,
+        "startChar": 44,
+        "endLine": 796,
+        "endChar": 46
+      },
+      "revId": "958ee467ad21ea0b01eba05c33f96a9570328c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
