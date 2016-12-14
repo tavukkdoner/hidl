@@ -22,6 +22,30 @@
       "revId": "4322c40c16801b2f5c6f1b51a7b5e1a1dabc5948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_0a997063",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-14T18:46:47Z",
+      "side": 1,
+      "message": "it is indeed currently banned. I put up a bug to trim down the list of banned words. b/33494552",
+      "parentUuid": "ba845725_4a31a81b",
+      "range": {
+        "startLine": 617,
+        "startChar": 47,
+        "endLine": 617,
+        "endChar": 52
+      },
+      "revId": "4322c40c16801b2f5c6f1b51a7b5e1a1dabc5948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
