@@ -45,6 +45,52 @@
       "revId": "b36b034415d200180da39650dcc0e03d9660d392",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_8af3a07a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-14T18:10:17Z",
+      "side": 1,
+      "message": "yeah, but these if statements should be in a loop",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 170,
+        "endChar": 9
+      },
+      "revId": "b36b034415d200180da39650dcc0e03d9660d392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_aa522480",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-14T18:10:17Z",
+      "side": 1,
+      "message": "and we\u0027ll need to modify this (with loops) to solve b/28825532 (actually, that might not be possible, because we\u0027d need to know information about children).",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 9
+      },
+      "revId": "b36b034415d200180da39650dcc0e03d9660d392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
