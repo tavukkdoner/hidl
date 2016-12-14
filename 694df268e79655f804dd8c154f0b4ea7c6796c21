@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "dabcabd0_d36814d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-14T08:29:38Z",
+      "side": 1,
+      "message": "woohoo, yes that works. After this patchset is merged, I will revert the \"workaround\", and also upload the tests of that patchset again.",
+      "parentUuid": "5aa6fbc4_4fab8d27",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "694df268e79655f804dd8c154f0b4ea7c6796c21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa632f25_3df653df",
         "filename": "generateCpp.cpp",
         "patchSetId": 2
