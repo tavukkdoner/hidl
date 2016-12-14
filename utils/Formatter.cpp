@@ -42,14 +42,24 @@ void Formatter::unindent(size_t level) {
     mIndentDepth -= level;
 }
 
-void Formatter::indent(size_t level, std::function<void(void)> func) {
+Formatter &Formatter::indent(size_t level, std::function<void(void)> func) {
     this->indent(level);
     func();
     this->unindent(level);
+    return *this;
 }
 
-void Formatter::indent(std::function<void(void)> func) {
+Formatter &Formatter::indent(std::function<void(void)> func) {
     this->indent(1, func);
+    return *this;
+}
+
+Formatter &Formatter::block(std::function<void(void)> func) {
+    Formatter &out = *this;
+    out << "{\n";
+    out.indent(func);
+    out << "}";
+    return out;
 }
 
 void Formatter::setLinePrefix(const std::string &prefix) {
@@ -59,6 +69,28 @@ void Formatter::setLinePrefix(const std::string &prefix) {
 void Formatter::unsetLinePrefix() {
     mLinePrefix = "";
 }
+
+Formatter &Formatter::operator()(const std::string &input) {
+    (*this) << input;
+    return *this;
+}
+
+Formatter &Formatter::endl() {
+    return (*this)("\n");
+}
+
+Formatter &Formatter::$if(const std::string &cond, std::function<void(void)> block) {
+    return (*this)("if (")(cond)(") ").block(block);
+}
+
+Formatter &Formatter::$elseif(const std::string &cond, std::function<void(void)> block) {
+    return (*this)(" else if (")(cond)(") ").block(block);
+}
+
+Formatter &Formatter::$else(std::function<void(void)> block) {
+    return (*this)(" else ").block(block);
+}
+
 
 Formatter &Formatter::operator<<(const std::string &out) {
     const size_t len = out.length();
