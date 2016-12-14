@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af27be7_6fd631e0",
+        "filename": "test/errors/syntax/1.0/IEx1.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-12-14T05:59:30Z",
+      "side": 1,
+      "message": "Break that out into two methods, one that has duped arguments, and another that has duped return values.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 85
+      },
+      "revId": "5c000fcdf625acb73ee2e4e524ba1ae090a4f665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
