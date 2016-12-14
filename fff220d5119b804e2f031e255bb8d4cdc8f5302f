@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba845725_e4b8d6a6",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-14T01:59:48Z",
+      "side": 1,
+      "message": "Notice that to avoid the break of the flow to the chained calls, I added this",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
