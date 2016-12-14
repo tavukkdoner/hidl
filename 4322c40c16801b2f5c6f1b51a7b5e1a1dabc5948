@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba845725_4a31a81b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-14T18:21:21Z",
+      "side": 1,
+      "message": "_hidl_impl?\n_hidl_mImpl?\n\nWe shouldn\u0027t have to ban people from calling things mImpl in .hal files.",
+      "range": {
+        "startLine": 617,
+        "startChar": 47,
+        "endLine": 617,
+        "endChar": 52
+      },
+      "revId": "4322c40c16801b2f5c6f1b51a7b5e1a1dabc5948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
