@@ -99,4 +99,7 @@ interface IEx1 {
 
     }
     struct Good {};
+
+    duplicated(int32_t bar, MultiDimensional bar) generates (uint32_t baz, bool baz);
+
 } // another semicolon
