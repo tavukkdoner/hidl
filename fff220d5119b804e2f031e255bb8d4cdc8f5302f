@@ -22,6 +22,30 @@
       "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_8a1c80e1",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-14T18:06:54Z",
+      "side": 1,
+      "message": "I don\u0027t see the advantage.\n\nout.if(...).else(....).(...);\nvs\nout.if(...).else(....) \u003c\u003c (...);\n\nI\u0027d honestly prefer:\nout.if(...).else(....);\nout \u003c\u003c ...;\n\nto both",
+      "parentUuid": "ba845725_e4b8d6a6",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
