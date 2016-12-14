@@ -22,6 +22,29 @@
       "revId": "b36b034415d200180da39650dcc0e03d9660d392",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_44a9a2c6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-14T02:50:27Z",
+      "side": 1,
+      "message": "Looks like in the future we will do this.\n\nThere will be a getService method for libhidlbinder, libhidlpassthrough, libhidlsocket\nLine 154-165: move to getService() method in libhidlbinder\nLine 167-186: move to getService() method in libhidlpassthrough\nThere will be a getService method in libhidlsocket\n\nLine 153: will dlopen the transport library libhidl* according to some condition, then call getService() method in that library.",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 47
+      },
+      "revId": "b36b034415d200180da39650dcc0e03d9660d392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
