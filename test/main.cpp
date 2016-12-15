@@ -12,6 +12,11 @@
 
 #include <android/hardware/tests/foo/1.0/IFoo.h>
 #include <android/hardware/tests/foo/1.0/IFooCallback.h>
+// FIXME remove
+#include <android/hardware/tests/foo/1.0/BnSimple.h>
+#include <cutils/trace.h>
+#include <android/hardware/tests/foo/1.0/BsSimple.h>
+
 #include <android/hardware/tests/bar/1.0/IBar.h>
 #include <android/hardware/tests/inheritance/1.0/IFetcher.h>
 #include <android/hardware/tests/inheritance/1.0/IGrandparent.h>
@@ -646,6 +651,17 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
             int32_t expect[] = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18};
             EXPECT_TRUE(isArrayEqual(something, expect, something.size()));
         }));
+}
+
+TEST_F(HidlTest, WrapTest) {
+    using ::android::hardware::tests::foo::V1_0::BnSimple;
+    using ::android::hardware::tests::foo::V1_0::BsSimple;
+    nsecs_t now = systemTime();
+    sp<ISimple> wrapped1 = new BnSimple(new Simple(1));
+    EXPECT_LT(systemTime() - now, 2000000);
+    now = systemTime();
+    sp<ISimple> wrapped2 = new BsSimple(new Simple(1));
+    EXPECT_LT(systemTime() - now, 2000000);
 }
 
 // TODO: b/31819198
