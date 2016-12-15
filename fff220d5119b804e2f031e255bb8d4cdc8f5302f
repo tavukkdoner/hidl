@@ -94,6 +94,30 @@
       "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_8d72cf86",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-15T01:40:02Z",
+      "side": 1,
+      "message": "I think \"out \u003c\u003c ... \u003c\u003c ...\" is much cleaner.\n\n\"There should be one-- and preferably only one --obvious way to do it.\"\n\n:)\n\nhttps://www.python.org/dev/peps/pep-0020/\n\nit\u0027s good advice",
+      "parentUuid": "ba845725_2a92b4a6",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "fff220d5119b804e2f031e255bb8d4cdc8f5302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
