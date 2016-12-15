@@ -648,6 +648,14 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
         }));
 }
 
+TEST_F(HidlTest, WrapTest) {
+    using ::android::hardware::HidlInstrumentor;
+    nsecs_t now = systemTime();
+    HidlInstrumentor *instr = new HidlInstrumentor("");
+    EXPECT_LT(systemTime() - now, 2000000) << "    for HidlInstrumentor";
+    delete instr;
+}
+
 // TODO: b/31819198
 TEST_F(HidlTest, FooCallMeTest) {
     ALOGI("CLIENT call callMe.");
