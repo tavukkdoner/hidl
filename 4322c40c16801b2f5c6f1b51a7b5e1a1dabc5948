@@ -46,6 +46,30 @@
       "revId": "4322c40c16801b2f5c6f1b51a7b5e1a1dabc5948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_3815a060",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-15T15:12:09Z",
+      "side": 1,
+      "message": "changed to _hidl_mImpl. Though I just realized in this case it doesnt matter because devs never derive from BnFoo, nor do they get a BnFoo instance (with this change).",
+      "parentUuid": "ba845725_0a997063",
+      "range": {
+        "startLine": 617,
+        "startChar": 47,
+        "endLine": 617,
+        "endChar": 52
+      },
+      "revId": "4322c40c16801b2f5c6f1b51a7b5e1a1dabc5948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
