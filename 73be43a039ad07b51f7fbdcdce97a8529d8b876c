@@ -46,6 +46,30 @@
       "revId": "73be43a039ad07b51f7fbdcdce97a8529d8b876c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_a6fecaf5",
+        "filename": "test/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-15T21:22:16Z",
+      "side": 1,
+      "message": "Yeah, I like PS6 better. Though I\u0027m not sure we should be testing this in hidl-test in the first place - the time this takes can vary a lot between devices. If we want to catch regressions in object creation times, it\u0027s probably better to test in VTS where it can be tracked per device and it\u0027s easy to spot regressions.",
+      "parentUuid": "ba845725_c6781ee4",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 1
+      },
+      "revId": "73be43a039ad07b51f7fbdcdce97a8529d8b876c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
