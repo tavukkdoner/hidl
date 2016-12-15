@@ -93,6 +93,24 @@
       "revId": "b88dde80b41ab47545dd1438e1b1600353e0ce22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba845725_b32d315d",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-15T18:16:38Z",
+      "side": 1,
+      "message": "Let\u0027s talk about this offline. There is already a lot of different threads going on.",
+      "parentUuid": "ba845725_9303cd2a",
+      "revId": "b88dde80b41ab47545dd1438e1b1600353e0ce22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
