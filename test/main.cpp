@@ -12,6 +12,12 @@
 
 #include <android/hardware/tests/foo/1.0/IFoo.h>
 #include <android/hardware/tests/foo/1.0/IFooCallback.h>
+// FIXME remove
+#include <android/hardware/tests/foo/1.0/BnSimple.h>
+#include <cutils/trace.h>
+#include <android/hardware/tests/foo/1.0/BsSimple.h>
+#include <android/hardware/tests/foo/1.0/BpSimple.h>
+
 #include <android/hardware/tests/bar/1.0/IBar.h>
 #include <android/hardware/tests/inheritance/1.0/IFetcher.h>
 #include <android/hardware/tests/inheritance/1.0/IGrandparent.h>
@@ -646,6 +652,33 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
             int32_t expect[] = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18};
             EXPECT_TRUE(isArrayEqual(something, expect, something.size()));
         }));
+}
+
+TEST_F(HidlTest, WrapTest) {
+    using ::android::hardware::tests::foo::V1_0::BnSimple;
+    using ::android::hardware::tests::foo::V1_0::BsSimple;
+    using ::android::hardware::tests::foo::V1_0::BpSimple;
+    nsecs_t now;
+
+    now = systemTime();
+    new BnSimple(new Simple(1));
+    EXPECT_LT(systemTime() - now, 2000000) << "    for BnSimple(nonnull)";
+
+    now = systemTime();
+    new BnSimple(nullptr);
+    EXPECT_LT(systemTime() - now, 2000000) << "    for BnSimple(null)";
+
+    now = systemTime();
+    new BsSimple(new Simple(1));
+    EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(nonnull)";
+
+    now = systemTime();
+    new BsSimple(nullptr);
+    EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(null)";
+
+    now = systemTime();
+    new BpSimple(nullptr);
+    EXPECT_LT(systemTime() - now, 2000000) << "    for BpSimple(null)";
 }
 
 // TODO: b/31819198
