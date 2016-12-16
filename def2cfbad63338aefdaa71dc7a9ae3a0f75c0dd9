@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a772381_aa163370",
+        "filename": "test/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-16T18:36:49Z",
+      "side": 1,
+      "message": "do we need this self check for sanity? We didn\u0027t have something like this in FooCallMeTest.",
+      "range": {
+        "startLine": 686,
+        "startChar": 4,
+        "endLine": 688,
+        "endChar": 64
+      },
+      "revId": "def2cfbad63338aefdaa71dc7a9ae3a0f75c0dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
