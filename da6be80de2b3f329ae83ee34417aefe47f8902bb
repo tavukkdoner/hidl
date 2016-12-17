@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a772381_86d32aed",
+        "filename": "test/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-17T04:03:42Z",
+      "side": 1,
+      "message": "nit: {} could be used here, and _cb(\"\") could be used below. It\u0027ll be optimized out, and it\u0027s much more readable imo.",
+      "range": {
+        "startLine": 161,
+        "startChar": 12,
+        "endLine": 161,
+        "endChar": 31
+      },
+      "revId": "da6be80de2b3f329ae83ee34417aefe47f8902bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a772381_a6d026e1",
+        "filename": "test/main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-17T04:03:42Z",
+      "side": 1,
+      "message": "nit: {0, 0} could be used here as well",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 168,
+        "endChar": 15
+      },
+      "revId": "da6be80de2b3f329ae83ee34417aefe47f8902bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
