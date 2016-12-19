@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_4b4745c2",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2016-12-19T21:54:27Z",
+      "side": 1,
+      "message": "vts driver side is fine with this change for now.\n\nin the future, vts driver would need this import to do the runtime hal api integrity check.\n\nso i\u0027d prefer adding this condition to profiler.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "5deccac0b31aef7d320ae5223a49d37a573f3079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
