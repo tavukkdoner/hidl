@@ -22,6 +22,30 @@
       "revId": "5deccac0b31aef7d320ae5223a49d37a573f3079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_ab85899b",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2016-12-19T22:03:19Z",
+      "side": 1,
+      "message": "For the api integrity check, I don\u0027t think the driver need to import the IBase package to call the interfaceChain? (It should already be included in the HAL package i.e.\u003candroid/hardware/nfc/1.0/INfc.h\u003e)",
+      "parentUuid": "d7c9e645_4b4745c2",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "5deccac0b31aef7d320ae5223a49d37a573f3079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
