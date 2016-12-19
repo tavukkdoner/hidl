@@ -70,6 +70,30 @@
       "revId": "5deccac0b31aef7d320ae5223a49d37a573f3079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_cbea55f0",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-19T22:20:14Z",
+      "side": 1,
+      "message": "Right, you don\u0027t need the IBase package to call interfaceChain().",
+      "parentUuid": "d7c9e645_4bff45f3",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "5deccac0b31aef7d320ae5223a49d37a573f3079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
