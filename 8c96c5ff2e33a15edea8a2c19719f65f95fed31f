@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a772381_5daf1d61",
+        "filename": "DeathRecipientType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-19T19:11:25Z",
+      "side": 1,
+      "message": "this is the default, you can just omit this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "8c96c5ff2e33a15edea8a2c19719f65f95fed31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a772381_dd5ecd92",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-19T19:11:25Z",
+      "side": 1,
+      "message": "indent once more?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "8c96c5ff2e33a15edea8a2c19719f65f95fed31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a772381_bd311149",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-19T19:11:25Z",
+      "side": 1,
+      "message": "nit: TODO(b/...): part of the bug we need to do here",
+      "range": {
+        "startLine": 173,
+        "startChar": 31,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "8c96c5ff2e33a15edea8a2c19719f65f95fed31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a772381_dd724d02",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-19T19:11:25Z",
+      "side": 1,
+      "message": "We should also test that linkToDeath works in passthrough mode (but it just doesn\u0027t do anything)",
+      "range": {
+        "startLine": 1141,
+        "startChar": 17,
+        "endLine": 1141,
+        "endChar": 27
+      },
+      "revId": "8c96c5ff2e33a15edea8a2c19719f65f95fed31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
