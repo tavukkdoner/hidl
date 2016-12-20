@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_7f13d742",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T02:38:19Z",
+      "side": 1,
+      "message": "Why do we want to remove String8 BTW? is there a bug I can refer to?",
+      "parentUuid": "d7c9e645_9f67a3ff",
+      "range": {
+        "startLine": 639,
+        "startChar": 39,
+        "endLine": 639,
+        "endChar": 46
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_7fa0b72b",
         "filename": "generateCpp.cpp",
         "patchSetId": 9
