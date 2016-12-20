@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_83166972",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T22:26:01Z",
+      "side": 1,
+      "message": "So, the idea is, Bp*\u0027s oneway calls are fast and appears to return immediately, so there is no point of wrapping it with Bs*.\nThe only reason to wrap Bs* is that it has a thread pool to handle oneway calls. Otherwise it is no different than its mImpl.\n\nSo, we won\u0027t need to wrap Bp\u0027s, aka it is already supported.",
+      "parentUuid": "d7c9e645_1a9f419e",
+      "range": {
+        "startLine": 534,
+        "startChar": 50,
+        "endLine": 534,
+        "endChar": 58
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_2aef4a94",
         "filename": "generateCpp.cpp",
         "patchSetId": 11
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "It seems kind of weird because wrapPassthrough already calls the interfaceChain, so it could in fact verify. So if wrapPassthrough was templatized over the type you\u0027re passing/returning (type of \u0027name\u0027 here), I don\u0027t think you\u0027d need to do castFrom again.\nBut whatever :)",
       "parentUuid": "d7c9e645_6d6a4cce",
+      "range": {
+        "startLine": 538,
+        "startChar": 18,
+        "endLine": 538,
+        "endChar": 26
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_4322c1bc",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T22:26:01Z",
+      "side": 1,
+      "message": "Even if wrapPassthrough is templetized, it is just moving this castFrom call inside wrapPassthrough. The way we construct the smallest BsFoo is by looking up a function to generate it, and for that map of functions (gBsConstructorMap), the return value can only be sp\u003cIBase\u003e. So we would have to cast it anyway.\n\nOne way to avoid this repeated interfaceChain call is to add a boolean in castFrom (bool unsafe \u003d false) to silence the interfaceChain call; when unsafe is true its type won\u0027t be checked and the object will be casted blindly. If we do want to do that, I can do it in a follow up CL.",
+      "parentUuid": "d7c9e645_4d3190b2",
       "range": {
         "startLine": 538,
         "startChar": 18,
