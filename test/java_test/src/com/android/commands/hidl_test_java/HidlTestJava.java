@@ -23,6 +23,7 @@ import android.os.HwBinder;
 import android.util.Log;
 
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class HidlTestJava {
     private static final String TAG = "HidlTestJava";
@@ -325,7 +326,7 @@ public final class HidlTestJava {
         throw new RuntimeException();
     }
 
-    private void Expect(String result, String s) {
+    private void Expect(Object result, Object s) {
         if (result.equals(s)) {
             return;
         }
@@ -349,6 +350,10 @@ public final class HidlTestJava {
             mCalled = true;
 
             cb.heyItsMe(null);
+        }
+
+        public void hey() {
+            mCalled = true;
         }
     }
 
@@ -689,6 +694,13 @@ public final class HidlTestJava {
                         Expect(c, "Drei");
                     }
                 });
+
+        proxy.callMeLater(1, new BazCallback());
+        try {
+            Thread.sleep(1010);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     class Baz extends IBaz.Stub {
@@ -868,11 +880,26 @@ public final class HidlTestJava {
             public void heyItsMe(IBazCallback cb) {
                 Log.d(TAG, "SERVER: heyItsMe");
             }
+
+            public void hey() {
+                Log.d(TAG, "SERVER: hey");
+            }
         }
 
         public void callMe(IBazCallback cb) {
             Log.d(TAG, "callMe");
+
             cb.heyItsMe(new BazCallback());
+        }
+
+        public void callMeLater(long seconds, IBazCallback cb) {
+            Log.d(TAG, "callMe");
+            try {
+                Thread.sleep(seconds * 1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            cb.hey();
         }
 
         public byte useAnEnum(byte zzz) {

@@ -25,11 +25,18 @@ using ::android::hardware::Void;
 
 struct BazCallback : public IBazCallback {
     Return<void> heyItsMe(const sp<IBazCallback> &cb) override;
+    Return<void> hey() override;
 };
 
 Return<void> BazCallback::heyItsMe(
         const sp<IBazCallback> &cb) {
     LOG(INFO) << "SERVER: heyItsMe cb = " << cb.get();
+
+    return Void();
+}
+
+Return<void> BazCallback::hey() {
+    LOG(INFO) << "SERVER: hey";
 
     return Void();
 }
@@ -94,6 +101,9 @@ struct Baz : public IBaz {
             const hidl_vec<int32_t>& param, mapThisVector_cb _hidl_cb) override;
 
     Return<void> callMe(const sp<IBazCallback>& cb) override;
+
+    Return<void> callMeLater(uint64_t seconds, const sp<IBazCallback>& cb) override;
+
     Return<IBaz::SomeEnum> useAnEnum(IBaz::SomeEnum zzz) override;
 
     Return<void> haveSomeStrings(
@@ -504,6 +514,18 @@ Return<void> Baz::callMe(const sp<IBazCallback>& cb) {
     if (cb != NULL) {
         sp<IBazCallback> my_cb = new BazCallback;
         cb->heyItsMe(my_cb);
+    }
+
+    return Void();
+}
+
+Return<void> Baz::callMeLater(uint64_t seconds, const sp<IBazCallback>& cb) {
+    LOG(INFO) << "callMeLater " << cb.get();
+
+    sleep(seconds);
+
+    if (cb != NULL) {
+        cb->hey();
     }
 
     return Void();
@@ -955,6 +977,11 @@ TEST_F(HidlTest, BazMapThisVectorMethodTest) {
 
 TEST_F(HidlTest, BazCallMeMethodTest) {
     EXPECT_OK(baz->callMe(new BazCallback()));
+}
+
+TEST_F(HidlTest, BazCallMeLaterMethodTest) {
+    EXPECT_OK(baz->callMeLater(1, new BazCallback()));
+    usleep(1010000); // 1s 10ms
 }
 
 TEST_F(HidlTest, BazUseAnEnumMethodTest) {
