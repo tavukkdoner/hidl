@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d7c9e645_6ddd6c2d",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T20:52:42Z",
+      "side": 1,
+      "message": "Do we even need it here though, there\u0027s no garbage collection in cpp. Maybe putting the first EXPECT_OK in its own block and then not sleeping would be more effective.",
+      "range": {
+        "startLine": 991,
+        "startChar": 11,
+        "endLine": 991,
+        "endChar": 17
+      },
+      "revId": "1f6c1110aa39b528cd6f53acfc616ba08491da03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_2dfe848d",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T20:52:42Z",
+      "side": 1,
+      "message": "why do we need these sleeps though?",
+      "range": {
+        "startLine": 701,
+        "startChar": 25,
+        "endLine": 701,
+        "endChar": 28
+      },
+      "revId": "1f6c1110aa39b528cd6f53acfc616ba08491da03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_f4a28990",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 6
