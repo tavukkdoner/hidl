@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_9f3a43f3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T02:31:33Z",
+      "side": 1,
+      "message": "let\u0027s keep it, this name is used in other places as well.",
+      "parentUuid": "d7c9e645_bfba9f69",
+      "range": {
+        "startLine": 523,
+        "startChar": 34,
+        "endLine": 523,
+        "endChar": 49
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_ff62672f",
         "filename": "generateCpp.cpp",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_9f13237d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T02:31:33Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll put braces here instead.",
+      "parentUuid": "d7c9e645_ff62672f",
+      "range": {
+        "startLine": 639,
+        "startChar": 39,
+        "endLine": 639,
+        "endChar": 46
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_7fa0b72b",
         "filename": "generateCpp.cpp",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-20T02:23:44Z",
       "side": 1,
       "message": "why not just assign the wrapped variable to the unwrapped variable rather than having 2?",
+      "range": {
+        "startLine": 652,
+        "startChar": 49,
+        "endLine": 652,
+        "endChar": 67
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_df2beb92",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T02:31:33Z",
+      "side": 1,
+      "message": "because the unwrapped variable has type\n\n    const sp\u003cIFoo\u003e \u0026foo;\n\nIf I do\n\n    foo \u003d IFoo::castFrom(...);\n\nThere would be an error (something like sp\u003cIFoo\u003e::operator\u003d is not marked as const)\n\nBTW, I don\u0027t like this here as well. Maybe we should emit sp\u003cIFoo\u003e instead of const sp\u003cIFoo\u003e \u0026 instead. (I believe the only advantage of using references is that in some places we can avoid the incStrong()\u0027s and decStrongs()\u0027s)",
+      "parentUuid": "d7c9e645_7fa0b72b",
       "range": {
         "startLine": 652,
         "startChar": 49,
