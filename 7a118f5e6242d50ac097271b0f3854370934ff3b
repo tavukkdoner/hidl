@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_1a9f419e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T04:53:54Z",
+      "side": 1,
+      "message": "nit: Hmmm. It would be pretty tricky if someone was trying to pass something implemented over binder to something that is implemented in passthrough mode. Might as well support it though.\n\nAlso, do we need \"if (iface.get() \u003d\u003d nullptr || iface-\u003eisRemote()) {\n        // doesn\u0027t know how to handle it.\n        return iface;\n    }\" in wrapPassthrough if it is being checked here as well?\n\nI guess it\u0027s fine.",
+      "range": {
+        "startLine": 534,
+        "startChar": 50,
+        "endLine": 534,
+        "endChar": 58
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_5a5069ee",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T04:53:54Z",
+      "side": 1,
+      "message": "nit: /* handleError */",
+      "range": {
+        "startLine": 576,
+        "startChar": 12,
+        "endLine": 576,
+        "endChar": 13
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_7a5525dd",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T04:53:54Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 640,
+        "startChar": 17,
+        "endLine": 640,
+        "endChar": 18
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
