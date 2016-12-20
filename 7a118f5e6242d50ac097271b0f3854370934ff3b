@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_2af98a0b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-20T19:30:18Z",
+      "side": 1,
+      "message": "oh, wrapPassthrough is not templatized and returns IBase..never mind.",
+      "parentUuid": "d7c9e645_2aef4a94",
+      "range": {
+        "startLine": 538,
+        "startChar": 18,
+        "endLine": 538,
+        "endChar": 26
+      },
+      "revId": "7a118f5e6242d50ac097271b0f3854370934ff3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_5a5069ee",
         "filename": "generateCpp.cpp",
         "patchSetId": 11
