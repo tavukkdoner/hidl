@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_1a8d0186",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T04:31:04Z",
+      "side": 1,
+      "message": "Can we sleep for a shorter duration?\n\nBetter yet, can we just make the call to trigger a garbage collection (or listen for a garbage collection in the client code and have a separate call in the implementation which resume execution in this call?) Might be a bit complicated.\n\nBut, there is no guarantee that gc will takeover during the sleep(1), right?",
+      "range": {
+        "startLine": 991,
+        "startChar": 3,
+        "endLine": 991,
+        "endChar": 13
+      },
+      "revId": "86f2eb4da1e4114bb3ebe9b4561860a187645848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
