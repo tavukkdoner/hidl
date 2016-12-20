@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_2352152b",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T22:29:20Z",
+      "side": 1,
+      "message": "No, it is simply to wait for the Java server to record it.\n--\nOh, I was always thinking that callMeLater is a oneway call. NVM then. I\u0027ll remove it.",
+      "parentUuid": "d7c9e645_6ddd6c2d",
+      "range": {
+        "startLine": 991,
+        "startChar": 11,
+        "endLine": 991,
+        "endChar": 17
+      },
+      "revId": "1f6c1110aa39b528cd6f53acfc616ba08491da03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_2dfe848d",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 6
