@@ -22,6 +22,30 @@
       "revId": "86f2eb4da1e4114bb3ebe9b4561860a187645848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_74f459af",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T18:04:25Z",
+      "side": 1,
+      "message": "indeed.\nThere is no guarantee that gc will take over even for sleep(10000) though. \nI can call System.gc() that HINTs garbage collection instead.",
+      "parentUuid": "d7c9e645_1a8d0186",
+      "range": {
+        "startLine": 991,
+        "startChar": 3,
+        "endLine": 991,
+        "endChar": 13
+      },
+      "revId": "86f2eb4da1e4114bb3ebe9b4561860a187645848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
