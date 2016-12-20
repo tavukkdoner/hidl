@@ -355,6 +355,34 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
 }
 
 
+status_t CompoundType::emitGlobalTypeDeclarations(Formatter &out) const {
+    Scope::emitGlobalTypeDeclarations(out);
+
+    if (mStyle == STYLE_UNION) {
+        return OK;
+    }
+
+    out << "inline bool operator==("
+        << getCppArgumentType() << " " << (mFields->empty() ? "/* lhs */" : "lhs") << ", "
+        << getCppArgumentType() << " " << (mFields->empty() ? "/* rhs */" : "rhs") << ") ";
+    out.block([&] {
+        for (const auto &field : *mFields) {
+            out.sIf("lhs." + field->name() + " != rhs." + field->name(), [&] {
+                out << "return false;\n";
+            }).endl();
+        }
+        out << "return true;\n";
+    }).endl().endl();
+
+    out << "inline bool operator!=("
+        << getCppArgumentType() << " lhs," << getCppArgumentType() << " rhs)";
+    out.block([&] {
+        out << "return !(lhs == rhs);\n";
+    }).endl().endl();
+
+    return OK;
+}
+
 status_t CompoundType::emitGlobalHwDeclarations(Formatter &out) const  {
     if (needsEmbeddedReadWrite()) {
         out << "::android::status_t readEmbeddedFromParcel(\n";
