@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_bfba9f69",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T02:23:44Z",
+      "side": 1,
+      "message": "nit: isOut",
+      "range": {
+        "startLine": 523,
+        "startChar": 34,
+        "endLine": 523,
+        "endChar": 49
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_ff62672f",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T02:23:44Z",
+      "side": 1,
+      "message": "we removed all the String8\u0027s from hidl-gen. We should also remove it from this constructor in libhidl (follow up CL is okay)",
+      "range": {
+        "startLine": 639,
+        "startChar": 39,
+        "endLine": 639,
+        "endChar": 46
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_7fa0b72b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T02:23:44Z",
+      "side": 1,
+      "message": "why not just assign the wrapped variable to the unwrapped variable rather than having 2?",
+      "range": {
+        "startLine": 652,
+        "startChar": 49,
+        "endLine": 652,
+        "endChar": 67
+      },
+      "revId": "9362bd7dc40cc73037a131681c28612edb2e641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
