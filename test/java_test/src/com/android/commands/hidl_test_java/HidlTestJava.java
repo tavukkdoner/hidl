@@ -23,6 +23,7 @@ import android.os.HwBinder;
 import android.util.Log;
 
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class HidlTestJava {
     private static final String TAG = "HidlTestJava";
@@ -325,7 +326,7 @@ public final class HidlTestJava {
         throw new RuntimeException();
     }
 
-    private void Expect(String result, String s) {
+    private void Expect(Object result, Object s) {
         if (result.equals(s)) {
             return;
         }
@@ -349,6 +350,10 @@ public final class HidlTestJava {
             mCalled = true;
 
             cb.heyItsMe(null);
+        }
+
+        public void hey() {
+            mCalled = true;
         }
     }
 
@@ -666,7 +671,7 @@ public final class HidlTestJava {
             String[] stringArray = new String[3];
             stringArray[0] = "one";
             stringArray[1] = "two";
-            stringArray[2] = "three";
+            stringArray[2] = "threFe";
 
             Expect(toString(proxy.haveSomeStrings(stringArray)),
                    "['Hello', 'World']");
@@ -689,6 +694,14 @@ public final class HidlTestJava {
                         Expect(c, "Drei");
                     }
                 });
+
+        proxy.callMeLater(new BazCallback());
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        proxy.iAmFreeNow();
     }
 
     class Baz extends IBaz.Stub {
@@ -868,11 +881,27 @@ public final class HidlTestJava {
             public void heyItsMe(IBazCallback cb) {
                 Log.d(TAG, "SERVER: heyItsMe");
             }
+
+            public void hey() {
+                Log.d(TAG, "SERVER: hey");
+            }
         }
 
         public void callMe(IBazCallback cb) {
             Log.d(TAG, "callMe");
+
             cb.heyItsMe(new BazCallback());
+        }
+
+        private IBazCallback mStoredCallback;
+        public void callMeLater(IBazCallback cb) {
+            mStoredCallback = cb;
+        }
+
+        public void iAmFreeNow() {
+            if (mStoredCallback != null) {
+                mStoredCallback.hey();
+            }
         }
 
         public byte useAnEnum(byte zzz) {
