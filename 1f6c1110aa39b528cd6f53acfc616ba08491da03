@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_f4a28990",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-20T18:10:01Z",
+      "side": 1,
+      "message": "smoreland@ Added System.gc() call here (this is the Java client)",
+      "range": {
+        "startLine": 702,
+        "startChar": 12,
+        "endLine": 702,
+        "endChar": 24
+      },
+      "revId": "1f6c1110aa39b528cd6f53acfc616ba08491da03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
