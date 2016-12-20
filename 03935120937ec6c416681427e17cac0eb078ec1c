@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_7f6f57dc",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-20T02:32:53Z",
+      "side": 1,
+      "message": "slightly confusing since this is an initializer list, but lgtm",
+      "range": {
+        "startLine": 96,
+        "startChar": 16,
+        "endLine": 96,
+        "endChar": 21
+      },
+      "revId": "03935120937ec6c416681427e17cac0eb078ec1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
