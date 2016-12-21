@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_e6e2d1eb",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-21T19:28:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t handle arrays well. Will fix in next PS.",
+      "range": {
+        "startLine": 511,
+        "startChar": 27,
+        "endLine": 511,
+        "endChar": 49
+      },
+      "revId": "52c7bbd89cd57dd20daad1c0c46ae7d6f716a943",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
