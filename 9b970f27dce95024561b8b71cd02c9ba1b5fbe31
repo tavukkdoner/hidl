@@ -22,6 +22,30 @@
       "revId": "9b970f27dce95024561b8b71cd02c9ba1b5fbe31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_7f5ae00d",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-21T21:50:47Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "d7c9e645_5c3e12eb",
+      "range": {
+        "startLine": 712,
+        "startChar": 12,
+        "endLine": 712,
+        "endChar": 22
+      },
+      "revId": "9b970f27dce95024561b8b71cd02c9ba1b5fbe31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
