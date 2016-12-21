@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_5c3e12eb",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-21T20:34:30Z",
+      "side": 1,
+      "message": "can you also have cases for things that aren\u0027t equal?",
+      "range": {
+        "startLine": 712,
+        "startChar": 12,
+        "endLine": 712,
+        "endChar": 22
+      },
+      "revId": "9b970f27dce95024561b8b71cd02c9ba1b5fbe31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
