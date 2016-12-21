@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_972d3ac6",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-21T15:43:36Z",
+      "side": 1,
+      "message": "This is a hint, the java spec does not force implementations to do any GC on this call. I\u0027m not sure what the Android garbage collector does with it.\n\nI guess one way to test it is to create a local object with a weak reference, and see if you can promote it after System.gc() returns. But it\u0027s still not really a guarantee - it may decide to collect the weak ref but not the callback.",
+      "range": {
+        "startLine": 700,
+        "startChar": 8,
+        "endLine": 700,
+        "endChar": 20
+      },
+      "revId": "20e4f9cc51d20add2e1d57231cbb3a9e52b02268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
