@@ -691,6 +691,17 @@ public final class HidlTestJava {
                 });
 
         proxy.returnABunchOfStrings((a,b,c) -> Expect(a + b + c, "EinsZweiDrei"));
+
+        {
+            IBaz.T t1 = new IBaz.T();
+            IBaz.T t2 = new IBaz.T();
+            for (int i = 0; i < 5; i++) {
+                for (int j = 0; j < 3; j++) {
+                    t1.matrix5x3[i][j] = t2.matrix5x3[i][j] = (i + 1) * (j + 1);
+                }
+            }
+            ExpectTrue(t1.equals(t2));
+        }
     }
 
     class Baz extends IBaz.Stub {

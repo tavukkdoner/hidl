@@ -489,6 +489,41 @@ status_t CompoundType::emitJavaTypeDeclarations(
         out << "\n";
     }
 
+    ////////////////////////////////////////////////////////////////////////////
+
+    if (canCheckEquality()) {
+        out << "public final boolean equals(" << localName() << " other) ";
+        out.block([&] {
+            for (const auto &field : *mFields) {
+                std::string condition = field->type().isScalar()
+                    ? "this." + field->name() + " != other." + field->name()
+                    : ("!java.util.Objects.deepEquals(this." + field->name()
+                            + ", other." + field->name() + ")");
+                out.sIf(condition, [&] {
+                    out << "return false;\n";
+                }).endl();
+            }
+            out << "return true;\n";
+        }).endl().endl();
+
+        out << "public final int hashCode() ";
+        out.block([&] {
+            out << "return java.util.Objects.hash(";
+            bool first = true;
+            for (const auto &field : *mFields) {
+                if (!first) {
+                    out << ", ";
+                }
+                first = false;
+                out << "this."
+                    << field->name();
+            }
+            out << ");\n";
+        }).endl().endl();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////
+
     out << "public final void readFromParcel(android.os.HwParcel parcel) {\n";
     out.indent();
     out << "android.os.HwBlob blob = parcel.readBuffer();\n";
