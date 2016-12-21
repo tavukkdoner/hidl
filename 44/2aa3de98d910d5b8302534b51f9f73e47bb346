@@ -1,0 +1,9 @@
+Code-Review+2: Keun Soo Yim <yim@google.com>
+Autosubmit+1: Keun Soo Yim <yim@google.com>
+Verified+1: Keun Soo Yim <yim@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 21 Dec 2016 00:20:02 +0000
+Reviewed-on: https://android-review.googlesource.com/316884
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
