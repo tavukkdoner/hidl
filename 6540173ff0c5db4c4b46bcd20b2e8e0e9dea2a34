@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_ab932aaa",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-22T00:15:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just be created when fooCb is used? No need to create it here.",
+      "revId": "6540173ff0c5db4c4b46bcd20b2e8e0e9dea2a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
