@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_4bb64624",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-22T00:18:43Z",
+      "side": 1,
+      "message": "!\u003d for hashcode as well\n\nWe might want to follow up and use a real testing library here? Maybe add an ExpectTrue?",
+      "revId": "9bdf6e0e3c181550e3597c395cb442412e7b9069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
