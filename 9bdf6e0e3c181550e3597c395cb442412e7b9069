@@ -16,6 +16,24 @@
       "revId": "9bdf6e0e3c181550e3597c395cb442412e7b9069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_2451a4d9",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2016-12-22T18:08:40Z",
+      "side": 1,
+      "message": "So, I am not sure if we should add !\u003d for hashCode.\nTwo objects may have the same hashCode even if they do not equal.\n\nYeah, a new testing library should be added for Java test, I totally agree.",
+      "parentUuid": "d7c9e645_4bb64624",
+      "revId": "9bdf6e0e3c181550e3597c395cb442412e7b9069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
