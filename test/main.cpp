@@ -812,7 +812,34 @@ TEST_F(HidlTest, ForReportResultsTest) {
     });
 }
 
+struct MyFooCallback : public IFooCallback {
+    bool mInvoked = false;
+    Return<void> heyItsYou(const sp<IFooCallback>&)  override {
+        mInvoked = true;
+        return Void();
+    }
+    Return<bool> heyItsYouIsntIt(const sp<IFooCallback>&)  override {
+        return false;
+    }
+    Return<void> heyItsTheMeaningOfLife(uint8_t)  override {
+        return Void();
+    }
+    Return<void> reportResults(int64_t, reportResults_cb _hidl_cb)  override {
+        _hidl_cb(0, {});
+        return Void();
+    }
+    Return<void> youBlockedMeFor(const hidl_array<int64_t, 3 /* 3 */>&)  override {
+        return Void();
+    }
+};
 
+TEST_F(HidlTest, CallMeNowTest) {
+    sp<MyFooCallback> fooCb = new MyFooCallback();
+    auto now = systemTime();
+    bar->callMeImmediately(fooCb);
+    sleep(1);
+    EXPECT_TRUE(fooCb->mInvoked);
+}
 
 TEST_F(HidlTest, FooUseAnEnumTest) {
     ALOGI("CLIENT call useAnEnum.");
