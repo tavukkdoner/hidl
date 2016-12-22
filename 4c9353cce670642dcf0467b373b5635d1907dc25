@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_c42780e2",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-22T17:24:02Z",
+      "side": 1,
+      "message": "Would be much better to @NonNull here, but I guess that\u0027s a Java 8 feature and we can\u0027t use that because telephony doesn\u0027t compile with Java 8?",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
