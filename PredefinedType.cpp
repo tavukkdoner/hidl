@@ -15,6 +15,8 @@
  */
 
 #include "PredefinedType.h"
+#include "ArrayType.h"
+#include "CompoundType.h"
 
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
@@ -154,6 +156,174 @@ bool PredefinedType::needsEmbeddedReadWrite() const {
 
 bool PredefinedType::resultNeedsDeref() const {
     return true;
+}
+
+PredefinedTemplatedType::PredefinedTemplatedType(const char *nsp, const char *name)
+    : mNamespace(nsp), mName(name) {
+}
+
+void PredefinedTemplatedType::addNamedTypesToSet(std::set<const FQName> &) const {
+    // do nothing
+}
+
+std::string PredefinedTemplatedType::fullName() const {
+    return mNamespace +
+            (mNamespace.empty() ? "" : "::") +
+            mName + "<" + mElementType->getCppStackType(true) + ">";
+}
+
+std::string PredefinedTemplatedType::getCppType(
+        StorageMode mode,
+        bool) const {
+
+    const std::string base = fullName();
+
+    switch (mode) {
+        case StorageMode_Stack:
+            return base;
+
+        case StorageMode_Argument:
+            return "const " + base + "&";
+
+        case StorageMode_Result:
+            return "const " + base + "*";
+    }
+}
+
+void PredefinedTemplatedType::emitReaderWriter(
+        Formatter &out,
+        const std::string &name,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode) const {
+    const std::string parentName = "_hidl_" + name + "_parent";
+
+    out << "size_t " << parentName << ";\n\n";
+
+    const std::string parcelObjDeref =
+        parcelObj + (parcelObjIsPointer ? "->" : ".");
+
+    if (isReader) {
+        out << name
+            << " = (const "
+            << fullName()
+            << " *)"
+            << parcelObjDeref
+            << "readBuffer("
+            << "&"
+            << parentName
+            << ");\n";
+
+        out << "if ("
+            << name
+            << " == nullptr) {\n";
+
+        out.indent();
+
+        out << "_hidl_err = ::android::UNKNOWN_ERROR;\n";
+        handleError2(out, mode);
+
+        out.unindent();
+        out << "}\n\n";
+    } else {
+        out << "_hidl_err = "
+            << parcelObjDeref
+            << "writeBuffer(&"
+            << name
+            << ", sizeof("
+            << name
+            << "), &"
+            << parentName
+            << ");\n";
+
+        handleError(out, mode);
+    }
+
+    emitReaderWriterEmbedded(
+            out,
+            0 /* depth */,
+            name,
+            name /* sanitizedName */,
+            isReader /* nameIsPointer */,
+            parcelObj,
+            parcelObjIsPointer,
+            isReader,
+            mode,
+            parentName,
+            "0 /* parentOffset */");
+}
+
+void PredefinedTemplatedType::emitReaderWriterEmbedded(
+        Formatter &out,
+        size_t /* depth */,
+        const std::string &name,
+        const std::string & /* sanitizedName */,
+        bool nameIsPointer,
+        const std::string &parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode,
+        const std::string &parentName,
+        const std::string &offsetText) const {
+    emitReaderWriterEmbeddedForTypeName(
+            out,
+            name,
+            nameIsPointer,
+            parcelObj,
+            parcelObjIsPointer,
+            isReader,
+            mode,
+            parentName,
+            offsetText,
+            fullName(),
+            "" /* childName */,
+            mNamespace);
+}
+
+bool PredefinedTemplatedType::isJavaCompatible() const {
+    return false;
+}
+
+bool PredefinedTemplatedType::needsEmbeddedReadWrite() const {
+    return true;
+}
+
+bool PredefinedTemplatedType::resultNeedsDeref() const {
+    return true;
+}
+
+bool PredefinedTemplatedType::isCompatibleElementType(Type *elementType) const {
+    if (elementType->isScalar()) {
+        return true;
+    }
+    if (elementType->isString()) {
+        return true;
+    }
+    if (elementType->isEnum()) {
+        return false;
+    }
+    if (elementType->isBitField()) {
+        return false;
+    }
+    if (elementType->isCompoundType()
+            && static_cast<CompoundType *>(elementType)->style() == CompoundType::STYLE_STRUCT) {
+        return true;
+    }
+    if (elementType->isInterface()) {
+        return false;
+    }
+    if (elementType->isHandle()) {
+        return false;
+    }
+    if (elementType->isTemplatedType()) {
+        return false;
+    }
+    if (elementType->isArray()) {
+        Type *inner = static_cast<ArrayType *>(elementType)->getElementType();
+        return this->isCompatibleElementType(inner) && !inner->isInterface();
+    }
+    return false;
 }
 
 }  // namespace android

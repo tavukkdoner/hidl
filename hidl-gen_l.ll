@@ -116,8 +116,8 @@ int check_type(yyscan_t yyscanner, struct yyguts_t *yyg);
 "pointer"		{ yylval->type = new PointerType; return token::TYPE; }
 "string"		{ yylval->type = new StringType; return token::TYPE; }
 
-"MQDescriptorSync" { yylval->type = new PredefinedType("::android::hardware", "MQDescriptorSync"); return token::TYPE; }
-"MQDescriptorUnsync" { yylval->type = new PredefinedType("::android::hardware", "MQDescriptorUnsync"); return token::TYPE; }
+"MQDescriptorSync" { yylval->type = new PredefinedTemplatedType("::android::hardware", "MQDescriptorSync"); return token::TEMPLATED; }
+"MQDescriptorUnsync" { yylval->type = new PredefinedTemplatedType("::android::hardware", "MQDescriptorUnsync"); return token::TEMPLATED; }
 
 "("			{ return('('); }
 ")"			{ return(')'); }
