@@ -66,6 +66,49 @@ private:
     DISALLOW_COPY_AND_ASSIGN(PredefinedType);
 };
 
+struct PredefinedTemplatedType : public TemplatedType {
+    PredefinedTemplatedType(const char *nsp, const char *name);
+
+    void addNamedTypesToSet(std::set<const FQName> &set) const override;
+
+    std::string fullName() const;
+
+    std::string getCppType(
+            StorageMode mode,
+            bool specifyNamespaces) const override;
+
+    void emitReaderWriter(
+            Formatter &out,
+            const std::string &name,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode) const override;
+
+    void emitReaderWriterEmbedded(
+            Formatter &out,
+            size_t depth,
+            const std::string &name,
+            const std::string &sanitizedName,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode,
+            const std::string &parentName,
+            const std::string &offsetText) const override;
+
+    bool isJavaCompatible() const override;
+
+    bool needsEmbeddedReadWrite() const override;
+    bool resultNeedsDeref() const override;
+    bool isCompatibleElementType(Type *elementType) const override;
+private:
+    std::string mNamespace;
+    std::string mName;
+
+    DISALLOW_COPY_AND_ASSIGN(PredefinedTemplatedType);
+};
 }  // namespace android
 
 #endif  // PREDEFINED_TYPE_H_
