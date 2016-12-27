@@ -111,8 +111,7 @@ Method *Interface::createLinkToDeathMethod() const {
                 },
                 {IMPL_PROXY,
                     [this](auto &out) {
-                        // TODO (b/31632518)
-                        out << "return false;";
+                        out << "return mRemote.linkToDeath(recipient, cookie);\n";
                     }
                 },
                 {IMPL_STUB,
@@ -168,13 +167,12 @@ Method *Interface::createUnlinkToDeathMethod() const {
             {
                 {IMPL_HEADER,
                     [this](auto &out) {
-                        out << "return true;";
+                        out << "return true;\n";
                     }
                 },
                 {IMPL_PROXY,
                     [this](auto &out) {
-                        // TODO (b/31632518)
-                        out << "return false;";
+                        out << "return mRemote.unlinkToDeath(recipient);\n";
                     }
                 },
                 {IMPL_STUB,
