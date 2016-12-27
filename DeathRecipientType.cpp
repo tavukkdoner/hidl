@@ -48,7 +48,7 @@ std::string DeathRecipientType::getCppType(StorageMode mode,
 }
 
 std::string DeathRecipientType::getJavaType(bool /* forInitializer */) const {
-    return "android.os.IBinder.DeathRecipient";
+    return "android.os.IHwBinder.DeathRecipient";
 }
 
 std::string DeathRecipientType::getVtsType() const {
