@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_cfc302f2",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T18:23:40Z",
+      "side": 1,
+      "message": "wouldn\u0027t it make more sense for IMPL_STUB to either not be here or be null?",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_4fd712aa",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T18:23:40Z",
+      "side": 1,
+      "message": ":) Good thing no one is running vts fuzz tests on this.",
+      "range": {
+        "startLine": 542,
+        "startChar": 18,
+        "endLine": 542,
+        "endChar": 24
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_4f7072f4",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T18:23:40Z",
+      "side": 1,
+      "message": "why not use synchronized (this) since you only need one object to lock on?\n\nAlso, since you are wrapping all of the methods in a synchronized block, you can just do:\npublic synchronized void ..\npublic synchronized boolean .. etc\n\nOr is there some subtlety?",
+      "range": {
+        "startLine": 327,
+        "startChar": 26,
+        "endLine": 327,
+        "endChar": 31
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_0f9caaf8",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T18:23:40Z",
+      "side": 1,
+      "message": "nit:\nmove to final local variable rather than reusing below",
+      "range": {
+        "startLine": 743,
+        "startChar": 45,
+        "endLine": 743,
+        "endChar": 51
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
