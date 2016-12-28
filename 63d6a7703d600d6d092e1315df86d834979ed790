@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_e3bffaa9",
+        "filename": "PredefinedType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T20:25:47Z",
+      "side": 1,
+      "message": "also, is anything else PredefinedType? I think we can get rid of this and only have PredefinedType : TemplatizedType",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "63d6a7703d600d6d092e1315df86d834979ed790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_cf2222bb",
         "filename": "PredefinedType.h",
         "patchSetId": 2
