@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_9909c899",
+        "filename": "DeathRecipientType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2016-12-28T01:54:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right.",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "f225f57f422f5cacc3be319eff8ec3554928a3be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
