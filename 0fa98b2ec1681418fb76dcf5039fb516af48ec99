@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1728de81_76444695",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T20:37:59Z",
+      "side": 1,
+      "message": "I think if it\u0027s not there, it will generate the default stub implementation, which will call through in the server (which we don\u0027t want in this case). I could probably use nulllptr to say \"don\u0027t generate any code\"",
+      "parentUuid": "d7c9e645_cfc302f2",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_4fd712aa",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-28T18:23:40Z",
       "side": 1,
       "message": ":) Good thing no one is running vts fuzz tests on this.",
+      "range": {
+        "startLine": 542,
+        "startChar": 18,
+        "endLine": 542,
+        "endChar": 24
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3726c2ad_9c312d4a",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T20:37:59Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "d7c9e645_4fd712aa",
       "range": {
         "startLine": 542,
         "startChar": 18,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "376ec20e_36af987e",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T20:37:59Z",
+      "side": 1,
+      "message": "This is just habit: \"lock data, not code\"; using synchronized on methods violates that. In this case it doesn\u0027t matter because all statements refer to locked data, but it\u0027s fragile in that you might forget that this method holds a lock when adding new code.\n\nSame goes for the separate lock object; you may have different locks for different purposes, and having an explicit lock object and explaining what data it is protecting is common practice in the Android Java codebase. Again, in this case it doesn\u0027t matter, but since it\u0027s a test I also didn\u0027t bother to optimize.\n\nThere\u0027s an internal link somewhere describing these two but I couldn\u0027t find it just now.",
+      "parentUuid": "d7c9e645_4f7072f4",
+      "range": {
+        "startLine": 327,
+        "startChar": 26,
+        "endLine": 327,
+        "endChar": 31
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_0f9caaf8",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-28T18:23:40Z",
       "side": 1,
       "message": "nit:\nmove to final local variable rather than reusing below",
+      "range": {
+        "startLine": 743,
+        "startChar": 45,
+        "endLine": 743,
+        "endChar": 51
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1728de81_9685729c",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T20:37:59Z",
+      "side": 1,
+      "message": "ack, will fix.",
+      "parentUuid": "d7c9e645_0f9caaf8",
       "range": {
         "startLine": 743,
         "startChar": 45,
