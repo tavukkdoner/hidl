@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "376ec20e_76a91075",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T22:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1728de81_76444695",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_4fd712aa",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 3
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "ack, will fix.",
       "parentUuid": "d7c9e645_0f9caaf8",
+      "range": {
+        "startLine": 743,
+        "startChar": 45,
+        "endLine": 743,
+        "endChar": 51
+      },
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f71b4a68_1a1d1d4b",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2016-12-28T22:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1728de81_9685729c",
       "range": {
         "startLine": 743,
         "startChar": 45,
