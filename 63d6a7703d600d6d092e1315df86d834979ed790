@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_cf2222bb",
+        "filename": "PredefinedType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-28T18:38:35Z",
+      "side": 1,
+      "message": "seems like multi inheritance with virtual Type would be the best solution to avoid duplicated code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 40,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "63d6a7703d600d6d092e1315df86d834979ed790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
