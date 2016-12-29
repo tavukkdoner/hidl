@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_092d85a7",
+        "filename": "PredefinedType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2016-12-29T03:29:11Z",
+      "side": 1,
+      "message": "Agree, fixing in next PS.",
+      "range": {
+        "startLine": 300,
+        "startChar": 30,
+        "endLine": 300,
+        "endChar": 53
+      },
+      "revId": "63d6a7703d600d6d092e1315df86d834979ed790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_e3bffaa9",
         "filename": "PredefinedType.h",
         "patchSetId": 2
@@ -48,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_09f4a511",
+        "filename": "PredefinedType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2016-12-29T03:29:11Z",
+      "side": 1,
+      "message": "Removing in next PS!",
+      "parentUuid": "d7c9e645_e3bffaa9",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "63d6a7703d600d6d092e1315df86d834979ed790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_cf2222bb",
         "filename": "PredefinedType.h",
         "patchSetId": 2
@@ -59,6 +106,30 @@
       "writtenOn": "2016-12-28T18:38:35Z",
       "side": 1,
       "message": "seems like multi inheritance with virtual Type would be the best solution to avoid duplicated code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 40,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "63d6a7703d600d6d092e1315df86d834979ed790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c9e645_692689d0",
+        "filename": "PredefinedType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2016-12-29T03:29:11Z",
+      "side": 1,
+      "message": "Removing PredefinedType altogether since nobody is using it :)",
+      "parentUuid": "d7c9e645_cf2222bb",
       "range": {
         "startLine": 69,
         "startChar": 40,
