@@ -167,6 +167,24 @@
     },
     {
       "key": {
+        "uuid": "d7c9e645_6cd45700",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2016-12-29T01:46:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "376ec20e_36af987e",
+      "revId": "0fa98b2ec1681418fb76dcf5039fb516af48ec99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c9e645_0f9caaf8",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 3
