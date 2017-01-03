@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9e645_5ba10147",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-03T17:18:18Z",
+      "side": 1,
+      "message": "nit: retService to match the rest of the file",
+      "range": {
+        "startLine": 654,
+        "startChar": 22,
+        "endLine": 654,
+        "endChar": 33
+      },
+      "revId": "1af71147470d2d9ed7c5daef6d93a02289cd92c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
