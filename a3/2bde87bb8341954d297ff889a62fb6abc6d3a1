@@ -1,0 +1,8 @@
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Verified+1: Hridya Valsaraju <hridya@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Hridya Valsaraju <hridya@google.com>
+Submitted-at: Tue, 03 Jan 2017 18:17:08 +0000
+Reviewed-on: https://android-review.googlesource.com/317693
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
