@@ -70,6 +70,30 @@
       "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17c7fe66_01d78daa",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-04T20:31:10Z",
+      "side": 1,
+      "message": "I agree that is better, however, it is tricky as add_sysprop_change_callback() takes just function pointer. I\u0027m not sure how we should implement the checkInstrumentation method as we need to register/de-register the callback functions based on the property, and these callbacks are interface specific (i.e. could not be global)..\n\nThanks for the instruction about the instrumentation binary, I haven\u0027t got that part done (was thinking about integrate it to the vts framework).",
+      "parentUuid": "376ec20e_3cc93914",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 53
+      },
+      "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
