@@ -175,10 +175,34 @@ Method *Interface::createSyspropsChangedMethod() const {
             true /*oneway */,
             new std::vector<Annotation *>(),
             HIDL_SYSPROPS_CHANGED_TRANSACTION,
-            { { IMPL_HEADER, [this](auto &out) {
-                out << "::android::report_sysprop_change();\n";
-                out << "return ::android::hardware::Void();";
-            } } }, /*cppImpl */
+            {
+                {IMPL_HEADER,
+                    [this](auto &out) {
+                        out << "::android::report_sysprop_change();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_PROXY,
+                    [](auto &out) {
+                        out << "::android::report_sysprop_change();\n";
+                        out << "configureInstrumentation();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_STUB,
+                    [](auto &out) {
+                        out << "::android::report_sysprop_change();\n";
+                        out << "configureInstrumentation();\n";
+                    }
+                },
+                {IMPL_PASSTHROUGH,
+                    [](auto &out) {
+                        out << "::android::report_sysprop_change();\n";
+                        out << "configureInstrumentation();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+            }, /*cppImpl */
             { { IMPL_HEADER, [](auto &out) { /* javaImpl */
                 out << "android.os.SystemProperties.reportSyspropChanged();";
             } } } /*javaImpl */
@@ -507,7 +531,6 @@ status_t Interface::emitVtsAttributeDeclaration(Formatter &out) const {
 status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
     for (const auto &method : methods()) {
         if (method->isHidlReserved()) {
-            continue;
         }
 
         out << "api: {\n";
