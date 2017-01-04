@@ -22,6 +22,30 @@
       "revId": "395b4fc6e28e28d13928a46afc816c4c615e3bf5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17c7fe66_f486d136",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-04T21:34:44Z",
+      "side": 1,
+      "message": "good catch",
+      "parentUuid": "17c7fe66_f4e41125",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "395b4fc6e28e28d13928a46afc816c4c615e3bf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
