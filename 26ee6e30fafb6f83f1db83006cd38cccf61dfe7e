@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17c7fe66_1b22a36d",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-04T02:06:39Z",
+      "side": 1,
+      "message": "actually, I\u0027m not sure this is the right place to enableInstrumentation. First of all, it should be after we report_sysprop_change, right? I\u0027m not sure how Martijn hooked in atrace. I want his opinion on if notifySysproprsChanged is the right place.",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 53
+      },
+      "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
