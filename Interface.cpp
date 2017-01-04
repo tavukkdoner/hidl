@@ -175,10 +175,34 @@ Method *Interface::createSyspropsChangedMethod() const {
             true /*oneway */,
             new std::vector<Annotation *>(),
             HIDL_SYSPROPS_CHANGED_TRANSACTION,
-            { { IMPL_HEADER, [this](auto &out) {
-                out << "::android::report_sysprop_change();\n";
-                out << "return ::android::hardware::Void();";
-            } } }, /*cppImpl */
+            {
+                {IMPL_HEADER,
+                    [this](auto &out) {
+                        out << "::android::report_sysprop_change();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_PROXY,
+                    [](auto &out) {
+                        out << "enableInstrumentation();\n";
+                        out << "::android::report_sysprop_change();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_STUB,
+                    [](auto &out) {
+                        out << "enableInstrumentation();\n";
+                        out << "::android::report_sysprop_change();\n";
+                    }
+                },
+                {IMPL_PASSTHROUGH,
+                    [](auto &out) {
+                        out << "enableInstrumentation();\n";
+                        out << "::android::report_sysprop_change();\n";
+                        out << "return ::android::hardware::Void();\n";
+                    }
+                },
+            }, /*cppImpl */
             { { IMPL_HEADER, [](auto &out) { /* javaImpl */
                 out << "android.os.SystemProperties.reportSyspropChanged();";
             } } } /*javaImpl */
