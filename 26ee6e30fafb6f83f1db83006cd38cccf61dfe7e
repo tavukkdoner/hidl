@@ -46,6 +46,30 @@
       "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "376ec20e_3cc93914",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-04T09:58:02Z",
+      "side": 1,
+      "message": "I think the nicer way to do it is this:\n\nCall \u0027::android::add_sysprop_change_callback(checkInstrumentation)\u0027\n\nonce. It\u0027s a bit tricky where to do this - perhaps we can make it a static initialization function for everything that links against libhidl.\n\ncheckInstrumentation() should be a function that checks if the instrumentation property has changed, and if so, should set a global boolean (ideally an atomic_bool) with that property. Unfortunately it can\u0027t hook into your instrumentation class because it\u0027s a standard C-style function pointer without context.\n\nThen, the regular instrumentation code can simply check the boolean (atomically).\n\nFinally, you need to ensure that the SYSPROPS_CHANGED_TRANSACTION is actually called; do you already have a instrumentation binary on the system that could do this? The steps it would do would be:\n1) Set instrumentation sysprop\n2) Ask hwservicemanager for all interfaces (or just the one you want to enable instrumentation on?)\n3) Call interface-\u003enotifySyspropsChanged() (just like atrace does).",
+      "parentUuid": "17c7fe66_be78bd2d",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 53
+      },
+      "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
