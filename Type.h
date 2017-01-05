@@ -152,6 +152,13 @@ struct Type {
             const std::string &parentName,
             const std::string &offsetText) const;
 
+    virtual void emitDump(
+            Formatter &out,
+            const std::string &stringName,
+            const std::string &name,
+            const std::string &sanitizedName,
+            bool nameIsPointer) const;
+
     virtual bool useParentInEmitResolveReferencesEmbedded() const;
 
     virtual bool useNameInEmitReaderWriterEmbedded(bool isReader) const;
@@ -240,6 +247,13 @@ protected:
             bool isReader,
             const std::string &suffix,
             const std::string &extra) const;
+
+    // helper function for overriding emitDump
+    void emitDumpToStream(
+            Formatter &out,
+            const std::string &stringName,
+            const std::string &name,
+            bool nameIsPointer) const;
 
 private:
     std::vector<Annotation *> *mAnnotations;

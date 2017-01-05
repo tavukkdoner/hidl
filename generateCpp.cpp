@@ -926,7 +926,7 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
         generateCppPackageInclude(out, mPackage, "hwtypes");
     }
 
-    out << "\n";
+    out << "\n#include <sstream>\n\n";
 
     enterLeaveNamespace(out, true /* enter */);
     out << "\n";

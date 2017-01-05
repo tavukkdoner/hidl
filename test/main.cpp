@@ -493,6 +493,12 @@ public:
     }
 };
 
+TEST(DummyTest, DumpTest) {
+    IFoo::Everything e{};
+    // FIXME need more test here
+    std::cout << e << std::endl;
+}
+
 TEST_F(HidlTest, ServiceListTest) {
     static const std::set<std::string> binderizedSet = {
         "android.hardware.tests.pointer@1.0::IPointer/pointer",

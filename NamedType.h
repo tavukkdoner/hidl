@@ -26,6 +26,8 @@
 
 namespace android {
 
+struct Formatter;
+
 struct NamedType : public Type {
     NamedType(const char *localName, const Location &loc);
 
