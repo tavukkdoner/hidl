@@ -372,6 +372,10 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
 status_t CompoundType::emitGlobalTypeDeclarations(Formatter &out) const {
     Scope::emitGlobalTypeDeclarations(out);
 
+    out << "std::ostream &operator<<(std::ostream &, "
+        << getCppArgumentType()
+        << ");\n";
+
     if (!canCheckEquality()) {
         return OK;
     }
@@ -458,6 +462,33 @@ status_t CompoundType::emitTypeDefinitions(
         emitResolveReferenceDef(out, prefix, true /* isReader */);
         emitResolveReferenceDef(out, prefix, false /* isReader */);
     }
+
+    out << "std::ostream &operator<<(std::ostream &os, "
+        << getCppArgumentType()
+        << (mFields->empty() ? "" : " o")
+        << ") ";
+
+    out.block([&] {
+        // include overridden opreator<< for (u)int8_t
+        out << "using ::android::hardware::details::operator<<;\n";
+        out << "os << \""
+            // << fullName() // outer namespace will be trimmed by Formatter
+            << "{\";\n";
+
+        for (const CompoundField *field : *mFields) {
+            out << "os << \"";
+            if (field != *(mFields->begin())) {
+                out << ", ";
+            }
+            out << "." << field->name() << " = \";\n";
+            field->type().emitDump(out, "os",
+                    "o." + field->name(),
+                    "o_" + field->name(), /* sanitizedName */
+                    false /* nameIsPointer */);
+        }
+
+        out << "os << \"}\"; return os;\n";
+    }).endl().endl();
 
     return OK;
 }

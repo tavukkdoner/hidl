@@ -267,6 +267,56 @@ status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
     emitBitFieldBitwiseAssignmentOperator(out, "|");
     emitBitFieldBitwiseAssignmentOperator(out, "&");
 
+    out << "template<typename>\n"
+        << "std::ostream &dumpBitfield(std::ostream &os, "
+        << resolveToScalarType()->getCppArgumentType()
+        << " o);\n";
+    out << "template<>\n"
+        << "std::ostream &dumpBitfield<" << getCppStackType() << ">(std::ostream &os, "
+        << resolveToScalarType()->getCppArgumentType()
+        << " o);\n\n";
+
+    out << "inline std::ostream &operator<<(std::ostream &os, "
+        << getCppArgumentType()
+        << " o) ";
+
+    out.block([&] {
+        out << "return dumpBitfield<" << getCppStackType() << ">(os, "
+            << "static_cast<" << resolveToScalarType()->getCppStackType() << ">(o));\n";
+    }).endl().endl();
+
+    return OK;
+}
+
+status_t EnumType::emitTypeDefinitions(Formatter &out, const std::string /* prefix */) const {
+
+    const ScalarType *scalarType = mStorageType->resolveToScalarType();
+    CHECK(scalarType != NULL);
+
+    out << "template<>\n"
+        << "std::ostream &dumpBitfield<" << getCppStackType() << ">(std::ostream &os, "
+        << resolveToScalarType()->getCppArgumentType()
+        << " o) ";
+    out.block([&] {
+        // include overridden opreator<< for (u)int8_t
+        out << "using ::android::hardware::details::operator<<;\n";
+        out << "bool first = true;\n";
+        for (EnumValue *value : values()) {
+            out.sIf("o & " + fullName() + "::" + value->name(), [&] {
+                out << "os << (first ? \"\" : \" | \"); "
+                    << "first = false;\n"
+                    << "os << \"" << value->name() << "\";\n";
+            }).endl();
+        }
+        out << "auto flags = " << "os.flags();\n"
+            << "os << std::hex << \" (\";\n";
+        scalarType->emitDump(out, "os", "o", "o", false /* nameIsPointer */);
+        out << "os << \")\";\n"
+            << "os.flags(flags);\n";
+
+        out << "return os;\n";
+    }).endl().endl();
+
     return OK;
 }
 
@@ -680,6 +730,21 @@ void BitFieldType::emitReaderWriter(
             isReader,
             mode,
             true /* needsCast */);
+}
+
+// a bitfield maps to the underlying scalar type in C++, so operator<< is
+// already defined. We can still emit useful information if the bitfield is
+// in a struct / union by overriding emitDump as below.
+void BitFieldType::emitDump(
+        Formatter &out,
+        const std::string &stringName,
+        const std::string &name,
+        const std::string & /* sanitizedName */,
+        bool /* nameIsPointer */) const {
+    CHECK(mElementType->isEnum());
+    const EnumType *enumType = static_cast<EnumType *>(mElementType);
+    out << enumType->fqName().cppNamespace() << "::dumpBitfield<" << enumType->getCppStackType()
+        << ">(" << stringName << ", " << name << ");\n";
 }
 
 void BitFieldType::emitJavaFieldReaderWriter(
