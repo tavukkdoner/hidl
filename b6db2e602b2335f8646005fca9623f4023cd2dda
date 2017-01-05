@@ -70,6 +70,30 @@
       "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_9802ccec",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-05T19:24:33Z",
+      "side": 1,
+      "message": "It is correct, but iface-\u003elocalName doesn\u0027t do the checks that iface-\u003egetInterfaceName does even though they return the same thing",
+      "parentUuid": "97c76e81_a5eb29f4",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
