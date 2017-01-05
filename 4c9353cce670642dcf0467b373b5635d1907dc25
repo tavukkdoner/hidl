@@ -118,6 +118,30 @@
       "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_5b878e33",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-05T20:28:30Z",
+      "side": 1,
+      "message": "Actually, @Nonnull isn\u0027t part of Java 8. There is no official documents for it. If I put it in there it says \"Nonnull cannot be resolved to a type\". \n\nhttps://blogs.oracle.com/java-platform-group/entry/java_8_s_new_type Nonnull is only part of the \"Checker framework\", which I think isn\u0027t available to us.",
+      "parentUuid": "97c76e81_a53fa975",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
