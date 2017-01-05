@@ -506,6 +506,40 @@ void Interface::emitReaderWriter(
     }
 }
 
+status_t Interface::emitGlobalTypeDeclarations(Formatter &out) const {
+    status_t status = Scope::emitGlobalTypeDeclarations(out);
+    if (status != OK) {
+        return status;
+    }
+    out << "std::string toString("
+        << getCppArgumentType()
+        << ");\n";
+    return OK;
+}
+
+
+status_t Interface::emitTypeDefinitions(
+        Formatter &out, const std::string prefix) const {
+    std::string space = prefix.empty() ? "" : (prefix + "::");
+    status_t err = Scope::emitTypeDefinitions(out, space + localName());
+    if (err != OK) {
+        return err;
+    }
+
+    out << "std::string toString("
+        << getCppArgumentType()
+        << " o) ";
+
+    out.block([&] {
+        out << "std::string os;\n"
+            << "os += \"{ isRemote = \";\n"
+            << "os += o->isRemote() ? \"true\" : \"false\";\n"
+            << "os += \"}\";\nreturn os;\n";
+    }).endl().endl();
+
+    return OK;
+}
+
 void Interface::emitJavaReaderWriter(
         Formatter &out,
         const std::string &parcelObj,
