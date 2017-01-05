@@ -94,6 +94,30 @@
       "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_f84f8835",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-05T19:31:01Z",
+      "side": 1,
+      "message": "So, iface-\u003elocalName() is always an interface.\nI think you are referring to iface-\u003efqName().getInterfaceName() which does the checks. But the checks are unnecessary because we know it is an interface already.",
+      "parentUuid": "97c76e81_9802ccec",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
