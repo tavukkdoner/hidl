@@ -267,6 +267,43 @@ status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
     emitBitFieldBitwiseAssignmentOperator(out, "|");
     emitBitFieldBitwiseAssignmentOperator(out, "&");
 
+    out << "std::ostream &operator<<(std::ostream &, "
+        << getCppArgumentType()
+        << ");\n";
+
+    return OK;
+}
+
+status_t EnumType::emitTypeDefinitions(Formatter &out, const std::string) const {
+
+    const ScalarType *scalarType = mStorageType->resolveToScalarType();
+    CHECK(scalarType != nullptr);
+    const std::string storageType = scalarType->getCppStackType();
+
+
+    out << "std::ostream &operator<<(std::ostream &os, "
+        << getCppArgumentType()
+        << " o) ";
+
+    out.block([&] {
+        out << "os << \""
+            // << fullName() // outer namespace will be trimmed by Formatter
+            << ": \";\n";
+        // using if instead of switch because values can repeat.
+        out.sIf("false", [] {});
+        for (EnumValue *value : values()) {
+            out.sElseIf("o == " + fullName() + "::" + value->name(), [&] {
+                out << "os << \"" << value->name() << "\";\n";
+            });
+        }
+        out.sElse([&] {
+            out << "os << \"[UNKNOWN]\";\n";
+        }).endl();
+        out << "os << \" (\" << static_cast<"
+            << storageType << ">(o) << \")\";\n";
+        out << "return os;\n";
+    }).endl().endl();
+
     return OK;
 }
 
@@ -680,6 +717,28 @@ void BitFieldType::emitReaderWriter(
             isReader,
             mode,
             true /* needsCast */);
+}
+
+void BitFieldType::emitDump(
+        Formatter &out,
+        const std::string &stringName,
+        const std::string &name,
+        const std::string &,
+        bool) const {
+
+    CHECK(mElementType->isEnum());
+
+    EnumType *enumType = static_cast<EnumType *>(mElementType);
+
+    out << "bool first = true;\n";
+    for (EnumValue *value : enumType->values()) {
+        out.sIf(name + " & " + enumType->fullName() + "::" + value->name(), [&] {
+            out << stringName << " << (first ? \"\" : \"|\"); first = false;\n";
+            out << stringName << " << \"" << value->name() << "\";\n";
+        }).endl();
+    }
+    out << stringName << " << \" (\" + std::to_string(static_cast<"
+        << resolveToScalarType()->getCppStackType() << ">(" << name << ")) + \")\";\n";
 }
 
 void BitFieldType::emitJavaFieldReaderWriter(

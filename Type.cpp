@@ -189,6 +189,20 @@ void Type::emitResolveReferencesEmbedded(
     CHECK(!"Should not be here");
 }
 
+void Type::emitDump(
+        Formatter &out,
+        const std::string &stringName,
+        const std::string &name,
+        const std::string &,
+        bool nameIsPointer) const {
+    out << stringName
+        << " << "
+        << (nameIsPointer ? "*(" : "")
+        << name
+        << (nameIsPointer ? ")" : "")
+        << ";\n";
+}
+
 bool Type::useParentInEmitResolveReferencesEmbedded() const {
     return needsResolveReferences();
 }
