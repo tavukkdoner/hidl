@@ -94,6 +94,30 @@
       "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_a53fa975",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-05T18:44:25Z",
+      "side": 1,
+      "message": "According to http://stackoverflow.com/questions/13484202/how-to-use-nullable-and-nonnull-annotations-more-effectively , I should probably keep both the requireNonNull and the @Nonnull annotation, because @Nonnull only does static checks. I propose we should care about run-time checks here as well.",
+      "parentUuid": "97c76e81_e5724189",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
