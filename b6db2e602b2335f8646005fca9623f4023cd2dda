@@ -46,6 +46,30 @@
       "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_a5eb29f4",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-05T18:37:16Z",
+      "side": 1,
+      "message": "it is localName(). See my commit log.",
+      "parentUuid": "37db226a_8e527b53",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
