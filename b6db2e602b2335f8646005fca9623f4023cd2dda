@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_08bc2f0c",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-05T04:04:44Z",
+      "side": 1,
+      "message": "like, shouldn\u0027t this be iface-\u003egetInterfaceName() ?",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "b6db2e602b2335f8646005fca9623f4023cd2dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
