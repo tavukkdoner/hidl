@@ -152,6 +152,11 @@ struct Type {
             const std::string &parentName,
             const std::string &offsetText) const;
 
+    virtual void emitDump(
+            Formatter &out,
+            const std::string &streamName,
+            const std::string &name) const;
+
     virtual bool useParentInEmitResolveReferencesEmbedded() const;
 
     virtual bool useNameInEmitReaderWriterEmbedded(bool isReader) const;

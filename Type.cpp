@@ -189,6 +189,16 @@ void Type::emitResolveReferencesEmbedded(
     CHECK(!"Should not be here");
 }
 
+void Type::emitDump(
+        Formatter &out,
+        const std::string &streamName,
+        const std::string &name) const {
+    out << streamName
+        << " += toString("
+        << name
+        << ");\n";
+}
+
 bool Type::useParentInEmitResolveReferencesEmbedded() const {
     return needsResolveReferences();
 }
