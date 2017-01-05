@@ -493,6 +493,30 @@ public:
     }
 };
 
+TEST(DummyTest, DumpTest) {
+    using namespace android::hardware;
+    std::cout << IFoo::Everything{} << std::endl;
+    auto handle = native_handle_create(0, 1);
+    handle->data[0] = 5;
+    IFoo::Everything e {
+        .u = {.p = reinterpret_cast<void *>(0x5)},
+        .number = 10,
+        .h = handle,
+        .descSync = {std::vector<GrantorDescriptor>(), handle, 5},
+        .descUnsync = {std::vector<GrantorDescriptor>(), handle, 6},
+        .mem = hidl_memory("mymem", handle, 5),
+        .p = reinterpret_cast<void *>(0x6),
+        .vs = {"hello", "world"},
+        .multidimArray = hidl_vec<hidl_string>{"hello", "great", "awesome", "nice"}.data(),
+        .sArray = hidl_vec<hidl_string>{"awesome", "thanks", "you're welcome"}.data(),
+        .anotherStruct = {.first = "first", .last = "last"},
+        .bf = IFoo::BitField::V0 | IFoo::BitField::V2
+    };
+    LOG(INFO) << e;
+    // operator<< is for debugging purposes only; no good EXPECT
+    // statement can be written here.
+}
+
 TEST_F(HidlTest, ServiceListTest) {
     static const std::set<std::string> binderizedSet = {
         "android.hardware.tests.pointer@1.0::IPointer/pointer",
