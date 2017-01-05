@@ -46,6 +46,30 @@
       "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d77486bf_b6350696",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-05T16:05:40Z",
+      "side": 1,
+      "message": "I think Java8 should be fine now, Jiyong fixed the jarjar error. Just add it and do a full checkbuild?",
+      "parentUuid": "d7c9e645_8416580e",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "4c9353cce670642dcf0467b373b5635d1907dc25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
