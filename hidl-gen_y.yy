@@ -121,8 +121,7 @@ bool isValidIdentifier(const char *identifier, std::string *errorMsg) {
     });
     static const std::vector<std::string> hidlReserved({
         // Part of HidlSupport
-        "hidl_string", "hidl_vec", "hidl_array", "hidl_version", "toBinder", "castInterface",
-        "make_hidl_version"
+        "hidl_string", "hidl_vec", "hidl_array", "toBinder", "castInterface"
     });
 
     // errors
