@@ -78,6 +78,7 @@ struct Formatter {
     Formatter &sIf(const std::string &cond, std::function<void(void)> block);
     Formatter &sElseIf(const std::string &cond, std::function<void(void)> block);
     Formatter &sElse(std::function<void(void)> block);
+    Formatter &sFor(const std::string &iter, std::function<void(void)> block);
 
     Formatter &operator<<(const std::string &out);
     Formatter &operator<<(size_t n);

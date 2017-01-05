@@ -16,6 +16,8 @@
 
 #include "NamedType.h"
 
+#include <hidl-util/Formatter.h>
+
 namespace android {
 
 NamedType::NamedType(const char *localName, const Location &loc)
