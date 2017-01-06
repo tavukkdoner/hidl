@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_c93e26e9",
+        "filename": "Type.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-06T21:15:00Z",
+      "side": 1,
+      "message": "This is not used (and is always false), but I decide to keep it here in case it may be useful in the future when we call emitDump in other cases,",
+      "range": {
+        "startLine": 197,
+        "startChar": 13,
+        "endLine": 197,
+        "endChar": 26
+      },
+      "revId": "3ff2d496c1e6b6adcd8ca63c7dc1d0bcbe710b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
