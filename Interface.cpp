@@ -50,6 +50,7 @@ enum {
     HIDL_SYSPROPS_CHANGED_TRANSACTION,
     HIDL_LINK_TO_DEATH_TRANSACTION,
     HIDL_UNLINK_TO_DEATH_TRANSACTION,
+    HIDL_TRANSPORT_TYPE_TRANSACTION,
     LAST_HIDL_TRANSACTION   = 0x00ffffff,
 };
 
@@ -61,6 +62,7 @@ Interface::Interface(const char *localName, const Location &location, Interface 
     mReservedMethods.push_back(createSyspropsChangedMethod());
     mReservedMethods.push_back(createLinkToDeathMethod());
     mReservedMethods.push_back(createUnlinkToDeathMethod());
+    mReservedMethods.push_back(createTransportTypeMethod());
 }
 
 std::string Interface::typeName() const {
@@ -168,6 +170,7 @@ Method *Interface::createUnlinkToDeathMethod() const {
             } /*javaImpl*/
     );
 }
+
 Method *Interface::createSyspropsChangedMethod() const {
     return new Method("notifySyspropsChanged",
             new std::vector<TypedVar *>() /*args */,
@@ -223,6 +226,55 @@ Method *Interface::createDescriptorChainMethod() const {
     );
 }
 
+Method *Interface::createTransportTypeMethod() const {
+    auto *results = new std::vector<TypedVar *> {
+        new TypedVar("name", new StringType()) };
+    auto *args = new std::vector<TypedVar *> { };
+
+    return new Method("transportType",
+            args,
+            results,
+            false /*oneway */,
+            new std::vector<Annotation *>(),
+            HIDL_TRANSPORT_TYPE_TRANSACTION,
+            {
+                {IMPL_HEADER,
+                    [](auto &out) {
+                        out << "_hidl_cb(\"\"); return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_PROXY,
+                    [](auto &out) {
+                        out << "_hidl_cb(\"binder\"); return ::android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_PASSTHROUGH,
+                    [](auto &out) {
+                        out << "_hidl_cb(\"passthrough\"); return android::hardware::Void();\n";
+                    }
+                },
+                {IMPL_STUB, nullptr /* don't generate code */},
+            }, /*cppImpl*/
+            {
+                {IMPL_HEADER,
+                    [](auto &out) {
+                        out << "return \"\";\n";
+                    }
+                },
+                {IMPL_PROXY,
+                    [](auto &out) {
+                        out << "return \"binder\";\n";
+                    }
+                },
+                {IMPL_STUB, nullptr /* don't generate code */},
+                {IMPL_STUB_JAVAIMPL,
+                    [](auto &out) {
+                        out << "return \"binder\";\n";
+                    }
+                }
+            } /*javaImpl*/
+    );
+}
 
 bool Interface::addMethod(Method *method) {
     if (isIBase()) {
