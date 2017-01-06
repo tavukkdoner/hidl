@@ -1395,6 +1395,24 @@ TEST_F(HidlTest, EnumEqualTest) {
     EXPECT_TRUE(e1 != e3);
 }
 
+TEST_F(HidlTest, TransportTypeTest) {
+    using ::android::hardware::tests::foo::V1_0::BnSimple;
+    using ::android::hardware::tests::foo::V1_0::BsSimple;
+    using ::android::hardware::tests::foo::V1_0::BpSimple;
+    Simple{0}.transportType([&] (const auto &type) {
+        EXPECT_EQ(type, "");
+    });
+    BpSimple{nullptr}.transportType([&] (const auto &type) {
+        EXPECT_EQ(type, "binder");
+    });
+    BsSimple{nullptr}.transportType([&] (const auto &type) {
+        EXPECT_EQ(type, "passthrough");
+    });
+    foo->transportType([&] (const auto &type) {
+        EXPECT_EQ(type, gMode == BINDERIZED ? "binder" : "passthrough");
+    });
+}
+
 #if HIDL_RUN_POINTER_TESTS
 
 TEST_F(HidlTest, PassAGraphTest) {

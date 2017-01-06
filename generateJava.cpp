@@ -433,7 +433,11 @@ status_t AST::generateJava(
             << ") {\n";
 
         out.indent();
-        method->javaImpl(IMPL_HEADER, out);
+        if (method->isHidlReserved() && method->overridesJavaImpl(IMPL_STUB_JAVAIMPL)) {
+            method->javaImpl(IMPL_STUB_JAVAIMPL, out);
+        } else {
+            method->javaImpl(IMPL_HEADER, out);
+        }
         out.unindent();
         out << "\n}\n\n";
     }

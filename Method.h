@@ -38,7 +38,9 @@ struct TypedVarVector;
 enum MethodImplType {
     IMPL_HEADER,
     IMPL_PROXY,
-    IMPL_STUB
+    IMPL_STUB,
+    IMPL_PASSTHROUGH,
+    IMPL_STUB_JAVAIMPL,
 };
 
 using MethodImpl = std::map<MethodImplType, std::function<void(Formatter &)>>;
