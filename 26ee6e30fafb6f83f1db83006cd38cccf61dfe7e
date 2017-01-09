@@ -142,6 +142,30 @@
       "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37a32217_2e550713",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-09T16:06:09Z",
+      "side": 1,
+      "message": "In that case , how about making this a separate method on IBase - something like enableInstrumentation(bool enable).\n\nsysprops_changed is supposed to be a generic implementation, that just invokes callbacks that were set earlier.",
+      "parentUuid": "97c76e81_47dd6c2c",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 53
+      },
+      "revId": "26ee6e30fafb6f83f1db83006cd38cccf61dfe7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
