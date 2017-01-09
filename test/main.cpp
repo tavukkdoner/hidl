@@ -20,6 +20,7 @@
 #include <android/hardware/tests/foo/1.0/BpSimple.h>
 #include <android/hardware/tests/bar/1.0/IBar.h>
 #include <android/hardware/tests/bar/1.0/IComplicated.h>
+#include <android/hardware/tests/bar/1.0/IImportRules.h>
 #include <android/hardware/tests/inheritance/1.0/IFetcher.h>
 #include <android/hardware/tests/inheritance/1.0/IGrandparent.h>
 #include <android/hardware/tests/inheritance/1.0/IParent.h>
@@ -231,6 +232,31 @@ struct Complicated : public IComplicated {
 
 private:
     int32_t mCookie;
+};
+
+// Ensure (statically) that the types in IImportRules resolves to the correct types by
+// overriding the methods with fully namespaced types as arguments.
+struct MyImportRules : public ::android::hardware::tests::bar::V1_0::IImportRules {
+    Return<void> rule0a(
+            const ::android::hardware::tests::bar::V1_0::IImportRules::Outer&) override {
+        return Void();
+    }
+
+    Return<void> rule0b(const ::android::hardware::tests::foo::V1_0::Outer&) override {
+        return Void();
+    }
+
+    Return<void> rule1a(const ::android::hardware::tests::bar::V1_0::Def&) override {
+        return Void();
+    }
+
+    Return<void> rule1b(const ::android::hardware::tests::foo::V1_0::Def&) override {
+        return Void();
+    }
+
+    Return<void> rule2(const ::android::hardware::tests::foo::V1_0::Unrelated&) override {
+        return Void();
+    }
 };
 
 struct ServiceNotification : public IServiceNotification {
