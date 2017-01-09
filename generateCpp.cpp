@@ -532,140 +532,142 @@ static void wrapPassthroughArg(Formatter &out,
 
 status_t AST::generatePassthroughMethod(Formatter &out,
                                         const Method *method) const {
+
+    status_t status = OK;
+
     method->generateCppSignature(out);
 
-    out << " {\n";
-    out.indent();
+    out << " ";
+    out.block([&] {
 
-    const bool returnsValue = !method->results().empty();
-    const TypedVar *elidedReturn = method->canElideCallback();
+        const bool returnsValue = !method->results().empty();
+        const TypedVar *elidedReturn = method->canElideCallback();
 
-    if (returnsValue && elidedReturn == nullptr) {
-        generateCheckNonNull(out, "_hidl_cb");
-    }
-
-    generateCppInstrumentationCall(
-            out,
-            InstrumentationEvent::PASSTHROUGH_ENTRY,
-            method);
-
-
-    for (const auto &arg : method->args()) {
-        wrapPassthroughArg(out, arg, false /* addPrefixToName */, [&] {
-            out << "return ::android::hardware::Status::fromExceptionCode(\n";
-            out.indent(2, [&] {
-                out << "::android::hardware::Status::EX_TRANSACTION_FAILED,\n"
-                    << "\"Cannot wrap passthrough interface.\");\n";
-            });
-        });
-    }
-
-    out << "auto _hidl_error = ::android::hardware::Void();\n";
-    out << "auto _hidl_return = ";
-
-    if (method->isOneway()) {
-        out << "addOnewayTask([this, &_hidl_error";
-        for (const auto &arg : method->args()) {
-            out << ", "
-                << (arg->type().isInterface() ? "_hidl_wrapped_" : "")
-                << arg->name();
-        }
-        out << "] {\n";
-        out.indent();
-        out << "this->";
-    }
-
-    out << "mImpl->"
-        << method->name()
-        << "(";
-
-    bool first = true;
-    for (const auto &arg : method->args()) {
-        if (!first) {
-            out << ", ";
-        }
-        first = false;
-        out << (arg->type().isInterface() ? "_hidl_wrapped_" : "") << arg->name();
-    }
-    if (returnsValue && elidedReturn == nullptr) {
-        if (!method->args().empty()) {
-            out << ", ";
-        }
-        out << "[&](";
-        first = true;
-        for (const auto &arg : method->results()) {
-            if (!first) {
-                out << ", ";
-            }
-
-            out << "const auto &_hidl_out_"
-                << arg->name();
-
-            first = false;
+        if (returnsValue && elidedReturn == nullptr) {
+            generateCheckNonNull(out, "_hidl_cb");
         }
 
-        out << ") {\n";
-        out.indent();
-        status_t status = generateCppInstrumentationCall(
+        generateCppInstrumentationCall(
                 out,
-                InstrumentationEvent::PASSTHROUGH_EXIT,
+                InstrumentationEvent::PASSTHROUGH_ENTRY,
                 method);
-        if (status != OK) {
-            return status;
-        }
 
-        for (const auto &arg : method->results()) {
-            wrapPassthroughArg(out, arg, true /* addPrefixToName */, [&] {
-                out << "_hidl_error = ::android::hardware::Status::fromExceptionCode(\n";
+
+        for (const auto &arg : method->args()) {
+            wrapPassthroughArg(out, arg, false /* addPrefixToName */, [&] {
+                out << "return ::android::hardware::Status::fromExceptionCode(\n";
                 out.indent(2, [&] {
                     out << "::android::hardware::Status::EX_TRANSACTION_FAILED,\n"
                         << "\"Cannot wrap passthrough interface.\");\n";
                 });
-                out << "return;\n";
             });
         }
 
-        out << "_hidl_cb(";
-        first = true;
-        for (const auto &arg : method->results()) {
+        out << "auto _hidl_error = ::android::hardware::Void();\n";
+        out << "auto _hidl_return = ";
+
+        if (method->isOneway()) {
+            out << "addOnewayTask([this, &_hidl_error";
+            for (const auto &arg : method->args()) {
+                out << ", "
+                    << (arg->type().isInterface() ? "_hidl_wrapped_" : "")
+                    << arg->name();
+            }
+            out << "] {\n";
+            out.indent();
+            out << "this->";
+        }
+
+        out << "mImpl->"
+            << method->name()
+            << "(";
+
+        bool first = true;
+        for (const auto &arg : method->args()) {
             if (!first) {
                 out << ", ";
             }
             first = false;
-            out << (arg->type().isInterface() ? "_hidl_out_wrapped_" : "_hidl_out_")
-                << arg->name();
+            out << (arg->type().isInterface() ? "_hidl_wrapped_" : "") << arg->name();
         }
-        out << ");\n";
-        out.unindent();
-        out << "});\n\n";
-    } else {
-        out << ");\n\n";
-        if (elidedReturn != nullptr) {
-            out << elidedReturn->type().getCppResultType()
-                << " _hidl_out_"
-                << elidedReturn->name()
-                << " = _hidl_return;\n";
+        if (returnsValue && elidedReturn == nullptr) {
+            if (!method->args().empty()) {
+                out << ", ";
+            }
+            out << "[&](";
+            first = true;
+            for (const auto &arg : method->results()) {
+                if (!first) {
+                    out << ", ";
+                }
+
+                out << "const auto &_hidl_out_"
+                    << arg->name();
+
+                first = false;
+            }
+
+            out << ") {\n";
+            out.indent();
+            status = generateCppInstrumentationCall(
+                    out,
+                    InstrumentationEvent::PASSTHROUGH_EXIT,
+                    method);
+            if (status != OK) {
+                return;
+            }
+
+            for (const auto &arg : method->results()) {
+                wrapPassthroughArg(out, arg, true /* addPrefixToName */, [&] {
+                    out << "_hidl_error = ::android::hardware::Status::fromExceptionCode(\n";
+                    out.indent(2, [&] {
+                        out << "::android::hardware::Status::EX_TRANSACTION_FAILED,\n"
+                            << "\"Cannot wrap passthrough interface.\");\n";
+                    });
+                    out << "return;\n";
+                });
+            }
+
+            out << "_hidl_cb(";
+            first = true;
+            for (const auto &arg : method->results()) {
+                if (!first) {
+                    out << ", ";
+                }
+                first = false;
+                out << (arg->type().isInterface() ? "_hidl_out_wrapped_" : "_hidl_out_")
+                    << arg->name();
+            }
+            out << ");\n";
+            out.unindent();
+            out << "});\n\n";
+        } else {
+            out << ");\n\n";
+            if (elidedReturn != nullptr) {
+                out << elidedReturn->type().getCppResultType()
+                    << " _hidl_out_"
+                    << elidedReturn->name()
+                    << " = _hidl_return;\n";
+            }
+            status = generateCppInstrumentationCall(
+                    out,
+                    InstrumentationEvent::PASSTHROUGH_EXIT,
+                    method);
+            if (status != OK) {
+                return;
+            }
         }
-        status_t status = generateCppInstrumentationCall(
-                out,
-                InstrumentationEvent::PASSTHROUGH_EXIT,
-                method);
-        if (status != OK) {
-            return status;
+
+        if (method->isOneway()) {
+            out.unindent();
+            out << "});\n";
         }
-    }
 
-    if (method->isOneway()) {
-        out.unindent();
-        out << "});\n";
-    }
+        out << "return _hidl_return;\n";
 
-    out << "return _hidl_return;\n";
+    }).endl().endl();
 
-    out.unindent();
-    out << "}\n";
-
-    return OK;
+    return status;
 }
 
 status_t AST::generateMethods(Formatter &out, MethodGenerator gen) const {
