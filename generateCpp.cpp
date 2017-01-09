@@ -532,10 +532,13 @@ static void wrapPassthroughArg(Formatter &out,
 
 status_t AST::generatePassthroughMethod(Formatter &out,
                                         const Method *method) const {
+
+    status_t status = OK;
+
     method->generateCppSignature(out);
 
-    out << " {\n";
-    out.indent();
+    out << " ";
+    out.block([&] {
 
     const bool returnsValue = !method->results().empty();
     const TypedVar *elidedReturn = method->canElideCallback();
@@ -606,12 +609,12 @@ status_t AST::generatePassthroughMethod(Formatter &out,
 
         out << ") {\n";
         out.indent();
-        status_t status = generateCppInstrumentationCall(
+        status = generateCppInstrumentationCall(
                 out,
                 InstrumentationEvent::PASSTHROUGH_EXIT,
                 method);
         if (status != OK) {
-            return status;
+            return;
         }
 
         for (const auto &arg : method->results()) {
@@ -646,12 +649,12 @@ status_t AST::generatePassthroughMethod(Formatter &out,
                 << elidedReturn->name()
                 << " = _hidl_return;\n";
         }
-        status_t status = generateCppInstrumentationCall(
+        status = generateCppInstrumentationCall(
                 out,
                 InstrumentationEvent::PASSTHROUGH_EXIT,
                 method);
         if (status != OK) {
-            return status;
+            return;
         }
     }
 
@@ -662,10 +665,9 @@ status_t AST::generatePassthroughMethod(Formatter &out,
 
     out << "return _hidl_return;\n";
 
-    out.unindent();
-    out << "}\n";
+    }).endl().endl();
 
-    return OK;
+    return status;
 }
 
 status_t AST::generateMethods(Formatter &out, MethodGenerator gen) const {
