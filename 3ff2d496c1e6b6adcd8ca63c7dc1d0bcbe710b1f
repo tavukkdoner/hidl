@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_b236ad9e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-09T21:06:03Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "37a32217_8e1a3b94",
+      "range": {
+        "startLine": 472,
+        "startChar": 30,
+        "endLine": 472,
+        "endChar": 38
+      },
+      "revId": "3ff2d496c1e6b6adcd8ca63c7dc1d0bcbe710b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77003ab3_38b9c912",
         "filename": "EnumType.cpp",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-09T14:44:50Z",
       "side": 1,
       "message": "operator",
+      "range": {
+        "startLine": 301,
+        "startChar": 30,
+        "endLine": 301,
+        "endChar": 38
+      },
+      "revId": "3ff2d496c1e6b6adcd8ca63c7dc1d0bcbe710b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_1240b903",
+        "filename": "EnumType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-09T21:06:03Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "77003ab3_38b9c912",
       "range": {
         "startLine": 301,
         "startChar": 30,
@@ -82,6 +130,30 @@
       "writtenOn": "2017-01-09T14:44:50Z",
       "side": 1,
       "message": "this also isn\u0027t used?",
+      "range": {
+        "startLine": 159,
+        "startChar": 31,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "3ff2d496c1e6b6adcd8ca63c7dc1d0bcbe710b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_725015d6",
+        "filename": "Type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-09T21:06:03Z",
+      "side": 1,
+      "message": "indeed, will delete",
+      "parentUuid": "17f29e18_e0addc81",
       "range": {
         "startLine": 159,
         "startChar": 31,
