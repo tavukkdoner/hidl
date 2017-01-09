@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_c39f1137",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-09T22:28:18Z",
+      "side": 1,
+      "message": "This is the actual change to this file. Other changes are because gerrit doesn\u0027t handle indentation changes correctly.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 9
+      },
+      "revId": "f4deaa5f328ba0b3efb0fe9d24a3222541bc2f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
