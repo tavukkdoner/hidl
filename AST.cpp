@@ -272,22 +272,60 @@ Type *AST::lookupType(const FQName &fqName) {
         return nullptr;
     }
 
+    Type *returnedType = nullptr;
+
     if (fqName.package().empty() && fqName.version().empty()) {
-        // This is just a plain identifier, resolve locally first if possible.
-
-        for (size_t i = mScopePath.size(); i-- > 0;) {
-            Type *type = mScopePath[i]->lookupType(fqName);
-
-            if (type != nullptr) {
-                // Resolve typeDefs to the target type.
-                while (type->isTypeDef()) {
-                    type = static_cast<TypeDef *>(type)->referencedType();
-                }
-
-                return type;
-            }
+        // resolve locally first if possible.
+        returnedType = lookupTypeLocally(fqName);
+        if (returnedType != nullptr) {
+            return returnedType;
         }
     }
+
+    returnedType = lookupAutofilledType(fqName);
+    if (returnedType != nullptr) {
+        return returnedType;
+    }
+
+    return lookupTypeFromImports(fqName);
+}
+
+// Rule 0: try resolve locally
+Type *AST::lookupTypeLocally(const FQName &fqName) {
+    CHECK(fqName.package().empty() && fqName.version().empty()
+        && !fqName.name().empty() && fqName.valueName().empty());
+
+    for (size_t i = mScopePath.size(); i-- > 0;) {
+        Type *type = mScopePath[i]->lookupType(fqName);
+
+        if (type != nullptr) {
+            // Resolve typeDefs to the target type.
+            while (type->isTypeDef()) {
+                type = static_cast<TypeDef *>(type)->referencedType();
+            }
+
+            return type;
+        }
+    }
+
+    return nullptr;
+}
+
+// Rule 1: auto-fill with current package
+Type *AST::lookupAutofilledType(const FQName &fqName) {
+    CHECK(!fqName.name().empty() && fqName.valueName().empty());
+
+    FQName autofilled{
+        fqName.package().empty() ? this->package().package() : fqName.package(),
+        fqName.version().empty() ? this->package().version() : fqName.version(),
+        fqName.name()};
+    // Utilize the method for rule 2 to look it up. The AST's with a different
+    // package and version name will be ignored, because the name is fully qualified.
+    return lookupTypeFromImports(autofilled);
+}
+
+// Rule 2: look at imports
+Type *AST::lookupTypeFromImports(const FQName &fqName) {
 
     Type *resolvedType = nullptr;
     Type *returnedType = nullptr;
