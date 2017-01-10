@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_252a4790",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T18:36:08Z",
+      "side": 1,
+      "message": "You\u0027re right. The behavior is different.\n\nShouldn\u0027t we check alignment on all structs in cpp, even if they\u0027re not going to be communicated with a java process?\n\nShouldn\u0027t we also check to make sure the alignment of things within a union is the same?",
+      "parentUuid": "97c76e81_c544ab96",
+      "range": {
+        "startLine": 358,
+        "startChar": 9,
+        "endLine": 358,
+        "endChar": 27
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c76e81_656ddf3f",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
