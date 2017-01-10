@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_a549b7ac",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-01-10T18:30:32Z",
+      "side": 1,
+      "message": "correct.",
+      "parentUuid": "97c76e81_651b9fe8",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 21
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c76e81_85efd391",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_c544ab96",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-01-10T18:30:32Z",
+      "side": 1,
+      "message": "That\u0027s not good enough, I also don\u0027t want structures that contain non-java-compatible things. Java compatible is what this is really all about since the java backend emits those magic constants that are alignment-specific.",
+      "parentUuid": "97c76e81_85efd391",
+      "range": {
+        "startLine": 358,
+        "startChar": 9,
+        "endLine": 358,
+        "endChar": 27
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c76e81_656ddf3f",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
@@ -82,6 +130,30 @@
       "writtenOn": "2017-01-10T18:23:25Z",
       "side": 1,
       "message": "nit: abstract pass into other function",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 5
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_65539f59",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-01-10T18:30:32Z",
+      "side": 1,
+      "message": "I don\u0027t really think that would make it much clearer.",
+      "parentUuid": "97c76e81_656ddf3f",
       "range": {
         "startLine": 372,
         "startChar": 4,
