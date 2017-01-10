@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_2585a75b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-01-10T18:39:44Z",
+      "side": 1,
+      "message": "We can add this in the future, yes. At the moment we don\u0027t have proper implementations of getAlignmentOfSize for all cases outside of java-compatible ones. Problematic will be Pointers and Refs for example that are meant to only be used in passthru mode (I think) and their sizes depend on the target platform (but the interface files are generated only once). Anyway, this can be revisited.",
+      "parentUuid": "97c76e81_252a4790",
+      "range": {
+        "startLine": 358,
+        "startChar": 9,
+        "endLine": 358,
+        "endChar": 27
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c76e81_656ddf3f",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
