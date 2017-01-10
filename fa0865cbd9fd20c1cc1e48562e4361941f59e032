@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97c76e81_7b2c605d",
+        "filename": "Annotation.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T20:32:09Z",
+      "side": 1,
+      "message": "Duh -- yeah",
+      "parentUuid": "97c76e81_1bb7a41f",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "fa0865cbd9fd20c1cc1e48562e4361941f59e032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c76e81_bbf798da",
         "filename": "Annotation.cpp",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2017-01-10T20:25:53Z",
       "side": 1,
       "message": "CHECK(value.size() \u003e\u003d 2 \u0026\u0026 value[0] \u003d\u003d \u0027\"\u0027 \u0026\u0026 value[value.size() - 1] \u003d\u003d \u0027\"\u0027) \u003c\u003c mName \u003c\u003c \" must be a string\";",
+      "revId": "fa0865cbd9fd20c1cc1e48562e4361941f59e032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_9bf974a7",
+        "filename": "Annotation.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T20:32:09Z",
+      "side": 1,
+      "message": "I was thinking of following this up with a StringHelper::Unquote function to replace all places in the source that do this thing with one implementation and the appropriate checks, but it looks like this is the only use.\n\nWill fix.",
+      "parentUuid": "97c76e81_bbf798da",
       "revId": "fa0865cbd9fd20c1cc1e48562e4361941f59e032",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
