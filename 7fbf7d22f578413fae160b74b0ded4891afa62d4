@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_e5ce8f44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T18:23:25Z",
+      "side": 1,
+      "message": "33846034?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_651b9fe8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T18:23:25Z",
+      "side": 1,
+      "message": "I suppose we don\u0027t need to do the same thing to interfaces since we\u0027re not passing them over hidl directly.",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 21
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_85efd391",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T18:23:25Z",
+      "side": 1,
+      "message": "nit: mStyle \u003d\u003d STYLE_UNION instead -- it\u0027s more readable",
+      "range": {
+        "startLine": 358,
+        "startChar": 9,
+        "endLine": 358,
+        "endChar": 27
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_656ddf3f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T18:23:25Z",
+      "side": 1,
+      "message": "nit: abstract pass into other function",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 5
+      },
+      "revId": "7fbf7d22f578413fae160b74b0ded4891afa62d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
