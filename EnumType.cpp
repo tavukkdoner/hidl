@@ -412,26 +412,35 @@ status_t EnumType::emitExportedHeader(Formatter &out, bool forJava) const {
         name = quotedString.substr(1, quotedString.size() - 2);
     }
 
+    bool exportParent = true;
+    const AnnotationParam *exportParentParam = annotation->getParam("export_parent");
+    if (exportParentParam != nullptr) {
+        exportParent = exportParentParam->getSingleBool();
+    }
+
     std::string valuePrefix;
     const AnnotationParam *prefixParam = annotation->getParam("value_prefix");
     if (prefixParam != nullptr) {
-        CHECK_EQ(prefixParam->getValues()->size(), 1u);
-
-        std::string quotedString = prefixParam->getValues()->at(0);
+        std::string quotedString = prefixParam->getSingleValue();
         valuePrefix = quotedString.substr(1, quotedString.size() - 2);
     }
 
     std::string valueSuffix;
     const AnnotationParam *suffixParam = annotation->getParam("value_suffix");
     if (suffixParam != nullptr) {
-        CHECK_EQ(suffixParam->getValues()->size(), 1u);
-
-        std::string quotedString = suffixParam->getValues()->at(0);
+        std::string quotedString = suffixParam->getSingleValue();
         valueSuffix = quotedString.substr(1, quotedString.size() - 2);
     }
 
     const ScalarType *scalarType = mStorageType->resolveToScalarType();
     CHECK(scalarType != nullptr);
+
+    std::vector<const EnumType *> chain;
+    if (exportParent) {
+        getTypeChain(&chain);
+    } else {
+        chain = { this };
+    }
 
     if (forJava) {
         if (!name.empty()) {
@@ -446,9 +455,6 @@ status_t EnumType::emitExportedHeader(Formatter &out, bool forJava) const {
 
         const std::string typeName =
             scalarType->getJavaType(false /* forInitializer */);
-
-        std::vector<const EnumType *> chain;
-        getTypeChain(&chain);
 
         for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
             const auto &type = *it;
@@ -494,9 +500,6 @@ status_t EnumType::emitExportedHeader(Formatter &out, bool forJava) const {
     out << "enum {\n";
 
     out.indent();
-
-    std::vector<const EnumType *> chain;
-    getTypeChain(&chain);
 
     for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
         const auto &type = *it;
