@@ -22,6 +22,29 @@
       "revId": "afdff2a86b0b1a8e0a306f10815e6ba463938897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_f8863ba5",
+        "filename": "test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T03:40:57Z",
+      "side": 1,
+      "message": "nice! I was trying to think of the best way to check. This makes the most sense :)",
+      "range": {
+        "startLine": 237,
+        "startChar": 3,
+        "endLine": 237,
+        "endChar": 22
+      },
+      "revId": "afdff2a86b0b1a8e0a306f10815e6ba463938897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
