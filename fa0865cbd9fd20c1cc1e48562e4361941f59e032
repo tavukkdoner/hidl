@@ -104,6 +104,30 @@
       "revId": "fa0865cbd9fd20c1cc1e48562e4361941f59e032",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c76e81_9bb4d4ce",
+        "filename": "test/vendor/1.0/types.hal",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T20:35:47Z",
+      "side": 1,
+      "message": "or add boolean constexprs",
+      "parentUuid": "97c76e81_9b55f4df",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "fa0865cbd9fd20c1cc1e48562e4361941f59e032",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
