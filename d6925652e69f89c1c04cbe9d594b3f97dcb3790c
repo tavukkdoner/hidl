@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_d216b872",
+        "filename": "FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-10T02:07:22Z",
+      "side": 1,
+      "message": "This should just be Bs",
+      "range": {
+        "startLine": 309,
+        "startChar": 12,
+        "endLine": 309,
+        "endChar": 16
+      },
+      "revId": "d6925652e69f89c1c04cbe9d594b3f97dcb3790c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
