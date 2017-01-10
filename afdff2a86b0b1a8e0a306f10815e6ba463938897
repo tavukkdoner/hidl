@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c76e81_098767a3",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-10T00:36:41Z",
+      "side": 1,
+      "message": "This predicate should really be (fqName.package().empty() \u0026\u0026 fqName.version.empty()), because in:\n\npackage p@1.0;\ntypedef q::S S;\n\nwe probably don\u0027t want q::S to be interpreted as q@1.0::S (where 1.0 is the \"missing part of the fqname).",
+      "range": {
+        "startLine": 320,
+        "startChar": 8,
+        "endLine": 320,
+        "endChar": 32
+      },
+      "revId": "afdff2a86b0b1a8e0a306f10815e6ba463938897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
