@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_82e2fbe4",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T20:09:30Z",
+      "side": 1,
+      "message": "okay.",
+      "parentUuid": "a364350b_df276c7e",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6d655df5",
         "filename": "EnumType.cpp",
         "patchSetId": 15
@@ -390,6 +414,30 @@
       "side": 1,
       "message": "I thought that might be the reason.\n\nIt might be better to just do:\nIFoo@local\nIFoo@remote\n\nor something like that.\n\nAlso, this should definitely also print out interfaceChain[0], don\u0027t you think? Kind of weird making an IPC call during a toString, but I think that is actually very useful information. Make sure to handle the case where the ipc call fails though.",
       "parentUuid": "a364350b_3fd6a8d7",
+      "range": {
+        "startLine": 495,
+        "startChar": 26,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_42d3830e",
+        "filename": "Interface.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T20:09:30Z",
+      "side": 1,
+      "message": "That\u0027s what I thought as well, but it looked weird and so I forgot about it. I\u0027ll put it in then.",
+      "parentUuid": "a364350b_1f0c04f1",
       "range": {
         "startLine": 495,
         "startChar": 26,
