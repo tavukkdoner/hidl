@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e360ede6_aad5af27",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-11T21:50:44Z",
+      "side": 1,
+      "message": "Yes, those are wonderful comments :P",
+      "parentUuid": "a364350b_b8164e71",
+      "range": {
+        "startLine": 137,
+        "startChar": 27,
+        "endLine": 138,
+        "endChar": 18
+      },
+      "revId": "6a082c63904f274c45d5eede313e0ef77ec70f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_184f3a78",
         "filename": "FmqType.cpp",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a356f512_ab9b7552",
+        "filename": "FmqType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-11T21:50:44Z",
+      "side": 1,
+      "message": "What offset do you mean? The buffer (fixed up pointer from the kernel) *is* the struct. We only need offsets when using readEmbeddedBuffer().",
+      "parentUuid": "a364350b_184f3a78",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "6a082c63904f274c45d5eede313e0ef77ec70f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_58fff2ee",
         "filename": "StringType.cpp",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-11T21:35:42Z",
       "side": 1,
       "message": "This code is duplicated all over the place now. Can we clean it up?",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "6a082c63904f274c45d5eede313e0ef77ec70f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a33d15bf_53ef168f",
+        "filename": "StringType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-11T21:50:44Z",
+      "side": 1,
+      "message": "Probably, I noticed but didn\u0027t bother because I wanted to finish other things :(",
+      "parentUuid": "a364350b_58fff2ee",
       "range": {
         "startLine": 81,
         "startChar": 8,
