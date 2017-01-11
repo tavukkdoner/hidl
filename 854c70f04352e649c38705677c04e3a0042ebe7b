@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_5f8d9c16",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "No, we don\u0027t want to override operator\u003c\u003c for T.\nAlso, inside this function itself, using stringstream is no more expensive than using string concat. http://stackoverflow.com/questions/18892281/most-optimized-way-of-concatenation-in-strings",
+      "parentUuid": "a364350b_8d055133",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6d179d65",
         "filename": "CompoundType.cpp",
         "patchSetId": 15
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_1f9f2442",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "I meant to delete it actually, because this info seems unnecessary (as they can be statically determined)",
+      "parentUuid": "a364350b_6d179d65",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6d655df5",
         "filename": "EnumType.cpp",
         "patchSetId": 15
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_7fb500bf",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "so that you can do\ntoString\u003cMyEnum\u003e(uint8_t);\n\nWithout this statement, the function decl above won\u0027t work.",
+      "parentUuid": "a364350b_6d655df5",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 20
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_8d431155",
         "filename": "EnumType.cpp",
         "patchSetId": 15
@@ -128,6 +200,30 @@
       "writtenOn": "2017-01-11T18:37:13Z",
       "side": 1,
       "message": "delete?",
+      "range": {
+        "startLine": 275,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 41
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_9fba54af",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "Yeah will do",
+      "parentUuid": "a364350b_8d431155",
       "range": {
         "startLine": 275,
         "startChar": 8,
@@ -186,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_3fd6a8d7",
+        "filename": "Interface.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "actually that\u0027s not what I meant to. See toString(MQDescriptor); #grantors and size are not fields to the struct, and so . doesn\u0027t exist. I meant to use . for fields only; and isRemote() is a function call.\n\nIf you still like . I can add it.",
+      "parentUuid": "a364350b_0d1e212d",
+      "range": {
+        "startLine": 495,
+        "startChar": 26,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_4de179dd",
         "filename": "test/main.cpp",
         "patchSetId": 15
@@ -209,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_3f0d48b1",
+        "filename": "test/main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "It will. I named it other than HidlTest so that when I run this test alone I can skip the env preparation\n\nPS actually I cannot skip that. Let me change it back to HidlTest then.",
+      "parentUuid": "a364350b_4de179dd",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 14
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_2d0525c8",
         "filename": "test/main.cpp",
         "patchSetId": 15
@@ -220,6 +364,30 @@
       "writtenOn": "2017-01-11T18:37:13Z",
       "side": 1,
       "message": "You should clean up this handle for completeness.",
+      "range": {
+        "startLine": 499,
+        "startChar": 18,
+        "endLine": 499,
+        "endChar": 38
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_ff16f0c3",
+        "filename": "test/main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T18:48:49Z",
+      "side": 1,
+      "message": "will do.",
+      "parentUuid": "a364350b_2d0525c8",
       "range": {
         "startLine": 499,
         "startChar": 18,
