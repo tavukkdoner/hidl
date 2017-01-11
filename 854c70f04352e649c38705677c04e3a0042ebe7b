@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_7f5f40f6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-11T19:16:46Z",
+      "side": 1,
+      "message": "Also this info will be dumped many times if you have, say, vec\u003cT\u003e",
+      "parentUuid": "a364350b_1f9f2442",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6d655df5",
         "filename": "EnumType.cpp",
         "patchSetId": 15
