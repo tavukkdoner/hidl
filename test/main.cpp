@@ -709,6 +709,13 @@ TEST_F(HidlTest, NullSharedMemory) {
 
     EXPECT_OK(memoryTest->haveSomeMemory(memory, [&](const hidl_memory &mem) {
         EXPECT_EQ(nullptr, mem.handle());
+}
+
+TEST_F(HidlTest, FooGetDescriptorTest) {
+    EXPECT_OK(foo->interfaceDescriptor([&] (const auto &desc) {
+        EXPECT_EQ(desc, gMode == BINDERIZED
+                ? IBar::descriptor // service is actually IBar in binderized mode
+                : IFoo::descriptor); // dlopened, so service is IFoo
     }));
 }
 
