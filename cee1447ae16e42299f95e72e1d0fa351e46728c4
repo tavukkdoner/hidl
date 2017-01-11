@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a364350b_d83c6200",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T21:35:42Z",
+      "side": 0,
+      "message": "They should have been named:\nhandleErrorGoto\nhandleErrorStatus\n\nor something... :(",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 23
+      },
+      "revId": "cee1447ae16e42299f95e72e1d0fa351e46728c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
