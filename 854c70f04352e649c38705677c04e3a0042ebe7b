@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a364350b_0d0aa146",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "nice catch :)",
+      "range": {
+        "startLine": 524,
+        "startChar": 11,
+        "endLine": 524,
+        "endChar": 41
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_8d055133",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "can you use stringstream or something that won\u0027t do concatenations? It\u0027s really expensive, especially if a lot of logs are being made while debugging.",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_6d179d65",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "uncomment?",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_cdea6928",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "we need to fix this behavior. You could temporarily unset and set the namespace if you don\u0027t want it, but I think we do",
+      "range": {
+        "startLine": 532,
+        "startChar": 32,
+        "endLine": 532,
+        "endChar": 76
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_6d655df5",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "what\u0027s the benefit of this templating? I\u0027m not sure",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 20
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_8d431155",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 275,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 41
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_4d6e59aa",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be done in the constructor (checking that isCompatibleElementType)",
+      "range": {
+        "startLine": 740,
+        "startChar": 24,
+        "endLine": 740,
+        "endChar": 30
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_0d1e212d",
+        "filename": "Interface.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be .isRemote for consistency?",
+      "range": {
+        "startLine": 495,
+        "startChar": 26,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_4de179dd",
+        "filename": "test/main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "This won\u0027t actually be ran, right? Shouldn\u0027t we make it run?",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 14
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_2d0525c8",
+        "filename": "test/main.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T18:37:13Z",
+      "side": 1,
+      "message": "You should clean up this handle for completeness.",
+      "range": {
+        "startLine": 499,
+        "startChar": 18,
+        "endLine": 499,
+        "endChar": 38
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
