@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_bf939879",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T19:24:56Z",
+      "side": 1,
+      "message": "I mean, I was thinking of doing:\n\nss \u003c\u003c things.toString() here\n\nLike I mentioned in chat (and is mentioned in comments on the accepted response), that\u0027s not an accurate performance test.\n\nI\u0027m okay with leaving things as is. The performance hit (whichever way and however small) only affects debugging. This is fine for now.",
+      "parentUuid": "a364350b_5f8d9c16",
+      "range": {
+        "startLine": 530,
+        "startChar": 16,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6d179d65",
         "filename": "CompoundType.cpp",
         "patchSetId": 15
@@ -153,6 +177,30 @@
       "writtenOn": "2017-01-11T19:16:46Z",
       "side": 1,
       "message": "Also this info will be dumped many times if you have, say, vec\u003cT\u003e",
+      "parentUuid": "a364350b_1f9f2442",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_df276c7e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T19:24:56Z",
+      "side": 1,
+      "message": "Uh, it\u0027s kind of confusing though. If you have a big structure, it might be helpful to see the types that you\u0027re printing out. This is especially true during hal development",
       "parentUuid": "a364350b_1f9f2442",
       "range": {
         "startLine": 532,
@@ -318,6 +366,30 @@
       "side": 1,
       "message": "actually that\u0027s not what I meant to. See toString(MQDescriptor); #grantors and size are not fields to the struct, and so . doesn\u0027t exist. I meant to use . for fields only; and isRemote() is a function call.\n\nIf you still like . I can add it.",
       "parentUuid": "a364350b_0d1e212d",
+      "range": {
+        "startLine": 495,
+        "startChar": 26,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_1f0c04f1",
+        "filename": "Interface.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-11T19:24:56Z",
+      "side": 1,
+      "message": "I thought that might be the reason.\n\nIt might be better to just do:\nIFoo@local\nIFoo@remote\n\nor something like that.\n\nAlso, this should definitely also print out interfaceChain[0], don\u0027t you think? Kind of weird making an IPC call during a toString, but I think that is actually very useful information. Make sure to handle the case where the ipc call fails though.",
+      "parentUuid": "a364350b_3fd6a8d7",
       "range": {
         "startLine": 495,
         "startChar": 26,
