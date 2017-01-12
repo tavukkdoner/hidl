@@ -204,7 +204,6 @@ Method *Interface::createSetHALInstrumentationMethod() const {
                 {IMPL_PROXY,
                     [](auto &out) {
                         out << "configureInstrumentation();\n";
-                        out << "return ::android::hardware::Void();\n";
                     }
                 },
                 {IMPL_STUB,

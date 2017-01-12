@@ -1113,9 +1113,6 @@ status_t AST::generateProxyMethodSource(Formatter &out,
 
     if (method->isHidlReserved() && method->overridesCppImpl(IMPL_PROXY)) {
         method->cppImpl(IMPL_PROXY, out);
-        out.unindent();
-        out << "}\n\n";
-        return OK;
     }
 
     if (returnsValue && elidedReturn == nullptr) {
