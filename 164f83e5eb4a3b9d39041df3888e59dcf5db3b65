@@ -22,6 +22,30 @@
       "revId": "164f83e5eb4a3b9d39041df3888e59dcf5db3b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_313fad84",
+        "filename": "test/java_test/hidl_test_java",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-01-12T17:50:52Z",
+      "side": 1,
+      "message": "I don\u0027t. I don\u0027t even know if it\u0027s possible to run the java VM in non-standard bitness, i.e. 32-bit on a 32/64 bit build.",
+      "parentUuid": "a364350b_71976568",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "164f83e5eb4a3b9d39041df3888e59dcf5db3b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
