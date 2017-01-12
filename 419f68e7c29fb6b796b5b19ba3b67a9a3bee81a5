@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_ad8e0b16",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-12T00:46:34Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "a364350b_ee15e0f5",
+      "range": {
+        "startLine": 279,
+        "startChar": 13,
+        "endLine": 279,
+        "endChar": 63
+      },
+      "revId": "419f68e7c29fb6b796b5b19ba3b67a9a3bee81a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_6e0a30da",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-11T22:55:49Z",
       "side": 1,
       "message": "no, this should return interfaceChain[0]. It can\u0027t be statically deduced.",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 283,
+        "endChar": 57
+      },
+      "revId": "419f68e7c29fb6b796b5b19ba3b67a9a3bee81a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_6d88f308",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-12T00:46:34Z",
+      "side": 1,
+      "message": "Notice that this is a virtual method.",
+      "parentUuid": "a364350b_6e0a30da",
       "range": {
         "startLine": 279,
         "startChar": 12,
