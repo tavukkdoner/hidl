@@ -94,6 +94,30 @@
       "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_60e78d92",
+        "filename": "Interface.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-12T21:13:35Z",
+      "side": 1,
+      "message": "sure, this sounds clearer.",
+      "parentUuid": "a33d15bf_b318822f",
+      "range": {
+        "startLine": 545,
+        "startChar": 29,
+        "endLine": 545,
+        "endChar": 37
+      },
+      "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
