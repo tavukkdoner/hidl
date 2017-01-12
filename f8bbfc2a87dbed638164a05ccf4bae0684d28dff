@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a33d15bf_73b33a4d",
+        "filename": "Interface.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-12T15:14:06Z",
+      "side": 1,
+      "message": "not necessarily a subclass, right? can also be this class? I guess it\u0027s a matter of definition :)",
+      "range": {
+        "startLine": 545,
+        "startChar": 29,
+        "endLine": 545,
+        "endChar": 37
+      },
+      "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
