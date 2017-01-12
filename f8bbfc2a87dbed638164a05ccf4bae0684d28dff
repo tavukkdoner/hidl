@@ -70,6 +70,30 @@
       "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a33d15bf_b318822f",
+        "filename": "Interface.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-12T18:53:41Z",
+      "side": 1,
+      "message": "Yeah I saw that..just nitpicking here, perhaps \u0027class or subclass of\u0027?",
+      "parentUuid": "a364350b_d4c97f5f",
+      "range": {
+        "startLine": 545,
+        "startChar": 29,
+        "endLine": 545,
+        "endChar": 37
+      },
+      "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
