@@ -189,6 +189,30 @@
       "revId": "419f68e7c29fb6b796b5b19ba3b67a9a3bee81a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_b4af2b84",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-12T18:55:50Z",
+      "side": 1,
+      "message": "Yeah, I forgot about that detail. You\u0027re right. Sorry Yifan.\n\nI was just imagining getDescriptor to be a method in the header only which is a helper which just calls interfaceChain, but this works just as well.",
+      "parentUuid": "a33d15bf_536a76c7",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 283,
+        "endChar": 57
+      },
+      "revId": "419f68e7c29fb6b796b5b19ba3b67a9a3bee81a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
