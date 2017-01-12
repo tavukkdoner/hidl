@@ -46,6 +46,30 @@
       "revId": "164f83e5eb4a3b9d39041df3888e59dcf5db3b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_aadb46fd",
+        "filename": "test/java_test/hidl_test_java",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-12T19:37:00Z",
+      "side": 1,
+      "message": "It is. We should probably follow this up with someone on frameworks.",
+      "parentUuid": "a364350b_313fad84",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "164f83e5eb4a3b9d39041df3888e59dcf5db3b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
