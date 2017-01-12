@@ -46,6 +46,30 @@
       "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a364350b_d4c97f5f",
+        "filename": "Interface.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-12T18:51:06Z",
+      "side": 1,
+      "message": "Note that this is the fallback action if interfaceChain fails; in that case, I still want to print out some useful info about its type. normally interfaceChain will be successful and the actual type will be printed out.",
+      "parentUuid": "a364350b_34779ba3",
+      "range": {
+        "startLine": 545,
+        "startChar": 29,
+        "endLine": 545,
+        "endChar": 37
+      },
+      "revId": "f8bbfc2a87dbed638164a05ccf4bae0684d28dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
