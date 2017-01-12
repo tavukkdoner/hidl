@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a33d15bf_16761c42",
+        "filename": "test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-12T23:34:46Z",
+      "side": 1,
+      "message": "kinda useless :)",
+      "range": {
+        "startLine": 1146,
+        "startChar": 20,
+        "endLine": 1146,
+        "endChar": 61
+      },
+      "revId": "cceb3b4ed257de9df2dc06af7b2e30c0c1b6da3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
