@@ -22,6 +22,30 @@
       "revId": "4b78cc37f961c4292c26fd0bd71651cad86a9d4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_4e59aff6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-01-13T23:15:52Z",
+      "side": 1,
+      "message": "yes, but be smart here. It is required if you use ALOG* macros in the context of these sources. If none of the macros are used, and instead __android_log_* functions are used, then using the subset android/log.h is prefered since it works in NDK _and_ bundled. log/log.h only works on bundled code, or in the proposed vendor NDK.\n\nYou are in burnt ground if unbundled, no access to the Vendor NDK, and you want to use the Android logging macros.",
+      "parentUuid": "c3bbe9cf_6e23d3d8",
+      "range": {
+        "startLine": 927,
+        "startChar": 22,
+        "endLine": 927,
+        "endChar": 29
+      },
+      "revId": "4b78cc37f961c4292c26fd0bd71651cad86a9d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
