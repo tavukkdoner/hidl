@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3bbe9cf_6e23d3d8",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T22:55:38Z",
+      "side": 1,
+      "message": "Also, maybe log/log.h is a better option here.",
+      "range": {
+        "startLine": 927,
+        "startChar": 22,
+        "endLine": 927,
+        "endChar": 29
+      },
+      "revId": "4b78cc37f961c4292c26fd0bd71651cad86a9d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
