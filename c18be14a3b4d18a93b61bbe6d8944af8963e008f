@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3bbe9cf_c220336c",
+        "filename": "FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-13T23:50:52Z",
+      "side": 1,
+      "message": "What does this save?",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_623207c9",
+        "filename": "FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-13T23:50:52Z",
+      "side": 1,
+      "message": "CHECK(other.mValid \u0026\u0026 (*this) \u003d\u003d other)",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_62e767f6",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-13T23:50:52Z",
+      "side": 1,
+      "message": "I would say this is also worthy of cleaning up, but it\u0027s a bigger change.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
