@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3bbe9cf_1fe8cbf5",
+        "filename": "test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T18:35:40Z",
+      "side": 1,
+      "message": "You mean MQDescriptor?",
+      "range": {
+        "startLine": 499,
+        "startChar": 58,
+        "endLine": 499,
+        "endChar": 69
+      },
+      "revId": "8003a43aa7d64afe168a216ceb377b737c6d5a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
