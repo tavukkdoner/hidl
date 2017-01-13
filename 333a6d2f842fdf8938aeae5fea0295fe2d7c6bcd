@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "835bb13e_6d8eb119",
+        "filename": "FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-01-13T20:32:14Z",
+      "side": 1,
+      "message": "This needs validation as well, but I think your other CL already takes care of that.",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "333a6d2f842fdf8938aeae5fea0295fe2d7c6bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
