@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "c3bbe9cf_6593f13f",
+        "filename": "FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T23:58:31Z",
+      "side": 1,
+      "message": "yeah I used to have that and for debugging changed to this... will do",
+      "parentUuid": "c3bbe9cf_623207c9",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_0585d5f3",
+        "filename": "FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T23:58:31Z",
+      "side": 1,
+      "message": "Protect against inappropriate usage of this constructor. For example:\nFQName(\"^^^^\", \"1.0\", \"\u0026\u0026\u0026\u0026\"); mValid would be true without this test.\n\n(I am just super cautious about these code... the only usage of this constructor, after this CL, is AST::addScopedTypeInternal)",
+      "parentUuid": "c3bbe9cf_c220336c",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bbe9cf_62e767f6",
         "filename": "main.cpp",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-13T23:50:52Z",
       "side": 1,
       "message": "I would say this is also worthy of cleaning up, but it\u0027s a bigger change.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "c18be14a3b4d18a93b61bbe6d8944af8963e008f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_e59e2144",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T23:58:31Z",
+      "side": 1,
+      "message": "yeah I didn\u0027t really see this line though",
+      "parentUuid": "c3bbe9cf_62e767f6",
       "range": {
         "startLine": 67,
         "startChar": 8,
