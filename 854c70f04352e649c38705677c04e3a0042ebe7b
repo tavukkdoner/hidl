@@ -379,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "a364350b_970c62f3",
+        "filename": "EnumType.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-13T00:14:21Z",
+      "side": 1,
+      "message": "Sorry didn\u0027t see it before\n\nyeah it is done in TemplatedType::setElementType\n\nHere is just a safety check before doing a static_cast",
+      "parentUuid": "a364350b_4d6e59aa",
+      "range": {
+        "startLine": 740,
+        "startChar": 24,
+        "endLine": 740,
+        "endChar": 30
+      },
+      "revId": "854c70f04352e649c38705677c04e3a0042ebe7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a364350b_0d1e212d",
         "filename": "Interface.cpp",
         "patchSetId": 15
