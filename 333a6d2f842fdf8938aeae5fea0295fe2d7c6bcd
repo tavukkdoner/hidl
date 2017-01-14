@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c3bbe9cf_7880f81f",
+        "filename": "FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-14T00:56:53Z",
+      "side": 1,
+      "message": "These checks are to enforce (explicitly and more readably) certain rules that the regex above already makes sure of. It doesn\u0027t hurt to remove these CHECKs, just less readable.",
+      "parentUuid": "c3bbe9cf_62ce8768",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 50
+      },
+      "revId": "333a6d2f842fdf8938aeae5fea0295fe2d7c6bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bbe9cf_82aabb73",
         "filename": "FQName.cpp",
         "patchSetId": 2
@@ -130,6 +154,30 @@
       "side": 1,
       "message": "no, before I apply, I want to know that I am not applying version but not package. I.e. I don\u0027t want to autofill @1.0 to\nandroid.hardware.foo::IFoo,\nwhere @1.0 is actually the version of current package, not foo\u0027s version.",
       "parentUuid": "c3bbe9cf_82aabb73",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 50
+      },
+      "revId": "333a6d2f842fdf8938aeae5fea0295fe2d7c6bcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_b899b09e",
+        "filename": "FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-14T00:56:53Z",
+      "side": 1,
+      "message": "Same; just to make the code more readable. I can remove this line though.",
+      "parentUuid": "c3bbe9cf_5806d406",
       "range": {
         "startLine": 244,
         "startChar": 4,
