@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3bbe9cf_ea99859d",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-16T19:30:30Z",
+      "side": 1,
+      "message": "this is still wrong because it would allow the package path \"android.h\" to match \"android.hardware\". We should probably check package components against each other instead. b/34325813",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 51
+      },
+      "revId": "6041ccf4563fc5de53bbfba5f542880efbce1ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
