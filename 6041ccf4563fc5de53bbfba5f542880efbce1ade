@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c3bbe9cf_fc6f8fa0",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-17T18:34:01Z",
+      "side": 1,
+      "message": "Notice there are separate arrays packageRoots and packageRootPaths. They are already split up :)",
+      "parentUuid": "c3bbe9cf_1c40c362",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 51
+      },
+      "revId": "6041ccf4563fc5de53bbfba5f542880efbce1ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bbe9cf_5cb31b4c",
         "filename": "test/vendor/1.0/IVendor.hal",
         "patchSetId": 2
@@ -60,6 +84,24 @@
       "writtenOn": "2017-01-17T18:24:49Z",
       "side": 1,
       "message": "Why are a, c, fun1 and fun3 deleted?",
+      "revId": "6041ccf4563fc5de53bbfba5f542880efbce1ade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3bbe9cf_3c7ae762",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-17T18:34:01Z",
+      "side": 1,
+      "message": "Because I wanted to make this Java compatible.",
+      "parentUuid": "c3bbe9cf_5cb31b4c",
       "revId": "6041ccf4563fc5de53bbfba5f542880efbce1ade",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
