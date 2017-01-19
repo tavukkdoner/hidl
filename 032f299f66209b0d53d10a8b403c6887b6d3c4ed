@@ -22,6 +22,30 @@
       "revId": "032f299f66209b0d53d10a8b403c6887b6d3c4ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "082efe90_c31451fc",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-19T04:53:28Z",
+      "side": 1,
+      "message": "The problem is here:\nhttps://cs.corp.google.com/android/system/libhidl/transport/include/hidl/HidlTransportSupport.h?type\u003dcs\u0026q\u003dcastInterface+hidl+p:android\u0026l\u003d75\n\nMaybe I can fix it with:\nhttps://cs.corp.google.com/android/frameworks/rs/cpp/util/StrongPointer.h?q\u003dstrongpointer.h\u0026dr\u0026l\u003d71\n\nBut I thought there was some reason why that won\u0027t work.",
+      "parentUuid": "082efe90_430f4118",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "032f299f66209b0d53d10a8b403c6887b6d3c4ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
