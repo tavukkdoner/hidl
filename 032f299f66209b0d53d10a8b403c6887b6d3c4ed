@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "082efe90_430f4118",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-19T04:32:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t work because:\n\nwe are taking sp\u003cIBase\u003e -\u003e sp\u003cIFoo\u003e, but the sp\u003cIBase\u003e gets deallocated. This is tricky since the service manager returns an IBase object. This works in binderized mode because the sp\u003cIBase\u003e is deallocated but the binder object in it is transferred into the object it is casted to.",
+      "range": {
+        "startLine": 191,
+        "startChar": 50,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "032f299f66209b0d53d10a8b403c6887b6d3c4ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
