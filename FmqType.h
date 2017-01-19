@@ -59,6 +59,10 @@ struct FmqType : public TemplatedType {
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
     bool isCompatibleElementType(Type *elementType) const override;
+
+    std::string getVtsType() const override;
+    status_t emitVtsTypeDeclarations(Formatter &out) const override;
+    status_t emitVtsAttributeType(Formatter &out) const override;
 private:
     std::string mNamespace;
     std::string mName;

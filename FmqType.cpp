@@ -16,8 +16,9 @@
 
 #include "FmqType.h"
 
-#include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
+#include <hidl-util/Formatter.h>
+#include <iostream>
 
 namespace android {
 
@@ -147,6 +148,43 @@ bool FmqType::resultNeedsDeref() const {
 
 bool FmqType::isCompatibleElementType(Type *elementType) const {
     return (!elementType->isInterface() && !elementType->needsEmbeddedReadWrite());
+}
+
+std::string FmqType::getVtsType() const {
+    if (mName == "MQDescriptorSync") {
+        return "TYPE_FMQ_SYNC";
+    } else if (mName == "MQDescriptorUnsync") {
+        return "TYPE_FMQ_UNSYNC";
+    } else {
+        std::cerr << "ERROR: invalid type name.\n";
+    }
+    return "";
+}
+
+status_t FmqType::emitVtsTypeDeclarations(Formatter &out) const {
+    out << "type: " << getVtsType() << "\n";
+    out << "fmq_value: {\n";
+    out.indent();
+    status_t err = mElementType->emitVtsTypeDeclarations(out);
+    if (err != OK) {
+        return err;
+    }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t FmqType::emitVtsAttributeType(Formatter &out) const {
+    out << "type: " << getVtsType() << "\n";
+    out << "fmq_value: {\n";
+    out.indent();
+    status_t status = mElementType->emitVtsAttributeType(out);
+    if (status != OK) {
+        return status;
+    }
+    out.unindent();
+    out << "}\n";
+    return OK;
 }
 
 }  // namespace android
