@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "082efe90_327a3425",
+        "filename": "FmqType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-19T20:55:50Z",
+      "side": 1,
+      "message": "Why? I think this should be similar to vector https://cs.corp.google.com/android/system/tools/hidl/VectorType.cpp?rcl\u003ded67717d5a1ebecc0e938acc21e49ed51393d580\u0026l\u003d717 ?",
+      "parentUuid": "082efe90_17984a95",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 21
+      },
+      "revId": "8a948683f1a7e7606457b981e2a6e4f09d2c2e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "082efe90_b787363b",
         "filename": "FmqType.cpp",
         "patchSetId": 1
