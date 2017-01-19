@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "082efe90_51e822f2",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-19T19:24:53Z",
+      "side": 1,
+      "message": "use ::descriptor instead of hard-coding here?",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 78
+      },
+      "revId": "3f92b4923ff7d21d5f6c0f0d35ad0f14552e52fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "082efe90_91632ac2",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-19T19:24:53Z",
+      "side": 1,
+      "message": "nit no need for .c_str(), I think we have cast from string to hidl_string",
+      "range": {
+        "startLine": 187,
+        "startChar": 91,
+        "endLine": 187,
+        "endChar": 99
+      },
+      "revId": "3f92b4923ff7d21d5f6c0f0d35ad0f14552e52fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
