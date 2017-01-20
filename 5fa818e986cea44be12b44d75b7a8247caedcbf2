@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "082efe90_d88665b5",
+        "filename": "FmqType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-20T05:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082efe90_e99ba2b6",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "5fa818e986cea44be12b44d75b7a8247caedcbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "082efe90_899adeaf",
         "filename": "FmqType.cpp",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "082efe90_b88b99ba",
+        "filename": "FmqType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-20T05:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082efe90_899adeaf",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 11
+      },
+      "revId": "5fa818e986cea44be12b44d75b7a8247caedcbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "082efe90_89e89ef3",
         "filename": "FmqType.cpp",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-19T22:52:25Z",
       "side": 1,
       "message": "this is the same code again but with one difference. Can we get rid of this duplicated code? Maybe have a function that returns fmq_value, and we can use the surrounding code as the default emitVtsAttributeType for all types?",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 14
+      },
+      "revId": "5fa818e986cea44be12b44d75b7a8247caedcbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "082efe90_f8aa4114",
+        "filename": "FmqType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-20T05:06:59Z",
+      "side": 1,
+      "message": "I moved the logic to TemplatedType so all types inherited from TemplatedType could share the code.",
+      "parentUuid": "082efe90_89e89ef3",
       "range": {
         "startLine": 178,
         "startChar": 4,
