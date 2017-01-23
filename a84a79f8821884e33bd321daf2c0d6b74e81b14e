@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "082efe90_afb20ca6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-23T23:17:41Z",
+      "side": 1,
+      "message": "So, essentially, you want me to write:\n\n\"(transport \u003d\u003d ::android::vintf::Transport::HWBINDER) || \"\n\"(transport \u003d\u003d ::android::vintf::Transport::PASSTHROUGH) || \"\n\"(transport \u003d\u003d ::android::vintf::Transport::EMPTY \u0026\u0026 !getStub)\"\n\n?",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 79
+      },
+      "revId": "a84a79f8821884e33bd321daf2c0d6b74e81b14e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
