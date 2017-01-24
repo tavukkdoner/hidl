@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "686e9a0f_05933cec",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-24T07:04:24Z",
+      "side": 1,
+      "message": "I think you should just use iface-\u003elocalName()",
+      "range": {
+        "startLine": 1836,
+        "startChar": 11,
+        "endLine": 1836,
+        "endChar": 16
+      },
+      "revId": "6a713b77fa455b68cdf0c137e316ce2ce5ccf031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
