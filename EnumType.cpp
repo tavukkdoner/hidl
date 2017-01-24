@@ -682,23 +682,11 @@ bool BitFieldType::isElidableType() const {
     return resolveToScalarType()->isElidableType();
 }
 
-status_t BitFieldType::emitVtsTypeDeclarations(Formatter &out) const {
-    out << "type: " << getVtsType() << "\n";
-    out << "enum_value: {\n";
-    out.indent();
-    status_t err = mElementType->emitVtsTypeDeclarations(out);
-    if (err != OK) {
-        return err;
-    }
-    out.unindent();
-    out << "}\n";
-    return OK;
-}
-
 status_t BitFieldType::emitVtsAttributeType(Formatter &out) const {
     out << "type: " << getVtsType() << "\n";
-    out << "predefined_type: \""
-        << static_cast<NamedType *>(mElementType)->fullName() << "\"\n";
+    out << "scalar_type: \""
+        << mElementType->resolveToScalarType()->getVtsScalarType()
+        << "\"\n";
     return OK;
 }
 
