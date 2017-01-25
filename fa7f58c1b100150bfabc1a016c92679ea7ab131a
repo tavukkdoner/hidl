@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f01702a_5a0fac7e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-25T01:18:44Z",
+      "side": 1,
+      "message": "Notice that I also moved sm and pm below inside the if",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 15
+      },
+      "revId": "fa7f58c1b100150bfabc1a016c92679ea7ab131a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "199dc8fb_9c91f470",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-25T01:18:44Z",
+      "side": 1,
+      "message": "^",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 19
+      },
+      "revId": "fa7f58c1b100150bfabc1a016c92679ea7ab131a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
