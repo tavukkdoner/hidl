@@ -45,6 +45,29 @@
       "revId": "132362395dbc1ec52a70a5a4587ce1dd7616a8da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad470e2_747fb0a0",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-01-25T21:28:36Z",
+      "side": 1,
+      "message": "it\u0027s not impossible to remove scalar_type. this\u0027d be a very practical choice at this time because hidl-gen defines mask as a scalar variable.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 18
+      },
+      "revId": "132362395dbc1ec52a70a5a4587ce1dd7616a8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
