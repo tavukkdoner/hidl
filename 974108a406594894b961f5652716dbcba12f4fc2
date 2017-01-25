@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05463e9a_08e507f5",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-25T02:22:15Z",
+      "side": 1,
+      "message": "(talked offline) let\u0027s keep both scalar_type and predefined_type here.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 18
+      },
+      "revId": "974108a406594894b961f5652716dbcba12f4fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
