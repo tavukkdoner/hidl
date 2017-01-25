@@ -22,6 +22,29 @@
       "revId": "132362395dbc1ec52a70a5a4587ce1dd7616a8da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4db266c_67dbb243",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-25T18:43:28Z",
+      "side": 1,
+      "message": "bidfield is a bit special, it is used like a scalar but defined like a vector (with enum as element), and unlike vector, vts could not derive directly its underlying c++ type so additional info of scalar_type is helpful.  \nThis may not be the ideal solution, but I would suggest to keep it now and we can revisit later if necessary.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 18
+      },
+      "revId": "132362395dbc1ec52a70a5a4587ce1dd7616a8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
