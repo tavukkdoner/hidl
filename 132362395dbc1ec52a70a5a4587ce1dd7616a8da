@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f01c00a2_be417876",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-25T06:57:03Z",
+      "side": 1,
+      "message": "I personally don\u0027t like this part, but if vtsc cannot easily find the underlying type given predefined_type only, then this is probably easier.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 18
+      },
+      "revId": "132362395dbc1ec52a70a5a4587ce1dd7616a8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
