@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f83028e6_48f9d2b0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-01-27T17:15:53Z",
+      "side": 1,
+      "message": "how an example value looks like?",
+      "range": {
+        "startLine": 1858,
+        "startChar": 11,
+        "endLine": 1858,
+        "endChar": 28
+      },
+      "revId": "d10feeaaad681c9f70330838f5d19e54ecfc98b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37bf3a00_e30e1176",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-01-27T17:15:53Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1860,
+        "startChar": 18,
+        "endLine": 1860,
+        "endChar": 27
+      },
+      "revId": "d10feeaaad681c9f70330838f5d19e54ecfc98b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
