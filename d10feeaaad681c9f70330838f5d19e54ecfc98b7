@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "fe8ac6f2_24dbd947",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-27T17:56:01Z",
+      "side": 1,
+      "message": "example: android.hardware.nfc@1.0",
+      "range": {
+        "startLine": 1858,
+        "startChar": 11,
+        "endLine": 1858,
+        "endChar": 28
+      },
+      "revId": "d10feeaaad681c9f70330838f5d19e54ecfc98b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37bf3a00_e30e1176",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
@@ -36,6 +59,29 @@
       "writtenOn": "2017-01-27T17:15:53Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 1860,
+        "startChar": 18,
+        "endLine": 1860,
+        "endChar": 27
+      },
+      "revId": "d10feeaaad681c9f70330838f5d19e54ecfc98b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd01c11f_90239e36",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-27T17:56:01Z",
+      "side": 1,
+      "message": "example: INfc",
       "range": {
         "startLine": 1860,
         "startChar": 18,
