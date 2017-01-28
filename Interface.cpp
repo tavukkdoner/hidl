@@ -676,7 +676,8 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
 status_t Interface::emitVtsAttributeType(Formatter &out) const {
     out << "type: " << getVtsType() << "\n"
         << "predefined_type: \""
-        << localName()
+        << (StringHelper::EndsWith(localName(), "Callback") ?
+            localName() : fullName())
         << "\"\n"
         << "is_callback: "
         << (StringHelper::EndsWith(localName(), "Callback") ? "true" : "false")

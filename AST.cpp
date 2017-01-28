@@ -519,6 +519,16 @@ void AST::getImportedPackagesHierarchy(std::set<FQName> *importSet) const {
     importSet->insert(newSet.begin(), newSet.end());
 }
 
+void AST::getAllImportedNames(std::set<FQName> *allImportNames) const {
+    for (const auto& name : mImportedNames) {
+        if (allImportNames->find(name) == allImportNames->end()) {
+            allImportNames->insert(name);
+        }
+        AST *ast = mCoordinator->parse(name);
+        ast->getAllImportedNames(allImportNames);
+    }
+}
+
 bool AST::isJavaCompatible() const {
     std::string ifaceName;
     if (!AST::isInterface(&ifaceName)) {
