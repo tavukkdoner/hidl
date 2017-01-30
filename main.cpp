@@ -313,6 +313,9 @@ static status_t isPackageJavaCompatible(
         }
 
         if (!ast->isJavaCompatible()) {
+            fprintf(stderr,
+                    "ERROR: NOT JAVA COMPATIBLE %s. Aborting.\n",
+                    fqName.string().c_str());
             *compatible = false;
             return OK;
         }
@@ -1044,6 +1047,7 @@ static status_t generateAndroidBpForPackage(
         && packageFQName.string() != "android.hardware.memtrack@1.0"
         && packageFQName.string() != "android.hardware.sensors@1.0"
         && packageFQName.string() != "android.hardware.soundtrigger@2.0"
+        && packageFQName.string() != "android.hardware.drm@1.0"
         && packageFQName.string()
             != "android.hardware.biometrics.fingerprint@2.1"
         && packageFQName.string()
