@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "282c11ed_1605585e",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-01-31T19:40:24Z",
+      "side": 1,
+      "message": "Zhuoyao, How is TYPE_HIDL_INTERFACE different from TYPE_HIDL_CALLBACK?\nYou can definitely pass interfaces around that does not has a name ending in \"Callback\". IServiceManager is doing this.",
+      "range": {
+        "startLine": 683,
+        "startChar": 26,
+        "endLine": 683,
+        "endChar": 34
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cffe373_659571dd",
         "filename": "generateVts.cpp",
         "patchSetId": 2
