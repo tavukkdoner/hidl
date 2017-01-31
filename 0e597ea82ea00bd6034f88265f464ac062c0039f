@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3e62191_1565a692",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:32:45Z",
+      "side": 1,
+      "message": "isn\u0027t this what you\u0027re looking for?",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a77a2d3_c03aa557",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:32:45Z",
+      "side": 1,
+      "message": "This is not good. \"Callback\" has no special meaning in hidl. Can we actually move this logic out of hidl-gen and into vts?",
+      "range": {
+        "startLine": 679,
+        "startChar": 11,
+        "endLine": 680,
+        "endChar": 37
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24350b74_c78fb509",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:32:45Z",
+      "side": 1,
+      "message": "yeah, just checked. I never +2\u0027d: this https://android-review.googlesource.com/c/302199/",
+      "range": {
+        "startLine": 683,
+        "startChar": 26,
+        "endLine": 683,
+        "endChar": 34
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cffe373_659571dd",
         "filename": "generateVts.cpp",
         "patchSetId": 2
