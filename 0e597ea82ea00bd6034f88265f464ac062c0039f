@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "569e6e86_1d45aa44",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-31T19:56:01Z",
+      "side": 1,
+      "message": "Not exactly the same, this method does not contain imports within the same package, also it includes all packages specified with import statement, while I just want to include package that actually imported (packages that contain types/interface used in the current ast).",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a77a2d3_c03aa557",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -82,6 +105,29 @@
       "writtenOn": "2017-01-31T19:40:24Z",
       "side": 1,
       "message": "Zhuoyao, How is TYPE_HIDL_INTERFACE different from TYPE_HIDL_CALLBACK?\nYou can definitely pass interfaces around that does not has a name ending in \"Callback\". IServiceManager is doing this.",
+      "range": {
+        "startLine": 683,
+        "startChar": 26,
+        "endLine": 683,
+        "endChar": 34
+      },
+      "revId": "0e597ea82ea00bd6034f88265f464ac062c0039f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869a099d_ece3cc5b",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-01-31T19:56:01Z",
+      "side": 1,
+      "message": "VTS needs to distinguish interface and callback as it handles them differently.. but as Steven suggested, it could be handled on the vts side",
       "range": {
         "startLine": 683,
         "startChar": 26,
