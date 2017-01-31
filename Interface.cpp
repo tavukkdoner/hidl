@@ -52,6 +52,7 @@ enum {
     HIDL_LINK_TO_DEATH_TRANSACTION,
     HIDL_UNLINK_TO_DEATH_TRANSACTION,
     HIDL_SET_HAL_INSTRUMENTATION_TRANSACTION,
+    HIDL_GET_REF_INFO_TRANSACTION,
     LAST_HIDL_TRANSACTION   = 0x00ffffff,
 };
 
@@ -264,6 +265,39 @@ bool Interface::fillGetDescriptorMethod(Method *method) const {
     return true;
 }
 
+bool Interface::fillGetReferenceInfoMethod(Method *method) const {
+    if (method->name() != "getReferenceInfo") {
+        return false;
+    }
+
+    method->fillImplementation(
+        HIDL_GET_REF_INFO_TRANSACTION,
+        {
+            {IMPL_HEADER,
+                [this](auto &out) {
+                    // getReferenceInfo returns N/A for local objects.
+                    out << "_hidl_cb({ -1 });\n"
+                        << "return ::android::hardware::Void();";
+                }
+            },
+            {IMPL_STUB_IMPL,
+                [this](auto &out) {
+                    // uses BHwBinder->getStrongCount()
+                    out << "_hidl_cb({ this->getStrongCount() });\n"
+                        << "return ::android::hardware::Void();";
+                }
+            }
+        }, /* cppImpl */
+        { { IMPL_HEADER, [this](auto &out) {
+            out << "ReferenceInfo info = new ReferenceInfo();\n"
+                << "info.refCount = -1;\n"
+                << "return info;";
+        } } } /* javaImpl */
+    );
+
+    return true;
+}
+
 static std::map<std::string, Method *> gAllReservedMethods;
 
 bool Interface::addMethod(Method *method) {
@@ -310,7 +344,8 @@ bool Interface::addAllReservedMethods() {
             || fillSyspropsChangedMethod(method)
             || fillLinkToDeathMethod(method)
             || fillUnlinkToDeathMethod(method)
-            || fillSetHALInstrumentationMethod(method);
+            || fillSetHALInstrumentationMethod(method)
+            || fillGetReferenceInfoMethod(method);
         if (!fillSuccess) {
             LOG(ERROR) << "ERROR: hidl-gen does not recognize a reserved method "
                        << method->name();
