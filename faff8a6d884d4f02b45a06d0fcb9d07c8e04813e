@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e4ac162_bbcea0ba",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:18:06Z",
+      "side": 1,
+      "message": "it\u0027s not aborting",
+      "range": {
+        "startLine": 317,
+        "startChar": 52,
+        "endLine": 317,
+        "endChar": 60
+      },
+      "revId": "faff8a6d884d4f02b45a06d0fcb9d07c8e04813e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19184a27_849327da",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:18:06Z",
+      "side": 1,
+      "message": "WARNING",
+      "range": {
+        "startLine": 317,
+        "startChar": 21,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "faff8a6d884d4f02b45a06d0fcb9d07c8e04813e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a7324_9fefe231",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:18:06Z",
+      "side": 1,
+      "message": "you\u0027re only printing that the first fqName happens to be !isJavaCompatible. It might be better to print all of them if that\u0027s the case.",
+      "range": {
+        "startLine": 318,
+        "startChar": 20,
+        "endLine": 318,
+        "endChar": 26
+      },
+      "revId": "faff8a6d884d4f02b45a06d0fcb9d07c8e04813e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da6e6e2_8dd35161",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-01-31T19:18:06Z",
+      "side": 1,
+      "message": "can you put higher level warnings instead like this?",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 24
+      },
+      "revId": "faff8a6d884d4f02b45a06d0fcb9d07c8e04813e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
