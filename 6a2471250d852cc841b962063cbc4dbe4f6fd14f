@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "2def0b25_6c564490",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-02-01T15:16:09Z",
+      "side": 1,
+      "message": "Mmm, I think \u0027this-\u003egetStrongCount()\u0027 is correct. There are several refcounted objects in several  processes, forex for NFC:\n\n1) INfc server object in NFC HAL\n2) BnHwNfc created in NFC HAL when calling sm-\u003eadd() (holds sp\u003c\u003e to 1. in mImpl)\n3) BpHwNfc object created in hwservicemanager, which increments refcount of BnHwNfc object (2)\n4) BpHwNfc object created in NFC stack, which also increments refcount of BnHwNfc object (2)\n\nI think the refcount we care about is the one on the BnHwNfc object; since the NFC HAL process itself doesn\u0027t hold a reference to it, you\u0027d expect the refcount to be 2. If you want to include the server object itself, you could add this-\u003egetStrongCount() to mImpl-\u003egetStrongCount() also.\n\nAll this said, when testing this on my own device the numbers still don\u0027t quite add up. Investigating.",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "6a2471250d852cc841b962063cbc4dbe4f6fd14f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b09335d_a3b18b60",
         "filename": "Interface.cpp",
         "patchSetId": 2
