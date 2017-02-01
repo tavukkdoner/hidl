@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1345b649_3144923b",
+        "filename": "AST.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-02-01T21:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 524,
+        "startChar": 8,
+        "endLine": 526,
+        "endChar": 9
+      },
+      "revId": "4f9016b8ff4a065a00fecaf1368bf9f4d67b21c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10d4019e_4dbcee0b",
         "filename": "generateVts.cpp",
         "patchSetId": 7
@@ -36,6 +59,29 @@
       "writtenOn": "2017-02-01T21:42:58Z",
       "side": 1,
       "message": "if (!thing) { A } else { B }\n\n--\u003e\n\nif (thing) { B } else { A }\n\nIt\u0027s much more readable that way",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "4f9016b8ff4a065a00fecaf1368bf9f4d67b21c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d3f7e2_b1245f22",
+        "filename": "generateVts.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-02-01T21:50:33Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 55,
         "startChar": 5,
