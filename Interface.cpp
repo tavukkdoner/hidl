@@ -120,7 +120,8 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
             {
                 {IMPL_HEADER,
                     [](auto &out) {
-                        out << "return (recipient != nullptr);\n";
+                        out << "(void)cookie;\n"
+                            << "return (recipient != nullptr);\n";
                     }
                 },
                 {IMPL_PROXY,
@@ -130,7 +131,8 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
                             << "it != _hidl_mDeathRecipients.end();"
                             << "++it) {\n";
                         out.indent([&] {
-                            out.sIf("(*it)->getRecipient() == recipient", [&] {
+                            out.sIf("(*it)->getRecipient() == recipient || "
+                                    "(recipient == nullptr && (*it)->getCookie() == cookie)", [&] {
                                 out << "::android::status_t status = remote()->unlinkToDeath(*it);\n"
                                     << "_hidl_mDeathRecipients.erase(it);\n"
                                     << "return status == ::android::OK;\n";
@@ -150,7 +152,7 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
                 },
                 {IMPL_PROXY,
                     [this](auto &out) {
-                        out << "return mRemote.unlinkToDeath(recipient);\n";
+                        out << "return mRemote.unlinkToDeath(recipient, cookie);\n";
                     }
                 },
                 {IMPL_STUB, nullptr /* don't generate code */}
@@ -158,6 +160,7 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
     );
     return true;
 }
+
 bool Interface::fillSyspropsChangedMethod(Method *method) const {
     if (method->name() != "notifySyspropsChanged") {
         return false;

@@ -763,12 +763,16 @@ public final class HidlTestJava {
         // This must always be done last, since it will kill the native server process
         HidlDeathRecipient recipient1 = new HidlDeathRecipient();
         HidlDeathRecipient recipient2 = new HidlDeathRecipient();
+        HidlDeathRecipient recipient3 = new HidlDeathRecipient();
 
         final int cookie1 = 0x1481;
         final int cookie2 = 0x1482;
+        final int cookie3 = 0x1483;
         ExpectTrue(proxy.linkToDeath(recipient1, cookie1));
         ExpectTrue(proxy.linkToDeath(recipient2, cookie2));
-        ExpectTrue(proxy.unlinkToDeath(recipient2));
+        ExpectTrue(proxy.linkToDeath(recipient3, cookie3));
+        ExpectTrue(proxy.unlinkToDeath(recipient2, 0));
+        ExpectTrue(proxy.unlinkToDeath(null, cookie3));
         try {
             proxy.dieNow();
         } catch (RemoteException e) {
