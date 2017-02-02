@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ce7969_9d9cf290",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-02T22:50:47Z",
+      "side": 1,
+      "message": "if (packageFQName.inPackage(\"android.hardware.test\"))\n\n(doesn\u0027t matter, but your current code would also block, say, android.hardware.testbed from having this stuff generated)",
+      "range": {
+        "startLine": 1005,
+        "startChar": 33,
+        "endLine": 1005,
+        "endChar": 46
+      },
+      "revId": "3bcca70def27a26a3b0f49cb29b8a919f8243f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
