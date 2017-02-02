@@ -124,7 +124,8 @@ Method *Interface::createUnlinkToDeathMethod() const {
     auto *results = new std::vector<TypedVar *> {
         new TypedVar("success", new ScalarType(ScalarType::KIND_BOOL)) };
     auto *args = new std::vector<TypedVar *> {
-        new TypedVar("recipient", new DeathRecipientType()) };
+        new TypedVar("recipient", new DeathRecipientType()),
+        new TypedVar("cookie", new ScalarType(ScalarType::KIND_UINT64)) };
 
     return new Method("unlinkToDeath",
             args,
@@ -135,7 +136,8 @@ Method *Interface::createUnlinkToDeathMethod() const {
             {
                 {IMPL_HEADER,
                     [](auto &out) {
-                        out << "return (recipient != nullptr);\n";
+                        out << "(void)cookie;\n"
+                            << "return (recipient != nullptr);\n";
                     }
                 },
                 {IMPL_PROXY,
@@ -145,7 +147,8 @@ Method *Interface::createUnlinkToDeathMethod() const {
                             << "it != _hidl_mDeathRecipients.end();"
                             << "++it) {\n";
                         out.indent([&] {
-                            out.sIf("(*it)->getRecipient() == recipient", [&] {
+                            out.sIf("(*it)->getRecipient() == recipient || "
+                                    "((*it)->getRecipient() == nullptr && (*it)->getCookie() == cookie)", [&] {
                                 out << "::android::status_t status = remote()->unlinkToDeath(*it);\n"
                                     << "_hidl_mDeathRecipients.erase(it);\n"
                                     << "return status == ::android::OK;\n";

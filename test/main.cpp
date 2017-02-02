@@ -1347,7 +1347,7 @@ TEST_F(HidlTest, DeathRecipientTest) {
 
     EXPECT_TRUE(dyingFoo->linkToDeath(recipient, 0x1481));
     EXPECT_TRUE(dyingFoo->linkToDeath(recipient2, 0x2592));
-    EXPECT_TRUE(dyingFoo->unlinkToDeath(recipient2));
+    EXPECT_TRUE(dyingFoo->unlinkToDeath(recipient2, 0));
 
     if (gMode != BINDERIZED) {
         // Passthrough doesn't fire, nor does it keep state of
@@ -1356,7 +1356,7 @@ TEST_F(HidlTest, DeathRecipientTest) {
         return;
     }
 
-    EXPECT_FALSE(dyingFoo->unlinkToDeath(recipient2));
+    EXPECT_FALSE(dyingFoo->unlinkToDeath(recipient2, 0));
     killServer("dyingFoo");
 
     std::unique_lock<std::mutex> lock(recipient->mutex);
