@@ -1344,10 +1344,13 @@ struct HidlDeathRecipient : hidl_death_recipient {
 TEST_F(HidlTest, DeathRecipientTest) {
     sp<HidlDeathRecipient> recipient = new HidlDeathRecipient();
     sp<HidlDeathRecipient> recipient2 = new HidlDeathRecipient();
+    sp<HidlDeathRecipient> recipient3 = new HidlDeathRecipient();
 
     EXPECT_TRUE(dyingFoo->linkToDeath(recipient, 0x1481));
     EXPECT_TRUE(dyingFoo->linkToDeath(recipient2, 0x2592));
-    EXPECT_TRUE(dyingFoo->unlinkToDeath(recipient2));
+    EXPECT_TRUE(dyingFoo->linkToDeath(recipient3, 0x2222));
+    EXPECT_TRUE(dyingFoo->unlinkToDeath(recipient2, 0));
+    EXPECT_TRUE(dyingFoo->unlinkToDeath(nullptr, 0x2222));
 
     if (gMode != BINDERIZED) {
         // Passthrough doesn't fire, nor does it keep state of
@@ -1356,7 +1359,8 @@ TEST_F(HidlTest, DeathRecipientTest) {
         return;
     }
 
-    EXPECT_FALSE(dyingFoo->unlinkToDeath(recipient2));
+    EXPECT_FALSE(dyingFoo->unlinkToDeath(recipient2, 0));
+    EXPECT_FALSE(dyingFoo->unlinkToDeath(recipient3, 0));
     killServer("dyingFoo");
 
     std::unique_lock<std::mutex> lock(recipient->mutex);
