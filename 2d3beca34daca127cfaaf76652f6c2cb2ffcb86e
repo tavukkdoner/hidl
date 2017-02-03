@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4942bbc6_b3cd368f",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-03T03:02:31Z",
+      "side": 1,
+      "message": "how about FQName::removeVersion() so we have self-documenting code",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "2d3beca34daca127cfaaf76652f6c2cb2ffcb86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa1b50fa_ca4c4e0a",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-03T03:02:31Z",
+      "side": 1,
+      "message": "make constant",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "2d3beca34daca127cfaaf76652f6c2cb2ffcb86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
