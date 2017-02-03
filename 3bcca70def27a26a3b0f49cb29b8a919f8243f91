@@ -22,6 +22,30 @@
       "revId": "3bcca70def27a26a3b0f49cb29b8a919f8243f91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12ee46fd_76cffc4c",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-02-03T00:14:14Z",
+      "side": 1,
+      "message": "Right, we could revisit this if we are going to have those hals.",
+      "parentUuid": "54ce7969_9d9cf290",
+      "range": {
+        "startLine": 1005,
+        "startChar": 33,
+        "endLine": 1005,
+        "endChar": 46
+      },
+      "revId": "3bcca70def27a26a3b0f49cb29b8a919f8243f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
