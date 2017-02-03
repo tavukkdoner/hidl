@@ -282,7 +282,13 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
             },
             {IMPL_STUB_IMPL,
                 [this](auto &out) {
-                    out << "_hidl_cb({ getpid(), reinterpret_cast<uint64_t>(this) });\n"
+                    out << "_hidl_cb(";
+                    out.block([&] {
+                        out << "getpid(),\n"
+                            << "::android::hardware::callerIsRoot() "
+                            << "? reinterpret_cast<uint64_t>(this) : 0\n";
+                    });
+                    out << ");\n"
                         << "return ::android::hardware::Void();";
                 }
             }

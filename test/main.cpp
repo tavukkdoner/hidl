@@ -730,6 +730,31 @@ TEST_F(HidlTest, ServiceAllNotificationTest) {
     }
 }
 
+TEST_F(HidlTest, DebugInfo) {
+    if(getuid() != 0) {
+        std::cerr << "Warning: HidlTest.DebugInfo needs root." << std::endl;
+        return;
+    }
+
+    if (gMode == BINDERIZED) {
+        EXPECT_OK(bar->getDebugInfo([&] (const auto &debugInfo) {
+            EXPECT_NE(debugInfo.pid, getpid());
+            EXPECT_NE(debugInfo.ptr, 0u) << "getDebugInfo does not trust root user.";
+        }));
+        CHECK(seteuid(100) == 0);
+        EXPECT_OK(bar->getDebugInfo([&] (const auto &debugInfo) {
+            EXPECT_NE(debugInfo.pid, getpid());
+            EXPECT_EQ(debugInfo.ptr, 0u) << "getDebugInfo leaks address to non-root caller.";
+        }));
+        CHECK(seteuid(0) == 0);
+    } else {
+        EXPECT_OK(bar->getDebugInfo([&] (const auto &debugInfo) {
+            EXPECT_EQ(debugInfo.pid, -1) << "getDebugInfo returns something for passthrough";
+            EXPECT_EQ(debugInfo.ptr, 0u) << "getDebugInfo returns something for passthrough.";
+        }));
+    }
+}
+
 TEST_F(HidlTest, TestToken) {
     Return<uint64_t> ret = tokenManager->createToken(manager);
     EXPECT_OK(ret);
