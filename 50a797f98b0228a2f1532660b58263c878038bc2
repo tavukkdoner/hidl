@@ -22,6 +22,30 @@
       "revId": "50a797f98b0228a2f1532660b58263c878038bc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16ef2a6_cea66be0",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-03T19:02:32Z",
+      "side": 1,
+      "message": "They are the same check indeed.\nI simply don\u0027t want line 426 to segfault, so explicitly check for nullptr here.",
+      "parentUuid": "778b996e_e12b6b10",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 425,
+        "endChar": 9
+      },
+      "revId": "50a797f98b0228a2f1532660b58263c878038bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
