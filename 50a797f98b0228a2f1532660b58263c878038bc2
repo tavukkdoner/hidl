@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "778b996e_e12b6b10",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-03T18:30:54Z",
+      "side": 1,
+      "message": "actually, should we CHECK that (iface-\u003esuperType \u003d\u003d nullptr) \u003c\u003d\u003e isBase?",
+      "range": {
+        "startLine": 422,
+        "startChar": 8,
+        "endLine": 425,
+        "endChar": 9
+      },
+      "revId": "50a797f98b0228a2f1532660b58263c878038bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
