@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "183ddc30_dd548bd3",
+        "filename": "c2hal/c2hal_l.ll",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-04T08:50:24Z",
+      "side": 1,
+      "message": "these hide flux functions that are unused but generated unless turned off",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "9ce3184b2a3367f992825d3ba639008d88cc5794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9453f309_bf904882",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-04T08:50:24Z",
+      "side": 1,
+      "message": "these hide flux functions that are unused but generated unless turned off",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "9ce3184b2a3367f992825d3ba639008d88cc5794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
