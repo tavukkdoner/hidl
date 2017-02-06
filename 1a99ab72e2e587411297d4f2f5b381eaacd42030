@@ -93,6 +93,30 @@
       "revId": "1a99ab72e2e587411297d4f2f5b381eaacd42030",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f0c0a4_cd153a69",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-06T23:40:52Z",
+      "side": 1,
+      "message": "I want to expose the API as a nice size_t, but internally I will use a signed integer for empty values.",
+      "parentUuid": "09088fc3_e3a7aff6",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "1a99ab72e2e587411297d4f2f5b381eaacd42030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
