@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a0079d8d_80af6e01",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-07T01:13:23Z",
+      "side": 1,
+      "message": "Actually, I will leave a comment in the bug and enforce this in a follow up CL. There is a lot of tests needs to be fixed because of this.\nIExtLight -\u003e ILight\nIBar, IBaz -\u003e IFoo\n\nI am still not convinced that we should enforce this though. Let\u0027s discuss this in the bug.",
+      "parentUuid": "7dd85b28_ada9b18c",
+      "range": {
+        "startLine": 427,
+        "startChar": 8,
+        "endLine": 430,
+        "endChar": 9
+      },
+      "revId": "fb830a4ec9647427b47f6e97e249ab376f67b599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2521f1ef_85111642",
         "filename": "Coordinator.cpp",
         "patchSetId": 3
