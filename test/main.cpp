@@ -658,8 +658,16 @@ TEST_F(HidlTest, ServiceListByInterfaceTest) {
 TEST_F(HidlTest, ServiceParentTest) {
     if (gMode == BINDERIZED) {
         sp<IParent> parent = IParent::getService("child");
-
         EXPECT_NE(parent, nullptr);
+        pid_t pid;
+        if (( pid = fork()) == 0) {
+            sp<IParent> parent2 = IParent::getService("child");
+            EXPECT_NE(parent2, nullptr);
+            exit(0);
+        } else {
+            int status;
+            ASSERT_EQ(pid, waitpid(pid, &status, 0 /* options */));
+        }
     }
 }
 
