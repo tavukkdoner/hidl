@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7dd85b28_ada9b18c",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-07T00:16:54Z",
+      "side": 1,
+      "message": "We should be that strict?\nOkay.",
+      "parentUuid": "d741c822_411c710d",
+      "range": {
+        "startLine": 427,
+        "startChar": 8,
+        "endLine": 430,
+        "endChar": 9
+      },
+      "revId": "fb830a4ec9647427b47f6e97e249ab376f67b599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2521f1ef_85111642",
         "filename": "Coordinator.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-04T09:37:17Z",
       "side": 1,
       "message": "I thought you needed to be LOG(VERBOSE) to be surpressed?",
+      "range": {
+        "startLine": 432,
+        "startChar": 8,
+        "endLine": 432,
+        "endChar": 18
+      },
+      "revId": "fb830a4ec9647427b47f6e97e249ab376f67b599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e993a6c9_f857c764",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-07T00:16:54Z",
+      "side": 1,
+      "message": "yeah.",
+      "parentUuid": "2521f1ef_85111642",
       "range": {
         "startLine": 432,
         "startChar": 8,
