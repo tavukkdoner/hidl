@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deccdbb2_62c29199",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-09T21:41:00Z",
+      "side": 1,
+      "message": "we really should be holding function pointers in an array or something.",
+      "range": {
+        "startLine": 370,
+        "startChar": 27,
+        "endLine": 377,
+        "endChar": 39
+      },
+      "revId": "e6f3f62ff9ee74594521cc381ecd8c85171cf0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
