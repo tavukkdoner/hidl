@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a1791f7_bfb78b2e",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-10T02:01:04Z",
+      "side": 1,
+      "message": "For this in particular, it is a programmer error. line 359 should have already check this.",
+      "parentUuid": "9a7f51cb_42e25ba2",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "413400d6_a67bc01b",
         "filename": "Coordinator.cpp",
         "patchSetId": 6
