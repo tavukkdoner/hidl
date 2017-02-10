@@ -22,6 +22,30 @@
       "revId": "1faabf1e3fa71fc2cb57bd0e0489487a0a43a7b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3daa8bf_27fe743d",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-10T20:47:38Z",
+      "side": 1,
+      "message": "We used to return empty string if it doesn\u0027t exist.\n\nMy rationale is that returning 0 here could make later code fail and harder to debug, and should thus fail prematurely.\n\nMaybe log(warning) instead?",
+      "parentUuid": "1d333548_5dedfc44",
+      "range": {
+        "startLine": 453,
+        "startChar": 4,
+        "endLine": 453,
+        "endChar": 23
+      },
+      "revId": "1faabf1e3fa71fc2cb57bd0e0489487a0a43a7b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
