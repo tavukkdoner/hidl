@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c983bf3_339f557a",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 22
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82f3dae9_2e907123",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": "nit: something like android.hardware.foo@1.0",
+      "range": {
+        "startLine": 358,
+        "startChar": 34,
+        "endLine": 358,
+        "endChar": 38
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a7f51cb_42e25ba2",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": "We\u0027re trying to cut these out.\n\nPlease put a nice error and return status_t !OK b/35181507",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "413400d6_a67bc01b",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": "I thought you were also going to check that y-2, y-3, ..., etc... don\u0027t exist.",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 5
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99b3a7f3_39605706",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": "nit: we honestly should abstract this into a function\n\ntypes is all over the place now",
+      "range": {
+        "startLine": 400,
+        "startChar": 12,
+        "endLine": 400,
+        "endChar": 43
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23386ad4_45b5eec1",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T01:52:58Z",
+      "side": 1,
+      "message": "nit: this code would be much more readable (and have better errors for the user) if you split this up into two errors",
+      "range": {
+        "startLine": 412,
+        "startChar": 54,
+        "endLine": 412,
+        "endChar": 69
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
