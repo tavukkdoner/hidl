@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8d145c25_8d9005a6",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-10T01:55:53Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "82f3dae9_2e907123",
+      "range": {
+        "startLine": 358,
+        "startChar": 34,
+        "endLine": 358,
+        "endChar": 38
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a7f51cb_42e25ba2",
         "filename": "Coordinator.cpp",
         "patchSetId": 6
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e473a06e_73815815",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-10T01:55:53Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "9a7f51cb_42e25ba2",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "413400d6_a67bc01b",
         "filename": "Coordinator.cpp",
         "patchSetId": 6
@@ -82,6 +130,30 @@
       "writtenOn": "2017-02-10T01:52:58Z",
       "side": 1,
       "message": "I thought you were also going to check that y-2, y-3, ..., etc... don\u0027t exist.",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 5
+      },
+      "revId": "195339138807f62d4e3f174a49918dbc667fef56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cc2e8f4_912abc6b",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-10T01:55:53Z",
+      "side": 1,
+      "message": "Yes.\nThis CL doesn\u0027t completely fix b/28825532 yet. Will update it.",
+      "parentUuid": "413400d6_a67bc01b",
       "range": {
         "startLine": 386,
         "startChar": 4,
