@@ -4,7 +4,7 @@ subdirs = [
 ]
 
 cc_test {
-    name: "hidl_test",
+    name: "hidl_test_client",
     cflags: hidl_flags,
     gtest: false,
     srcs: ["main.cpp", "FooCallback.cpp"],
@@ -53,4 +53,25 @@ cc_test {
             suffix: "64",
         },
     },
+}
+
+cc_test {
+    name: "hidl_test_servers",
+    srcs: ["hidl_test_servers.cpp"],
+
+    shared_libs: [
+        "libbase",
+        "libhidlbase",
+        "libhidltransport",
+        "libhwbinder",
+        "liblog",
+        "libutils",
+        "android.hardware.tests.foo@1.0",
+        "android.hardware.tests.bar@1.0",
+        "android.hardware.tests.inheritance@1.0",
+        "android.hardware.tests.pointer@1.0",
+        "android.hardware.tests.memory@1.0",
+        "android.hidl.memory@1.0",
+        "android.hidl.token@1.0",
+    ],
 }
