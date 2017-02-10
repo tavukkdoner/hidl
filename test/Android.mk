@@ -22,5 +22,17 @@ $(LOCAL_BUILT_MODULE): $(the_py_script) $(HOST_OUT_EXECUTABLES)/hidl-gen
 	$(hide) python $(PRIVATE_PY_SCRIPT) $(PRIVATE_HIDL_EXEC) $(PRIVATE_CANONICAL_DIR) $(PRIVATE_OUT_DIR) $(PRIVATE_PACKAGE_ROOT)
 	$(hide) touch $@
 endif
+################################################################################
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := run_hidl_tests
+LOCAL_MODULE_CLASS := EXECUTABLES
+LOCAL_SRC_FILES := run_hidl_tests
+
+LOCAL_ADDITIONAL_DEPENDENCIES :=                \
+    hidl_test                                   \
+    create_hidl_test_servers
+
+include $(BUILD_PREBUILT)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
