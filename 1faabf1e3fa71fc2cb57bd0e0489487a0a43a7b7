@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d333548_5dedfc44",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-10T02:06:17Z",
+      "side": 1,
+      "message": "I\u0027m worried about these making their way into important code paths now that this is used in a lot of places.",
+      "range": {
+        "startLine": 453,
+        "startChar": 4,
+        "endLine": 453,
+        "endChar": 23
+      },
+      "revId": "1faabf1e3fa71fc2cb57bd0e0489487a0a43a7b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
