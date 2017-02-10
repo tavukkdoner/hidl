@@ -1,0 +1,8 @@
+echo "Testing 64-bit server with 32-bit client"
+
+# Test 32-bit server with 64-bit client
+create_hidl_test_servers64 &
+sleep 1
+NATIVE_PID=$!
+/data/nativetest/hidl_test/hidl_test32
+kill $NATIVE_PID 2>/dev/null

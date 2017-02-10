@@ -477,7 +477,6 @@ private:
         ALOGI("Environment setup beginning...");
         // starts this even for passthrough mode.
         // this is used in Bar's default implementation
-        addServer<IChild>("child");
         sleep(1);
         getServices();
         ALOGI("Environment setup complete.");
@@ -488,16 +487,7 @@ class BinderizedEnvironment : public HidlEnvironmentBase {
 public:
     virtual void SetUp() {
         ALOGI("Environment setup beginning...");
-
-        addServer<IMemoryTest>("memory");
-        addServer<IChild>("child");
-        addServer<IParent>("parent");
-        addServer<IFetcher>("fetcher");
-        addServer<IBar>("foo");
         addServer<IFoo>("dyingFoo");
-        addServer<IGraph>("graph");
-        addServer<IPointer>("pointer");
-
         sleep(1);
         getServices();
         ALOGI("Environment setup complete.");
