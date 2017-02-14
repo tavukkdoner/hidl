@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "937cac02_e40a8153",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-14T05:49:59Z",
+      "side": 1,
+      "message": "Please update IBinder.cpp in a follow up CL.",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "b8e15a5f4b4594115dd92c3249faf8148ae36d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
