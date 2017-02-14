@@ -769,7 +769,7 @@ TEST_F(HidlTest, TestSharedMemory) {
 
         EXPECT_EQ(memory->getSize(), mem.size());
 
-        memory->update();
+        memory->updateAll();
         memset(data, 0, memory->getSize());
         memory->commit();
 
