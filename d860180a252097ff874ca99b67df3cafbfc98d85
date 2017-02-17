@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b36c8765_10c14ddb",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-17T22:26:59Z",
+      "side": 1,
+      "message": "maybe simply hidl_test_servers?",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54dfcbe7_810e612d",
+        "filename": "test/create_hidl_test_servers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-17T22:26:59Z",
+      "side": 1,
+      "message": "Sleep forever http://stackoverflow.com/questions/36711131/how-to-sleep-forever-only-using-c11 (some of the answers looks error prone though)",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42e71e0f_db1a5786",
+        "filename": "test/create_hidl_test_servers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-17T22:26:59Z",
+      "side": 1,
+      "message": "combine main and Run()",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 63
+      },
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
