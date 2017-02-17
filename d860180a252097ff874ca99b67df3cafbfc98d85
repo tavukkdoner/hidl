@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "47e337d1_98abaae0",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-02-17T22:37:32Z",
+      "side": 1,
+      "message": "cc_test",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b36c8765_10c14ddb",
         "filename": "test/Android.bp",
         "patchSetId": 2
@@ -22,6 +45,46 @@
       "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "358ac897_0cc5bebd",
+        "filename": "test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-02-17T22:37:32Z",
+      "side": 1,
+      "message": "Then this isn\u0027t necessary",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890a876b_3fc163ae",
+        "filename": "test/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-02-17T22:37:32Z",
+      "side": 1,
+      "message": "This should be installed in data so that we don\u0027t accidentally ship this (or just use vts/cts as your test runner, since that seems to be the direction we\u0027re moving towards)",
+      "revId": "d860180a252097ff874ca99b67df3cafbfc98d85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
