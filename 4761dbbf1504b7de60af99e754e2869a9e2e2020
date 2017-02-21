@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fda4a462_6143c312",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-21T22:34:57Z",
+      "side": 1,
+      "message": "nit: rename hidl_test_clients.cpp (and update log tag)?",
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5c63687_2a669bce",
         "filename": "test/main.cpp",
         "patchSetId": 3
