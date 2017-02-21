@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37fa86d6_69b7f375",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "Yeah, I removed both this and the gtest param, it is set to true by default.",
+      "parentUuid": "361f636d_8eb13545",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "650e11c1_09a4b32e",
         "filename": "test/Android.bp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-21T22:37:21Z",
       "side": 1,
       "message": "can you add this below?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada24341_ca847d5c",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "Actually, I removed it from here as well, cc_test automatically builds both 32 and 64 bit binaries.",
+      "parentUuid": "650e11c1_09a4b32e",
       "range": {
         "startLine": 47,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ef2d9828_c43b3904",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398468f2_addeb5b8",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fda4a462_6143c312",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "de6fc26b_923a8735",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda4a462_6143c312",
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5c63687_2a669bce",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -99,6 +189,30 @@
       "writtenOn": "2017-02-21T22:33:26Z",
       "side": 1,
       "message": "This should go with the servers. Is that why you didn\u0027t move dyingFoo?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 1
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9105562a_07b88a71",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "I did not move this and the below forkServer/killServer code so that we could fork and kill dyingFoo from the client process itself. The client needs to kill dyingFoo to test death notifications right. Or maybe I can add a one way call to IFoo to cause the process to exit on its own? Let me know what you think.",
+      "parentUuid": "d5c63687_2a669bce",
       "range": {
         "startLine": 326,
         "startChar": 0,
@@ -157,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "e148fd98_2d94f41c",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "Yeah, sorry we don\u0027t need it here anymore.",
+      "parentUuid": "ef6adc3a_8b0294d7",
+      "range": {
+        "startLine": 478,
+        "startChar": 7,
+        "endLine": 478,
+        "endChar": 17
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fbc3784_7d0d0334",
         "filename": "test/main.cpp",
         "patchSetId": 3
@@ -168,6 +306,24 @@
       "writtenOn": "2017-02-21T22:33:26Z",
       "side": 1,
       "message": "I actually think we can remove the Binderized and the Passthrough environment",
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f057afb_fe6c761f",
+        "filename": "test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-21T23:26:35Z",
+      "side": 1,
+      "message": "It would depend on what we decide about dyingFoo.",
+      "parentUuid": "1fbc3784_7d0d0334",
       "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
