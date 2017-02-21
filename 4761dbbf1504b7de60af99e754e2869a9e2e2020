@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "361f636d_8eb13545",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-21T22:37:21Z",
+      "side": 1,
+      "message": "honestly, why do we have this AND gtest: false. Seems odd to me",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650e11c1_09a4b32e",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-21T22:37:21Z",
+      "side": 1,
+      "message": "can you add this below?",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398468f2_addeb5b8",
+        "filename": "test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-21T22:37:21Z",
+      "side": 1,
+      "message": "can you either delete this or add this below for consistency?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "4761dbbf1504b7de60af99e754e2869a9e2e2020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fda4a462_6143c312",
         "filename": "test/main.cpp",
         "patchSetId": 3
