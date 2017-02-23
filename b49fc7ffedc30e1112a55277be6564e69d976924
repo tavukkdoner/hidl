@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "91103332_ed33d5ff",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T21:43:02Z",
+      "side": 1,
+      "message": "That actually makes sense just reading your reply.",
+      "parentUuid": "aeef23f9_4d3c19e3",
+      "range": {
+        "startLine": 357,
+        "startChar": 11,
+        "endLine": 357,
+        "endChar": 40
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd011b86_50cf204b",
         "filename": "EnumType.cpp",
         "patchSetId": 3
@@ -137,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "c76cd50c_70af8fc1",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T21:43:02Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s kind of painful that bitfield emits the same type as before. Honestly, now that I think about it, it should be fine. Functions in a java class are in a different namespace than local member variables.",
+      "parentUuid": "c4470de4_06eac59e",
+      "range": {
+        "startLine": 412,
+        "startChar": 39,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b388a4e_8c4d41ee",
         "filename": "ScalarType.cpp",
         "patchSetId": 3
@@ -166,6 +214,29 @@
       "side": 1,
       "message": "sure",
       "parentUuid": "5b388a4e_8c4d41ee",
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015107d9_76b204e6",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T21:43:02Z",
+      "side": 1,
+      "message": "I honestly would prefer true/false for booleans",
+      "range": {
+        "startLine": 227,
+        "startChar": 40,
+        "endLine": 227,
+        "endChar": 43
+      },
       "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
