@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efbda478_e88d6ed8",
+        "filename": "test/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T20:00:51Z",
+      "side": 1,
+      "message": "one more nit since I\u0027m testing this locally. Shouldn\u0027t this be nativetest64? since it\u0027s 32+64 bit?",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adcd3433_263c9b2b",
+        "filename": "test/hidl_test",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T20:00:51Z",
+      "side": 1,
+      "message": "nit: for some reason, running it here gets rid of color output. Can we get that back?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51d6ddf7_6333ea2f",
+        "filename": "test/hidl_test",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T20:00:51Z",
+      "side": 1,
+      "message": "also, you should keep track of the exit status of each of these and report a total result at the end",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
