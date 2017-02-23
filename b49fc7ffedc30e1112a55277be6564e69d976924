@@ -16,6 +16,69 @@
       "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "129571af_ee56cc95",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T00:35:14Z",
+      "side": 1,
+      "message": "actually, why not always static?",
+      "range": {
+        "startLine": 357,
+        "startChar": 11,
+        "endLine": 357,
+        "endChar": 40
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd011b86_50cf204b",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T00:35:14Z",
+      "side": 1,
+      "message": "Can you use something that won\u0027t cause name collisions rather than adding it to the list of banned words?",
+      "range": {
+        "startLine": 412,
+        "startChar": 39,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b388a4e_8c4d41ee",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-23T00:35:14Z",
+      "side": 1,
+      "message": "nit: del",
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
