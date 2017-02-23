@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "c4470de4_06eac59e",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-23T01:37:20Z",
+      "side": 1,
+      "message": "Or, of course, we can have\n\ntoString(int o, bool isBitfield)\ntoString(int o) {return toString(o, false);} \n\nbut I am unsure if this is a good solution",
+      "parentUuid": "fd011b86_50cf204b",
+      "range": {
+        "startLine": 412,
+        "startChar": 39,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b388a4e_8c4d41ee",
         "filename": "ScalarType.cpp",
         "patchSetId": 3
