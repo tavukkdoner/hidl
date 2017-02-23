@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "4dadb87a_34268706",
+        "filename": "test/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-02-23T20:45:51Z",
+      "side": 1,
+      "message": "Setting LOCAL_MODULE_CLASS :\u003d NATIVE_TESTS means that you shouldn\u0027t need LOCAL_MODULE_PATH at all",
+      "parentUuid": "efbda478_e88d6ed8",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc93670_f5e4065d",
+        "filename": "test/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-02-23T20:45:51Z",
+      "side": 1,
+      "message": "LOCAL_REQUIRED_MODULES",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adcd3433_263c9b2b",
         "filename": "test/hidl_test",
         "patchSetId": 4
