@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "aeef23f9_4d3c19e3",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-23T00:39:57Z",
+      "side": 1,
+      "message": "You cannot have a static top level class in Java. You simply cannot put that keyword. http://stackoverflow.com/questions/7370808/why-cant-a-top-level-class-be-static-in-java",
+      "parentUuid": "129571af_ee56cc95",
+      "range": {
+        "startLine": 357,
+        "startChar": 11,
+        "endLine": 357,
+        "endChar": 40
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd011b86_50cf204b",
         "filename": "EnumType.cpp",
         "patchSetId": 3
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "6bb4b4ee_f9b1f0a1",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-23T00:39:57Z",
+      "side": 1,
+      "message": "I know, I know. :(\n\nin C++ we have toString\u003cE\u003e(int) (for bitfields) and toString(E) (for enums)\n\nin Java they are all toString(int), so I have to devise a different name.",
+      "parentUuid": "fd011b86_50cf204b",
+      "range": {
+        "startLine": 412,
+        "startChar": 39,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b388a4e_8c4d41ee",
         "filename": "ScalarType.cpp",
         "patchSetId": 3
@@ -76,6 +124,24 @@
       "writtenOn": "2017-02-23T00:35:14Z",
       "side": 1,
       "message": "nit: del",
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a55bc32_686db18d",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-23T00:39:57Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "5b388a4e_8c4d41ee",
       "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
