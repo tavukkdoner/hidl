@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bff267d9_d08822fe",
+        "filename": "test/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-24T00:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dadb87a_34268706",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cc93670_f5e4065d",
         "filename": "test/Android.mk",
         "patchSetId": 4
@@ -60,6 +84,30 @@
       "writtenOn": "2017-02-23T20:45:51Z",
       "side": 1,
       "message": "LOCAL_REQUIRED_MODULES",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535de71a_2cbeb099",
+        "filename": "test/Android.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-24T00:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc93670_f5e4065d",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4509345f_e01d1b34",
+        "filename": "test/hidl_test",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-24T00:41:42Z",
+      "side": 1,
+      "message": "discussed offline!",
+      "parentUuid": "adcd3433_263c9b2b",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51d6ddf7_6333ea2f",
         "filename": "test/hidl_test",
         "patchSetId": 4
@@ -106,6 +178,30 @@
       "writtenOn": "2017-02-23T20:00:51Z",
       "side": 1,
       "message": "also, you should keep track of the exit status of each of these and report a total result at the end",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "e27473ca8c8f5307c79da3eb889c7121e3193b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8963a6cb_1e3cbf3f",
+        "filename": "test/hidl_test",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-24T00:41:42Z",
+      "side": 1,
+      "message": "Added this in next PS!",
+      "parentUuid": "51d6ddf7_6333ea2f",
       "range": {
         "startLine": 39,
         "startChar": 16,
