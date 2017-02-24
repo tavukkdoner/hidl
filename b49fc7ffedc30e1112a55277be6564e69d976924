@@ -240,6 +240,30 @@
       "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60321894_37a45419",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-02-24T18:14:38Z",
+      "side": 1,
+      "message": "It reads \"ConvertToJavaHexString\"\n\n(but meh, this code path isn\u0027t actually used; just putting it here for completeness)",
+      "parentUuid": "015107d9_76b204e6",
+      "range": {
+        "startLine": 227,
+        "startChar": 40,
+        "endLine": 227,
+        "endChar": 43
+      },
+      "revId": "b49fc7ffedc30e1112a55277be6564e69d976924",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
