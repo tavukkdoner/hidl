@@ -22,6 +22,30 @@
       "revId": "c6bfddf5e6331caccbfa86a216c1fe9362b15069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e72056_97a1d127",
+        "filename": "test/hidl_test_servers.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-28T19:33:54Z",
+      "side": 1,
+      "message": "yeah, thanks for catching it, let me add the registration back!",
+      "parentUuid": "69d2e6ca_9298a88c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "c6bfddf5e6331caccbfa86a216c1fe9362b15069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
