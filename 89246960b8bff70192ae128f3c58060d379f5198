@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d213dcf_f70a37e3",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-28T00:56:47Z",
+      "side": 1,
+      "message": "should use defaultServicePassthroughImplementation now, really",
+      "range": {
+        "startLine": 688,
+        "startChar": 8,
+        "endLine": 696,
+        "endChar": 28
+      },
+      "revId": "89246960b8bff70192ae128f3c58060d379f5198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
