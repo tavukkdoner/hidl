@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41314af9_921619ce",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-02-28T00:54:41Z",
+      "side": 1,
+      "message": "This is testing the implementation. Shouldn\u0027t test moved-from objects.",
+      "range": {
+        "startLine": 696,
+        "startChar": 3,
+        "endLine": 698,
+        "endChar": 35
+      },
+      "revId": "331e3a75e0d1ca90c96eb7cbec7518ce3fffe93c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
