@@ -22,6 +22,30 @@
       "revId": "89246960b8bff70192ae128f3c58060d379f5198",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101429c1_6d9225c5",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-02-28T18:58:35Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "2d213dcf_f70a37e3",
+      "range": {
+        "startLine": 688,
+        "startChar": 8,
+        "endLine": 696,
+        "endChar": 28
+      },
+      "revId": "89246960b8bff70192ae128f3c58060d379f5198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
