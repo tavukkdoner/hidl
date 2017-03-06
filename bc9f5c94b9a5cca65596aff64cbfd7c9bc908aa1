@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6650459c_cf00ece1",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-06T14:35:22Z",
+      "side": 1,
+      "message": "nit: parenthesize",
+      "range": {
+        "startLine": 235,
+        "startChar": 23,
+        "endLine": 235,
+        "endChar": 40
+      },
+      "revId": "bc9f5c94b9a5cca65596aff64cbfd7c9bc908aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
