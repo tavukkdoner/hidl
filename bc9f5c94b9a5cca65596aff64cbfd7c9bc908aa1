@@ -70,6 +70,30 @@
       "revId": "bc9f5c94b9a5cca65596aff64cbfd7c9bc908aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c483187_2096787d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-06T23:36:09Z",
+      "side": 1,
+      "message": "No policy.\n\nOf course it doesn\u0027t matter (and hence I +2\u0027d), but it makes it easier to read.",
+      "parentUuid": "5a0a48d4_7115b3f4",
+      "range": {
+        "startLine": 235,
+        "startChar": 23,
+        "endLine": 235,
+        "endChar": 40
+      },
+      "revId": "bc9f5c94b9a5cca65596aff64cbfd7c9bc908aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
