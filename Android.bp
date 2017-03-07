@@ -32,6 +32,11 @@ cc_library_shared {
     name: "libhidl-gen",
     host_supported: true,
     cflags: hidl_flags,
+    product_variables: {
+        debuggable: {
+            cflags: ["-DENABLE_LEAK_ADDR"]
+        }
+    },
     srcs: [
         "Annotation.cpp",
         "ArrayType.cpp",
