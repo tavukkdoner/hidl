@@ -328,7 +328,13 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
             },
             {IMPL_STUB_IMPL,
                 [this](auto &out) {
-                    out << "_hidl_cb({ getpid(), reinterpret_cast<uint64_t>(this), \n"
+                    out << "_hidl_cb({ getpid(), "
+#ifdef ENABLE_LEAK_ADDR
+                        << "reinterpret_cast<uint64_t>(this)"
+#else
+                        << "0 /* ptr */"
+#endif
+                        << ", \n"
                         << sArch
                         << "});\n"
                         << "return ::android::hardware::Void();";
