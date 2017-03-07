@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45e37eff_dcaac622",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-03-07T21:42:18Z",
+      "side": 1,
+      "message": "debuggable is a property of the device. It\u0027s perfectly reasonable for us to omit this entire section for the host configuration. (We don\u0027t do that today, but we should)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "1a79180aef2fcde27979dc27eb37e5f067b8dbf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
