@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500ceeb8_2e8f518f",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-10T19:05:23Z",
+      "side": 0,
+      "message": "toHexString should be kept in details",
+      "range": {
+        "startLine": 305,
+        "startChar": 43,
+        "endLine": 305,
+        "endChar": 63
+      },
+      "revId": "b31fa4237cd4486f7a0bd468656ecfdf8335e119",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
