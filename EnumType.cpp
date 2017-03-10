@@ -302,7 +302,7 @@ status_t EnumType::emitTypeDefinitions(Formatter &out, const std::string /* pref
         << " o) ";
     out.block([&] {
         // include toHexString for scalar types
-        out << "using ::android::hardware::details::toHexString;\n"
+        out << "using ::android::hardware::toHexString;\n"
             << "std::string os;\n"
             << getBitfieldType()->getCppStackType() << " flipped = 0;\n"
             << "bool first = true;\n";
@@ -334,7 +334,7 @@ status_t EnumType::emitTypeDefinitions(Formatter &out, const std::string /* pref
         << " o) ";
 
     out.block([&] {
-        out << "using ::android::hardware::details::toHexString;\n";
+        out << "using ::android::hardware::toHexString;\n";
         for (EnumValue *value : values()) {
             out.sIf("o == " + fullName() + "::" + value->name(), [&] {
                 out << "return \"" << value->name() << "\";\n";
