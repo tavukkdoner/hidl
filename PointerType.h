@@ -45,6 +45,11 @@ struct PointerType : public Type {
             bool isReader,
             ErrorMode mode) const override;
 
+    void emitDump(
+            Formatter &out,
+            const std::string &streamName,
+            const std::string &name) const override;
+
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
 

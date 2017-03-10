@@ -75,5 +75,12 @@ status_t PointerType::emitVtsTypeDeclarations(Formatter &out) const {
     return OK;
 }
 
+void PointerType::emitDump(
+        Formatter &out,
+        const std::string &streamName,
+        const std::string &name) const {
+    emitDumpWithMethod(out, streamName, "::android::hardware::details::toString", name);
+}
+
 }  // namespace android
 

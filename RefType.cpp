@@ -79,6 +79,13 @@ void RefType::addNamedTypesToSet(std::set<const FQName> &set) const {
     mElementType->addNamedTypesToSet(set);
 }
 
+void RefType::emitDump(
+        Formatter &out,
+        const std::string &streamName,
+        const std::string &name) const {
+    emitDumpWithMethod(out, streamName, "::android::hardware::details::toString", name);
+}
+
 void RefType::emitReaderWriter(
         Formatter &,
         const std::string &,
