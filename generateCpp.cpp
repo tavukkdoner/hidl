@@ -578,9 +578,9 @@ status_t AST::generatePassthroughMethod(Formatter &out,
 
     for (const auto &arg : method->args()) {
         wrapPassthroughArg(out, arg, false /* addPrefixToName */, [&] {
-            out << "return ::android::hardware::Status::fromExceptionCode(\n";
+            out << "return ::android::hardware::details::Status::fromExceptionCode(\n";
             out.indent(2, [&] {
-                out << "::android::hardware::Status::EX_TRANSACTION_FAILED,\n"
+                out << "::android::hardware::details::Status::EX_TRANSACTION_FAILED,\n"
                     << "\"Cannot wrap passthrough interface.\");\n";
             });
         });
@@ -642,9 +642,9 @@ status_t AST::generatePassthroughMethod(Formatter &out,
 
         for (const auto &arg : method->results()) {
             wrapPassthroughArg(out, arg, true /* addPrefixToName */, [&] {
-                out << "_hidl_error = ::android::hardware::Status::fromExceptionCode(\n";
+                out << "_hidl_error = ::android::hardware::details::Status::fromExceptionCode(\n";
                 out.indent(2, [&] {
-                    out << "::android::hardware::Status::EX_TRANSACTION_FAILED,\n"
+                    out << "::android::hardware::details::Status::EX_TRANSACTION_FAILED,\n"
                         << "\"Cannot wrap passthrough interface.\");\n";
                 });
                 out << "return;\n";
@@ -1078,9 +1078,9 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
 // static
 void AST::generateCheckNonNull(Formatter &out, const std::string &nonNull) {
     out.sIf(nonNull + " == nullptr", [&] {
-        out << "return ::android::hardware::Status::fromExceptionCode(\n";
+        out << "return ::android::hardware::details::Status::fromExceptionCode(\n";
         out.indent(2, [&] {
-            out << "::android::hardware::Status::EX_ILLEGAL_ARGUMENT);\n";
+            out << "::android::hardware::details::Status::EX_ILLEGAL_ARGUMENT);\n";
         });
     }).endl().endl();
 }
@@ -1188,7 +1188,7 @@ status_t AST::generateProxyMethodSource(Formatter &out,
     out << "::android::hardware::Parcel _hidl_data;\n";
     out << "::android::hardware::Parcel _hidl_reply;\n";
     out << "::android::status_t _hidl_err;\n";
-    out << "::android::hardware::Status _hidl_status;\n\n";
+    out << "::android::hardware::details::Status _hidl_status;\n\n";
 
     declareCppReaderLocals(
             out, method->results(), true /* forResults */);
@@ -1496,7 +1496,7 @@ status_t AST::generateStubSource(
     out.sIf("_hidl_err == ::android::UNEXPECTED_NULL", [&] {
         out << "_hidl_err = ::android::hardware::writeToParcel(\n";
         out.indent(2, [&] {
-            out << "::android::hardware::Status::fromExceptionCode(::android::hardware::Status::EX_NULL_POINTER),\n";
+            out << "::android::hardware::details::Status::fromExceptionCode(::android::hardware::details::Status::EX_NULL_POINTER),\n";
             out << "_hidl_reply);\n";
         });
     });
@@ -1591,7 +1591,7 @@ status_t AST::generateStubSourceForMethod(
         }
 
         out << ");\n\n";
-        out << "::android::hardware::writeToParcel(::android::hardware::Status::ok(), "
+        out << "::android::hardware::writeToParcel(::android::hardware::details::Status::ok(), "
             << "_hidl_reply);\n\n";
 
         elidedReturn->type().emitReaderWriter(
@@ -1671,7 +1671,7 @@ status_t AST::generateStubSourceForMethod(
             out << "}\n";
             out << "_hidl_callbackCalled = true;\n\n";
 
-            out << "::android::hardware::writeToParcel(::android::hardware::Status::ok(), "
+            out << "::android::hardware::writeToParcel(::android::hardware::details::Status::ok(), "
                 << "_hidl_reply);\n\n";
 
             // First DFS: buffers
@@ -1731,7 +1731,7 @@ status_t AST::generateStubSourceForMethod(
             out << "}\n\n";
         } else {
             out << "::android::hardware::writeToParcel("
-                << "::android::hardware::Status::ok(), "
+                << "::android::hardware::details::Status::ok(), "
                 << "_hidl_reply);\n\n";
         }
     }
@@ -1906,16 +1906,16 @@ status_t AST::generatePassthroughSource(Formatter &out) const {
         out.indent();
         out << "if (!mOnewayQueue.push(fun)) {\n";
         out.indent();
-        out << "return ::android::hardware::Status::fromExceptionCode(\n";
+        out << "return ::android::hardware::details::Status::fromExceptionCode(\n";
         out.indent();
         out.indent();
-        out << "::android::hardware::Status::EX_TRANSACTION_FAILED);\n";
+        out << "::android::hardware::details::Status::EX_TRANSACTION_FAILED);\n";
         out.unindent();
         out.unindent();
         out.unindent();
         out << "}\n";
 
-        out << "return ::android::hardware::Status();\n";
+        out << "return ::android::hardware::details::Status();\n";
 
         out.unindent();
         out << "}\n\n";
