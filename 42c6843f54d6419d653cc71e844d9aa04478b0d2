@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da57428a_95baf4ad",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-14T06:24:25Z",
+      "side": 1,
+      "message": "nice! :)",
+      "range": {
+        "startLine": 432,
+        "startChar": 19,
+        "endLine": 432,
+        "endChar": 27
+      },
+      "revId": "42c6843f54d6419d653cc71e844d9aa04478b0d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
