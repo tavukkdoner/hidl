@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e11638b_ef8d2c78",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-03-15T21:39:48Z",
+      "side": 1,
+      "message": "add sleep for a sec or so; don\u0027t want to spin-loop",
+      "range": {
+        "startLine": 191,
+        "startChar": 36,
+        "endLine": 191,
+        "endChar": 44
+      },
+      "revId": "f91bd46b22c7b0b63c74cb2bc3744316b1a30e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1730aecd_8e333096",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-03-15T21:39:48Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 203,
+        "startChar": 36,
+        "endLine": 203,
+        "endChar": 45
+      },
+      "revId": "f91bd46b22c7b0b63c74cb2bc3744316b1a30e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
