@@ -171,21 +171,50 @@ static void implementServiceManagerInteractions(Formatter &out,
                 out << "= ::android::hardware::defaultServiceManager();\n";
             });
             out.sIf("sm != nullptr", [&] {
+                // For services in VINTF with hwbinder / toggled, retry until getting
+                // an alive service.
                 // TODO(b/34274385) remove sysprop check
                 out.sIf("transport == ::android::vintf::Transport::HWBINDER ||"
                          "(transport == ::android::vintf::Transport::TOGGLED &&"
                          " ::android::hardware::details::blockingHalBinderizationEnabled())", [&]() {
-                    out << "::android::hardware::details::waitForHwService("
-                        << interfaceName << "::descriptor" << ", serviceName);\n";
-                }).endl();
-                out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
-                out.indent(2, [&] {
-                    out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
-                });
-                out.sIf("ret.isOk()", [&] {
-                    out << "iface = " << interfaceName << "::castFrom(ret);\n";
-                    out.sIf("iface != nullptr", [&] {
+                    out << "do ";
+                    out.block([&] {
+                        out << "::android::hardware::details::waitForHwService("
+                            << interfaceName << "::descriptor" << ", serviceName);\n";
+                        out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
+                        out.indent(2, [&] {
+                            out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
+                        });
+                        out.sIf("!ret.isOk()", [&] {
+                            // hwservicemanager fails, try again
+                            out << "continue;\n";
+                        }).endl();
+                        out << "::android::sp<" << gIBaseFqName.cppName() << "> ibase = ret;\n";
+                        out.sIf("ibase == nullptr", [&] {
+                            // race condition. hwservicemanager drops the service
+                            // from waitForHwService to here, so try again
+                            out << "continue;\n";
+                        }).endl();
+                        out << "iface = " << interfaceName << "::castFrom(ibase);\n";
+                        out.sIf("iface == nullptr", [&] {
+                            // returned service isn't of correct type, could happen
+                            // if bug in hwservicemanager or service is dead, so try again
+                            out << "continue;\n";
+                        }).endl();
                         out << "return iface;\n";
+                    });
+                    out << " while(true);\n";
+                }).sElse([&] {
+                    // For services not described in VINTF, try hwbinder only once.
+                    out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
+                    out.indent(2, [&] {
+                        out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
+                    });
+                    out.sIf("ret.isOk()", [&] {
+                        out << "iface = " << interfaceName << "::castFrom(ret);\n";
+                        out.sIf("iface != nullptr", [&] {
+                            out << "return iface;\n";
+                        }).endl();
                     }).endl();
                 }).endl();
             }).endl();
