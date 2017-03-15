@@ -88,6 +88,11 @@ struct Formatter {
     Formatter &sTry(std::function<void(void)> block);
     Formatter &sCatch(const std::string &exception, std::function<void(void)> block);
 
+    // out.sWhile("z < 10", [&] {
+    //     out << "z++;\n";
+    // }).endl();
+    Formatter &sWhile(const std::string &cond, std::function<void(void)> block);
+
     Formatter &operator<<(const std::string &out);
     Formatter &operator<<(size_t n);
 

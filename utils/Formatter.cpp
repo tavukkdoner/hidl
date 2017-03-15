@@ -96,6 +96,11 @@ Formatter &Formatter::sCatch(const std::string &exception, std::function<void(vo
     return this->block(block);
 }
 
+Formatter &Formatter::sWhile(const std::string &cond, std::function<void(void)> block) {
+    (*this) << "while (" << cond << ") ";
+    return this->block(block);
+}
+
 Formatter &Formatter::operator<<(const std::string &out) {
     const size_t len = out.length();
     size_t start = 0;
