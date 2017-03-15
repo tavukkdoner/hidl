@@ -171,21 +171,54 @@ static void implementServiceManagerInteractions(Formatter &out,
                 out << "= ::android::hardware::defaultServiceManager();\n";
             });
             out.sIf("sm != nullptr", [&] {
+                // For services in VINTF with hwbinder / toggled, retry until getting
+                // an alive service.
                 // TODO(b/34274385) remove sysprop check
                 out.sIf("transport == ::android::vintf::Transport::HWBINDER ||"
                          "(transport == ::android::vintf::Transport::TOGGLED &&"
                          " ::android::hardware::details::blockingHalBinderizationEnabled())", [&]() {
-                    out << "::android::hardware::details::waitForHwService("
-                        << interfaceName << "::descriptor" << ", serviceName);\n";
-                }).endl();
-                out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
-                out.indent(2, [&] {
-                    out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
-                });
-                out.sIf("ret.isOk()", [&] {
-                    out << "iface = " << interfaceName << "::castFrom(ret);\n";
-                    out.sIf("iface != nullptr", [&] {
+                    out.sWhile("true", [&] {
+                        out << "::android::hardware::details::waitForHwService("
+                            << interfaceName << "::descriptor" << ", serviceName);\n";
+                        out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
+                        out.indent(2, [&] {
+                            out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
+                        });
+                        out.sIf("!ret.isOk()", [&] {
+                            // hwservicemanager fails, try again
+                            out << "ALOGE(\"getService: defaultServiceManager()->get returns %s, "
+                                << "retrying in 500ms...\", "
+                                << "ret.description().c_str());\n"
+                                << "std::this_thread::sleep_for(std::chrono::milliseconds(500));\n"
+                                << "continue;\n";
+                        }).endl();
+                        out << "::android::sp<" << gIBaseFqName.cppName() << "> ibase = ret;\n";
+                        out << "iface = " << interfaceName << "::castFrom(ret);\n";
+                        out.sIf("iface == nullptr", [&] {
+                            // 1. race condition. hwservicemanager drops the service
+                            //    from waitForHwService to here
+                            // 2. service is dead (castFrom cannot call interfaceChain)
+                            // 3. returned service isn't of correct type, could happen
+                            //     if bug in hwservicemanager
+                            // In all cases, try again
+                            out << "ALOGW(\"getService: found null interface, "
+                                << "retrying in 500ms...\");\n"
+                                << "::std::this_thread::sleep_for(::std::chrono::milliseconds(500));\n"
+                                << "continue;\n";
+                        }).endl();
                         out << "return iface;\n";
+                    }).endl();
+                }).sElse([&] {
+                    // For services not described in VINTF, try hwbinder only once.
+                    out << "::android::hardware::Return<::android::sp<" << gIBaseFqName.cppName() << ">> ret = \n";
+                    out.indent(2, [&] {
+                        out << "sm->get(" << interfaceName << "::descriptor" << ", serviceName);\n";
+                    });
+                    out.sIf("ret.isOk()", [&] {
+                        out << "iface = " << interfaceName << "::castFrom(ret);\n";
+                        out.sIf("iface != nullptr", [&] {
+                            out << "return iface;\n";
+                        }).endl();
                     }).endl();
                 }).endl();
             }).endl();
@@ -952,6 +985,9 @@ status_t AST::generateAllSource(const std::string &outputPath) const {
     out << "#define LOG_TAG \""
         << mPackage.string() << "::" << baseName
         << "\"\n\n";
+
+    out << "#include <chrono>\n"
+        << "#include <thread>\n\n";
 
     out << "#include <android/log.h>\n";
     out << "#include <cutils/trace.h>\n";
