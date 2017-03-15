@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0411ea5d_b5c03421",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-15T21:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a329e8fd_124dfb42",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "70e6501d643c34811c619151a0fef48a8928bbb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bfd6bd0_2099efd4",
         "filename": "generateCpp.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-15T19:19:25Z",
       "side": 1,
       "message": "I\u0027m a bit worried about tight loops here; can you add an ALOGW/ALOGE when this happens?",
+      "range": {
+        "startLine": 199,
+        "startChar": 27,
+        "endLine": 199,
+        "endChar": 49
+      },
+      "revId": "70e6501d643c34811c619151a0fef48a8928bbb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacd6ac9_85a64774",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-15T21:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfd6bd0_2099efd4",
       "range": {
         "startLine": 199,
         "startChar": 27,
