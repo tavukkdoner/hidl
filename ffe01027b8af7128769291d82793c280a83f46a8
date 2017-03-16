@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa1b5086_ffec314c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T01:28:39Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "1d13440e_d3b9e4ec",
+      "range": {
+        "startLine": 182,
+        "startChar": 61,
+        "endLine": 182,
+        "endChar": 67
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98d749e2_82a91363",
         "filename": "generateCpp.cpp",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d4470efc_04884712",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T01:28:39Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "98d749e2_82a91363",
+      "range": {
+        "startLine": 185,
+        "startChar": 79,
+        "endLine": 185,
+        "endChar": 85
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8fe5b9d_3f90ee9a",
         "filename": "generateCpp.cpp",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-16T01:22:08Z",
       "side": 1,
       "message": "this doesn\u0027t try to re-get hwservicemanager, so it will likely continue to fail",
+      "range": {
+        "startLine": 193,
+        "startChar": 36,
+        "endLine": 193,
+        "endChar": 44
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c29418b_4134af99",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T01:28:39Z",
+      "side": 1,
+      "message": "will do.",
+      "parentUuid": "a8fe5b9d_3f90ee9a",
       "range": {
         "startLine": 193,
         "startChar": 36,
@@ -105,6 +177,30 @@
       "writtenOn": "2017-03-16T01:22:08Z",
       "side": 1,
       "message": "but all of this is duplicated now",
+      "range": {
+        "startLine": 211,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 30
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "499acbc1_a1a4f287",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T01:28:39Z",
+      "side": 1,
+      "message": "yeah. I\u0027ll remove the duplicated code.",
+      "parentUuid": "1d0b7135_62b9c07a",
       "range": {
         "startLine": 211,
         "startChar": 18,
