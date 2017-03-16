@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7699163d_ae7d5325",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-03-16T17:57:27Z",
+      "side": 1,
+      "message": "Perhaps we could/should also release temporary storage here. It\u0027s not critical though, because that is not allocated in the kernel.",
+      "range": {
+        "startLine": 440,
+        "startChar": 20,
+        "endLine": 440,
+        "endChar": 47
+      },
+      "revId": "f6c9a0ffd0b8a3e54a99cd9aefe339b06918a234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
