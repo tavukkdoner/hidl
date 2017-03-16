@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4535a46b_8447755a",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T18:16:04Z",
+      "side": 1,
+      "message": "I actually had these three lines then I deleted them LOL",
+      "range": {
+        "startLine": 798,
+        "startChar": 12,
+        "endLine": 800,
+        "endChar": 13
+      },
+      "revId": "d10e304132832a1b1aa0cd1de93090c55b8e3963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
