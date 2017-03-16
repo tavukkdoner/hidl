@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12055e32_6c699555",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-03-16T23:08:18Z",
+      "side": 1,
+      "message": "I think this works, but it\u0027s quite hard to understand/maintain.\n\nhow about something like\n\nif (!getStub \u0026\u0026 (vintfHwBinder || vintfEmpty)) {\n    bool retry \u003d vintfHwBinder; // only retry for hwbinder\n    bool tried \u003d false;\n    do {\n        if (tried)\n            // sleep\n        ...\n        tried \u003d true;\n    } while (retry);\n}",
+      "range": {
+        "startLine": 194,
+        "startChar": 11,
+        "endLine": 196,
+        "endChar": 40
+      },
+      "revId": "64ba3d79879ac8bb406f29ef1a7a52a67d2b8f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
