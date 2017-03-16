@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd588866_df128bbb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T20:09:41Z",
+      "side": 1,
+      "message": "Actually I don\u0027t have to re-get hwservicemanager because it is going to return gDefaultServiceManager anyway, since it is non-null.",
+      "parentUuid": "7c29418b_4134af99",
+      "range": {
+        "startLine": 193,
+        "startChar": 36,
+        "endLine": 193,
+        "endChar": 44
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75940669_7436c949",
         "filename": "generateCpp.cpp",
         "patchSetId": 5
