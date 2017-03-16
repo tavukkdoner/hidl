@@ -22,6 +22,23 @@
       "revId": "f6c9a0ffd0b8a3e54a99cd9aefe339b06918a234",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a89d19d_6fc1dcb4",
+        "filename": "utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T17:58:49Z",
+      "side": 1,
+      "message": "space before finally",
+      "revId": "f6c9a0ffd0b8a3e54a99cd9aefe339b06918a234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
