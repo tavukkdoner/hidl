@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d13440e_d3b9e4ec",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-16T01:22:08Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 182,
+        "startChar": 61,
+        "endLine": 182,
+        "endChar": 67
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98d749e2_82a91363",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-16T01:22:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 185,
+        "startChar": 79,
+        "endLine": 185,
+        "endChar": 85
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8fe5b9d_3f90ee9a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-16T01:22:08Z",
+      "side": 1,
+      "message": "this doesn\u0027t try to re-get hwservicemanager, so it will likely continue to fail",
+      "range": {
+        "startLine": 193,
+        "startChar": 36,
+        "endLine": 193,
+        "endChar": 44
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75940669_7436c949",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-16T01:22:08Z",
+      "side": 1,
+      "message": "this should probably apply to both cases",
+      "range": {
+        "startLine": 187,
+        "startChar": 24,
+        "endLine": 194,
+        "endChar": 34
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d0b7135_62b9c07a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-16T01:22:08Z",
+      "side": 1,
+      "message": "but all of this is duplicated now",
+      "range": {
+        "startLine": 211,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 30
+      },
+      "revId": "ffe01027b8af7128769291d82793c280a83f46a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
