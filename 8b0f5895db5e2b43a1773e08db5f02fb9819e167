@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5497c4d4_1341e390",
+        "filename": "utils/include/hidl-util/Formatter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-16T21:10:57Z",
+      "side": 1,
+      "message": "This is not used, but let\u0027s keep it?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 80
+      },
+      "revId": "8b0f5895db5e2b43a1773e08db5f02fb9819e167",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
