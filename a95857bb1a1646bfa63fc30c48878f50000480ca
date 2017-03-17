@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5f0214_b0a622b2",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-17T01:18:20Z",
+      "side": 1,
+      "message": "it\u0027s kind of weird to have this here because it\u0027s not going to change, but I suppose.",
+      "range": {
+        "startLine": 191,
+        "startChar": 20,
+        "endLine": 191,
+        "endChar": 28
+      },
+      "revId": "a95857bb1a1646bfa63fc30c48878f50000480ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c068818c_aaffbd23",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-17T01:18:20Z",
+      "side": 1,
+      "message": "indentation",
+      "revId": "a95857bb1a1646bfa63fc30c48878f50000480ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73ae647_69e4dd8b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-17T01:18:20Z",
+      "side": 1,
+      "message": "another possibility would be getting rid of the tried variable, and here, doing:\n\nif (vintfHwbinder) {\n    sleep; continue\n} else {\n    break;\n}",
+      "range": {
+        "startLine": 241,
+        "startChar": 24,
+        "endLine": 241,
+        "endChar": 32
+      },
+      "revId": "a95857bb1a1646bfa63fc30c48878f50000480ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
