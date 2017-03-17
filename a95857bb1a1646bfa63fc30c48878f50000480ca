@@ -62,6 +62,30 @@
       "revId": "a95857bb1a1646bfa63fc30c48878f50000480ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc69f068_85579244",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-17T03:07:51Z",
+      "side": 1,
+      "message": "there are many continue;\u0027s and I have to change every one of them, which I think is not as good as using the tried variable",
+      "parentUuid": "e73ae647_69e4dd8b",
+      "range": {
+        "startLine": 241,
+        "startChar": 24,
+        "endLine": 241,
+        "endChar": 32
+      },
+      "revId": "a95857bb1a1646bfa63fc30c48878f50000480ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
