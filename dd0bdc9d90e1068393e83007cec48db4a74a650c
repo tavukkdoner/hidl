@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "451af605_a8b3e029",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-20T19:35:37Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "dd0bdc9d90e1068393e83007cec48db4a74a650c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
