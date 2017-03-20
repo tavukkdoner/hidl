@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7197543a_304bec8d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-03-20T16:46:41Z",
+      "side": 1,
+      "message": "nit: should we change this to IMPL_DEFAULT or something like that?",
+      "range": {
+        "startLine": 1851,
+        "startChar": 32,
+        "endLine": 1851,
+        "endChar": 43
+      },
+      "revId": "d4b068ab09b325e1a96c3b78c0c98164cc2856ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
