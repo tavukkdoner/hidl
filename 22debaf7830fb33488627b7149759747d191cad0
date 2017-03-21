@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7afe661_32e731fd",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-21T22:04:42Z",
+      "side": 1,
+      "message": "nit space",
+      "revId": "22debaf7830fb33488627b7149759747d191cad0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c7ae086_d6c9f135",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-21T22:04:42Z",
+      "side": 1,
+      "message": "nit you can actually use hidl_vec\u003chidl_string\u003e expected{{{\"Hello\"}, {\"World\"}}}, I think",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 26
+      },
+      "revId": "22debaf7830fb33488627b7149759747d191cad0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
