@@ -1,6 +1,7 @@
 subdirs = [
     "vendor/1.0",
     "java_test",
+    "bug36140237",
 ]
 
 cc_test {
