@@ -1,10 +1,5 @@
-CLIENT_PATH64='/data/nativetest64/hidl_test_client/hidl_test_client'
-CLIENT_PATH32='/data/nativetest/hidl_test_client/hidl_test_client'
-SERVER_PATH64='/data/nativetest64/hidl_test_servers/hidl_test_servers'
-SERVER_PATH32='/data/nativetest/hidl_test_servers/hidl_test_servers'
-
 function usage() {
-    echo "runs hidl_test"
+    echo "runs $TEST_NAME"
     echo "\t -h help"
     echo "\t -c [CLIENT64_SERVER64 | CLIENT32_SERVER32 | CLIENT64_SERVER32 | CLIENT32_SERVER64] configures whether to run 32-bit or 64-bit versions of the servers and client"
 }
@@ -35,6 +30,31 @@ function run_test() {
     kill $SERVER_PID
 }
 
+if [ -z ${TEST_NAME+x} ]; then
+    echo "TEST_NAME is unset";
+    exit 1
+fi
+
+if [ -z ${CLIENT_PATH32+x} ]; then
+    echo "CLIENT_PATH32 is unset";
+    exit 1
+fi
+
+if [ -z ${CLIENT_PATH64+x} ]; then
+    echo "CLIENT_PATH64 is unset";
+    exit 1
+fi
+
+if [ -z ${SERVER_PATH32+x} ]; then
+    echo "SERVER_PATH32 is unset";
+    exit 1
+fi
+
+if [ -z ${SERVER_PATH64+x} ]; then
+    echo "SERVER_PATH64 is unset";
+    exit 1
+fi
+
 if [ $# -eq 0 ]; then
     for i in 32 64
         do
@@ -45,15 +65,15 @@ if [ $# -eq 0 ]; then
         done
     count_failed_tests=${#failed_test_cases[@]}
     echo "*********************************************************"
-    echo "    hidl_test Final Summary:\n"
+    echo "    $TEST_NAME Final Summary:\n"
     if [ $count_failed_tests -gt 0 ]; then
-        echo "    hidl_test failed for the following cases:\n\t"
+        echo "    $TEST_NAME failed for the following cases:\n\t"
         for each in "${failed_test_cases[@]}"
             do
                 echo "\t$each"
             done
     else
-        echo "    hidl_test passed for all cases!"
+        echo "    $TEST_NAME passed for all cases!"
     fi
     echo "*********************************************************"
     exit 0
