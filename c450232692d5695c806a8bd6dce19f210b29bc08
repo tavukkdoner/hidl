@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46a616da_197ef72a",
+        "filename": "test/hidl_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-24T00:48:22Z",
+      "side": 1,
+      "message": "I am unsure about best practices in writing bash scripts, but would it be better for hidl_test_helper to define a bunch of functions (and don\u0027t actually run anything), then here you invoke a command to actually runs it with the name \"hidl_test\"?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 37
+      },
+      "revId": "c450232692d5695c806a8bd6dce19f210b29bc08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
