@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Martijn Coenen <maco@google.com>
+Verified+1: Steven Moreland <smoreland@google.com>
+Submitted-by: Steven Moreland <smoreland@google.com>
+Submitted-at: Mon, 27 Mar 2017 16:43:17 +0000
+Reviewed-on: https://android-review.googlesource.com/355412
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
