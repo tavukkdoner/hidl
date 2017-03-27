@@ -22,6 +22,7 @@ import android.hardware.tests.baz.V1_0.IBaz.NestedStruct;
 import android.hardware.tests.baz.V1_0.IBazCallback;
 import android.os.HwBinder;
 import android.os.RemoteException;
+import android.os.HidlSupport;
 import android.util.Log;
 
 import java.util.ArrayList;
@@ -94,6 +95,10 @@ public final class HidlTestJava {
         }
 
         throw new RuntimeException();
+    }
+
+    private void ExpectFalse(boolean x) {
+        ExpectTrue(!x);
     }
 
     private void Expect(String result, String s) {
@@ -174,7 +179,41 @@ public final class HidlTestJava {
         return "positively huge!";
     }
 
+    private static boolean equals(Object l, Object r) {
+        return HidlSupport.equals(l, r);
+    }
+
     private void client() throws RemoteException {
+
+        ExpectTrue (equals(null, null));
+        ExpectFalse(equals(null, new String()));
+        ExpectFalse(equals(new String(), null));
+        ExpectTrue (equals(new String(), new String()));
+        ExpectTrue (equals("hey", "hey"));
+
+        ExpectTrue (equals(new int[]{1,2}, new int[]{1,2}));
+        ExpectFalse(equals(new int[]{1,2}, new int[]{1,3}));
+        ExpectTrue (equals(new int[][]{{1,2},{3,4}}, new int[][]{{1,2},{3,4}}));
+        ExpectFalse(equals(new int[][]{{1,2},{3,4}}, new int[][]{{1,2},{3,5}}));
+        ExpectFalse(equals(new int[][]{{1,2},{3,4}}, new int[][]{{1,2,3},{4,5,6}}));
+        ExpectFalse(equals(new int[][]{{1,2},{3,4}}, new int[][]{{1,2},{3,4,5}}));
+
+        ExpectTrue (equals(new ArrayList(Arrays.asList(1, 2)),
+                           new ArrayList(Arrays.asList(1, 2))));
+        ExpectFalse(equals(new ArrayList(Arrays.asList(1, 2)),
+                           new ArrayList(Arrays.asList(1, 2, 3))));
+
+        ExpectTrue (equals(new ArrayList(Arrays.asList(new int[]{1,2}, new int[]{3,4})),
+                           new ArrayList(Arrays.asList(new int[]{1,2}, new int[]{3,4}))));
+        ExpectFalse(equals(new ArrayList(Arrays.asList(new int[]{1,2}, new int[]{3,4})),
+                           new ArrayList(Arrays.asList(new int[]{1,2}, new int[]{3,5}))));
+
+        ExpectTrue (equals(new ArrayList[]{new ArrayList(Arrays.asList(1,2)),
+                                           new ArrayList(Arrays.asList(3,4))},
+                           new ArrayList[]{new ArrayList(Arrays.asList(1,2)),
+                                           new ArrayList(Arrays.asList(3,4))}));
+
+
         {
             // Test access through base interface binder.
             IBase baseProxy = IBase.getService("baz");
@@ -312,13 +351,7 @@ public final class HidlTestJava {
             }
 
             IBase.VectorOfArray out = proxy.someMethodWithVectorOfArray(in);
-            /*
-             * TODO(b/36454147) Switch to .equals once the bug is fixed.
-             */
-            ExpectTrue(expectedOut.addresses.size() == out.addresses.size());
-            for  (int i = 0; i < n; ++i) {
-                ExpectTrue(java.util.Objects.deepEquals(out.addresses.get(i), expectedOut.addresses.get(i)));
-            }
+            ExpectTrue(out.equals(expectedOut));
         }
 
         {

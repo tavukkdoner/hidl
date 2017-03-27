@@ -582,15 +582,15 @@ status_t CompoundType::emitJavaTypeDeclarations(
             out.sIf("otherObject == null", [&] {
                 out << "return false;\n";
             }).endl();
-            // Class is final, so we only need to check instanceof, not getClass
-            out.sIf("!(otherObject instanceof " + fullJavaName() + ")", [&] {
+            // Though class is final, we use getClass instead of instanceof to be explicit.
+            out.sIf("otherObject.getClass() !=" + fullJavaName() + ".class", [&] {
                 out << "return false;\n";
             }).endl();
             out << fullJavaName() << " other = (" << fullJavaName() << ")otherObject;\n";
             for (const auto &field : *mFields) {
                 std::string condition = field->type().isScalar()
                     ? "this." + field->name() + " != other." + field->name()
-                    : ("!java.util.Objects.deepEquals(this." + field->name()
+                    : ("!android.os.HidlSupport.equals(this." + field->name()
                             + ", other." + field->name() + ")");
                 out.sIf(condition, [&] {
                     out << "return false;\n";
