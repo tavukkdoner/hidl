@@ -17,7 +17,10 @@
 #include "Interface.h"
 
 #include "Annotation.h"
+#include "ArrayType.h"
+#include "ConstantExpression.h"
 #include "DeathRecipientType.h"
+#include "FileHash.h"
 #include "Method.h"
 #include "ScalarType.h"
 #include "StringType.h"
@@ -58,6 +61,7 @@ enum {
     HIDL_SET_HAL_INSTRUMENTATION_TRANSACTION  = B_PACK_CHARS(0x0f, 'I', 'N', 'T'),
     HIDL_GET_REF_INFO_TRANSACTION             = B_PACK_CHARS(0x0f, 'R', 'E', 'F'),
     HIDL_DEBUG_TRANSACTION                    = B_PACK_CHARS(0x0f, 'D', 'B', 'G'),
+    HIDL_HASH_CHAIN_TRANSACTION               = B_PACK_CHARS(0x0f, 'H', 'S', 'H'),
     LAST_HIDL_TRANSACTION   = 0x0fffffff,
 };
 
@@ -280,6 +284,75 @@ bool Interface::fillDescriptorChainMethod(Method *method) const {
     return true;
 }
 
+static void emitCppDigest(Formatter &out, const ArrayType *digestType, uint8_t *digest) {
+    out << "(" << digestType->getInternalDataCppType() << "){";
+    for (size_t i = 0; i < FileHash::sSha1Length; ++i) {
+        if (i != 0)
+            out << ",";
+        out << ConstantExpression::ValueOf(ScalarType::Kind::KIND_UINT8, digest[i]).cppValue();
+    }
+    out << "}";
+}
+
+static void emitJavaDigest(Formatter &out, const ArrayType *digestType, uint8_t *digest) {
+    // No need for dimensions when elements are explicitly provided.
+    out << "new " << digestType->getJavaType(false /* forInitializer */) << "{";
+    for (size_t i = 0; i < FileHash::sSha1Length; ++i) {
+        if (i != 0)
+            out << ",";
+        out << ConstantExpression::ValueOf(ScalarType::Kind::KIND_UINT8, digest[i]).javaValue();
+    }
+    out << "}";
+}
+
+bool Interface::fillHashChainMethod(Method *method) const {
+    if (method->name() != "getHashChain") {
+        return false;
+    }
+    const VectorType *chainType = static_cast<const VectorType *>(&method->results()[0]->type());
+    const ArrayType *digestType = static_cast<const ArrayType *>(chainType->getElementType());
+    method->fillImplementation(
+        HIDL_HASH_CHAIN_TRANSACTION,
+        { { IMPL_INTERFACE, [this, digestType](auto &out) {
+            std::vector<const Interface *> chain = typeChain();
+            out << "_hidl_cb(";
+            out.block([&] {
+                for (const Interface *iface : chain) {
+                    const std::string &filename = iface->location().begin().filename();
+                    std::unique_ptr<uint8_t[]> digest =
+                            FileHash::sha1(filename.c_str());
+                    CHECK(digest.get() != nullptr)
+                            << "Cannot compute hash for " << filename;
+                    emitCppDigest(out, digestType, digest.get());
+                    out << ",\n";
+                }
+            });
+            out << ");\n";
+            out << "return ::android::hardware::Void();\n";
+        } } }, /* cppImpl */
+        { { IMPL_INTERFACE, [this, digestType, chainType](auto &out) {
+            std::vector<const Interface *> chain = typeChain();
+            out << "return new "
+                << chainType->getJavaType(false /* forInitializer */)
+                << "(java.util.Arrays.asList(\n";
+            out.indent(2, [&] {
+                for (size_t i = 0; i < chain.size(); ++i) {
+                    const std::string &filename = chain[i]->location().begin().filename();
+                    if (i != 0)
+                        out << ",\n";
+                    std::unique_ptr<uint8_t[]> digest =
+                            FileHash::sha1(filename.c_str());
+                    CHECK(digest.get() != nullptr)
+                            << "Cannot compute hash for " << filename;
+                    emitJavaDigest(out, digestType, digest.get());
+                }
+            });
+            out << "));\n";
+        } } } /* javaImpl */
+    );
+    return true;
+}
+
 bool Interface::fillGetDescriptorMethod(Method *method) const {
     if (method->name() != "interfaceDescriptor") {
         return false;
@@ -424,6 +497,7 @@ bool Interface::addAllReservedMethods() {
         bool fillSuccess = fillPingMethod(method)
             || fillDescriptorChainMethod(method)
             || fillGetDescriptorMethod(method)
+            || fillHashChainMethod(method)
             || fillSyspropsChangedMethod(method)
             || fillLinkToDeathMethod(method)
             || fillUnlinkToDeathMethod(method)
