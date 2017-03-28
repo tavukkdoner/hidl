@@ -152,6 +152,10 @@ Formatter &Formatter::operator<<(size_t n) {
     return (*this) << std::to_string(n);
 }
 
+Formatter &Formatter::operator<<(char c) {
+    return (*this) << std::string(&c);
+}
+
 void Formatter::setNamespace(const std::string &space) {
     mSpace = space;
 }

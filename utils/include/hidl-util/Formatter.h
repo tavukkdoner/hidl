@@ -109,6 +109,7 @@ struct Formatter {
             std::function<void(const typename std::iterator_traits<I>::value_type &)> func);
 
     Formatter &operator<<(const std::string &out);
+    Formatter &operator<<(char c);
     Formatter &operator<<(size_t n);
 
     // Any substrings matching "space" will be stripped out of the output.
