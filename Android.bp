@@ -39,6 +39,7 @@ cc_library_shared {
         "ConstantExpression.cpp",
         "DeathRecipientType.cpp",
         "EnumType.cpp",
+        "FileHash.cpp",
         "HandleType.cpp",
         "Interface.cpp",
         "MemoryType.cpp",
@@ -56,9 +57,14 @@ cc_library_shared {
     ],
     shared_libs: [
         "libbase",
+        "libcrypto",
         "liblog",
         "libhidl-gen-utils",
+        "libssl",
     ],
+    header_libs: [
+
+    ]
 }
 
 //
