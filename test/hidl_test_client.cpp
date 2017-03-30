@@ -820,7 +820,7 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
         }));
 }
 
-TEST_F(HidlTest, WrapTest) {
+TEST_F(HidlTest, DISABLED_WrapTest) {
     using ::android::hardware::tests::foo::V1_0::BnHwSimple;
     using ::android::hardware::tests::foo::V1_0::BsSimple;
     using ::android::hardware::tests::foo::V1_0::BpHwSimple;
@@ -857,7 +857,7 @@ TEST_F(HidlTest, WrapTest) {
     EXPECT_LT(systemTime() - now,    1000) << "    for nothing";
 }
 
-TEST_F(HidlTest, FooCallMeTest) {
+TEST_F(HidlTest, DISABLED_FooCallMeTest) {
 
     sp<IFooCallback> fooCb = new FooCallback();
 
