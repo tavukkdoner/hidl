@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "068f6ecc_c4ae58ab",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-30T07:16:16Z",
+      "side": 1,
+      "message": "maybe I can borrow ryan\u0027s mac tomorrow and test",
+      "parentUuid": "d2f4e32f_358954e8",
+      "revId": "32cff4d3861f263bdd3511d8f292bcc1041fba7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a588e674_dd2be073",
         "filename": "FileHash.cpp",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2017-03-30T04:41:23Z",
       "side": 1,
       "message": "before we commit to using sha1, I want Iliyan to ACK. I know I suggested it since we don\u0027t necessarily need something cryptographically secure here, but let\u0027s double check first.",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "32cff4d3861f263bdd3511d8f292bcc1041fba7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45e7c0e0_ae320fd6",
+        "filename": "FileHash.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-30T07:16:16Z",
+      "side": 1,
+      "message": "will ping him on this.",
+      "parentUuid": "a588e674_dd2be073",
       "range": {
         "startLine": 30,
         "startChar": 37,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "28245748_96f3a526",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-30T07:16:16Z",
+      "side": 1,
+      "message": "yeah I know these are so annoying, will fix this",
+      "parentUuid": "a82554c4_9bf145be",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 19
+      },
+      "revId": "32cff4d3861f263bdd3511d8f292bcc1041fba7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1788443d_1c32a8ec",
         "filename": "Interface.cpp",
         "patchSetId": 4
@@ -76,6 +142,30 @@
       "writtenOn": "2017-03-30T04:41:23Z",
       "side": 1,
       "message": "nit: could also print digest out in comment",
+      "range": {
+        "startLine": 326,
+        "startChar": 20,
+        "endLine": 326,
+        "endChar": 33
+      },
+      "revId": "32cff4d3861f263bdd3511d8f292bcc1041fba7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440fa64d_d97de208",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-30T07:16:16Z",
+      "side": 1,
+      "message": "you want a hex string? :)",
+      "parentUuid": "1788443d_1c32a8ec",
       "range": {
         "startLine": 326,
         "startChar": 20,
