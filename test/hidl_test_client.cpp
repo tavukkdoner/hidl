@@ -351,8 +351,9 @@ public:
     sp<IPointer> pointerInterface;
     sp<IPointer> validationPointerInterface;
     TestMode mode;
-
-    HidlEnvironment(TestMode mode) : mode(mode) {};
+    bool enableDelayMeasurementTests;
+    HidlEnvironment(TestMode mode, bool enableDelayMeasurementTests) :
+        mode(mode), enableDelayMeasurementTests(enableDelayMeasurementTests) {};
 
     void getServices() {
         manager = IServiceManager::getService();
@@ -821,106 +822,109 @@ TEST_F(HidlTest, FooMapThisVectorTest) {
 }
 
 TEST_F(HidlTest, WrapTest) {
-    using ::android::hardware::tests::foo::V1_0::BnHwSimple;
-    using ::android::hardware::tests::foo::V1_0::BsSimple;
-    using ::android::hardware::tests::foo::V1_0::BpHwSimple;
-    using ::android::hardware::details::HidlInstrumentor;
-    nsecs_t now;
-    int i = 0;
+    if (gHidlEnvironment->enableDelayMeasurementTests) {
+        using ::android::hardware::tests::foo::V1_0::BnHwSimple;
+        using ::android::hardware::tests::foo::V1_0::BsSimple;
+        using ::android::hardware::tests::foo::V1_0::BpHwSimple;
+        using ::android::hardware::details::HidlInstrumentor;
+        nsecs_t now;
+        int i = 0;
 
-    now = systemTime();
-    new BnHwSimple(new Simple(1));
-    EXPECT_LT(systemTime() - now, 2000000) << "    for BnHwSimple(nonnull)";
+        now = systemTime();
+        new BnHwSimple(new Simple(1));
+        EXPECT_LT(systemTime() - now, 2000000) << "    for BnHwSimple(nonnull)";
 
-    now = systemTime();
-    new BnHwSimple(nullptr);
-    EXPECT_LT(systemTime() - now, 2000000) << "    for BnHwSimple(null)";
+        now = systemTime();
+        new BnHwSimple(nullptr);
+        EXPECT_LT(systemTime() - now, 2000000) << "    for BnHwSimple(null)";
 
-    now = systemTime();
-    new BsSimple(new Simple(1));
-    EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(nonnull)";
+        now = systemTime();
+        new BsSimple(new Simple(1));
+        EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(nonnull)";
 
-    now = systemTime();
-    new BsSimple(nullptr);
-    EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(null)";
+        now = systemTime();
+        new BsSimple(nullptr);
+        EXPECT_LT(systemTime() - now, 2000000) << "    for BsSimple(null)";
 
-    now = systemTime();
-    new BpHwSimple(nullptr);
-    EXPECT_LT(systemTime() - now, 2000000) << "    for BpHwSimple(null)";
+        now = systemTime();
+        new BpHwSimple(nullptr);
+        EXPECT_LT(systemTime() - now, 2000000) << "    for BpHwSimple(null)";
 
-    now = systemTime();
-    new ::android::hardware::details::HidlInstrumentor("", "");
-    EXPECT_LT(systemTime() - now, 2000000) << "    for HidlInstrumentor";
+        now = systemTime();
+        new ::android::hardware::details::HidlInstrumentor("", "");
+        EXPECT_LT(systemTime() - now, 2000000) << "    for HidlInstrumentor";
 
-    now = systemTime();
-    i++;
-    EXPECT_LT(systemTime() - now,    1000) << "    for nothing";
+        now = systemTime();
+        i++;
+        EXPECT_LT(systemTime() - now,    1000) << "    for nothing";
+    }
 }
 
 TEST_F(HidlTest, FooCallMeTest) {
+    if (gHidlEnvironment->enableDelayMeasurementTests) {
+        sp<IFooCallback> fooCb = new FooCallback();
+        ALOGE("hrid running callme");
+        ALOGI("CLIENT call callMe.");
+        // callMe is oneway, should return instantly.
+        nsecs_t now;
+        now = systemTime();
+        EXPECT_OK(foo->callMe(fooCb));
+        EXPECT_LT(systemTime() - now, ONEWAY_TOLERANCE_NS);
+        ALOGI("CLIENT callMe returned.");
 
-    sp<IFooCallback> fooCb = new FooCallback();
+        // Bar::callMe will invoke three methods on FooCallback; one will return
+        // right away (even though it is a two-way method); the second one will
+        // block Bar for DELAY_S seconds, and the third one will return
+        // to Bar right away (is oneway) but will itself block for DELAY_S seconds.
+        // We need a way to make sure that these three things have happened within
+        // 2*DELAY_S seconds plus some small tolerance.
+        //
+        // Method FooCallback::reportResults() takes a timeout parameter.  It blocks for
+        // that length of time, while waiting for the three methods above to
+        // complete.  It returns the information of whether each method was invoked,
+        // as well as how long the body of the method took to execute.  We verify
+        // the information returned by reportResults() against the timeout we pass (which
+        // is long enough for the method bodies to execute, plus tolerance), and
+        // verify that eachof them executed, as expected, and took the length of
+        // time to execute that we also expect.
 
-    ALOGI("CLIENT call callMe.");
-    // callMe is oneway, should return instantly.
-    nsecs_t now;
-    now = systemTime();
-    EXPECT_OK(foo->callMe(fooCb));
-    EXPECT_LT(systemTime() - now, ONEWAY_TOLERANCE_NS);
-    ALOGI("CLIENT callMe returned.");
+        const nsecs_t waitNs =
+            3 * DELAY_NS + TOLERANCE_NS;
+        const nsecs_t reportResultsNs =
+            2 * DELAY_NS + TOLERANCE_NS;
 
-    // Bar::callMe will invoke three methods on FooCallback; one will return
-    // right away (even though it is a two-way method); the second one will
-    // block Bar for DELAY_S seconds, and the third one will return
-    // to Bar right away (is oneway) but will itself block for DELAY_S seconds.
-    // We need a way to make sure that these three things have happened within
-    // 2*DELAY_S seconds plus some small tolerance.
-    //
-    // Method FooCallback::reportResults() takes a timeout parameter.  It blocks for
-    // that length of time, while waiting for the three methods above to
-    // complete.  It returns the information of whether each method was invoked,
-    // as well as how long the body of the method took to execute.  We verify
-    // the information returned by reportResults() against the timeout we pass (which
-    // is long enough for the method bodies to execute, plus tolerance), and
-    // verify that eachof them executed, as expected, and took the length of
-    // time to execute that we also expect.
+        ALOGI("CLIENT: Waiting for up to %" PRId64 " seconds.",
+              nanoseconds_to_seconds(waitNs));
 
-    const nsecs_t waitNs =
-        3 * DELAY_NS + TOLERANCE_NS;
-    const nsecs_t reportResultsNs =
-        2 * DELAY_NS + TOLERANCE_NS;
+        fooCb->reportResults(waitNs,
+                    [&](int64_t timeLeftNs,
+                        const hidl_array<IFooCallback::InvokeInfo, 3> &invokeResults) {
+            ALOGI("CLIENT: FooCallback::reportResults() is returning data.");
+            ALOGI("CLIENT: Waited for %" PRId64 " milliseconds.",
+                  nanoseconds_to_milliseconds(waitNs - timeLeftNs));
 
-    ALOGI("CLIENT: Waiting for up to %" PRId64 " seconds.",
-          nanoseconds_to_seconds(waitNs));
+            EXPECT_LE(waitNs - timeLeftNs, reportResultsNs)
+                    << "waited for "
+                    << (timeLeftNs >= 0 ? "" : "more than ")
+                    << (timeLeftNs >= 0 ? (waitNs - timeLeftNs) : waitNs)
+                    << "ns, expect to finish in "
+                    << reportResultsNs << " ns";
 
-    fooCb->reportResults(waitNs,
-                [&](int64_t timeLeftNs,
-                    const hidl_array<IFooCallback::InvokeInfo, 3> &invokeResults) {
-        ALOGI("CLIENT: FooCallback::reportResults() is returning data.");
-        ALOGI("CLIENT: Waited for %" PRId64 " milliseconds.",
-              nanoseconds_to_milliseconds(waitNs - timeLeftNs));
-
-        EXPECT_LE(waitNs - timeLeftNs, reportResultsNs)
-                << "waited for "
-                << (timeLeftNs >= 0 ? "" : "more than ")
-                << (timeLeftNs >= 0 ? (waitNs - timeLeftNs) : waitNs)
-                << "ns, expect to finish in "
-                << reportResultsNs << " ns";
-
-        // two-way method, was supposed to return right away
-        EXPECT_TRUE(invokeResults[0].invoked);
-        EXPECT_LE(invokeResults[0].timeNs, invokeResults[0].callerBlockedNs);
-        EXPECT_LE(invokeResults[0].callerBlockedNs, TOLERANCE_NS);
-        // two-way method, was supposed to block caller for DELAY_NS
-        EXPECT_TRUE(invokeResults[1].invoked);
-        EXPECT_LE(invokeResults[1].timeNs, invokeResults[1].callerBlockedNs);
-        EXPECT_LE(invokeResults[1].callerBlockedNs,
-                    DELAY_NS + TOLERANCE_NS);
-        // one-way method, do not block caller, but body was supposed to block for DELAY_NS
-        EXPECT_TRUE(invokeResults[2].invoked);
-        EXPECT_LE(invokeResults[2].callerBlockedNs, ONEWAY_TOLERANCE_NS);
-        EXPECT_LE(invokeResults[2].timeNs, DELAY_NS + TOLERANCE_NS);
-    });
+            // two-way method, was supposed to return right away
+            EXPECT_TRUE(invokeResults[0].invoked);
+            EXPECT_LE(invokeResults[0].timeNs, invokeResults[0].callerBlockedNs);
+            EXPECT_LE(invokeResults[0].callerBlockedNs, TOLERANCE_NS);
+            // two-way method, was supposed to block caller for DELAY_NS
+            EXPECT_TRUE(invokeResults[1].invoked);
+            EXPECT_LE(invokeResults[1].timeNs, invokeResults[1].callerBlockedNs);
+            EXPECT_LE(invokeResults[1].callerBlockedNs,
+                        DELAY_NS + TOLERANCE_NS);
+            // one-way method, do not block caller, but body was supposed to block for DELAY_NS
+            EXPECT_TRUE(invokeResults[2].invoked);
+            EXPECT_LE(invokeResults[2].callerBlockedNs, ONEWAY_TOLERANCE_NS);
+            EXPECT_LE(invokeResults[2].timeNs, DELAY_NS + TOLERANCE_NS);
+        });
+    }
 }
 
 
@@ -1753,7 +1757,7 @@ TEST_F(HidlTest, PointerReportErrorsTest) {
 }
 #endif
 
-int forkAndRunTests(TestMode mode) {
+int forkAndRunTests(TestMode mode, bool enableDelayMeasurementTests) {
     pid_t child;
     int status;
 
@@ -1764,7 +1768,8 @@ int forkAndRunTests(TestMode mode) {
 
     if ((child = fork()) == 0) {
         gHidlEnvironment = static_cast<HidlEnvironment *>(
-                ::testing::AddGlobalTestEnvironment(new HidlEnvironment(mode)));
+                ::testing::AddGlobalTestEnvironment(new HidlEnvironment(
+                        mode, enableDelayMeasurementTests)));
         int testStatus = RUN_ALL_TESTS();
         if(testStatus == 0) {
             exit(0);
@@ -1812,9 +1817,10 @@ int main(int argc, char **argv) {
     const char *me = argv[0];
     bool b = false;
     bool p = false;
+    bool d = false;
     struct option longopts[] = {{0,0,0,0}};
     int res;
-    while ((res = getopt_long(argc, argv, "hbp", longopts, NULL)) >= 0) {
+    while ((res = getopt_long(argc, argv, "hbpd", longopts, NULL)) >= 0) {
         switch (res) {
             case 'h': {
                 usage(me);
@@ -1827,6 +1833,10 @@ int main(int argc, char **argv) {
 
             case 'p': {
                 p = true;
+            } break;
+
+            case 'd': {
+                d = true;
             } break;
 
             case '?':
@@ -1842,8 +1852,8 @@ int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     // put test in child process because RUN_ALL_TESTS
     // should not be run twice.
-    int pStatus = p ? forkAndRunTests(PASSTHROUGH) : 0;
-    int bStatus = b ? forkAndRunTests(BINDERIZED)  : 0;
+    int pStatus = p ? forkAndRunTests(PASSTHROUGH, d) : 0;
+    int bStatus = b ? forkAndRunTests(BINDERIZED, d)  : 0;
 
     fprintf(stdout, "\n=========================================================\n\n"
                     "    Summary:\n\n");
