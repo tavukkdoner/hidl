@@ -22,6 +22,30 @@
       "revId": "fbacb9034d1347711d62b9d3728bd5d24fccad53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6db88e6a_f0cf2e09",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2017-03-31T16:01:17Z",
+      "side": 1,
+      "message": "Sorry I misunderstood! Fixed in next PS.",
+      "parentUuid": "e3f8b59d_d76e9017",
+      "range": {
+        "startLine": 1817,
+        "startChar": 4,
+        "endLine": 1817,
+        "endChar": 9
+      },
+      "revId": "fbacb9034d1347711d62b9d3728bd5d24fccad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
