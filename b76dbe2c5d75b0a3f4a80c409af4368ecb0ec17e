@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d844930_b9850fad",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-31T21:57:39Z",
+      "side": 1,
+      "message": "nit: you can always\nif (!enable) return;",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 825,
+        "endChar": 56
+      },
+      "revId": "b76dbe2c5d75b0a3f4a80c409af4368ecb0ec17e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b20019ff_5984294b",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-03-31T21:57:39Z",
+      "side": 1,
+      "message": "move this line below",
+      "range": {
+        "startLine": 1811,
+        "startChar": 59,
+        "endLine": 1812,
+        "endChar": 68
+      },
+      "revId": "b76dbe2c5d75b0a3f4a80c409af4368ecb0ec17e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
