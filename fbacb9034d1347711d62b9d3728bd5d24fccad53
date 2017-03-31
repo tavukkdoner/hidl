@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3f8b59d_d76e9017",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-03-31T12:44:07Z",
+      "side": 1,
+      "message": "I\u0027d rather see a flag for them than see them outright disabled",
+      "range": {
+        "startLine": 1817,
+        "startChar": 4,
+        "endLine": 1817,
+        "endChar": 9
+      },
+      "revId": "fbacb9034d1347711d62b9d3728bd5d24fccad53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
