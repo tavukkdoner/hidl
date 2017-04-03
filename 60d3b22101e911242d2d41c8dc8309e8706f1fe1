@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0884d978_cc03f11a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-03T19:17:11Z",
+      "side": 1,
+      "message": "I am not clear about this line; why don\u0027t we static_assert(offsetof)) if it contains a pointer?",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 25
+      },
+      "revId": "60d3b22101e911242d2d41c8dc8309e8706f1fe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
