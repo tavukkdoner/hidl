@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Code-Review+2: Martijn Coenen <maco@google.com>
+Verified+1: Yifan Hong <elsk@google.com>
+Submitted-by: Yifan Hong <elsk@google.com>
+Submitted-at: Mon, 03 Apr 2017 22:05:24 +0000
+Reviewed-on: https://android-review.googlesource.com/360690
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
