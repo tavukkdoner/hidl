@@ -1,0 +1,9 @@
+Verified+1: Yuexi Ma <yuexima@google.com>
+Code-Review+2: Keun Soo Yim <yim@google.com>
+Autosubmit+1: Yuexi Ma <yuexima@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 18 Apr 2017 01:52:19 +0000
+Reviewed-on: https://android-review.googlesource.com/372710
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
