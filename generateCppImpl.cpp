@@ -185,7 +185,8 @@ status_t AST::generateStubImplHeader(const std::string &outputPath) const {
 
     out << "};\n\n";
 
-    out << "extern \"C\" "
+    out << "// FIXME: most likely delete, this is only for passthrough implementations\n"
+        << "extern \"C\" "
         << ifaceName
         << "* ";
     generateFetchSymbol(out, ifaceName);
