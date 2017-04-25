@@ -22,6 +22,30 @@
       "revId": "cb668057b0e656830ba2f57f604caf8d18a818d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74ccc532_f9884f6a",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-04-25T23:51:50Z",
+      "side": 1,
+      "message": "good idea :)",
+      "parentUuid": "8f8eeee1_9e8867f3",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "cb668057b0e656830ba2f57f604caf8d18a818d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
