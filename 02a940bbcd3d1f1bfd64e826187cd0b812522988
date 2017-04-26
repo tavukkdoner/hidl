@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a387f502_652476e7",
+        "filename": "Hash.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-04-26T23:41:24Z",
+      "side": 1,
+      "message": "Iliyan doesn\u0027t like these btw, so we are going to delete all of them",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "02a940bbcd3d1f1bfd64e826187cd0b812522988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
