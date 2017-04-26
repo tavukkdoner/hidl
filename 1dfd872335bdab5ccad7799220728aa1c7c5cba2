@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ee9c78c_6fdd2238",
+        "filename": "generateCppImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-04-26T00:12:19Z",
+      "side": 1,
+      "message": "nit: \n\nout.setLinePrefix(\"//\");\n...\nout.unsetLinePrefix();\n\n(should have been a lambda, but meh)",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 22
+      },
+      "revId": "1dfd872335bdab5ccad7799220728aa1c7c5cba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
