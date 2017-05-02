@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b555814a_c188f51b",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2017-05-02T20:04:28Z",
+      "side": 1,
+      "message": "How big usually this vector is?",
+      "range": {
+        "startLine": 696,
+        "startChar": 16,
+        "endLine": 696,
+        "endChar": 41
+      },
+      "revId": "bdf96b0749eb457abcbf75a3b4a9694ac0bb847a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
