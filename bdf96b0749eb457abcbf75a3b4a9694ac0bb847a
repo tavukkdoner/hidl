@@ -22,6 +22,30 @@
       "revId": "bdf96b0749eb457abcbf75a3b4a9694ac0bb847a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "614faff9_147197e9",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-02T20:07:28Z",
+      "side": 1,
+      "message": "should be size one:\nhttps://cs.corp.google.com/android/system/libhidl/base/HidlInternal.cpp?q\u003dregisterInstrumentationCallbacks\u0026sq\u003dp:android\u0026l\u003d59\n\nAnd only on userdebug/eng builds.",
+      "parentUuid": "b555814a_c188f51b",
+      "range": {
+        "startLine": 696,
+        "startChar": 16,
+        "endLine": 696,
+        "endChar": 41
+      },
+      "revId": "bdf96b0749eb457abcbf75a3b4a9694ac0bb847a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
