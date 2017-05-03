@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a3429e7_1dc17e14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1081399
+      },
+      "writtenOn": "2017-05-03T22:45:59Z",
+      "side": 1,
+      "message": "Nit: typo here. (Should be 37955010)",
+      "revId": "07703a85a6ab443ca6c985490e29679b9ca02aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
