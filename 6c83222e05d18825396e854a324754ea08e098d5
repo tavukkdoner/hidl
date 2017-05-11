@@ -45,6 +45,30 @@
       "revId": "6c83222e05d18825396e854a324754ea08e098d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4592c619_a2cf3794",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-11T21:51:30Z",
+      "side": 1,
+      "message": "Yes, that\u0027s checked above. However, note my comment in the bug, we want to support this:\n\n@1.0::IFoo\n@1.0::IFooCallback\n\n@1.1::IFoo extends @1.0::IFoo\n\n@1.2::IFoo extends @1.1::IFoo\n@1.2::IFooCallback extends @1.0::IFooCallback // because @1.1::IFooCallback doesn\u0027t exist",
+      "parentUuid": "9032adfb_0833f4fb",
+      "range": {
+        "startLine": 491,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 66
+      },
+      "revId": "6c83222e05d18825396e854a324754ea08e098d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
