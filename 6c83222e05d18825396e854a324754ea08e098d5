@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6822af13_895b91d0",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-11T21:48:28Z",
+      "side": 1,
+      "message": "LOL :P",
+      "range": {
+        "startLine": 411,
+        "startChar": 18,
+        "endLine": 411,
+        "endChar": 20
+      },
+      "revId": "6c83222e05d18825396e854a324754ea08e098d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9032adfb_0833f4fb",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-11T21:48:28Z",
+      "side": 1,
+      "message": "I thought we don\u0027t want that? We want all interfaces to extend the previous version?\nDo we want:\n@1.0::IFoo, @1.0::IBar,\n@1.1::IFoo extends @1.0 IFoo, @1.1::IBar does not extend @1.0 IBar?",
+      "range": {
+        "startLine": 491,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 66
+      },
+      "revId": "6c83222e05d18825396e854a324754ea08e098d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
