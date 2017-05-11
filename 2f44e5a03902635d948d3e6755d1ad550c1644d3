@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643836fe_c87c5569",
+        "filename": "update-all-google-makefiles.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1143592
+      },
+      "writtenOn": "2017-05-11T01:36:50Z",
+      "side": 1,
+      "message": "Is there any particular reason not to use $ANDROID_BUILD_TOP. In this way, I think we can make this more flexible to use. Same for update-makefile.sh too.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "2f44e5a03902635d948d3e6755d1ad550c1644d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
