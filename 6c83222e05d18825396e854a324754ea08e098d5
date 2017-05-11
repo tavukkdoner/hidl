@@ -69,6 +69,30 @@
       "revId": "6c83222e05d18825396e854a324754ea08e098d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51827dd_1c9f6468",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-11T21:56:58Z",
+      "side": 1,
+      "message": "I understand that your code handles the case you\u0027ve mentioned in the bug. But I think the whole argument around CL:393736 is that, given a @1.1::IBar in HAL manifest, does it support @1.0::Iar.\n\nMy argument is \"not necessary\", because you can have a separate @1.1::IFoo that extends @1.0::IFoo to satisfy the requirement, and leave @1.1::IBar not extend @1.0::IBar.",
+      "parentUuid": "4592c619_a2cf3794",
+      "range": {
+        "startLine": 491,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 66
+      },
+      "revId": "6c83222e05d18825396e854a324754ea08e098d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
