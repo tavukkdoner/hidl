@@ -1257,9 +1257,10 @@ static std::vector<OutputHandler> formats = {
 
 static void usage(const char *me) {
     fprintf(stderr,
-            "usage: %s -o output-path -L <language> (-r interface-root)+ fqname+\n",
+            "usage: %s [-p root-path] -o output-path -L <language> (-r interface-root)+ fqname+\n",
             me);
 
+    fprintf(stderr, "         -p root path to android build system (defaults to $ANDROID_BUILD_TOP or pwd)\n");
     fprintf(stderr, "         -o output path\n");
 
     fprintf(stderr, "         -L <language> (one of");
@@ -1280,6 +1281,7 @@ extern "C" const char *__asan_default_options() {
 
 int main(int argc, char **argv) {
     std::string outputPath;
+    std::string rootPath;
     std::vector<std::string> packageRootPaths;
     std::vector<std::string> packageRoots;
 
@@ -1287,8 +1289,14 @@ int main(int argc, char **argv) {
     OutputHandler *outputFormat = nullptr;
 
     int res;
-    while ((res = getopt(argc, argv, "ho:r:L:")) >= 0) {
+    while ((res = getopt(argc, argv, "hp:o:r:L:")) >= 0) {
         switch (res) {
+            case 'p':
+            {
+                rootPath = optarg;
+                break;
+            }
+
             case 'o':
             {
                 outputPath = optarg;
@@ -1354,6 +1362,16 @@ int main(int argc, char **argv) {
     argc -= optind;
     argv += optind;
 
+    if (rootPath.empty()) {
+        const char *ANDROID_BUILD_TOP = getenv("ANDROID_BUILD_TOP");
+
+        if (ANDROID_BUILD_TOP != nullptr) {
+            rootPath = ANDROID_BUILD_TOP;
+        }
+
+        // else default to pwd
+    }
+
     if (packageRootPaths.empty()) {
         // Pick reasonable defaults.
 
@@ -1371,6 +1389,12 @@ int main(int argc, char **argv) {
         path.append("/hardware/interfaces");
 
         packageRootPaths.push_back(path);
+    }
+
+    if (!rootPath.empty()) {
+        for (std::string &path : packageRootPaths) {
+            path = rootPath + "/" + path;
+        }
     }
 
     // Valid options are now in argv[0] .. argv[argc - 1].

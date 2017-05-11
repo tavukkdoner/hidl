@@ -9,7 +9,7 @@ function package_root_to_package() {
 }
 
 function package_root_to_root() {
-  echo $1 | cut -f2 -d:
+  printf "$ANDROID_BUILD_TOP/" && (echo $1 | cut -f2 -d:)
 }
 
 ##
