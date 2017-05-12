@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8538b673_36e1798c",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-12T01:12:25Z",
+      "side": 1,
+      "message": "I\u0027m going to follow this up with a change to centralize file opens. So frustrating.",
+      "range": {
+        "startLine": 741,
+        "startChar": 4,
+        "endLine": 741,
+        "endChar": 8
+      },
+      "revId": "f7fa068fe10f7ba5df8c4352686e906486ebec0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
