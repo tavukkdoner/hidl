@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70d09479_556a7cc1",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-12T19:33:28Z",
+      "side": 1,
+      "message": "if If $ADNROID_BUILD_TOP is not defined, $root_or_cwd is empty, then the first argument in $@ will be consumed by check_dirs as root_or_cwd.\n\nActually, there is no point of running this without $ANDROID_BUILD_TOP (since hidl-gen won\u0027t be found); so I suggest simply exit if $ANDROID_BUILD_TOP isn\u0027t defined.",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "e2b89c4e6cdda9fe7b05fa681e19ff852299741b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
