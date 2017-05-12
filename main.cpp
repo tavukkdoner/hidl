@@ -1379,23 +1379,16 @@ int main(int argc, char **argv) {
         rootPath += "/";
     }
 
+    // provide standard defaults
     if (packageRootPaths.empty()) {
-        // Pick reasonable defaults.
-
         packageRoots.push_back("android.hardware");
-
-        const char *TOP = getenv("TOP");
-        if (TOP == nullptr) {
-            fprintf(stderr,
-                    "ERROR: No root path (-r) specified"
-                    " and $TOP environment variable not set.\n");
-            exit(1);
-        }
-
-        std::string path = TOP;
-        path.append("/hardware/interfaces");
-
-        packageRootPaths.push_back(path);
+        packageRootPaths.push_back("hardware/interfaces");
+        packageRoots.push_back("android.hidl");
+        packageRootPaths.push_back("system/libhidl/transport");
+        packageRoots.push_back("android.frameworks");
+        packageRootPaths.push_back("frameworks/hardware/interfaces");
+        packageRoots.push_back("android.system");
+        packageRootPaths.push_back("system/hardware/interfaces");
     }
 
     // Valid options are now in argv[0] .. argv[argc - 1].
