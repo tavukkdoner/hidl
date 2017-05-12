@@ -22,6 +22,30 @@
       "revId": "e2b89c4e6cdda9fe7b05fa681e19ff852299741b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1868f358_f3887633",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-12T19:35:01Z",
+      "side": 1,
+      "message": "You\u0027re right, forgot to put this in quotes..",
+      "parentUuid": "70d09479_556a7cc1",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "e2b89c4e6cdda9fe7b05fa681e19ff852299741b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
