@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f32c4c1c_d6950458",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-12T19:49:50Z",
+      "side": 1,
+      "message": "It\u0027s for whether to include the package root in the path. As discussed offline, I have 5 cleanup items I\u0027m going to do after this change.",
+      "parentUuid": "d73ccc8c_f02f9c87",
+      "range": {
+        "startLine": 519,
+        "startChar": 59,
+        "endLine": 519,
+        "endChar": 79
+      },
+      "revId": "f7fa068fe10f7ba5df8c4352686e906486ebec0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8538b673_36e1798c",
         "filename": "main.cpp",
         "patchSetId": 4
