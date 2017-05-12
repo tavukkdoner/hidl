@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "220e65a3_5b9ddbff",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-12T00:18:15Z",
+      "side": 1,
+      "message": "I originally did this to contain this value, but I can\u0027t have this -- rootPath is needed in makefile generation",
+      "range": {
+        "startLine": 1396,
+        "startChar": 19,
+        "endLine": 1396,
+        "endChar": 27
+      },
+      "revId": "b9e48a778b576f0014b7f85603eed0b8ab0f49c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
