@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a16df68_7fe7f5ff",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-12T19:44:37Z",
+      "side": 1,
+      "message": "nit: follow up to remove this",
+      "range": {
+        "startLine": 1380,
+        "startChar": 8,
+        "endLine": 1380,
+        "endChar": 40
+      },
+      "revId": "f1da7546c7814c14ebeb086e5c42a196db847005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

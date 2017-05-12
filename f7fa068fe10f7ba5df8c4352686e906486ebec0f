@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d73ccc8c_f02f9c87",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-12T19:44:37Z",
+      "side": 1,
+      "message": "what is this variable for? notice that $ANDROID_BUILD_TOP is absolute",
+      "range": {
+        "startLine": 519,
+        "startChar": 59,
+        "endLine": 519,
+        "endChar": 79
+      },
+      "revId": "f7fa068fe10f7ba5df8c4352686e906486ebec0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8538b673_36e1798c",
         "filename": "main.cpp",
         "patchSetId": 4
