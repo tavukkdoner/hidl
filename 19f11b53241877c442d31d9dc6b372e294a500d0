@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a96e1b21_a438e890",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-13T01:29:27Z",
+      "side": 1,
+      "message": "I\u0027m honestly going to remove this function entirely later.\n\nThere is no reason to have two ways to do things:\n\"getInterface !\u003d nullptr\"\n\"isInterface\"\n\n:(",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "19f11b53241877c442d31d9dc6b372e294a500d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df67c710_d4234313",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-13T01:29:27Z",
+      "side": 1,
+      "message": "noting this behavior here. It is not a change.",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "19f11b53241877c442d31d9dc6b372e294a500d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c742ee8f_d3ae744a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-13T01:29:27Z",
+      "side": 1,
+      "message": "this shouldn\u0027t run if err !\u003d OK. I\u0027ll need to do some more cleanup in the future...",
+      "range": {
+        "startLine": 1128,
+        "startChar": 4,
+        "endLine": 1131,
+        "endChar": 48
+      },
+      "revId": "19f11b53241877c442d31d9dc6b372e294a500d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
