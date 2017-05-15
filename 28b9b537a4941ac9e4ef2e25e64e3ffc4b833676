@@ -22,6 +22,30 @@
       "revId": "28b9b537a4941ac9e4ef2e25e64e3ffc4b833676",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba4368e_2658a49a",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-15T18:16:17Z",
+      "side": 1,
+      "message": "I sent a message to \"HIDL Action Squad\" about preferences on this. const\u0026 as a member feels weird, and Yifan agreed.",
+      "parentUuid": "f520d7e6_6bc2e2ef",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "28b9b537a4941ac9e4ef2e25e64e3ffc4b833676",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
