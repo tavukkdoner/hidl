@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d52ee31_80b9d16d",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-16T17:52:15Z",
+      "side": 1,
+      "message": "need to remove the indent here",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 23
+      },
+      "revId": "4e7cc88620ce16a3fd25d21f4d6225dcb4a31adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
