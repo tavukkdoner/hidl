@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e0b39a0_fa773c53",
+        "filename": "Method.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-16T02:06:04Z",
+      "side": 1,
+      "message": "note these are the style defined in clang-format. Forgive my inconsistency here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "eedc144e64a9a354f91cff2aa20c42f63266b74e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ede64ec_1e62d1b3",
+        "filename": "NamedType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-16T02:06:04Z",
+      "side": 1,
+      "message": ":(",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "eedc144e64a9a354f91cff2aa20c42f63266b74e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
