@@ -22,6 +22,29 @@
       "revId": "4e7cc88620ce16a3fd25d21f4d6225dcb4a31adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fe0ba66_09de17d1",
+        "filename": "NamedType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-05-16T17:52:36Z",
+      "side": 1,
+      "message": "need to override this for enums",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "4e7cc88620ce16a3fd25d21f4d6225dcb4a31adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
