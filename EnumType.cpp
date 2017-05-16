@@ -479,6 +479,36 @@ status_t EnumType::emitVtsAttributeType(Formatter &out) const {
     return OK;
 }
 
+status_t EnumType::emitExtendedHal(Formatter& out) const {
+    FQName oldFqname = fqName();
+    FQName newFqname = oldFqname.upRev();
+
+    out << "enum " << newFqname.name() << " : " << oldFqname.string() << " ";
+    out.block([&] {
+        out.setLinePrefix("//");
+        std::vector<const EnumType*> chain;
+        getTypeChain(&chain);
+        for (auto it = chain.begin(); it != chain.end(); ++it) {
+            const auto& type = *it;
+            out << "\nValues from " << type->fqName().string() << " follow.\n";
+            for (EnumValue* v : type->values()) {
+                out << v->name() << " = " << v->value(type->resolveToScalarType()->getKind());
+                out << ",\n";
+            }
+        }
+        out << "\nTODO: add values for " << newFqname.name() << " below.\n\n";
+        out.unsetLinePrefix();
+    }) << ";\n";
+    out.setLinePrefix("//");
+    out << " Or alternatively, if you don't want to extend " << oldFqname.name() << ",\n";
+    status_t err = NamedType::emitExtendedHal(out);
+    if (err != OK) {
+        return err;
+    }
+    out.unsetLinePrefix();
+    return OK;
+}
+
 void EnumType::emitJavaDump(
         Formatter &out,
         const std::string &streamName,
