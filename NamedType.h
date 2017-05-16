@@ -27,6 +27,8 @@
 
 namespace android {
 
+struct Formatter;
+
 struct NamedType : public Type {
     NamedType(const char *localName, const Location &loc);
 
@@ -53,7 +55,10 @@ struct NamedType : public Type {
             const std::string &streamName,
             const std::string &name) const override;
 
-private:
+    virtual status_t emitExtendedHalImports(Formatter& out) const;
+    virtual status_t emitExtendedHal(Formatter& out) const;
+
+   private:
     std::string mLocalName;
     FQName mFullName;
     Location mLocation;

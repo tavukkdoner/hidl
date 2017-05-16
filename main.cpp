@@ -105,6 +105,9 @@ static status_t generateSourcesForFile(
     if (lang == "vts") {
         return ast->generateVts(outputDir);
     }
+    if (lang == "extend") {
+        return ast->generateExtendedHal(outputDir);
+    }
     // Unknown language.
     return UNKNOWN_ERROR;
 }
@@ -1127,98 +1130,72 @@ static status_t generateHashOutput(const FQName &fqName,
 }
 
 static std::vector<OutputHandler> formats = {
-    {"check",
-     "Parses the interface to see if valid but doesn't write any files.",
-     OutputHandler::NOT_NEEDED /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("check")
-    },
+    {"check", "Parses the interface to see if valid but doesn't write any files.",
+     OutputHandler::NOT_NEEDED /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("check")},
 
-    {"c++",
-     "(internal) (deprecated) Generates C++ interface files for talking to HIDL interfaces.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("c++")
-    },
+    {"c++", "(internal) (deprecated) Generates C++ interface files for talking to HIDL interfaces.",
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("c++")},
 
     {"c++-headers",
      "(internal) Generates C++ headers for interface files for talking to HIDL interfaces.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("c++-headers")
-    },
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("c++-headers")},
 
     {"c++-sources",
      "(internal) Generates C++ sources for interface files for talking to HIDL interfaces.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("c++-sources")
-    },
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("c++-sources")},
 
     {"export-header",
      "Generates a header file from @export enumerations to help maintain legacy code.",
-     OutputHandler::NEEDS_FILE /* mOutputMode */,
-     validateIsPackage,
-     generateExportHeaderForPackage(false /* forJava */)
-    },
+     OutputHandler::NEEDS_FILE /* mOutputMode */, validateIsPackage,
+     generateExportHeaderForPackage(false /* forJava */)},
 
     {"c++-impl",
      "Generates boilerplate implementation of a hidl interface in C++ (for convenience).",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("c++-impl")
-    },
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("c++-impl")},
 
-
-    {"java",
-     "(internal) Generates Java library for talking to HIDL interfaces in Java.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("java")
-    },
+    {"java", "(internal) Generates Java library for talking to HIDL interfaces in Java.",
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("java")},
 
     {"java-constants",
      "(internal) Like export-header but for Java (always created by -Lmakefile if @export exists).",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateIsPackage,
-     generateExportHeaderForPackage(true /* forJava */)
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateIsPackage,
+     generateExportHeaderForPackage(true /* forJava */)},
+
+    {"vts", "(internal) Generates vts proto files for use in vtsd.",
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("vts")},
+
+    {
+        "makefile", "(internal) Generates makefiles for -Ljava and -Ljava-constants.",
+        OutputHandler::NEEDS_SRC /* mOutputMode */, validateIsPackage, generateMakefileForPackage,
     },
 
-    {"vts",
-     "(internal) Generates vts proto files for use in vtsd.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("vts")
+    {
+        "androidbp", "(internal) Generates Soong bp files for -Lc++-headers and -Lc++-sources.",
+        OutputHandler::NEEDS_SRC /* mOutputMode */, validateIsPackage, generateAndroidBpForPackage,
     },
 
-    {"makefile",
-     "(internal) Generates makefiles for -Ljava and -Ljava-constants.",
-     OutputHandler::NEEDS_SRC /* mOutputMode */,
-     validateIsPackage,
-     generateMakefileForPackage,
+    {
+        "androidbp-impl",
+        "Generates boilerplate bp files for implementation created with -Lc++-impl.",
+        OutputHandler::NEEDS_DIR /* mOutputMode */, validateIsPackage,
+        generateAndroidBpImplForPackage,
     },
 
-    {"androidbp",
-     "(internal) Generates Soong bp files for -Lc++-headers and -Lc++-sources.",
-     OutputHandler::NEEDS_SRC /* mOutputMode */,
-     validateIsPackage,
-     generateAndroidBpForPackage,
+    {
+        "hash", "Prints hashes of interface in `current.txt` format to standard out.",
+        OutputHandler::NOT_NEEDED /* mOutputMode */, validateForSource, generateHashOutput,
     },
 
-    {"androidbp-impl",
-     "Generates boilerplate bp files for implementation created with -Lc++-impl.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateIsPackage,
-     generateAndroidBpImplForPackage,
-    },
-
-    {"hash",
-     "Prints hashes of interface in `current.txt` format to standard out.",
-     OutputHandler::NOT_NEEDED /* mOutputMode */,
-     validateForSource,
-     generateHashOutput,
-    },
-};
+    {"extend", "Generates skeleton interfaces that extends a package.",
+     OutputHandler::NEEDS_DIR /* mOutputMode */, validateForSource,
+     generationFunctionForFileOrPackage("extend")}};
 
 static void usage(const char *me) {
     fprintf(stderr,

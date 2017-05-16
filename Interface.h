@@ -105,6 +105,8 @@ struct Interface : public Scope {
     status_t emitVtsAttributeDeclaration(Formatter &out) const;
     status_t emitVtsMethodDeclaration(Formatter &out) const;
 
+    status_t emitExtendedHal(Formatter& out) const override;
+
     bool hasOnewayMethods() const;
 
     bool isJavaCompatible() const override;

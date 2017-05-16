@@ -524,5 +524,12 @@ FQName FQName::downRev() const {
     return ret;
 }
 
+FQName FQName::upRev() const {
+    FQName ret(*this);
+    ret.mMinor++;
+    CHECK(ret.mMinor > this->mMinor);
+    return ret;
+}
+
 }  // namespace android
 

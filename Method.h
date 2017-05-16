@@ -82,6 +82,8 @@ struct Method {
                               const std::string &className = "",
                               bool specifyNamespaces = true) const;
 
+    void generateHalSignature(Formatter& out) const;
+
     void emitCppArgSignature(Formatter &out, bool specifyNamespaces) const;
     void emitCppResultSignature(Formatter &out, bool specifyNamespaces) const;
     void emitJavaArgSignature(Formatter &out) const;
