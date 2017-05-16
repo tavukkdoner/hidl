@@ -153,6 +153,18 @@ void Method::generateCppSignature(Formatter &out,
     out << ")";
 }
 
+void Method::generateHalSignature(Formatter& out) const {
+    out << name() << "(";
+    out.indent(2, [&] {
+        out.join(args().begin(), args().end(), ", ", [&](auto arg) { out << arg->name(); });
+    });
+    out << ") generates (";
+    out.indent(2, [&] {
+        out.join(results().begin(), results().end(), ", ", [&](auto arg) { out << arg->name(); });
+    });
+    out << ");";
+}
+
 static void emitCppArgResultSignature(Formatter &out,
                          const std::vector<TypedVar *> &args,
                          bool specifyNamespaces) {

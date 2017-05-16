@@ -868,6 +868,35 @@ status_t Interface::emitVtsAttributeType(Formatter &out) const {
     return OK;
 }
 
+status_t Interface::emitExtendedHal(Formatter& out) const {
+    FQName newFqname = fqName().upRev();
+
+    out << "interface " << newFqname.getInterfaceName() << " ";
+    out.block([&] {
+        out.setLinePrefix("//");
+        const Interface* prevInterface = nullptr;
+        for (const auto& pair : allMethodsFromRoot()) {
+            const Interface* superInterface = pair.interface();
+            Method* method = pair.method();
+
+            if (method->isHidlReserved()) {
+                continue;
+            }
+
+            if (superInterface != prevInterface) {
+                out << "\nMethods from " << superInterface->fqName().string() << " follow.\n";
+                prevInterface = superInterface;
+            }
+
+            method->generateHalSignature(out);
+            out << "\n";
+        }
+        out << "\nTODO: add methods for " << newFqname.string() << " below.\n\n";
+        out.unsetLinePrefix();
+    }) << ";\n";
+    return OK;
+}
+
 bool Interface::hasOnewayMethods() const {
     for (auto const &method : methods()) {
         if (method->isOneway()) {

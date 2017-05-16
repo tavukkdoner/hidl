@@ -98,6 +98,8 @@ struct AST {
 
     status_t generateVts(const std::string &outputPath) const;
 
+    status_t generateExtendedHal(const std::string& outputPath) const;
+
     bool isJavaCompatible() const;
 
     // Return the set of FQNames for those interfaces and types that are
@@ -148,7 +150,7 @@ private:
     std::map<AST *, std::set<Type *>> mImportedTypes;
 
     // Types keyed by full names defined in this AST.
-    std::map<FQName, Type *> mDefinedTypesByFullName;
+    std::map<FQName, NamedType*> mDefinedTypesByFullName;
 
     // used by the parser.
     size_t mSyntaxErrors = 0;
