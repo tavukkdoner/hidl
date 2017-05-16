@@ -87,9 +87,6 @@ static status_t generateSourcesForFile(
     if (lang == "check") {
         return OK; // only parsing, not generating
     }
-    if (lang == "c++") {
-        return ast->generateCpp(outputDir);
-    }
     if (lang == "c++-headers") {
         return ast->generateCppHeaders(outputDir);
     }
@@ -1132,13 +1129,6 @@ static std::vector<OutputHandler> formats = {
      OutputHandler::NOT_NEEDED /* mOutputMode */,
      validateForSource,
      generationFunctionForFileOrPackage("check")
-    },
-
-    {"c++",
-     "(internal) (deprecated) Generates C++ interface files for talking to HIDL interfaces.",
-     OutputHandler::NEEDS_DIR /* mOutputMode */,
-     validateForSource,
-     generationFunctionForFileOrPackage("c++")
     },
 
     {"c++-headers",

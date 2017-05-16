@@ -21,7 +21,7 @@ genrule {
     ],
     cmd: "$(location c2hal) -o $(genDir)/c2hal_test/1.0 " +
          "    -p android.hardware.c2hal_test@1.0 $(in) && " +
-         "$(location hidl-gen) -o $(genDir) -Lc++ " +
+         "$(location hidl-gen) -o $(genDir) -Lc++-headers " +
          "    -r android.hardware:$(genDir) " +
          "    -r android.hidl:system/libhidl/transport " +
          "    android.hardware.c2hal_test@1.0",
@@ -52,7 +52,7 @@ genrule {
     ],
     cmd: "$(location c2hal) -o $(genDir)/c2hal_test/1.0 " +
          "    -p android.hardware.c2hal_test@1.0 $(in) && " +
-         "$(location hidl-gen) -o $(genDir) -Lc++ " +
+         "$(location hidl-gen) -o $(genDir) -Lc++-sources " +
          "    -r android.hardware:$(genDir) " +
          "    -r android.hidl:system/libhidl/transport " +
          "    android.hardware.c2hal_test@1.0",
