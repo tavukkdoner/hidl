@@ -127,6 +127,8 @@ struct CompoundType : public Scope {
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
     status_t emitVtsAttributeType(Formatter &out) const override;
 
+    status_t emitExtendedHal(Formatter& out) const override;
+
     bool isJavaCompatible() const override;
     bool containsPointer() const override;
 

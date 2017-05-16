@@ -210,7 +210,10 @@ struct FQName {
     // minor-- if result doesn't underflow, else abort.
     FQName downRev() const;
 
-private:
+    // minor++
+    FQName upRev() const;
+
+   private:
     bool mValid;
     bool mIsIdentifier;
     std::string mPackage;

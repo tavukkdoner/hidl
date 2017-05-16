@@ -16,6 +16,8 @@
 
 #include "NamedType.h"
 
+#include <hidl-util/Formatter.h>
+
 namespace android {
 
 NamedType::NamedType(const char *localName, const Location &loc)
@@ -59,6 +61,17 @@ void NamedType::emitDump(
         const std::string &streamName,
         const std::string &name) const {
     emitDumpWithMethod(out, streamName, fqName().cppNamespace() + "::toString", name);
+}
+
+status_t NamedType::emitExtendedHalImports(Formatter& out) const {
+    out << "import " << fqName().string() << ";\n";
+    return OK;
+}
+
+status_t NamedType::emitExtendedHal(Formatter& out) const {
+    FQName newFqname = fqName().upRev();
+    out << "typedef " << fqName().string() << " " << newFqname.name() << ";\n\n";
+    return OK;
 }
 
 }  // namespace android

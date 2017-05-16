@@ -18,6 +18,9 @@
 
 #include "ArrayType.h"
 #include "VectorType.h"
+
+#include <algorithm>
+
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
 
@@ -1026,6 +1029,31 @@ status_t CompoundType::emitVtsTypeDeclarations(Formatter &out) const {
 status_t CompoundType::emitVtsAttributeType(Formatter &out) const {
     out << "type: " << getVtsType() << "\n";
     out << "predefined_type: \"" << fullName() << "\"\n";
+    return OK;
+}
+
+status_t CompoundType::emitExtendedHal(Formatter& out) const {
+    if (mStyle != STYLE_STRUCT) {
+        return NamedType::emitExtendedHal(out);
+    }
+
+    FQName oldFqname = fqName();
+    FQName newFqname = oldFqname.upRev();
+    out << "struct " << newFqname.name() << " ";
+    out.block([&] {
+        std::string oldVersion = oldFqname.sanitizedVersion();
+        std::transform(oldVersion.begin(), oldVersion.end(), oldVersion.begin(), tolower);
+        out << oldFqname.string() << " " << oldVersion << oldFqname.name() << ";\n\n";
+        out << "// TODO: add extra fields for " << oldFqname.name() << " below.\n\n";
+    }) << ";\n";
+    out << "// Or alternatively, if you don't want to extend " << oldFqname.name() << ",\n";
+    out.setLinePrefix("//");
+    status_t err = NamedType::emitExtendedHal(out);
+    if (err != OK) {
+        return err;
+    }
+    out.unsetLinePrefix();
+
     return OK;
 }
 
