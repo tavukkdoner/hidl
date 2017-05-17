@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfd2212c_3943037a",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-17T01:22:32Z",
+      "side": 1,
+      "message": "there was just a merge conflict here",
+      "range": {
+        "startLine": 424,
+        "startChar": 22,
+        "endLine": 424,
+        "endChar": 31
+      },
+      "revId": "ad79f56baa069841bdcc1e63d2a62879ee7a5761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
