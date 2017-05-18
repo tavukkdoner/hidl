@@ -210,7 +210,11 @@ static void implementGetService(Formatter &out,
         out << "Transport transport = transportRet;\n";
         out << "const bool vintfHwbinder = (transport == Transport::HWBINDER);\n"
             << "const bool vintfPassthru = (transport == Transport::PASSTHROUGH);\n"
-            << "const bool vintfEmpty    = (transport == Transport::EMPTY);\n\n";
+            << "#ifdef __ANDROID_TREBLE__\n"
+            << "const bool vintfLegacy   = false;\n"
+            << "#else\n"
+            << "const bool vintfLegacy   = (transport == Transport::EMPTY);\n"
+            << "#endif\n\n";
 
         // if (getStub) {
         //     getPassthroughServiceManager()->get only once.
@@ -220,7 +224,7 @@ static void implementGetService(Formatter &out,
         //             waitForHwService
         //             defaultServiceManager()->get
         //         }
-        //     } else if (vintfEmpty) {
+        //     } else if (vintfLegacy) {
         //         defaultServiceManager()->get only once.
         //         getPassthroughServiceManager()->get only once.
         //     } else if (vintfPassthru) {
@@ -229,7 +233,7 @@ static void implementGetService(Formatter &out,
         // }
 
         out << "bool tried = false;\n";
-        out.sWhile("!getStub && (vintfHwbinder || (vintfEmpty && !tried))", [&] {
+        out.sWhile("!getStub && (vintfHwbinder || (vintfLegacy && !tried))", [&] {
 
             out.sIf("tried", [&] {
                 // sleep only after the first trial.
@@ -294,7 +298,7 @@ static void implementGetService(Formatter &out,
             out << "return iface;\n";
         }).endl();
 
-        out.sIf("getStub || vintfPassthru || vintfEmpty", [&] {
+        out.sIf("getStub || vintfPassthru || vintfLegacy", [&] {
             out << "const sp<::android::hidl::manager::V1_0::IServiceManager> pm"
                 << " = getPassthroughServiceManager();\n";
 
