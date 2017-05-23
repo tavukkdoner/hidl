@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ccec87e0_f3062fd1",
+        "filename": "Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-23T22:41:35Z",
+      "side": 1,
+      "message": "considering renaming these to:\n\"CAN_OVERRIDE_GET_SERVICE\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "dfb956ef65ab9fb1b8006683f6eb6f2714d3282b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3af02a39_e648b670",
         "filename": "generateCpp.cpp",
         "patchSetId": 9
