@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3af02a39_e648b670",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-23T22:40:43Z",
+      "side": 1,
+      "message": "This makes things like hidl_test possible",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 118
+      },
+      "revId": "dfb956ef65ab9fb1b8006683f6eb6f2714d3282b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bdb812b_e23df9e5",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-23T22:40:43Z",
+      "side": 1,
+      "message": "This prevents race conditions and will make sure surprises come during development and not after an OTA",
+      "range": {
+        "startLine": 231,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 50
+      },
+      "revId": "dfb956ef65ab9fb1b8006683f6eb6f2714d3282b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f0af6c_6b03e5ed",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-05-23T22:40:43Z",
+      "side": 1,
+      "message": "This is because legacy devices don\u0027t have manifests, and they are mostly incomplete.",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 78
+      },
+      "revId": "dfb956ef65ab9fb1b8006683f6eb6f2714d3282b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
