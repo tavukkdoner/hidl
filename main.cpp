@@ -27,6 +27,7 @@
 #include <stdio.h>
 #include <string>
 #include <unistd.h>
+#include <wordexp.h>
 #include <vector>
 
 using namespace android;
@@ -1221,6 +1222,15 @@ static std::vector<OutputHandler> formats = {
     },
 };
 
+std::string expandPath(const std::string &ref) {
+    wordexp_t exp;
+    wordexp(ref.c_str(), &exp, 0 /* flags */);
+    std::string res(*exp.we_wordv);
+    wordfree(&exp);
+
+    return res;
+}
+
 static void usage(const char *me) {
     fprintf(stderr,
             "usage: %s [-p <root path>] -o <output path> -L <language> (-r <interface root>)+ fqname+\n",
@@ -1281,6 +1291,10 @@ int main(int argc, char **argv) {
 
                 auto package = val.substr(0, index);
                 auto path = val.substr(index + 1);
+
+                // since a tilde won't lead the string, bash won't expand it
+                path = expandPath(path);
+
                 packageRootPaths.push_back(path);
                 packageRoots.push_back(package);
                 break;
