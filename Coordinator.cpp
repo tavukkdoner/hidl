@@ -295,11 +295,8 @@ status_t Coordinator::getPackageInterfaceFiles(
     DIR *dir = opendir(packagePath.c_str());
 
     if (dir == NULL) {
-        fprintf(stderr,
-                "ERROR: Could not open package path %s for package %s:\n%s\n",
-                getPackagePath(package).c_str(),
-                package.string().c_str(),
-                packagePath.c_str());
+        fprintf(stderr, "ERROR: Could not open package path %s for package %s:\n%s\n",
+                packagePath.c_str(), package.string().c_str(), packagePath.c_str());
         return -errno;
     }
 
