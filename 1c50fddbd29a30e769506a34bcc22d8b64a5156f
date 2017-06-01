@@ -22,6 +22,30 @@
       "revId": "1c50fddbd29a30e769506a34bcc22d8b64a5156f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15dfb35c_80ce1862",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-06-01T23:43:56Z",
+      "side": 1,
+      "message": "getPackagePath(package).c_str() and packagePath.c_str() give different results which cause confusing. \nActually, why we need to print the second packagePath?",
+      "parentUuid": "834ca4ef_d96156b2",
+      "range": {
+        "startLine": 299,
+        "startChar": 63,
+        "endLine": 299,
+        "endChar": 82
+      },
+      "revId": "1c50fddbd29a30e769506a34bcc22d8b64a5156f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
