@@ -36,6 +36,7 @@ struct TypedVar;
 struct TypedVarVector;
 
 enum MethodImplType {
+    IMPL_INTERFACE_BASE,  // IBase only
     IMPL_INTERFACE,
     IMPL_PROXY,
     IMPL_STUB, // overrides the code in onTransact; IMPL_STUB_IMPL will be ignored
