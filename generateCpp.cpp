@@ -471,13 +471,22 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
     }
 
     if (iface) {
-        out << "virtual bool isRemote() const ";
-        if (!isIBase()) {
-            out << "override ";
+        if (isIBase()) {
+            out << "virtual bool isRemote() const { return false; }\n\n";
         }
-        out << "{ return false; }\n\n";
 
         for (const auto &method : iface->methods()) {
+            if (method->isHidlReserved()) {
+                if (isIBase()) {
+                    if (!method->overridesCppImpl(IMPL_INTERFACE_BASE)
+                            && !method->overridesCppImpl(IMPL_INTERFACE)) {
+                        continue;
+                    }
+                } else if (!method->overridesCppImpl(IMPL_INTERFACE)) {
+                    continue;
+                }
+            }
+
             out << "\n";
 
             const bool returnsValue = !method->results().empty();
@@ -493,11 +502,15 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
             method->dumpAnnotations(out);
 
+            if (!method->isHidlReserved() || isIBase()) {
+                out << "virtual ";
+            }
+
             if (elidedReturn) {
-                out << "virtual ::android::hardware::Return<";
+                out << "::android::hardware::Return<";
                 out << elidedReturn->type().getCppResultType() << "> ";
             } else {
-                out << "virtual ::android::hardware::Return<void> ";
+                out << "::android::hardware::Return<void> ";
             }
 
             out << method->name()
@@ -852,17 +865,29 @@ status_t AST::generateStubHeader(const std::string &outputPath) const {
     generateCppPackageInclude(out, mPackage, iface->getHwName());
     out << "\n";
 
+    const Interface *superType = iface->superType();
+
+    if (superType) {
+        generateCppPackageInclude(
+                out,
+                superType->fqName().getPackageAndVersion(),
+                superType->getStubName());
+
+        out << "\n";
+    }
+
     enterLeaveNamespace(out, true /* enter */);
     out << "\n";
 
     out << "struct "
-        << klassName;
+        << klassName
+        << " : public ";
+
     if (iface->isIBase()) {
-        out << " : public ::android::hardware::BHwBinder";
+        out << "::android::hardware::BHwBinder";
         out << ", public ::android::hardware::details::HidlInstrumentor {\n";
     } else {
-        out << " : public "
-            << gIBaseFqName.getInterfaceStubFqName().cppName()
+        out << superType->getStubFqName().cppName()
             << " {\n";
     }
 
@@ -962,6 +987,18 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
     generateCppPackageInclude(out, mPackage, iface->getHwName());
     out << "\n";
 
+    if (!isIBase()) {
+        const Interface *cur = iface;
+        while ((cur = cur->superType()) != NULL) {
+            generateCppPackageInclude(
+                    out,
+                    cur->fqName().getPackageAndVersion(),
+                    cur->getProxyName());
+        }
+
+        out << "\n";
+    }
+
     enterLeaveNamespace(out, true /* enter */);
     out << "\n";
 
@@ -978,7 +1015,7 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
         << "(const ::android::sp<::android::hardware::IBinder> &_hidl_impl);"
         << "\n\n";
 
-    out << "virtual bool isRemote() const override { return true; }\n\n";
+    out << "bool isRemote() const override { return true; }\n\n";
 
     status_t err = generateMethods(out, [&](const Method *method, const Interface *) {
         method->generateCppSignature(out);
@@ -996,6 +1033,21 @@ status_t AST::generateProxyHeader(const std::string &outputPath) const {
     out << "std::mutex _hidl_mMutex;\n"
         << "std::vector<::android::sp<::android::hardware::hidl_binder_death_recipient>>"
         << " _hidl_mDeathRecipients;\n";
+
+    if (!isIBase()) {
+        const Interface *cur = iface;
+        size_t depth = 1;
+        while ((cur = cur->superType()) != NULL) {
+            out << "::android::sp<"
+                << cur->getProxyFqName().cppName()
+                << "> _hidl_mSuperProxy_"
+                << depth
+                << ";\n";
+
+            ++depth;
+        }
+    }
+
     out.unindent();
     out << "};\n\n";
 
@@ -1233,6 +1285,53 @@ void AST::emitCppResolveReferences(
     }
 }
 
+status_t AST::generateProxyMethodTrampoline(
+        Formatter &out,
+        const std::string &klassName,
+        const Method *method,
+        size_t depth) const {
+    method->generateCppSignature(
+            out, klassName, true /* specify namespaces */);
+
+    const bool returnsValue = !method->results().empty();
+    const TypedVar *elidedReturn = method->canElideCallback();
+
+    out << " {\n";
+    out.indent();
+
+    out << "return _hidl_mSuperProxy_"
+        << depth
+        << "->"
+        << method->name()
+        << "(";
+
+    bool first = true;
+    for (auto arg : method->args()) {
+        if (!first) {
+            out << ", ";
+        }
+
+        out << arg->name();
+
+        first = false;
+    }
+
+    if (returnsValue && !elidedReturn) {
+        if (!first) {
+            out << ", ";
+        }
+
+        out << "_hidl_cb";
+    }
+
+    out << ");\n";
+
+    out.unindent();
+    out << "}\n\n";
+
+    return OK;
+}
+
 status_t AST::generateProxyMethodSource(Formatter &out,
                                         const std::string &klassName,
                                         const Method *method,
@@ -1406,6 +1505,7 @@ status_t AST::generateProxyMethodSource(Formatter &out,
 
 status_t AST::generateProxySource(
         Formatter &out, const FQName &fqName) const {
+    const Interface *iface = mRootScope->getInterface();
     const std::string klassName = fqName.getInterfaceProxyName();
 
     out << klassName
@@ -1424,17 +1524,56 @@ status_t AST::generateProxySource(
         << mPackage.string()
         << "\", \""
         << fqName.getInterfaceName()
-        << "\") {\n";
+        << "\")";
+
+    if (!isIBase()) {
+        const Interface *cur = iface;
+        size_t depth = 1;
+        while ((cur = cur->superType()) != NULL) {
+            out << ",\n";
+            out << "  _hidl_mSuperProxy_"
+                << depth
+                << "(new "
+                << cur->getProxyFqName().cppName()
+                << "(_hidl_impl))";
+
+            ++depth;
+        }
+    }
+
+    out << " {\n";
 
     out.unindent();
     out.unindent();
     out << "}\n\n";
 
-    status_t err = generateMethods(out, [&](const Method *method, const Interface *superInterface) {
-        return generateProxyMethodSource(out, klassName, method, superInterface);
-    });
+    size_t depth = 0;
+    for (const Interface *cur = iface;
+         cur != NULL;
+         cur = cur->superType(), ++depth) {
+        for (auto method : cur->methods()) {
+            if (depth == 0
+                    && (!method->isHidlReserved()
+                        || method->overridesCppImpl(IMPL_PROXY)
+                        || iface->isIBase())) {
+                // Our "leaf" class <=> (depth == 0).
+                // IBase's proxy (BpHwBase) implements most of the actual proxy
+                // code for hidl-reserved methods, we only substitute our own
+                // proxy in the leaf class if it's overriden.
+                generateProxyMethodSource(out, klassName, method, iface);
+            } else if (!method->isHidlReserved()
+                    || (cur->isIBase()
+                        && !method->overridesCppImpl(IMPL_PROXY))) {
+                // 1) Methods that are _not_ hidl-reserved get a trampoline.
+                // 2) hidl-reserved methods are duplicated in every class
+                //    we generate a trampoline only to IBase's implementation,
+                //    unless of course, our leaf class implements it itself.
+                generateProxyMethodTrampoline(out, klassName, method, depth);
+            }
+        }
+    }
 
-    return err;
+    return OK;
 }
 
 status_t AST::generateStubSource(
@@ -1454,46 +1593,57 @@ status_t AST::generateStubSource(
     if (iface->isIBase()) {
         out << ": ::android::hardware::details::HidlInstrumentor(\"";
     } else {
+        const Interface *superType = iface->superType();
+
         out << ": "
-            << gIBaseFqName.getInterfaceStubFqName().cppName()
+            << superType->getStubFqName().cppName()
             << "(_hidl_impl, \"";
     }
 
     out << mPackage.string()
         << "\", \""
         << interfaceName
-        << "\") { \n";
-    out.indent();
+        << "\") {\n";
+    out.unindent();
     out << "_hidl_mImpl = _hidl_impl;\n";
-    out.unindent();
-
-    out.unindent();
-    out.unindent();
-    out << "}\n\n";
 
     if (iface->isIBase()) {
-        // BnHwBase has a constructor to initialize the HidlInstrumentor
-        // class properly.
-        out << klassName
-            << "::"
-            << klassName
-            << "(const ::android::sp<" << interfaceName << "> &_hidl_impl,"
-            << " const std::string &HidlInstrumentor_package,"
-            << " const std::string &HidlInstrumentor_interface)\n";
+        out << "auto prio = ::android::hardware::details::gServicePrioMap.get("
+            << "_hidl_impl, {SCHED_NORMAL, 0});\n";
+        out << "mSchedPolicy = prio.sched_policy;\n";
+        out << "mSchedPriority = prio.prio;\n";
+    }
 
-        out.indent();
-        out.indent();
+    out.unindent();
 
+    out << "}\n\n";
+
+    out << klassName
+        << "::"
+        << klassName
+        << "(const ::android::sp<" << interfaceName << "> &_hidl_impl,"
+        << " const std::string &HidlInstrumentor_package,"
+        << " const std::string &HidlInstrumentor_interface)\n";
+
+    out.indent();
+    out.indent();
+
+    if (iface->isIBase()) {
         out << ": ::android::hardware::details::HidlInstrumentor("
             << "HidlInstrumentor_package, HidlInstrumentor_interface) {\n";
-        out.indent();
-        out << "_hidl_mImpl = _hidl_impl;\n";
-        out.unindent();
+    } else {
+        const Interface *superType = iface->superType();
 
-        out.unindent();
-        out.unindent();
-        out << "}\n\n";
+        out << ": "
+            << superType->getStubFqName().cppName()
+            << "(_hidl_impl, HidlInstrumentor_package, "
+            << "HidlInstrumentor_interface) {\n";
     }
+
+    out.unindent();
+    out << "_hidl_mImpl = _hidl_impl;\n";
+    out.unindent();
+    out << "}\n\n";
 
     status_t err = generateMethods(out, [&](const Method *method, const Interface *) {
         if (!method->isHidlReserved() || !method->overridesCppImpl(IMPL_STUB_IMPL)) {
@@ -1527,9 +1677,11 @@ status_t AST::generateStubSource(
     out << "switch (_hidl_code) {\n";
     out.indent();
 
-    for (const auto &tuple : iface->allMethodsFromRoot()) {
-        const Method *method = tuple.method();
-        const Interface *superInterface = tuple.interface();
+    for (const auto method : iface->methods()) {
+        if (method->isHidlReserved() && !iface->isIBase()) {
+            continue;
+        }
+
         out << "case "
             << method->getSerialId()
             << " /* "
@@ -1539,7 +1691,7 @@ status_t AST::generateStubSource(
         out.indent();
 
         status_t err =
-            generateStubSourceForMethod(out, superInterface, method);
+            generateStubSourceForMethod(out, iface, method);
 
         if (err != OK) {
             return err;
@@ -1552,7 +1704,16 @@ status_t AST::generateStubSource(
     out << "default:\n{\n";
     out.indent();
 
-    out << "return onTransact(\n";
+    std::string superClassName = "::android::hardware::BHwBinder";
+
+    const Interface *superType = iface->superType();
+    if (superType) {
+        superClassName = superType->getStubFqName().cppName();
+    }
+
+    out << "return "
+        << superClassName
+        << "::onTransact(\n";
 
     out.indent();
     out.indent();
@@ -1901,13 +2062,32 @@ status_t AST::generateInterfaceSource(Formatter &out) const {
     status_t err = generateMethods(out, [&](const Method *method, const Interface *) {
         bool reserved = method->isHidlReserved();
 
+        bool haveDefaultImplementation = true;
+
         if (!reserved) {
+            haveDefaultImplementation = false;
+        } else if (isIBase()) {
+            if (!method->overridesCppImpl(IMPL_INTERFACE_BASE)
+                    && !method->overridesCppImpl(IMPL_INTERFACE)) {
+                haveDefaultImplementation = false;
+            }
+        } else if (!method->overridesCppImpl(IMPL_INTERFACE)) {
+            haveDefaultImplementation = false;
+        }
+
+        if (!haveDefaultImplementation) {
             out << "// no default implementation for: ";
         }
+
         method->generateCppSignature(out, iface->localName());
-        if (reserved) {
+        if (haveDefaultImplementation) {
             out.block([&]() {
-                method->cppImpl(IMPL_INTERFACE, out);
+                if (isIBase()
+                        && method->overridesCppImpl(IMPL_INTERFACE_BASE)) {
+                    method->cppImpl(IMPL_INTERFACE_BASE, out);
+                } else {
+                    method->cppImpl(IMPL_INTERFACE, out);
+                }
             }).endl();
         }
 
@@ -1920,7 +2100,7 @@ status_t AST::generateInterfaceSource(Formatter &out) const {
     }
 
     for (const Interface *superType : iface->typeChain()) {
-        out << "// static \n::android::hardware::Return<"
+        out << "// static\n::android::hardware::Return<"
             << childTypeResult
             << "> "
             << iface->localName()
