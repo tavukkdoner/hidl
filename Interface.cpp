@@ -85,7 +85,7 @@ bool Interface::fillPingMethod(Method *method) const {
     method->fillImplementation(
         HIDL_PING_TRANSACTION,
         {
-            {IMPL_INTERFACE,
+            {IMPL_INTERFACE_BASE,
                 [](auto &out) {
                     out << "return ::android::hardware::Void();\n";
                 }
@@ -117,7 +117,7 @@ bool Interface::fillLinkToDeathMethod(Method *method) const {
     method->fillImplementation(
             HIDL_LINK_TO_DEATH_TRANSACTION,
             {
-                {IMPL_INTERFACE,
+                {IMPL_INTERFACE_BASE,
                     [](auto &out) {
                         out << "(void)cookie;\n"
                             << "return (recipient != nullptr);\n";
@@ -161,7 +161,7 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
     method->fillImplementation(
             HIDL_UNLINK_TO_DEATH_TRANSACTION,
             {
-                {IMPL_INTERFACE,
+                {IMPL_INTERFACE_BASE,
                     [](auto &out) {
                         out << "return (recipient != nullptr);\n";
                     }
@@ -208,7 +208,7 @@ bool Interface::fillSyspropsChangedMethod(Method *method) const {
 
     method->fillImplementation(
             HIDL_SYSPROPS_CHANGED_TRANSACTION,
-            { { IMPL_INTERFACE, [](auto &out) {
+            { { IMPL_INTERFACE_BASE, [](auto &out) {
                 out << "::android::report_sysprop_change();\n";
                 out << "return ::android::hardware::Void();";
             } } }, /*cppImpl */
@@ -227,7 +227,7 @@ bool Interface::fillSetHALInstrumentationMethod(Method *method) const {
     method->fillImplementation(
             HIDL_SET_HAL_INSTRUMENTATION_TRANSACTION,
             {
-                {IMPL_INTERFACE,
+                {IMPL_INTERFACE_BASE,
                     [](auto &out) {
                         // do nothing for base class.
                         out << "return ::android::hardware::Void();\n";
@@ -378,7 +378,7 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
     method->fillImplementation(
         HIDL_GET_REF_INFO_TRANSACTION,
         {
-            {IMPL_INTERFACE,
+            {IMPL_INTERFACE_BASE,
                 [](auto &out) {
                     // getDebugInfo returns N/A for local objects.
                     out << "_hidl_cb({ -1 /* pid */, 0 /* ptr */, \n"
@@ -425,7 +425,7 @@ bool Interface::fillDebugMethod(Method *method) const {
     method->fillImplementation(
         HIDL_DEBUG_TRANSACTION,
         {
-            {IMPL_INTERFACE,
+            {IMPL_INTERFACE_BASE,
                 [](auto &out) {
                     out << "(void)fd;\n"
                         << "(void)options;\n"

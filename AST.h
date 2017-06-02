@@ -211,6 +211,12 @@ private:
                                        const Method *method,
                                        const Interface *superInterface) const;
 
+    status_t generateProxyMethodTrampoline(
+            Formatter &out,
+            const std::string &klassName,
+            const Method *method,
+            size_t depth) const;
+
     void generateFetchSymbol(Formatter &out, const std::string &ifaceName) const;
 
     status_t generateProxySource(
