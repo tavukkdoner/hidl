@@ -94,6 +94,30 @@
       "revId": "1c50fddbd29a30e769506a34bcc22d8b64a5156f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362ff608_9f2ad41d",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-02T00:42:00Z",
+      "side": 1,
+      "message": "I left it in because it\u0027s generally the path that I want to look at.\n\nIt should be something like:\nhardware/interfaces/nfc/1.0/\nand the other path should be like:\n/usr/................................................................................................................................................../hardware/interfaces/nfc/1.0/\n\nMartijn/Yifan, what do you think?",
+      "parentUuid": "eb44e7a8_d615141c",
+      "range": {
+        "startLine": 299,
+        "startChar": 63,
+        "endLine": 299,
+        "endChar": 82
+      },
+      "revId": "1c50fddbd29a30e769506a34bcc22d8b64a5156f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
