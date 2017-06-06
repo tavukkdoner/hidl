@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aabb3cb6_2e9f78a3",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-06-06T21:51:17Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s a worthwhile optimization to see if an interface actually added new methods; that may be pretty common because we version packages, not interfaces. In that case, no need for a \u0027superproxy\u0027 to be instantiated (I think?).",
+      "range": {
+        "startLine": 1041,
+        "startChar": 12,
+        "endLine": 1041,
+        "endChar": 35
+      },
+      "revId": "7666c52dc19ae80cc9ebb7eff28e841fb614545b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
