@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1c5083_573c458c",
+        "filename": "test/java_test/hidl_test_java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-06T23:52:58Z",
+      "side": 1,
+      "message": "note, this is actually fixing a test failure",
+      "revId": "e4582d0b184f56624c850794b6f8917c05e71f02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
