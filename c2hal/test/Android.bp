@@ -46,6 +46,7 @@ genrule {
 
 genrule {
     name: "c2hal_test_genc++",
+    defaults: ["hidl-module-defaults"],
     tools: [
         "c2hal",
         "hidl-gen",
