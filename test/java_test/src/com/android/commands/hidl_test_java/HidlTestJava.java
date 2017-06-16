@@ -114,7 +114,8 @@ public final class HidlTestJava {
         throw new RuntimeException();
     }
 
-    class BazCallback extends IBazCallback.Stub {
+    static class BazCallback extends IBazCallback.Stub {
+        public static int gHeyCount = 0;
         private boolean mCalled;
 
         public BazCallback() {
@@ -126,13 +127,16 @@ public final class HidlTestJava {
         }
 
         public void heyItsMe(IBazCallback cb) throws RemoteException {
+            Log.d(TAG, "SERVER: heyItsMe");
             mCalled = true;
 
             cb.heyItsMe(null);
         }
 
         public void hey() {
+            Log.d(TAG, "SERVER: hey");
             mCalled = true;
+            gHeyCount++;
         }
     }
 
@@ -551,8 +555,16 @@ public final class HidlTestJava {
         proxy.returnABunchOfStrings((a,b,c) -> Expect(a + b + c, "EinsZweiDrei"));
 
         proxy.callMeLater(new BazCallback());
-        System.gc();
+        BazCallback.gHeyCount = 0;
+        for(int i = 0; i < 10; i++) {
+            System.gc();
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+            }
+        }
         proxy.iAmFreeNow();
+        ExpectTrue(1 == BazCallback.gHeyCount);
 
         {
             IBaz.T t1 = new IBaz.T();
@@ -643,7 +655,7 @@ public final class HidlTestJava {
 
     }
 
-    class Baz extends IBaz.Stub {
+    static class Baz extends IBaz.Stub {
         // from IBase
         public void someBaseMethod() {
             Log.d(TAG, "Baz someBaseMethod");
@@ -819,16 +831,6 @@ public final class HidlTestJava {
         @Override
         public ArrayList<NestedStruct> getNestedStructs() throws RemoteException {
             return new ArrayList<>();
-        }
-
-        class BazCallback extends IBazCallback.Stub {
-            public void heyItsMe(IBazCallback cb) {
-                Log.d(TAG, "SERVER: heyItsMe");
-            }
-
-            public void hey() {
-                Log.d(TAG, "SERVER: hey");
-            }
         }
 
         public void callMe(IBazCallback cb) throws RemoteException {
