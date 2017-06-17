@@ -29,6 +29,7 @@ hidl_flags = [
 cc_defaults {
     name: "hidl-module-defaults",
     cflags: [
+        "-Os",
         "-Wall",
         "-Werror",
     ],
