@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "233d9d15_896023a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-19T20:08:15Z",
+      "side": 1,
+      "message": "No, this is correct. \"@2.1::IComposerClient::Command\" is the incorrect text that is actually present in the file. I updated the correct text above (which should be @2.1::IComposerClient.Command not @2.1::IComposerClient:Command)",
+      "parentUuid": "5c1816a8_181ff36e",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "94019a2befc0105ab1d7bdacaedb62ca89556921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51f71177_696102a8",
         "filename": "utils/FQName.cpp",
         "patchSetId": 2
