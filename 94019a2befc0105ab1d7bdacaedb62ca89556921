@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c1816a8_181ff36e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-06-19T19:56:48Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "94019a2befc0105ab1d7bdacaedb62ca89556921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51f71177_696102a8",
         "filename": "utils/FQName.cpp",
         "patchSetId": 2
