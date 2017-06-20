@@ -68,6 +68,30 @@
       "revId": "70b5bb416530da0b3dbcd0a453a2fead2c964c99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a47b2e9_0c089bbf",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-20T22:34:52Z",
+      "side": 1,
+      "message": "Nah. We don\u0027t have a usecase for that. I originally didn\u0027t do this at all because I didn\u0027t want to make it easy to disable hash checks. It\u0027s dangerous, could lead to failing VTS, doing work that must be reverted, etc. There\u0027s no need to toggle the other restrictions AFAIK.",
+      "parentUuid": "5fe0fc44_32b18a59",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "70b5bb416530da0b3dbcd0a453a2fead2c964c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
