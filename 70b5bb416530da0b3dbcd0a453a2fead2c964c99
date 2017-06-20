@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ee706ab_a7b98fbb",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-06-20T22:30:24Z",
+      "side": 1,
+      "message": "nit delete, same below",
+      "range": {
+        "startLine": 120,
+        "startChar": 69,
+        "endLine": 120,
+        "endChar": 83
+      },
+      "revId": "70b5bb416530da0b3dbcd0a453a2fead2c964c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c67dd56_34877d07",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-06-20T22:30:24Z",
+      "side": 1,
+      "message": "nit delete",
+      "range": {
+        "startLine": 90,
+        "startChar": 62,
+        "endLine": 90,
+        "endChar": 79
+      },
+      "revId": "70b5bb416530da0b3dbcd0a453a2fead2c964c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fe0fc44_32b18a59",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-06-20T22:30:24Z",
+      "side": 1,
+      "message": "It should be a bitset, then give minor version upgrade and hashing restrictions one bit respectively.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "70b5bb416530da0b3dbcd0a453a2fead2c964c99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
