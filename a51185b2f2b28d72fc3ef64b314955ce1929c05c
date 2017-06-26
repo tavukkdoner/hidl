@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e20a75_43f39384",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T21:35:42Z",
+      "side": 1,
+      "message": "why doesn\u0027t this go under callflow? it is for fuzzing.\n\nAlso, do you have an example usecase for this annotation? Ideally everything should be fuzzed.",
+      "range": {
+        "startLine": 835,
+        "startChar": 24,
+        "endLine": 835,
+        "endChar": 35
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3958c23e_76e5f9c4",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T21:35:42Z",
+      "side": 1,
+      "message": "nit: method annotation",
+      "range": {
+        "startLine": 854,
+        "startChar": 42,
+        "endLine": 854,
+        "endChar": 52
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e6efdb_975813c5",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T21:35:42Z",
+      "side": 1,
+      "message": "please make this list updated automatically",
+      "range": {
+        "startLine": 855,
+        "startChar": 47,
+        "endLine": 855,
+        "endChar": 55
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
