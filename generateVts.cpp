@@ -113,7 +113,18 @@ status_t AST::generateVts(const std::string &outputPath) const {
                 return status;
             }
         }
-
+        // Generate declaration for each annotation.
+        for (const auto& annotation : iface->annotations()) {
+            std::string name = annotation->name();
+            if (name == "hidl_callback") {
+                out << "hidl_callback: true\n";
+            } else {
+                std::cerr << "Unrecognized annotation '" << name
+                          << "' for interface: " << iface->typeName()
+                          << ". A VTS annotation should be one of: "
+                          << "hidl_callback. \n";
+            }
+        }
         out.unindent();
         out << "}\n";
     } else {
