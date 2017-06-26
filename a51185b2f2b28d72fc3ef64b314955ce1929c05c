@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "459435f2_683cd812",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-06-26T21:42:43Z",
+      "side": 1,
+      "message": "conceptually, callflow and don\u0027t fuzz are two different things. security related hals have some apis.",
+      "parentUuid": "99e20a75_43f39384",
+      "range": {
+        "startLine": 835,
+        "startChar": 24,
+        "endLine": 835,
+        "endChar": 35
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3958c23e_76e5f9c4",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7e1e13c9_eadabde1",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-06-26T21:42:43Z",
+      "side": 1,
+      "message": "it\u0027s obvious from the context.",
+      "parentUuid": "3958c23e_76e5f9c4",
+      "range": {
+        "startLine": 854,
+        "startChar": 42,
+        "endLine": 854,
+        "endChar": 52
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47e6efdb_975813c5",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-06-26T21:35:42Z",
       "side": 1,
       "message": "please make this list updated automatically",
+      "range": {
+        "startLine": 855,
+        "startChar": 47,
+        "endLine": 855,
+        "endChar": 55
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60939cf5_dddf351c",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-06-26T21:42:43Z",
+      "side": 1,
+      "message": "can you be more specific?",
+      "parentUuid": "47e6efdb_975813c5",
       "range": {
         "startLine": 855,
         "startChar": 47,
