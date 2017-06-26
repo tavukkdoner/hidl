@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95ea5dc8_a04a0c6e",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T20:59:39Z",
+      "side": 1,
+      "message": "should also make sure that the annotation has no other associated data",
+      "range": {
+        "startLine": 118,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "a1a97097e4b9c0449bf655cc42a474d807bf7e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d63b48e_0bab8de3",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T20:59:39Z",
+      "side": 1,
+      "message": "note, I talked to someone about this before. Why can\u0027t VTS handle the callbacks like the Android system does? Everything else is completely symmetrical.\n\nAlso, we may even want to have a meeting for this. There are several interfaces (such as the sensors polling interface) which aren\u0027t really a callback or an interface.",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "a1a97097e4b9c0449bf655cc42a474d807bf7e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea18c56_5b0da845",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T20:59:39Z",
+      "side": 1,
+      "message": "Annotations aren\u0027t necessarily VTS annotations",
+      "range": {
+        "startLine": 122,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "a1a97097e4b9c0449bf655cc42a474d807bf7e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8a4824_afcdef30",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T20:59:39Z",
+      "side": 1,
+      "message": "please construct this list dynamically",
+      "revId": "a1a97097e4b9c0449bf655cc42a474d807bf7e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
