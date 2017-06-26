@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "153bcce4_b958d17f",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T21:48:12Z",
+      "side": 1,
+      "message": "You\u0027re right, it says method above.",
+      "parentUuid": "7e1e13c9_eadabde1",
+      "range": {
+        "startLine": 854,
+        "startChar": 42,
+        "endLine": 854,
+        "endChar": 52
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47e6efdb_975813c5",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "can you be more specific?",
       "parentUuid": "47e6efdb_975813c5",
+      "range": {
+        "startLine": 855,
+        "startChar": 47,
+        "endLine": 855,
+        "endChar": 55
+      },
+      "revId": "a51185b2f2b28d72fc3ef64b314955ce1929c05c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb7f413_746adb3b",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T21:48:12Z",
+      "side": 1,
+      "message": "It\u0027s missing \u0027do_not_fuzz\u0027 as one of the possible options here. Can you fix this code so that this type of error isn\u0027t possible?",
+      "parentUuid": "60939cf5_dddf351c",
       "range": {
         "startLine": 855,
         "startChar": 47,
