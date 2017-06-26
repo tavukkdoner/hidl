@@ -830,29 +830,33 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         }
         // Generate declaration for each annotation.
         for (const auto &annotation : method->annotations()) {
-            out << "callflow: {\n";
-            out.indent();
             std::string name = annotation->name();
-            if (name == "entry") {
-                out << "entry: true\n";
-            } else if (name == "exit") {
-                out << "exit: true\n";
-            } else if (name == "callflow") {
-                const AnnotationParam *param =
-                        annotation->getParam("next");
-                if (param != nullptr) {
-                    for (auto value : *param->getValues()) {
-                        out << "next: " << value << "\n";
-                    }
-                }
+            if (name == "do_not_fuzz") {
+                out << "do_not_fuzz: true\n";
             } else {
-                std::cerr << "Unrecognized annotation '"
-                          << name << "' for method: " << method->name()
-                          << ". A VTS annotation should be one of: "
-                          << "entry, exit, callflow. \n";
+                out << "callflow: {\n";
+                out.indent();
+
+                if (name == "entry") {
+                    out << "entry: true\n";
+                } else if (name == "exit") {
+                    out << "exit: true\n";
+                } else if (name == "callflow") {
+                    const AnnotationParam* param = annotation->getParam("next");
+                    if (param != nullptr) {
+                        for (auto value : *param->getValues()) {
+                            out << "next: " << value << "\n";
+                        }
+                    }
+                } else {
+                    std::cerr << "Unrecognized annotation '" << name
+                              << "' for method: " << method->name()
+                              << ". A VTS annotation should be one of: "
+                              << "entry, exit, callflow. \n";
+                }
+                out.unindent();
+                out << "}\n";
             }
-            out.unindent();
-            out << "}\n";
         }
         out.unindent();
         out << "}\n\n";
