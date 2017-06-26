@@ -67,6 +67,68 @@ enum {
     LAST_HIDL_TRANSACTION   = 0x0fffffff,
 };
 
+struct OutputHandler {
+    // annotation name
+    std::string mName;
+
+    const std::string& name() { return mName; }
+
+    using EmitFunction = std::function<status_t(Formatter& out, Annotation* annotation)>;
+    EmitFunction emit;
+};
+
+status_t emitVtsAnnotationMethodDoNotFuzz(Formatter& out, Annotation* /*annotation*/) {
+    out << "do_not_fuzz: true\n";
+    return OK;
+}
+
+status_t emitVtsAnnotationMethodEntry(Formatter& out, Annotation* /*annotation*/) {
+    out << "callflow: {\n";
+    out.indent();
+    out << "entry: true\n";
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t emitVtsAnnotationMethodExit(Formatter& out, Annotation* /*annotation*/) {
+    out << "callflow: {\n";
+    out.indent();
+    out << "exit: true\n";
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+status_t emitVtsAnnotationMethodCallflow(Formatter& out, Annotation* annotation) {
+    out << "callflow: {\n";
+    out.indent();
+    const AnnotationParam* param = annotation->getParam("next");
+    if (param != nullptr) {
+        for (auto value : *param->getValues()) {
+            out << "next: " << value << "\n";
+        }
+    }
+    out.unindent();
+    out << "}\n";
+    return OK;
+}
+
+static std::vector<OutputHandler> vtsMethodAnnotationFormats = {
+    {
+        "do_not_fuzz", emitVtsAnnotationMethodDoNotFuzz,
+    },
+    {
+        "entry", emitVtsAnnotationMethodEntry,
+    },
+    {
+        "exit", emitVtsAnnotationMethodExit,
+    },
+    {
+        "callflow", emitVtsAnnotationMethodCallflow,
+    },
+};
+
 Interface::Interface(const char *localName, const Location &location, Interface *super)
     : Scope(localName, location),
       mSuperType(super),
@@ -201,6 +263,7 @@ bool Interface::fillUnlinkToDeathMethod(Method *method) const {
     );
     return true;
 }
+
 bool Interface::fillSyspropsChangedMethod(Method *method) const {
     if (method->name() != "notifySyspropsChanged") {
         return false;
@@ -830,29 +893,24 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         }
         // Generate declaration for each annotation.
         for (const auto &annotation : method->annotations()) {
-            out << "callflow: {\n";
-            out.indent();
             std::string name = annotation->name();
-            if (name == "entry") {
-                out << "entry: true\n";
-            } else if (name == "exit") {
-                out << "exit: true\n";
-            } else if (name == "callflow") {
-                const AnnotationParam *param =
-                        annotation->getParam("next");
-                if (param != nullptr) {
-                    for (auto value : *param->getValues()) {
-                        out << "next: " << value << "\n";
-                    }
+            bool found;
+            found = false;
+            for (auto& e : vtsMethodAnnotationFormats) {
+                if (name == e.name()) {
+                    e.emit(out, annotation);
+                    found = true;
+                    break;
                 }
-            } else {
-                std::cerr << "Unrecognized annotation '"
-                          << name << "' for method: " << method->name()
-                          << ". A VTS annotation should be one of: "
-                          << "entry, exit, callflow. \n";
             }
-            out.unindent();
-            out << "}\n";
+            if (!found) {
+                std::cerr << "Unrecognized annotation '" << name
+                          << "' for method: " << method->name()
+                          << ". A VTS method annotation should be one of:";
+                for (auto& e : vtsMethodAnnotationFormats) {
+                    std::cerr << "\t" << e.name() << "\n";
+                }
+            }
         }
         out.unindent();
         out << "}\n\n";
