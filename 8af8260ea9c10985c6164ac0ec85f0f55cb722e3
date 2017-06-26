@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f66c2b5_ec8483b5",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T23:37:10Z",
+      "side": 1,
+      "message": "nit: private and no comment",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "8af8260ea9c10985c6164ac0ec85f0f55cb722e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4cfe95_651d4229",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T23:37:10Z",
+      "side": 1,
+      "message": "nit: don\u0027t duplicate \u0027callflow blocks\u0027",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "8af8260ea9c10985c6164ac0ec85f0f55cb722e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92df1aa4_85cb5a91",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T23:37:10Z",
+      "side": 1,
+      "message": "nit: use Formatter::block",
+      "revId": "8af8260ea9c10985c6164ac0ec85f0f55cb722e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cb3a4f_909c7779",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-26T23:37:10Z",
+      "side": 1,
+      "message": "found \u003d false",
+      "range": {
+        "startLine": 897,
+        "startChar": 17,
+        "endLine": 898,
+        "endChar": 20
+      },
+      "revId": "8af8260ea9c10985c6164ac0ec85f0f55cb722e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
