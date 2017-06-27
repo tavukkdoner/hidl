@@ -822,20 +822,8 @@ status_t Interface::emitGlobalTypeDeclarations(Formatter &out) const {
     if (status != OK) {
         return status;
     }
-    out << "std::string toString("
-        << getCppArgumentType()
-        << ");\n";
-    return OK;
-}
 
-status_t Interface::emitTypeDefinitions(Formatter& out, const std::string& prefix) const {
-    std::string space = prefix.empty() ? "" : (prefix + "::");
-    status_t err = Scope::emitTypeDefinitions(out, space + localName());
-    if (err != OK) {
-        return err;
-    }
-
-    out << "std::string toString("
+    out << "static inline std::string toString("
         << getCppArgumentType()
         << " o) ";
 
@@ -846,6 +834,16 @@ status_t Interface::emitTypeDefinitions(Formatter& out, const std::string& prefi
             << "os += o->isRemote() ? \"@remote\" : \"@local\";\n"
             << "return os;\n";
     }).endl().endl();
+
+    return OK;
+}
+
+status_t Interface::emitTypeDefinitions(Formatter& out, const std::string& prefix) const {
+    std::string space = prefix.empty() ? "" : (prefix + "::");
+    status_t err = Scope::emitTypeDefinitions(out, space + localName());
+    if (err != OK) {
+        return err;
+    }
 
     return OK;
 }
