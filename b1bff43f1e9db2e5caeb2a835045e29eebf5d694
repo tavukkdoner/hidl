@@ -22,6 +22,30 @@
       "revId": "b1bff43f1e9db2e5caeb2a835045e29eebf5d694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1989661_b35bea4b",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-06-27T19:44:29Z",
+      "side": 1,
+      "message": "Yeah I would remove that part too.",
+      "parentUuid": "f4a145d0_6699ac15",
+      "range": {
+        "startLine": 32,
+        "startChar": 122,
+        "endLine": 32,
+        "endChar": 157
+      },
+      "revId": "b1bff43f1e9db2e5caeb2a835045e29eebf5d694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
