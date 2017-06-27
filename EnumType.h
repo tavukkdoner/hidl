@@ -91,7 +91,7 @@ struct EnumType : public Scope {
     status_t emitTypeDeclarations(Formatter &out) const override;
     void emitTypeForwardDeclaration(Formatter& out) const override;
     status_t emitGlobalTypeDeclarations(Formatter &out) const override;
-    status_t emitTypeDefinitions(Formatter& out, const std::string& prefix) const override;
+    status_t emitToStringDefinitions(Formatter& out) const;
 
     status_t emitJavaTypeDeclarations(
             Formatter &out, bool atTopLevel) const override;
