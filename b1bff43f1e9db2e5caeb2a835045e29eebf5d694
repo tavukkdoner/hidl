@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a145d0_6699ac15",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-06-27T00:16:57Z",
+      "side": 1,
+      "message": "I don\u0027t like this part though. Steven what do you think?",
+      "range": {
+        "startLine": 32,
+        "startChar": 122,
+        "endLine": 32,
+        "endChar": 157
+      },
+      "revId": "b1bff43f1e9db2e5caeb2a835045e29eebf5d694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
