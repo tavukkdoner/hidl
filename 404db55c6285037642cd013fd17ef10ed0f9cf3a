@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b44f2e7_545c2cc2",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-06-27T19:49:05Z",
+      "side": 1,
+      "message": "note, just \u0027hidl-gen -Lhash android.hardware.nfc@1.0\u0027 will work. hidl-gen -h also provides a lot of information",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 122
+      },
+      "revId": "404db55c6285037642cd013fd17ef10ed0f9cf3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
