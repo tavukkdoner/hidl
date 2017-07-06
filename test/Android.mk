@@ -23,6 +23,7 @@ include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := hidl_test
+LOCAL_VENDOR_MODULE := true
 LOCAL_MODULE_CLASS := NATIVE_TESTS
 LOCAL_SRC_FILES := hidl_test
 LOCAL_REQUIRED_MODULES :=                       \
