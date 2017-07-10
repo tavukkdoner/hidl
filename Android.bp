@@ -18,6 +18,13 @@ subdirs = [
     "utils",
 ]
 
+ugh = "some-module-name"
+
+cc_defaults {
+    name: ugh + "-good-luck-grepping-for-me",
+    cflags: ["-Dyou-dont-know-what"],
+}
+
 hidl_flags = [
     "-O0",
     "-g",
