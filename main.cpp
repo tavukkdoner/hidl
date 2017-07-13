@@ -591,6 +591,10 @@ static status_t generateMakefileForPackage(
                 importedPackages,
                 typesAST);
 
+        out << "\nLOCAL_NO_STANDARD_LIBRARIES := true";
+        out << "\nLOCAL_JAVA_LIBRARIES "
+            << ((importedPackages.empty() || style == LIBRARY_STYLE_STATIC) ? ":= " : "+= ")
+            << "core-oj hwbinder";
         out << "\ninclude $(BUILD_"
             << ((style == LIBRARY_STYLE_STATIC) ? "STATIC_" : "")
             << "JAVA_LIBRARY)\n\n";
