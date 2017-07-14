@@ -1,0 +1,46 @@
+// load("//tools/base/bazel:kotlin.bzl", "kotlin_jar")
+
+//
+// hidl-doc
+//
+java_library_host {
+    name: "hidl-doc",
+    // jvm_flags = ["-noverify"]
+    srcs: [
+        "src/main.kt",
+        "src/writer/formatutils.kt",
+        "src/writer/elements/TypedefElement.kt",
+        "src/writer/elements/EnumElement.kt",
+        "src/writer/elements/AbstractElement.kt",
+        "src/writer/elements/CompoundElement.kt",
+        "src/writer/elements/MethodElement.kt",
+        "src/writer/files/AbstractFileWriter.kt",
+        "src/writer/files/InterfaceFileWriter.kt",
+        "src/writer/files/IndexFileWriter.kt",
+        "src/writer/files/TypesFileWriter.kt",
+        "src/writer/files/AbstractParserFileWriter.kt",
+        "src/writer/files/resources.kt",
+        "src/lexer/ILexer.kt",
+        "src/lexer/Token.kt",
+        "src/lexer/DocLexer.kt",
+        "src/lexer/HidlLexer.kt",
+        "src/parser/elements/EntryParser.kt",
+        "src/parser/elements/DocParser.kt",
+        "src/parser/elements/EntryCollectionParser.kt",
+        "src/parser/elements/AbstractParser.kt",
+        "src/parser/elements/DocAnnotationParser.kt",
+        "src/parser/elements/declarations/EnumDeclarationParser.kt",
+        "src/parser/elements/declarations/InterfaceDeclarationParser.kt",
+        "src/parser/elements/declarations/TypedefDeclarationParser.kt",
+        "src/parser/elements/declarations/MethodDeclarationParser.kt",
+        "src/parser/elements/declarations/AbstractDeclarationParser.kt",
+        "src/parser/elements/declarations/CompoundDeclarationParser.kt",
+        "src/parser/elements/AnnotationParser.kt",
+        "src/parser/utils.kt",
+        "src/parser/config.kt",
+        "src/parser/files/InterfaceFileParser.kt",
+        "src/parser/files/TypesFileParser.kt",
+        "src/parser/files/AbstractFileParser.kt",
+        "src/parser/files/package.kt",
+    ],
+}
