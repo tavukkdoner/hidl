@@ -33,11 +33,11 @@
 
 namespace android {
 
-AST::AST(const Coordinator *coordinator, const std::string &path)
+AST::AST(const Coordinator* coordinator, const std::string& path)
     : mCoordinator(coordinator),
       mPath(path),
       mScanner(NULL),
-      mRootScope(new Scope("" /* localName */, Location::startOf(path))) {
+      mRootScope(new RootScope("(root scope)", Location::startOf(path))) {
     enterScope(mRootScope);
 }
 
