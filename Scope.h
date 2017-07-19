@@ -78,6 +78,13 @@ private:
     DISALLOW_COPY_AND_ASSIGN(Scope);
 };
 
+struct AnonymousScope : public Scope {
+    AnonymousScope(const char* localName, const Location& location);
+    virtual ~AnonymousScope();
+
+    std::string typeName() const override;
+};
+
 struct LocalIdentifier {
     LocalIdentifier();
     virtual ~LocalIdentifier();

@@ -187,6 +187,14 @@ void Scope::appendToExportedTypesVector(
     });
 }
 
+AnonymousScope::AnonymousScope(const char* localName, const Location& location)
+    : Scope(localName, location) {}
+AnonymousScope::~AnonymousScope() {}
+
+std::string AnonymousScope::typeName() const {
+    return "(anonymous scope)";
+}
+
 LocalIdentifier::LocalIdentifier(){}
 LocalIdentifier::~LocalIdentifier(){}
 
