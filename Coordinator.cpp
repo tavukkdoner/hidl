@@ -99,6 +99,8 @@ Formatter Coordinator::getFormatter(const std::string& outputPath, const FQName&
         return Formatter::invalid();
     }
 
+    fprintf(stderr, "outputting %s\n", filepath.c_str());
+
     return Formatter(file);
 }
 
