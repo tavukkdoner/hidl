@@ -187,6 +187,14 @@ void Scope::appendToExportedTypesVector(
     });
 }
 
+RootScope::RootScope(const char* localName, const Location& location)
+    : Scope(localName, location) {}
+RootScope::~RootScope() {}
+
+std::string RootScope::typeName() const {
+    return "(root scope)";
+}
+
 LocalIdentifier::LocalIdentifier(){}
 LocalIdentifier::~LocalIdentifier(){}
 
