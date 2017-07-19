@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b2360313_f4ddd991",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T17:22:09Z",
+      "side": 1,
+      "message": "nice :)",
+      "parentUuid": "1d7f0102_84269ef7",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae0ba76_390a2399",
         "filename": "build/hidl-hal.go",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2017-07-19T17:10:08Z",
       "side": 1,
       "message": "9:58 AM\nThis makes sure that packageRoot implements the SourceFileGenerator interface, so that if we add a method to SourceFileGenerator we get a compile-time error instead of packageRoot suddenly not being considered a SourceFileGenerator.  It is useful anywhere you have a concrete type that is only converted to an interface using runtime type assertions.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e2fa504_a1cb885a",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T17:22:09Z",
+      "side": 1,
+      "message": "ack, so type checking, sgtm",
+      "parentUuid": "fae0ba76_390a2399",
       "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a0f32e5b_a0c10d8b",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T17:22:09Z",
+      "side": 1,
+      "message": "I need this support in order to convert HIDL to Soong. Otherwise, we will have something very ugly. Do we really want:\n\ncc_defaults {\n  ...\n}\n\nhidl_interface_genrule {...}\nhidl_interface_genrule_headers {...}\nhidl_interface_cpp_lib {...}\nhidl_interface_java {...}\n?\n\nSeems like a lot of room for accidental typos.\n\nAlso, there\u0027s already precedent for one module creating several other modules with different suffixes (for instance with bitness)",
+      "parentUuid": "d5ff0d7e_ec810929",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3488bed_280366a1",
         "filename": "build/hidl-package-root.go",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2017-07-19T17:10:08Z",
       "side": 1,
       "message": "You can implement multiple module types in the same file, which is often more readable if the module types are small and refer to each other.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48c0ea10_788b9480",
+        "filename": "build/hidl-package-root.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T17:22:09Z",
+      "side": 1,
+      "message": "I know, but they will need to be bigger.\n\nRight now we have:\n- hidl_interface\n- hidl_package_root\n\nWe will also need:\n- hidl_xml\n- vintf_compatibility_matrix\n- vintf_manifest(_fragment)?\n\nand maybe a couple more later.",
+      "parentUuid": "c3488bed_280366a1",
       "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -105,6 +177,30 @@
       "side": 1,
       "message": "This runs from the top level of the build, so this will attempt to copy ${ANDROID_BUILD_TOP}/current.txt.  This should be cp $in $out, and the path to current.txt should be passed in using Input in the BuildParams, and generated using PathForModuleSrc.  This will also create a dependency on $in for $out.",
       "parentUuid": "64a4c375_62b00855",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbc92aa_96ce9307",
+        "filename": "build/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T17:22:09Z",
+      "side": 1,
+      "message": "alright, thanks",
+      "parentUuid": "65cee6a6_ded4433c",
       "range": {
         "startLine": 39,
         "startChar": 19,
