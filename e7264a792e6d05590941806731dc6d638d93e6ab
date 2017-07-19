@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccbafff6_8fea02f9",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T05:10:19Z",
+      "side": 1,
+      "message": "So, I am imagining this for this:\n\nhidl_hal {\n    name: \"android.hardware.foo@1.1\",\n    root: \"android.hardware\",\n    hals: [\"android.hardware.foo@1.0\"],\n    srcs: [\"IFoo.hal\"],\n}\n\nHowever, I\u0027ll get back to this once I get the package root working.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "e7264a792e6d05590941806731dc6d638d93e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4efa9cc_47332713",
+        "filename": "build/hidl-package-root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-19T05:10:19Z",
+      "side": 1,
+      "message": "so right now, I have:\n\nhidl_package_root {\n    name: \"android.hidl\",\n}\n\nI can run \"mma\" and it will make, but I can\u0027t do \"m android.hidl\".\n\nI also can\u0027t it in module-info.json, etc... and current.txt isn\u0027t in output.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "e7264a792e6d05590941806731dc6d638d93e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
