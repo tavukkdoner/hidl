@@ -45,6 +45,30 @@
       "revId": "e7264a792e6d05590941806731dc6d638d93e6ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32243d49_80d468df",
+        "filename": "build/hidl-package-root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "mma and m android.hidl are handled by make, you have to export these modules to make by implementing the AndroidMkDataProvider interface.  We don\u0027t do that for genrules though, you can only build them by depending on them from a compile rule.",
+      "parentUuid": "f4efa9cc_47332713",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "e7264a792e6d05590941806731dc6d638d93e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

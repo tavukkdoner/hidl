@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "1d7f0102_84269ef7",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "Set your editor to use goimports as the gofmt command, and gofmt on save, and it will manage imports for you automatically.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fae0ba76_390a2399",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "9:58 AM\nThis makes sure that packageRoot implements the SourceFileGenerator interface, so that if we add a method to SourceFileGenerator we get a compile-time error instead of packageRoot suddenly not being considered a SourceFileGenerator.  It is useful anywhere you have a concrete type that is only converted to an interface using runtime type assertions.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5ff0d7e_ec810929",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "For now, you can\u0027t make any new modules, modules have a 1-1 mapping to Android.bp modules.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3488bed_280366a1",
+        "filename": "build/hidl-package-root.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "You can implement multiple module types in the same file, which is often more readable if the module types are small and refer to each other.",
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64a4c375_62b00855",
         "filename": "build/main.go",
         "patchSetId": 6
@@ -13,6 +81,30 @@
       "writtenOn": "2017-07-19T15:16:52Z",
       "side": 1,
       "message": "SourcePathVariable?",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "4e7e842e50c5ebb3c236fb3f3accac61b43c7e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65cee6a6_ded4433c",
+        "filename": "build/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-07-19T17:10:08Z",
+      "side": 1,
+      "message": "This runs from the top level of the build, so this will attempt to copy ${ANDROID_BUILD_TOP}/current.txt.  This should be cp $in $out, and the path to current.txt should be passed in using Input in the BuildParams, and generated using PathForModuleSrc.  This will also create a dependency on $in for $out.",
+      "parentUuid": "64a4c375_62b00855",
       "range": {
         "startLine": 39,
         "startChar": 19,
