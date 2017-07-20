@@ -22,6 +22,30 @@
       "revId": "dc3ada7f5ccba825a7a3ddc522e2b1f27a466fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8ddbac9_2d228929",
+        "filename": "test/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-07-20T19:52:01Z",
+      "side": 1,
+      "message": "-x set the LD_LIBRARY_PATH for servers32 and client32\n-y set the LD_LIBRARY_PATH for servers64 and client64",
+      "parentUuid": "8ff9b825_153ff816",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "dc3ada7f5ccba825a7a3ddc522e2b1f27a466fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
