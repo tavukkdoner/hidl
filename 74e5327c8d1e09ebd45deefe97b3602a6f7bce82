@@ -46,6 +46,30 @@
       "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a89a9e98_5d1e4e14",
+        "filename": "VectorType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-20T15:39:59Z",
+      "side": 1,
+      "message": "pretty name is \"vector of int32_t\"\nhidl name is \"vec\u003cint32_t\u003e\"",
+      "parentUuid": "5a0301d8_ce584050",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
