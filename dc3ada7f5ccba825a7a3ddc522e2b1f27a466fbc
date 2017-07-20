@@ -46,6 +46,30 @@
       "revId": "dc3ada7f5ccba825a7a3ddc522e2b1f27a466fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1d49d30_3f3b631e",
+        "filename": "test/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-20T19:56:18Z",
+      "side": 1,
+      "message": "x and y looks too generic to me. Maybe --lib32\u003d/data/local/tmp/system/lib ? What do others think?",
+      "parentUuid": "a8ddbac9_2d228929",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "dc3ada7f5ccba825a7a3ddc522e2b1f27a466fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
