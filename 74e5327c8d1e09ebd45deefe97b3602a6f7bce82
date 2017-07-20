@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "a7dd3be5_cc76b56c",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-20T21:34:19Z",
+      "side": 1,
+      "message": "I\u0027ll s/AnonymousScope/RootScope/g",
+      "parentUuid": "eac0a64f_d284a961",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14049923_e3062682",
         "filename": "Scope.h",
         "patchSetId": 1
@@ -70,6 +94,24 @@
       "writtenOn": "2017-07-20T21:32:01Z",
       "side": 1,
       "message": "This change should be in separate CL",
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12d77a4_ab29fba3",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-20T21:34:19Z",
+      "side": 1,
+      "message": "This is required to make typeName pure virtual.",
+      "parentUuid": "14049923_e3062682",
       "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
