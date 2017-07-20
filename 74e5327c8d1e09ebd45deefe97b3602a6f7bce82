@@ -204,6 +204,30 @@
       "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70aa2101_d423d374",
+        "filename": "VectorType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-20T21:42:03Z",
+      "side": 1,
+      "message": "Actually, unless we use hidl names, I\u0027d rather not have the sizes for array for the pretty name.",
+      "parentUuid": "a89a9e98_5d1e4e14",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
