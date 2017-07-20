@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "fd21338d_98fa55f2",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-20T21:32:01Z",
+      "side": 1,
+      "message": "nit: put size of array?",
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e70eb1_e074eecd",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-20T21:32:01Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac0a64f_d284a961",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-20T21:32:01Z",
+      "side": 1,
+      "message": "It is \"anonymous\", why do you need a name?",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14049923_e3062682",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-20T21:32:01Z",
+      "side": 1,
+      "message": "This change should be in separate CL",
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e022282_739fa939",
         "filename": "VectorType.cpp",
         "patchSetId": 1
