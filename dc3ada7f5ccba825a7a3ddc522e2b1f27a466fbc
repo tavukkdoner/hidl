@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ff9b825_153ff816",
+        "filename": "test/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1072728
+      },
+      "writtenOn": "2017-07-20T15:07:39Z",
+      "side": 1,
+      "message": "what\u0027s x and y?",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "dc3ada7f5ccba825a7a3ddc522e2b1f27a466fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
