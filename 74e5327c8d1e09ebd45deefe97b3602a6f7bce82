@@ -22,6 +22,30 @@
       "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a0301d8_ce584050",
+        "filename": "VectorType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-07-20T14:08:36Z",
+      "side": 1,
+      "message": "Not sure what you\u0027re asking - examples of prettyName vs \"hidl name\"?",
+      "parentUuid": "5e022282_739fa939",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "74e5327c8d1e09ebd45deefe97b3602a6f7bce82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
