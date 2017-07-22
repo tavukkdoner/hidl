@@ -482,50 +482,53 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
         }
         out << "{ return false; }\n\n";
 
-        for (const auto &method : iface->methods()) {
-            out << "\n";
-
-            const bool returnsValue = !method->results().empty();
-            const TypedVar *elidedReturn = method->canElideCallback();
-
-            if (elidedReturn == nullptr && returnsValue) {
-                out << "using "
-                    << method->name()
-                    << "_cb = std::function<void(";
-                method->emitCppResultSignature(out, true /* specify namespaces */);
-                out << ")>;\n";
-            }
-
-            method->dumpAnnotations(out);
-
-            if (elidedReturn) {
-                out << "virtual ::android::hardware::Return<";
-                out << elidedReturn->type().getCppResultType() << "> ";
-            } else {
-                out << "virtual ::android::hardware::Return<void> ";
-            }
-
-            out << method->name()
-                << "(";
-            method->emitCppArgSignature(out, true /* specify namespaces */);
-
-            if (returnsValue && elidedReturn == nullptr) {
-                if (!method->args().empty()) {
-                    out << ", ";
+        for (const Interface* parent : iface->typeChain()) {
+            for (const auto& method : parent->methods()) {
+                if (parent != iface && method->isHidlReserved()) {
+                    continue;
                 }
 
-                out << method->name() << "_cb _hidl_cb";
-            }
+                out << "\n";
 
-            out << ")";
-            if (method->isHidlReserved()) {
-                if (!isIBase()) {
-                    out << " override";
+                const bool returnsValue = !method->results().empty();
+                const TypedVar* elidedReturn = method->canElideCallback();
+
+                if (elidedReturn == nullptr && returnsValue) {
+                    out << "using " << method->name() << "_cb = std::function<void(";
+                    method->emitCppResultSignature(out, true /* specify namespaces */);
+                    out << ")>;\n";
                 }
-            } else {
-                out << " = 0";
+
+                method->dumpAnnotations(out);
+
+                if (elidedReturn) {
+                    out << "virtual ::android::hardware::Return<";
+                    out << elidedReturn->type().getCppResultType() << "> ";
+                } else {
+                    out << "virtual ::android::hardware::Return<void> ";
+                }
+
+                out << method->name() << "(";
+                method->emitCppArgSignature(out, true /* specify namespaces */);
+
+                if (returnsValue && elidedReturn == nullptr) {
+                    if (!method->args().empty()) {
+                        out << ", ";
+                    }
+
+                    out << method->name() << "_cb _hidl_cb";
+                }
+
+                out << ")";
+                if (method->isHidlReserved()) {
+                    if (!isIBase()) {
+                        out << " override";
+                    }
+                } else {
+                    out << " = 0";
+                }
+                out << ";\n";
             }
-            out << ";\n";
         }
 
         out << "// cast static functions\n";
