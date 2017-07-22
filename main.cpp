@@ -649,9 +649,9 @@ bool validateIsPackage(
     return true;
 }
 
-bool isHidlTransportPackage(const FQName &package) {
-    return package == gIBasePackageFqName ||
-           package == gIManagerPackageFqName;
+bool isHidlTransportPackage(const FQName& packageAndVersion) {
+    return packageAndVersion.inPackage(gIBasePackageFqName.string()) ||
+           packageAndVersion.inPackage(gIManagerPackageFqName.string());
 }
 
 bool isSystemPackage(const FQName &package) {
