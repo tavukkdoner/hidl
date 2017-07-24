@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a77693a4_8b6ad9fd",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-24T21:46:24Z",
+      "side": 1,
+      "message": "I\u0027ll change this to be allMethodsFromRoot (Timur brought up offline). :)",
+      "range": {
+        "startLine": 486,
+        "startChar": 46,
+        "endLine": 486,
+        "endChar": 53
+      },
+      "revId": "4819410ce89d697b421f45231d52ff2d3fd9c3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
