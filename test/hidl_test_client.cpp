@@ -5,7 +5,7 @@
 
 #include <android-base/logging.h>
 
-#include <android/hidl/manager/1.0/IServiceManager.h>
+#include <android/hidl/manager/1.1/IServiceManager.h>
 #include <android/hidl/manager/1.0/IServiceNotification.h>
 
 #include <android/hidl/allocator/1.0/IAllocator.h>
@@ -111,7 +111,7 @@ using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hidl::allocator::V1_0::IAllocator;
 using ::android::hidl::base::V1_0::IBase;
-using ::android::hidl::manager::V1_0::IServiceManager;
+using ::android::hidl::manager::V1_1::IServiceManager;
 using ::android::hidl::manager::V1_0::IServiceNotification;
 using ::android::hidl::memory::V1_0::IMemory;
 using ::android::hidl::token::V1_0::ITokenManager;
@@ -586,10 +586,12 @@ TEST_F(HidlTest, ServiceListTest) {
         "android.hardware.tests.inheritance@1.0::IGrandparent/child",
         "android.hardware.tests.foo@1.0::IFoo/foo",
         "android.hidl.manager@1.0::IServiceManager/default",
+        "android.hidl.manager@1.1::IServiceManager/default",
     };
 
     static const std::set<std::string> passthroughSet = {
-        "android.hidl.manager@1.0::IServiceManager/default"
+        "android.hidl.manager@1.0::IServiceManager/default",
+        "android.hidl.manager@1.1::IServiceManager/default",
     };
 
     std::set<std::string> activeSet;
@@ -682,6 +684,24 @@ TEST_F(HidlTest, ServiceNotificationTest) {
         EXPECT_EQ(to_string(registrations.data(), registrations.size()),
                   std::string("['") + IParent::descriptor + "/" + instanceName +
                              "', '" + IParent::descriptor + "/" + instanceName + "']");
+    }
+}
+
+TEST_F(HidlTest, ServiceUnregisterTest) {
+    if (mode == BINDERIZED) {
+        sp<ServiceNotification> sNotification = new ServiceNotification();
+
+        EXPECT_TRUE(IParent::registerForNotifications("some-instance-name", sNotification));
+
+        wp<ServiceNotification> wNotification = sNotification;
+        sNotification = nullptr;
+
+        EXPECT_NE(nullptr, wNotification.promote().get());
+
+        EXPECT_TRUE(manager->unregisterForNotifications("", "", wNotification.promote()));
+
+        // TODO(b/32837397): destructor is lazy
+        // EXPECT_EQ(nullptr, wNotification.promote().get());
     }
 }
 
