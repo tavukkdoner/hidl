@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "aa659c84_8a8357cc",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-25T20:27:55Z",
+      "side": 1,
+      "message": "There are separate tests for getting service notifications, so I don\u0027t want to add that here.\n\nTesting to see if a service notification is unregistered can be done with flushing the hwbinder queue and making sure it is deallocated. As far as adding condition variables/waiting/etc.. I don\u0027t think it\u0027s a good testing strategy because the question then becomes how long to wait so that the test doesn\u0027t accidentally pass on all devices.",
+      "parentUuid": "2dbad7e5_21d34f64",
+      "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45d9d85c_cc8681f3",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 2
@@ -53,6 +71,30 @@
       "writtenOn": "2017-07-25T20:16:44Z",
       "side": 1,
       "message": "How is this bug related? I am a bit confused",
+      "range": {
+        "startLine": 717,
+        "startChar": 16,
+        "endLine": 717,
+        "endChar": 26
+      },
+      "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19c608f9_62d5d47d",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-25T20:27:55Z",
+      "side": 1,
+      "message": "This bug was filed in response to the service that doesn\u0027t send death notifications and also the problems some people had with not receiving destructors quickly enough. When this is resolved, we should at least add a function call which flushes pending transactions.",
+      "parentUuid": "45d9d85c_cc8681f3",
       "range": {
         "startLine": 717,
         "startChar": 16,
