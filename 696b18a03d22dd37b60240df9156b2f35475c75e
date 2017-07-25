@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff72d78d_7b210198",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-07-25T10:37:21Z",
+      "side": 1,
+      "message": "I wonder if this will play well with https://android-review.googlesource.com/#/c/409765/ (should we ever merge that). I think it\u0027s cleaner to just use \u0027using\u0027 for all the (non-reserved) parent methods in the derived class.",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 50
+      },
+      "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
