@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f4dc72_1a76c4c4",
+        "filename": "test/hidl_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-25T19:40:28Z",
+      "side": 1,
+      "message": "before, if you weren\u0027t root, these would fail, and then the test would fail in other unexpected ways",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
