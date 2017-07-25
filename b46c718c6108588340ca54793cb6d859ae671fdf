@@ -22,6 +22,30 @@
       "revId": "b46c718c6108588340ca54793cb6d859ae671fdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd3eae8f_a69d7934",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-25T16:48:57Z",
+      "side": 1,
+      "message": "Yeah, doesn\u0027t hurt.",
+      "parentUuid": "71f2f004_915b9e8c",
+      "range": {
+        "startLine": 701,
+        "startChar": 29,
+        "endLine": 701,
+        "endChar": 55
+      },
+      "revId": "b46c718c6108588340ca54793cb6d859ae671fdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
