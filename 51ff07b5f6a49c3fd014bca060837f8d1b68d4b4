@@ -22,6 +22,46 @@
       "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dbad7e5_21d34f64",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-25T20:16:44Z",
+      "side": 1,
+      "message": "For each test, we should register it for a different service / instance name and test whether they are unregistered / still registered as expected.",
+      "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d9d85c_cc8681f3",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-25T20:16:44Z",
+      "side": 1,
+      "message": "How is this bug related? I am a bit confused",
+      "range": {
+        "startLine": 717,
+        "startChar": 16,
+        "endLine": 717,
+        "endChar": 26
+      },
+      "revId": "51ff07b5f6a49c3fd014bca060837f8d1b68d4b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
