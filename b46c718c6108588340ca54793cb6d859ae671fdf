@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f2f004_915b9e8c",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-07-25T10:47:36Z",
+      "side": 1,
+      "message": "may want to test the wildcard as well as specific ones.",
+      "range": {
+        "startLine": 701,
+        "startChar": 29,
+        "endLine": 701,
+        "endChar": 55
+      },
+      "revId": "b46c718c6108588340ca54793cb6d859ae671fdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
