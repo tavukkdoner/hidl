@@ -46,6 +46,30 @@
       "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada3550_fffad917",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-07-26T15:09:25Z",
+      "side": 1,
+      "message": "I guess I wasn\u0027t very clear: I\u0027m not worried about merge conflicts. I\u0027m worried about the fact that this change declares inherited methods abstract, forcing derived classes to implement them. Today this is no problem, but with https://android-review.googlesource.com/#/c/409765/ it might be - as it aims to remove duplicate implementations.",
+      "parentUuid": "44b4d7c5_f73071aa",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 50
+      },
+      "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
