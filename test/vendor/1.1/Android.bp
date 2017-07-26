@@ -64,7 +64,7 @@ cc_library {
 
 cc_library {
     name: "tests.vendor@1.1_vendor",
-    defaults: ["hidl-module-defaults"],
+    defaults: ["hidl-module-defaults_vendor"],
     generated_sources: ["tests.vendor@1.1_genc++"],
     generated_headers: ["tests.vendor@1.1_genc++_headers"],
     export_generated_headers: ["tests.vendor@1.1_genc++_headers"],

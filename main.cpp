@@ -732,7 +732,7 @@ static void generateAndroidBpLibSection(
     out << "cc_library {\n";
     out.indent();
     out << "name: \"" << libraryName << (generateVendor ? "_vendor" : "") << "\",\n"
-        << "defaults: [\"hidl-module-defaults\"],\n"
+        << "defaults: [\"hidl-module-defaults" << (generateVendor ? "_vendor" : "") << "\"],\n"
         << "generated_sources: [\"" << genSourceName << "\"],\n"
         << "generated_headers: [\"" << genHeaderName << "\"],\n"
         << "export_generated_headers: [\"" << genHeaderName << "\"],\n";
