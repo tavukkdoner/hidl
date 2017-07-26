@@ -25,9 +25,9 @@ hidl_flags = [
     "-Werror",
 ]
 
-// This configuration is inherited by all hidl-gen-generated modules.
+// This configuration is inherited by all _vendor hidl-gen-generated modules.
 cc_defaults {
-    name: "hidl-module-defaults",
+    name: "hidl-module-defaults_vendor",
     cflags: [
         "-Wall",
         "-Werror",
@@ -39,6 +39,15 @@ cc_defaults {
         treble: {
             cflags: ["-D__ANDROID_TREBLE__"]
         },
+    },
+}
+
+// This configuration is inherited by all hidl-gen-generated modules.
+cc_defaults {
+    name: "hidl-module-defaults",
+    defaults: ["hidl-module-defaults_vendor"],
+    vndk: {
+        enabled: true,
     },
 }
 
