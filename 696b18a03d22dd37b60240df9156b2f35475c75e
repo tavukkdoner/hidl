@@ -70,6 +70,30 @@
       "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4d609e5_773ceb00",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-26T18:15:51Z",
+      "side": 1,
+      "message": "No, this won\u0027t clash with that CL. Imagine you have IParent and IChild.\n\nBefore this CL:\nIParent has pure virtual methods for its things + IChild has pure virtual methods\nAfter this CL:\nIParent has pure virtual methods + IChild redeclares pure virtual methods from its parent\n\nEither way, if someone wants to implement IChild, they have to implement all the methods in both IParent and IChild. However, after my CL, we are explicit that IChild doesn\u0027t override any methods.\n\nIn Andreas\u0027 change, he still needs to override all the methods. The benefit comes from the fact that the large chunks of code in each method are removed and instead you have \"generateProxyMethodTrampoline\" (where the call is made to a another implementation).",
+      "parentUuid": "dada3550_fffad917",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 50
+      },
+      "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
