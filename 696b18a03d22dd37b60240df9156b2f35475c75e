@@ -22,6 +22,30 @@
       "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b4d7c5_f73071aa",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-07-26T06:38:53Z",
+      "side": 1,
+      "message": "out of curiosity, why not use \u0027using\u0027 for this to avoid potential clashes with that CL?",
+      "parentUuid": "ff72d78d_7b210198",
+      "range": {
+        "startLine": 485,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 50
+      },
+      "revId": "696b18a03d22dd37b60240df9156b2f35475c75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
