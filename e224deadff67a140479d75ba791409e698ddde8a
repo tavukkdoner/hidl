@@ -45,6 +45,30 @@
       "revId": "e224deadff67a140479d75ba791409e698ddde8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6654e5d3_d1414259",
+        "filename": "test/hidl_test",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-26T20:49:06Z",
+      "side": 1,
+      "message": "doh. habit from doing \"\\\\\\n\u0026\u0026\"",
+      "parentUuid": "96d57189_561b08e9",
+      "range": {
+        "startLine": 6,
+        "startChar": 66,
+        "endLine": 6,
+        "endChar": 67
+      },
+      "revId": "e224deadff67a140479d75ba791409e698ddde8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
