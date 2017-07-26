@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b21f659_670d7edb",
+        "filename": "test/hidl_test",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-26T20:44:35Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1,
+        "startChar": 46,
+        "endLine": 1,
+        "endChar": 47
+      },
+      "revId": "e224deadff67a140479d75ba791409e698ddde8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d57189_561b08e9",
+        "filename": "test/hidl_test",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-07-26T20:44:35Z",
+      "side": 1,
+      "message": "nit if you have \u0026\u0026 you don\u0027t need \\.\nPlus this \u0027\\\u0027 has no effect since you have a new line after it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 66,
+        "endLine": 6,
+        "endChar": 67
+      },
+      "revId": "e224deadff67a140479d75ba791409e698ddde8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
