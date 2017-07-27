@@ -691,32 +691,41 @@ TEST_F(HidlTest, ServiceUnregisterTest) {
     if (mode == BINDERIZED) {
         const std::string instance = "some-instance-name";
 
-        sp<ServiceNotification> sNotification = new ServiceNotification();
-
         // unregister all
-        EXPECT_TRUE(IParent::registerForNotifications(instance, sNotification));
-        EXPECT_TRUE(manager->unregisterForNotifications("", "", sNotification));
+        {
+            sp<ServiceNotification> notification = new ServiceNotification();
+            EXPECT_TRUE(IParent::registerForNotifications(instance, notification));
+            EXPECT_TRUE(manager->unregisterForNotifications("", "", notification));
+        }
 
         // unregister all with instance name
-        EXPECT_TRUE(IParent::registerForNotifications(instance, sNotification));
-        EXPECT_TRUE(manager->unregisterForNotifications(IParent::descriptor,
-            "", sNotification));
+        {
+            sp<ServiceNotification> notification = new ServiceNotification();
+            EXPECT_TRUE(IParent::registerForNotifications(instance, notification));
+            EXPECT_TRUE(manager->unregisterForNotifications(IParent::descriptor, "", notification));
+        }
 
         // unregister package listener
-        EXPECT_TRUE(IParent::registerForNotifications("", sNotification));
-        EXPECT_TRUE(manager->unregisterForNotifications(IParent::descriptor,
-            "", sNotification));
+        {
+            sp<ServiceNotification> notification = new ServiceNotification();
+            EXPECT_TRUE(IParent::registerForNotifications("", notification));
+            EXPECT_TRUE(manager->unregisterForNotifications(IParent::descriptor, "", notification));
+        }
 
         // unregister listener for specific service and name
-        EXPECT_TRUE(IParent::registerForNotifications(instance, sNotification));
-        EXPECT_TRUE(manager->unregisterForNotifications(IParent::descriptor,
-            instance, sNotification));
+        {
+            sp<ServiceNotification> notification = new ServiceNotification();
+            EXPECT_TRUE(IParent::registerForNotifications(instance, notification));
+            EXPECT_TRUE(
+                manager->unregisterForNotifications(IParent::descriptor, instance, notification));
+        }
 
-        EXPECT_FALSE(manager->unregisterForNotifications("", "", sNotification));
+        sp<ServiceNotification> notification = new ServiceNotification();
+        EXPECT_FALSE(manager->unregisterForNotifications("", "", notification));
 
         // TODO(b/32837397): remote destructor is lazy
-        // wp<ServiceNotification> wNotification = sNotification;
-        // sNotification = nullptr;
+        // wp<ServiceNotification> wNotification = notification;
+        // notification = nullptr;
         // EXPECT_EQ(nullptr, wNotification.promote().get());
     }
 }
