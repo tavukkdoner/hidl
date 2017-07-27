@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f971c46_9a8cbfb4",
+        "filename": "EnumType.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-27T18:25:12Z",
+      "side": 1,
+      "message": "I had missed this.\n\nWhy not have getBitfieldType just return unique_ptr to a BitFieldType?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "e45b5303e072043679483a70606f6c00dde17382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
