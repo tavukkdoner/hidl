@@ -36,6 +36,7 @@ struct Interface;
 struct Location;
 struct Method;
 struct NamedType;
+struct TypeDef;
 struct TypedVar;
 struct EnumValue;
 
@@ -49,10 +50,6 @@ struct AST {
     FQName package() const;
     bool isInterface() const;
     bool containsInterfaces() const;
-
-    // Returns true iff successful.
-    bool addTypeDef(const char* localName, Type* type, const Location& location,
-                    std::string* errorMsg, Scope* scope);
 
     // Returns true iff successful.
     bool addScopedType(NamedType* type, std::string* errorMsg, Scope* scope);
@@ -146,8 +143,6 @@ struct AST {
 
     // used by the parser.
     size_t mSyntaxErrors = 0;
-
-    bool addScopedTypeInternal(NamedType* type, std::string* errorMsg, Scope* scope);
 
     // Helper functions for lookupType.
     Type* lookupTypeLocally(const FQName& fqName, Scope* scope);
