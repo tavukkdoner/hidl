@@ -25,8 +25,10 @@
 #include <string>
 #include <vector>
 
+#include "Reference.h"
 #include "Scope.h"
 #include "Type.h"
+#include "TypeDef.h"
 
 namespace android {
 
@@ -51,8 +53,7 @@ struct AST {
     bool containsInterfaces() const;
 
     // Returns true iff successful.
-    bool addTypeDef(const char* localName, Type* type, const Location& location,
-                    std::string* errorMsg, Scope* scope);
+    bool addTypeDef(TypeDef* type, std::string* errorMsg, Scope* scope);
 
     // Returns true iff successful.
     bool addScopedType(NamedType* type, std::string* errorMsg, Scope* scope);
