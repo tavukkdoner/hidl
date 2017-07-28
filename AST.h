@@ -36,6 +36,7 @@ struct Interface;
 struct Location;
 struct Method;
 struct NamedType;
+struct TypeDef;
 struct TypedVar;
 struct EnumValue;
 
@@ -51,8 +52,7 @@ struct AST {
     bool containsInterfaces() const;
 
     // Returns true iff successful.
-    bool addTypeDef(const char* localName, Type* type, const Location& location,
-                    std::string* errorMsg, Scope* scope);
+    bool addTypeDef(TypeDef* type, std::string* errorMsg, Scope* scope);
 
     // Returns true iff successful.
     bool addScopedType(NamedType* type, std::string* errorMsg, Scope* scope);
