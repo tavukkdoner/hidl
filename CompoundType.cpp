@@ -1115,17 +1115,15 @@ void CompoundType::getAlignmentAndSize(size_t *align, size_t *size) const {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-CompoundField::CompoundField(const char *name, Type *type)
-    : mName(name),
-      mType(type) {
-}
+CompoundField::CompoundField(const char* name, const Reference<Type>& type)
+    : mName(name), mType(type) {}
 
 std::string CompoundField::name() const {
     return mName;
 }
 
 const Type &CompoundField::type() const {
-    return *mType;
+    return *(mType.get());
 }
 
 }  // namespace android
