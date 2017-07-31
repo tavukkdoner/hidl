@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52d60275_4fe62a77",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "seems like we should just delete these two methods, no?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0fdb68_c9a589cf",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9db70353_b2d4c2df",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "why not forward declare",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af9b9b04_94e9cdd9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "Do we CHECK this is !\u003d nullptr somewhere?",
+      "range": {
+        "startLine": 1126,
+        "startChar": 19,
+        "endLine": 1126,
+        "endChar": 22
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cf1255f_567ed87d",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "why not just use mBitfieldType(...)\n\nalso, why not add a constructor for BitFieldType which takes a reference?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d15840_5668620c",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "what is mSuperType when isIBase?",
+      "range": {
+        "startLine": 518,
+        "startChar": 33,
+        "endLine": 518,
+        "endChar": 43
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "397a9a52_5e7954f5",
+        "filename": "Interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "why add this?",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8862362_c309ab87",
+        "filename": "Location.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit, why not do something like this:\nPosition() \u003d default;",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc0b8f36_73b24bee",
+        "filename": "Location.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit: set in header below\n\ncould you use \"Location() \u003d default\" in this case?",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65843940_2da3bc24",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit: set below and use \u003ddefault if possible",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1b6ecb5_10e6e4df",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "this is implicit. Also, why not set fqName since you have it. Otherwise it may be inconsistent.\n\nAnother possibility is something like:\nhasFqName() { return fqName.isValid() || type !\u003d nullptr } etc..",
+      "range": {
+        "startLine": 38,
+        "startChar": 68,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "673d82b6_237e40ab",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit: also CHECK hasFqName() and hasLocation (same above where applicable)",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1c9d120_7f94c748",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "is this helpful as is?\n\nI feel like it would be better to change it to something like:\ntypename\u003cO,\n         std::enable_if\u003cis_related_by_inheritance\u003cO, T\u003e::value\u003e\noperator O*() const {\n    return static_cast... // pref dynamic_cast\n}\n\nAt least then you could remove \u0027get\u0027 in places like static_cast\u003cArrayType*\u003e(ref.get())",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30f0d92_77a580d1",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "why not add a constructor with FQName* since there are so many? probably would be messier actually :(",
+      "range": {
+        "startLine": 488,
+        "startChar": 35,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "283b9de5_385da3b5",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit: what\u0027s the benefit of having this location?\n\n(I guess this is what is preventing you from checking FQName::isValid in this header)",
+      "range": {
+        "startLine": 558,
+        "startChar": 50,
+        "endLine": 558,
+        "endChar": 62
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04070e15_5779fe23",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "TODO(b/***) preferred",
+      "range": {
+        "startLine": 562,
+        "startChar": 13,
+        "endLine": 562,
+        "endChar": 22
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00388e8_bcdfa749",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "it\u0027s not clear to me what the benefit of setting this to nullptr is",
+      "range": {
+        "startLine": 565,
+        "startChar": 14,
+        "endLine": 565,
+        "endChar": 17
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1efc9e0_a3900723",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "superType-\u003eisIBase()\n\nAlso, as is should be ast-\u003epackage().package() still, right?",
+      "range": {
+        "startLine": 648,
+        "startChar": 10,
+        "endLine": 648,
+        "endChar": 63
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6eefbb4_8fda75d6",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "nit: what about using $2-\u003eget in these places?",
+      "range": {
+        "startLine": 953,
+        "startChar": 10,
+        "endLine": 953,
+        "endChar": 15
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325462b4_11d02aed",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-07-31T19:00:09Z",
+      "side": 1,
+      "message": "why not set this in the constructor?",
+      "range": {
+        "startLine": 1117,
+        "startChar": 9,
+        "endLine": 1117,
+        "endChar": 24
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
