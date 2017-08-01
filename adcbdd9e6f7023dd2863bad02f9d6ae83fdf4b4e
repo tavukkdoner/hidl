@@ -49,6 +49,237 @@
     },
     {
       "key": {
+        "uuid": "f034b42b_2b452068",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "No, std::string::operator\u003d\u003d is definitely safer. And plus you don\u0027t need STREQ because of this.\n\nJust write \n\n    #define OPEQ(__y__) (op \u003d\u003d __y__)\n\n... you know op is always std::string, right? You have to make some assumptions.\nIf you really want to nitpick about this, then\n\n    #define OPEQ(__y__) (std::string(__y__) \u003d\u003d op)\n\nor\n\n    #define OPEQ(__y__) std::string::operator\u003d\u003d(op, __y__)",
+      "parentUuid": "6d76cae9_a0ccc400",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e57383_b497885b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "You don\u0027t need std::unique_ptr for these three. Just return a \"ConstantExpression\" as usual. That save you a bunch of \"release\" as well.\n\n(maybe not true for addOne, but I think definitely for these three. But of course, if you insist, I am okay with it now too.)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 81
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e750a42_28118e0b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "Ah. I think the copy constructor is called here because there is no move constructor.",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e582d01e_e68fe0e7",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "evaluate() should be virtual. ValueOf() should return instances of LiteralConstantExpression.\nAll instances of ConstantExpression should be one of the subclasses. What are the other places that ConstantExpression::ConstantExpression() is called?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1647924b_2bc9737a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t do this before is that the lexer ensures the string is length \u003e\u003d 1, and even if the length \u003d\u003d 1, value[1] is still valid (contains \u0027\\0\u0027), so there is no need to check this.\n\n(and I have to say I copied this code from android::base::ParseInt, :P https://cs.corp.google.com/android/system/core/base/include/android-base/parseint.h?q\u003dpackage:android+android-base+parseInt\u0026dr\u003dCSs\u0026l\u003d36\n)\n\nBut, it is still a good check, so let\u0027s keep it here.",
+      "range": {
+        "startLine": 188,
+        "startChar": 37,
+        "endLine": 188,
+        "endChar": 55
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fdcf84_2031f97c",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "nit style:\nauto rbegin \u003d ...;\nauto rend \u003d ...;\n\nI don\u0027t think I see anywhere in the code base that declares two variables in the same line. I know I just write isLong and isUnsigned above, that\u0027s probably bad style too; I wrote this file before I notice this across the code base. Steven, what do you think?",
+      "range": {
+        "startLine": 190,
+        "startChar": 32,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7797df7b_4be90ae2",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "(note to Steven: I was doing this myself as well! LOL)",
+      "range": {
+        "startLine": 193,
+        "startChar": 19,
+        "endLine": 193,
+        "endChar": 21
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa31435b_8b00c561",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be better?\n\n    std::string newVal(value.begin(), rbegin.base());\n\nI recommended this since you have been using iterators in code. \n\n(I am not very familiar with reverse iterators so there might be an off-by-one error in this example, be careful)",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e247966_08a7b322",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "why do you make a copy?\n\nEDIT oh op is a field. Please name it as mOp.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765787f3_dc251e2b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "This should be true, no? since only enum autoincrement uses this, and we don\u0027t want to emit descriptions",
+      "range": {
+        "startLine": 343,
+        "startChar": 31,
+        "endLine": 343,
+        "endChar": 36
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "814e1602_83b91e38",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -93,6 +324,149 @@
       "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "024e8dfe_7d37d0ef",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "mValue\n\n(Please do this in a follow up change for easier review)",
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7518fd96_274d4a60",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfc29a8_fbd8dcbf",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4763b1_b02c1caa",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93651fb9_a845c9f1",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 39
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f088cdf1_4662b157",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 37
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea0b39b_57f0678d",
+        "filename": "Scope.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T22:46:01Z",
+      "side": 1,
+      "message": "why do you need LocalIdentifier to have constExpr()?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
