@@ -19,8 +19,12 @@
 #define CONSTANT_EXPRESSION_H_
 
 #include <android-base/macros.h>
+#include <memory>
 #include <string>
+
+#include "Reference.h"
 #include "ScalarType.h"
+#include "Scope.h"  // LocalIdentifier
 
 namespace android {
 
@@ -28,36 +32,19 @@ namespace android {
  * A constant expression is represented by a tree.
  */
 struct ConstantExpression {
+    static std::unique_ptr<ConstantExpression> Zero(ScalarType::Kind kind);
+    static std::unique_ptr<ConstantExpression> One(ScalarType::Kind kind);
+    static std::unique_ptr<ConstantExpression> ValueOf(ScalarType::Kind kind, uint64_t value);
 
-    enum ConstExprType {
-        kConstExprLiteral,
-        kConstExprUnary,
-        kConstExprBinary,
-        kConstExprTernary
-    };
+    /*
+     * Runs recursive evaluation.
+     * Provides sort of lazy computation,
+     * mainly used for forward identifier reference.
+     */
+    virtual void evaluate() = 0;
 
-    /* Default constructor. */
-    ConstantExpression();
-    /* Copy constructor. */
-    ConstantExpression(const ConstantExpression& other);
-    /* Copy constructor, with the expr overriden. */
-    ConstantExpression(const ConstantExpression& other, std::string expr);
-    /* Literals */
-    ConstantExpression(const char *value);
-    /* binary operations */
-    ConstantExpression(const ConstantExpression *value1,
-        const char *op, const ConstantExpression* value2);
-    /* unary operations */
-    ConstantExpression(const char *op, const ConstantExpression *value);
-    /* ternary ?: */
-    ConstantExpression(const ConstantExpression *cond,
-                       const ConstantExpression *trueVal,
-                       const ConstantExpression *falseVal);
-
-    static ConstantExpression Zero(ScalarType::Kind kind);
-    static ConstantExpression One(ScalarType::Kind kind);
-    static ConstantExpression ValueOf(ScalarType::Kind kind, uint64_t value);
-
+    /* Returns true iff the value has already been evaluated. */
+    bool isEvaluated() const;
     /* Evaluated result in a string form. */
     std::string value() const;
     /* Evaluated result in a string form. */
@@ -70,22 +57,33 @@ struct ConstantExpression {
     std::string cppValue(ScalarType::Kind castKind) const;
     /* Evaluated result in a string form, with given contextual kind. */
     std::string javaValue(ScalarType::Kind castKind) const;
-    /* Original expression with type. */
-    const std::string &description() const;
+    /* Evaluated kind of the result value. */
+    ScalarType::Kind valueKind() const;
+    /* Evaluated inner result value. */
+    uint64_t innerValue() const;
+    /* Formatted expression with type. */
+    const std::string& description() const;
     /* See mTrivialDescription */
     bool descriptionIsTrivial() const;
     /* Return a ConstantExpression that is 1 plus the original. */
-    ConstantExpression addOne() const;
-    /* Assignment operator. */
-    ConstantExpression& operator=(const ConstantExpression& other);
+    std::unique_ptr<ConstantExpression> addOne(ScalarType::Kind baseKind);
 
     size_t castSizeT() const;
 
-private:
+    /*
+     * Return the value casted to the given type.
+     * First cast it according to mValueKind, then cast it to T.
+     * Assumes !containsIdentifiers()
+     */
+    template <typename T>
+    T cast() const;
+
+   protected:
+    /* If the result value has been evaluated. */
+    bool mIsEvaluated = false;
+
     /* The formatted expression. */
     std::string mExpr;
-    /* The type of the expression. Hints on its original form. */
-    ConstExprType mType;
     /* The kind of the result value. */
     ScalarType::Kind mValueKind;
     /* The stored result value. */
@@ -99,15 +97,51 @@ private:
      * digits) converted from mValue.
      */
     std::string rawValue(ScalarType::Kind castKind) const;
-    /* Trim unnecessary information. Only mValue and mValueKind is kept. */
-    ConstantExpression &toLiteral();
+};
 
-    /*
-     * Return the value casted to the given type.
-     * First cast it according to mValueKind, then cast it to T.
-     * Assumes !containsIdentifiers()
-     */
-    template <typename T> T cast() const;
+struct LiteralConstantExpression : public ConstantExpression {
+    LiteralConstantExpression(ScalarType::Kind kind, uint64_t value);
+    LiteralConstantExpression(const std::string& value);
+    void evaluate() override;
+};
+
+struct UnaryConstantExpression : public ConstantExpression {
+    UnaryConstantExpression(const std::string& op, ConstantExpression* value);
+    void evaluate() override;
+
+   private:
+    ConstantExpression* const value;
+    std::string op;
+};
+
+struct BinaryConstantExpression : public ConstantExpression {
+    BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
+                             ConstantExpression* rval);
+    void evaluate() override;
+
+   private:
+    ConstantExpression* const lval;
+    ConstantExpression* const rval;
+    const std::string op;
+};
+
+struct TernaryConstantExpression : public ConstantExpression {
+    TernaryConstantExpression(ConstantExpression* cond, ConstantExpression* trueVal,
+                              ConstantExpression* falseVal);
+    void evaluate() override;
+
+   private:
+    ConstantExpression* const cond;
+    ConstantExpression* const trueVal;
+    ConstantExpression* const falseVal;
+};
+
+struct ReferenceConstantExpression : public ConstantExpression {
+    ReferenceConstantExpression(const Reference<LocalIdentifier>& value, const std::string& expr);
+    void evaluate() override;
+
+   private:
+    Reference<LocalIdentifier> value;
 };
 
 }  // namespace android
