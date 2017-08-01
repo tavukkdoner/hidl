@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd4ad185_bc43f477",
+        "filename": "AST.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "+1 should\u0027ve been done long ago!",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 56
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de09654b_3b19ada6",
+        "filename": "EnumType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "Please file a bug and put the bug number here.\n\n// TODO(b/xxxxx): Do not ...",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d4bab2_1e6398e0",
+        "filename": "Interface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit just {} here",
+      "range": {
+        "startLine": 530,
+        "startChar": 23,
+        "endLine": 530,
+        "endChar": 54
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81280253_ede19ec2",
+        "filename": "Location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "why no const? you don\u0027t have any modifiers to them anyway, right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe79941a_96cadfc3",
+        "filename": "Type.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "I\u0027ve seen this pattern twice in your code. Can you make a more generic function for this? e.g. isEmptyReference() ?",
+      "range": {
+        "startLine": 477,
+        "startChar": 11,
+        "endLine": 477,
+        "endChar": 65
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19aea013_d1296b50",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "I don\u0027t get why do you need to wrap these in a reference. These are declarations, not references.",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 74
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce282d5d_dbd7c9eb",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "you should be able to delete this",
+      "range": {
+        "startLine": 291,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 24
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5ce8f9_f4ccecf6",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit: don\u0027t delete the parentheses, I like them :(\n\n(same below)",
+      "range": {
+        "startLine": 489,
+        "startChar": 35,
+        "endLine": 489,
+        "endChar": 38
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66f9048_43654d16",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "I bet you are going to remove this in a follow up CL, right?",
+      "range": {
+        "startLine": 491,
+        "startChar": 10,
+        "endLine": 491,
+        "endChar": 64
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ede33e_d6ddddac",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "again, either file a bug or use an existing bug, then write:\n\n// TODO(b/xxxx)",
+      "range": {
+        "startLine": 563,
+        "startChar": 10,
+        "endLine": 563,
+        "endChar": 22
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f51847_723acd3e",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit: looked up",
+      "range": {
+        "startLine": 564,
+        "startChar": 66,
+        "endLine": 564,
+        "endChar": 74
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed815f14_a8afb9b8",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit: call this something else. Maybe isIBasePackage? Steven, what do you think?",
+      "range": {
+        "startLine": 649,
+        "startChar": 15,
+        "endLine": 649,
+        "endChar": 22
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f993e55_1b48bd3c",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "Make this a nicer error message.\n\nif (type \u003d\u003d nullptr) {\n    std::cerr \u003c\u003c \"ERROR: Unknown interface\" \u003c\u003c ... \u003c\u003c \". at \" \u003c\u003c @3 \u003c\u003c \"\\n\"\n    YYERROR;\n}",
+      "range": {
+        "startLine": 665,
+        "startChar": 14,
+        "endLine": 665,
+        "endChar": 37
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b029a48_4cacff8c",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "(this is a bit confusing, but I get it now. It would be nicer if isResolved() implies hasFqName(), but I guess you can\u0027t because Reference\u003cT\u003e is pretty generic.)",
+      "range": {
+        "startLine": 676,
+        "startChar": 18,
+        "endLine": 676,
+        "endChar": 65
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

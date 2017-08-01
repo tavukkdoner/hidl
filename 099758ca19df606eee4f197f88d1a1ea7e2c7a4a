@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4832955_11759037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit: Technically you compile before you link :)",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "099758ca19df606eee4f197f88d1a1ea7e2c7a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf993720_b075e907",
+        "filename": "Reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "nit: The header guards do not conform to the style (and so are other files in hidl-gen). We might need to follow up to clean them up.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "099758ca19df606eee4f197f88d1a1ea7e2c7a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53eeec39_0fb42bed",
+        "filename": "Reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": ":) okay\n\nI thought you can CHECK in operator T* and operator-\u003e only, not in get(), but I am okay with this too.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "099758ca19df606eee4f197f88d1a1ea7e2c7a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c83af20_edc44897",
+        "filename": "Reference.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-01T21:24:21Z",
+      "side": 1,
+      "message": "no CHECK(!isResolved()) here?\n(I haven\u0027t look at other code yet so this might not make sense, will come back to this)",
+      "revId": "099758ca19df606eee4f197f88d1a1ea7e2c7a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
