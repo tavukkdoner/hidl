@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "488cd104_619e6c86",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-01T20:19:05Z",
+      "side": 1,
+      "message": "rather than use this, why not just use std::string \u003d\u003d?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "814e1602_83b91e38",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-01T20:19:05Z",
+      "side": 1,
+      "message": "it\u0027s quite a shame to have to add this check on everything.\n\nWhat if we had a parent class UnevaluatedConstantExpression and then ConstantExpression extended from this class and adds these methods?\n\nJust a thought, Yifan?",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 25
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
