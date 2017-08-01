@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "0f73c6a7_2306cf58",
+        "filename": "Interface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T22:19:32Z",
+      "side": 1,
+      "message": "Nope, https://stackoverflow.com/questions/11420448/initializer-lists-and-rhs-of-operators",
+      "parentUuid": "f9d4bab2_1e6398e0",
+      "range": {
+        "startLine": 530,
+        "startChar": 23,
+        "endLine": 530,
+        "endChar": 54
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81280253_ede19ec2",
         "filename": "Location.h",
         "patchSetId": 8
@@ -82,6 +106,30 @@
       "writtenOn": "2017-08-01T21:24:21Z",
       "side": 1,
       "message": "why no const? you don\u0027t have any modifiers to them anyway, right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00e835b_b0849ecb",
+        "filename": "Location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T22:19:32Z",
+      "side": 1,
+      "message": "Location::setLocation",
+      "parentUuid": "81280253_ede19ec2",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -163,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "698cb7ea_3be47b0f",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T22:19:32Z",
+      "side": 1,
+      "message": "%token\u003ctype\u003e TYPE \"type\"",
+      "parentUuid": "ce282d5d_dbd7c9eb",
+      "range": {
+        "startLine": 291,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 24
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e5ce8f9_f4ccecf6",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 8
@@ -197,6 +269,30 @@
       "writtenOn": "2017-08-01T21:24:21Z",
       "side": 1,
       "message": "I bet you are going to remove this in a follow up CL, right?",
+      "range": {
+        "startLine": 491,
+        "startChar": 10,
+        "endLine": 491,
+        "endChar": 64
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25b65ed_b136dccd",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T22:19:32Z",
+      "side": 1,
+      "message": "Right, move outside of parsing.",
+      "parentUuid": "f66f9048_43654d16",
       "range": {
         "startLine": 491,
         "startChar": 10,
