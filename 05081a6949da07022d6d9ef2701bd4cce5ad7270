@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "069ca6fb_19b77622",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T22:20:34Z",
+      "side": 1,
+      "message": "Oh, you are right.",
+      "parentUuid": "19aea013_d1296b50",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 74
+      },
+      "revId": "05081a6949da07022d6d9ef2701bd4cce5ad7270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce282d5d_dbd7c9eb",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 8
