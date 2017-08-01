@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b3072fd_95ae8599",
+        "filename": "EnumType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T21:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee160bc_c6cbec4b",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78d49e7b_6a4762fb",
         "filename": "Reference.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-01T14:19:49Z",
       "side": 1,
       "message": "nit:Storing?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2ecf8e_babe378b",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T21:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d49e7b_6a4762fb",
       "range": {
         "startLine": 45,
         "startChar": 7,
