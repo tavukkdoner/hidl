@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ee160bc_c6cbec4b",
+        "filename": "EnumType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-01T14:19:49Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d49e7b_6a4762fb",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-01T14:19:49Z",
+      "side": 1,
+      "message": "nit:Storing?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f5116c_f4f2484c",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-01T14:19:49Z",
+      "side": 1,
+      "message": "Why fail if this has already been resolved?",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

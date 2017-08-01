@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d59ff5f8_0d584979",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-01T14:19:49Z",
+      "side": 0,
+      "message": "how did this work? :-)",
+      "range": {
+        "startLine": 528,
+        "startChar": 37,
+        "endLine": 528,
+        "endChar": 80
+      },
+      "revId": "1b64d68c7e9de315b87eb49908fcc3d202aa5365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
