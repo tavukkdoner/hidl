@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "f209ca1a_fe1da59d",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T01:00:33Z",
+      "side": 1,
+      "message": "Nope, I\u0027ve deleted that. isIBase couldn\u0027t be called here.",
+      "parentUuid": "584aa033_0fcba0a2",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53d15840_5668620c",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -247,6 +271,30 @@
       "side": 1,
       "message": "So, it\u0027s IBase?",
       "parentUuid": "51f4519c_65dae456",
+      "range": {
+        "startLine": 518,
+        "startChar": 33,
+        "endLine": 518,
+        "endChar": 43
+      },
+      "revId": "af989ccb941c2ea69875e1eae743d92154b4c3d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "add05ee8_b9d0348a",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-01T01:00:33Z",
+      "side": 1,
+      "message": "Nope, its \"empty\" Reference.",
+      "parentUuid": "19ae522d_9f58e437",
       "range": {
         "startLine": 518,
         "startChar": 33,
