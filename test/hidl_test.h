@@ -1,17 +1,17 @@
 #ifndef HIDL_TEST_H_
 #define HIDL_TEST_H_
 
-#define EACH_SERVER(THING)                  \
-    do {                                    \
-        THING<IMemoryTest>("memory");       \
-        THING<IChild>("child");             \
-        THING<IParent>("parent");           \
-        THING<IFetcher>("fetcher");         \
-        THING<IBar>("foo");                 \
-        THING<IHash>("default");            \
-        THING<IGraph>("graph");             \
-        THING<IPointer>("pointer");         \
-        THING<IMultithread>("multithread"); \
-    } while (false)
+template <template<typename Type> class Service>
+void runOnEachServer(void) {
+  Service<IMemoryTest>::runService("memory");
+  Service<IChild>::runService("child");
+  Service<IParent>::runService("parent");
+  Service<IFetcher>::runService("fetcher");
+  Service<IBar>::runService("foo");
+  Service<IHash>::runService("default");
+  Service<IGraph>::runService("graph");
+  Service<IPointer>::runService("pointer");
+  Service<IMultithread>::runService("multithread");
+}
 
 #endif  // HIDL_TEST_H_
