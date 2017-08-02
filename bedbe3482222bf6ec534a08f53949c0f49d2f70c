@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f8dac44_ed1c2564",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-02T17:55:36Z",
+      "side": 1,
+      "message": "nit:\nif (!A) { B } else { C }\n\nis usually always more clear as:\n\nif (A) { C } else { B }",
+      "range": {
+        "startLine": 646,
+        "startChar": 10,
+        "endLine": 646,
+        "endChar": 23
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d288921_1d565012",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-02T17:55:36Z",
+      "side": 1,
+      "message": "TODO(b/***)",
+      "range": {
+        "startLine": 769,
+        "startChar": 17,
+        "endLine": 769,
+        "endChar": 21
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
