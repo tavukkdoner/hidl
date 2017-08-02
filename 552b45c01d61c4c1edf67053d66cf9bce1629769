@@ -236,6 +236,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b10ac5_6f396af7",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-02T17:58:22Z",
+      "side": 1,
+      "message": "what I mean is that you have a public method Reference::hasFqName(), and it is not obvious (at least to me) that a pre-condition for calling this method is that the Reference hasn\u0027t been resolved yet. It seems like an unnecessary restriction to me - the fqName remains valid even after resolving, right?",
+      "parentUuid": "9253d921_fe50ac11",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
