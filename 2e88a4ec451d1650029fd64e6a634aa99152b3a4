@@ -69,6 +69,30 @@
       "revId": "2e88a4ec451d1650029fd64e6a634aa99152b3a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086e3e80_a3811ffc",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-02T17:29:40Z",
+      "side": 1,
+      "message": "I don\u0027t want to update all of the makefiles for all the HIDL hals for this. That is the motivation.\n\nIt may be what we need to do though.",
+      "parentUuid": "f7db140b_c83256c7",
+      "range": {
+        "startLine": 743,
+        "startChar": 8,
+        "endLine": 743,
+        "endChar": 43
+      },
+      "revId": "2e88a4ec451d1650029fd64e6a634aa99152b3a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
