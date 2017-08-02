@@ -260,6 +260,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90df8049_54b8a539",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T20:40:52Z",
+      "side": 1,
+      "message": "Actually, not, it is prohibited to access fqName after lookup. Would it be ok to name it lookupFqName or preLookupFqName?",
+      "parentUuid": "c4b10ac5_6f396af7",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
