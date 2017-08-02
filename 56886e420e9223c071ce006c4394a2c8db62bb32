@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "31111122_9a9ae039",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T00:57:43Z",
+      "side": 1,
+      "message": "mSuperType cannot be nullptr.\nI\u0027ve added Reference::isEmptyReference but I don\u0027t feel any difference..",
+      "parentUuid": "ff6b1289_8d40441b",
+      "range": {
+        "startLine": 516,
+        "startChar": 11,
+        "endLine": 516,
+        "endChar": 18
+      },
+      "revId": "56886e420e9223c071ce006c4394a2c8db62bb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ea52dcd_d84fb267",
         "filename": "Interface.cpp",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-01T21:30:09Z",
       "side": 1,
       "message": "why not check based on superType being nullptr?\n\nAlso, why change this when it works before?",
+      "range": {
+        "startLine": 530,
+        "startChar": 11,
+        "endLine": 530,
+        "endChar": 18
+      },
+      "revId": "56886e420e9223c071ce006c4394a2c8db62bb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3b92b2a_a998550b",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T00:57:43Z",
+      "side": 1,
+      "message": "What\u0027s the point to check superType?\nBecause it was UB.",
+      "parentUuid": "3ea52dcd_d84fb267",
       "range": {
         "startLine": 530,
         "startChar": 11,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "deef6cbe_5c63ed3f",
+        "filename": "Reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T00:57:43Z",
+      "side": 1,
+      "message": "Well... Of course, we can, but it makes code a bit shorter.",
+      "parentUuid": "3b962b55_05b95491",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "56886e420e9223c071ce006c4394a2c8db62bb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6beca49_b1b144ca",
         "filename": "Reference.h",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-01T21:30:09Z",
       "side": 1,
       "message": "Can we CHECK(mResolved !\u003d nullptr)",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "56886e420e9223c071ce006c4394a2c8db62bb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "622d3dc9_0c326903",
+        "filename": "Reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T00:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6beca49_b1b144ca",
       "range": {
         "startLine": 65,
         "startChar": 16,
