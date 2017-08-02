@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7691c3d_4ec2079e",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2017-08-02T09:41:13Z",
+      "side": 1,
+      "message": "We have some hidl modules that must be marked as vndk-sp. They are:\n- android.hardware.graphics.common@1.0.so\n- android.hardware.graphics.mapper@2.0.so\n- android.hardware.renderscript@1.0.so\n- android.hidl.memory@1.0.so\n\nHow about hardcoding the list to hidl-gen and mark them as vndk-sp if the module name is in the list?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "2e88a4ec451d1650029fd64e6a634aa99152b3a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7db140b_c83256c7",
         "filename": "main.cpp",
         "patchSetId": 3
