@@ -39,8 +39,8 @@
 #define SK(__x__) ScalarType::Kind::KIND_##__x__
 #define SHOULD_NOT_REACH() CHECK(false) << __LINE__ << ": should not reach here: "
 
-#define SWITCH_KIND(__cond__, __action__, __def__)           \
-        switch(__cond__) {                                        \
+#define SWITCH_KIND(__cond__, __action__, ...)                      \
+        switch(__cond__) {                                          \
             case SK(BOOL): __action__(bool)                         \
             case SK(UINT8): __action__(uint8_t)                     \
             case SK(INT8): __action__(int8_t)                       \
@@ -50,8 +50,8 @@
             case SK(INT32): __action__(int32_t)                     \
             case SK(UINT64): __action__(uint64_t)                   \
             case SK(INT64): __action__(int64_t)                     \
-            default: __def__                                        \
-        }                                                         \
+            default: __VA_ARGS__                                    \
+        }
 
 namespace android {
 
