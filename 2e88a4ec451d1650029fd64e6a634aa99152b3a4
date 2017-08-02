@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83b7231f_14abfa43",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2017-08-02T09:46:13Z",
+      "side": 1,
+      "message": "One more vndk-sp:\n- android.hardware.graphics.allocator@2.0.so",
+      "parentUuid": "f7691c3d_4ec2079e",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "2e88a4ec451d1650029fd64e6a634aa99152b3a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7db140b_c83256c7",
         "filename": "main.cpp",
         "patchSetId": 3
