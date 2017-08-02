@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e8b5df5c_b04698b3",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "OK, I will change it to std::string::operator\u003d\u003d.",
+      "parentUuid": "f034b42b_2b452068",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e57383_b497885b",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "You don\u0027t need std::unique_ptr for these three. Just return a \"ConstantExpression\" as usual. That save you a bunch of \"release\" as well.\n\n(maybe not true for addOne, but I think definitely for these three. But of course, if you insist, I am okay with it now too.)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 81
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c975bcf3_7f157c29",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "As we have discussed, ConstantExpression turns to be pure virtual, so we need to return a pointer.",
+      "parentUuid": "98e57383_b497885b",
       "range": {
         "startLine": 152,
         "startChar": 0,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f7ee4d3d_456d8314",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "To be replaced with LiteralCE.",
+      "parentUuid": "7e750a42_28118e0b",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e582d01e_e68fe0e7",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -130,6 +202,30 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "evaluate() should be virtual. ValueOf() should return instances of LiteralConstantExpression.\nAll instances of ConstantExpression should be one of the subclasses. What are the other places that ConstantExpression::ConstantExpression() is called?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 1
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba69a09_89cf3d1e",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "ConstantExpression will be virtual, so ConstantExpression() would remain to be protected and would be called only by children.",
+      "parentUuid": "e582d01e_e68fe0e7",
       "range": {
         "startLine": 177,
         "startChar": 0,
@@ -165,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "c5b0d7cd_f2ba98e2",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "It is not same for std::string, so check appeared.",
+      "parentUuid": "1647924b_2bc9737a",
+      "range": {
+        "startLine": 188,
+        "startChar": 37,
+        "endLine": 188,
+        "endChar": 55
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43fdcf84_2031f97c",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -176,6 +296,30 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "nit style:\nauto rbegin \u003d ...;\nauto rend \u003d ...;\n\nI don\u0027t think I see anywhere in the code base that declares two variables in the same line. I know I just write isLong and isUnsigned above, that\u0027s probably bad style too; I wrote this file before I notice this across the code base. Steven, what do you think?",
+      "range": {
+        "startLine": 190,
+        "startChar": 32,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85fcaba_e285d96c",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "Got it",
+      "parentUuid": "43fdcf84_2031f97c",
       "range": {
         "startLine": 190,
         "startChar": 32,
@@ -234,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "e919aaa8_dec9d853",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "Got it.\n\n\"The base iterator refers to the element that is next (from the std::reverse_iterator::iterator_type perspective) to the element the reverse_iterator is currently pointing to. That is \u0026*(rit.base() - 1) \u003d\u003d \u0026*rit.\"\n\nSo, it should be exactly as you\u0027ve written.",
+      "parentUuid": "aa31435b_8b00c561",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e247966_08a7b322",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -257,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "8d8783d0_ea336085",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "To be fixed in follow up CL after merge.",
+      "parentUuid": "9e247966_08a7b322",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "765787f3_dc251e2b",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
@@ -268,6 +460,30 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "This should be true, no? since only enum autoincrement uses this, and we don\u0027t want to emit descriptions",
+      "range": {
+        "startLine": 343,
+        "startChar": 31,
+        "endLine": 343,
+        "endChar": 36
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c2a159_2b3fd10a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "Oups, you\u0027re  right.",
+      "parentUuid": "765787f3_dc251e2b",
       "range": {
         "startLine": 343,
         "startChar": 31,
@@ -351,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "6f418890_f7451c7b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "No, I assumed that we will keep them... They make us sure that we never use evaluated value before evaluation.",
+      "parentUuid": "27c06413_85841115",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 25
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "024e8dfe_7d37d0ef",
         "filename": "ConstantExpression.h",
         "patchSetId": 3
@@ -362,6 +602,24 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "mValue\n\n(Please do this in a follow up change for easier review)",
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86030fb3_605bf63d",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "To be fixed in follow up CL after merge.",
+      "parentUuid": "024e8dfe_7d37d0ef",
       "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -482,6 +740,30 @@
       "writtenOn": "2017-08-01T22:46:01Z",
       "side": 1,
       "message": "why do you need LocalIdentifier to have constExpr()?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "adcbdd9e6f7023dd2863bad02f9d6ae83fdf4b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e1edd6_d9bcbdd2",
+        "filename": "Scope.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T03:13:00Z",
+      "side": 1,
+      "message": "ReferenceConstantExpression stores Reference\u003cLocalIdentifier\u003e and calls constExpr for that.",
+      "parentUuid": "2ea0b39b_57f0678d",
       "range": {
         "startLine": 203,
         "startChar": 0,
