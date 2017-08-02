@@ -140,6 +140,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12ac572_7507eac0",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-02T10:43:05Z",
+      "side": 1,
+      "message": "I get Steven\u0027s concern, but you could also avoid that by checking in the constructor. You have a generic reference type which could have a valid FqName - and a generic API to ask for it. Even though today you never call it after resolving, new code in the future might.",
+      "parentUuid": "87960770_7cc41b10",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
