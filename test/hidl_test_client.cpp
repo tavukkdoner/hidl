@@ -1,7 +1,6 @@
 #define LOG_TAG "hidl_test_client"
 
 #include "FooCallback.h"
-#include "hidl_test.h"
 
 #include <android-base/logging.h>
 
@@ -126,6 +125,8 @@ using ::android::DELAY_NS;
 using ::android::TOLERANCE_NS;
 using ::android::ONEWAY_TOLERANCE_NS;
 using std::to_string;
+
+#include "hidl_test.h"
 
 bool isLibraryOpen(const std::string &lib) {
     std::ifstream ifs("/proc/self/maps");
@@ -2010,9 +2011,11 @@ TEST_F(HidlTest, PointerReportErrorsTest) {
 #endif
 
 template <class T>
-static void waitForServer(const std::string &serviceName) {
-    ::android::hardware::details::waitForHwService(T::descriptor, serviceName);
-}
+struct WaitForServer {
+    static void runService(const std::string &serviceName) {
+        ::android::hardware::details::waitForHwService(T::descriptor, serviceName);
+    }
+};
 
 int forkAndRunTests(TestMode mode, bool enableDelayMeasurementTests) {
     pid_t child;
@@ -2122,7 +2125,7 @@ int main(int argc, char **argv) {
         handleStatus(pStatus, "PASSTHROUGH");
     }
     if (b) {
-        EACH_SERVER(waitForServer);
+        runOnEachServer<WaitForServer>();
         ALOGI("BINDERIZED Test result = %d", bStatus);
         handleStatus(bStatus, "BINDERIZED ");
     }
