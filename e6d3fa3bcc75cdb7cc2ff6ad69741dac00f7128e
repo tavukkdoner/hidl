@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33913d13_731dbe96",
+        "filename": "Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-02T17:24:05Z",
+      "side": 1,
+      "message": "spaces",
+      "revId": "e6d3fa3bcc75cdb7cc2ff6ad69741dac00f7128e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

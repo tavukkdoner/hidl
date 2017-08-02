@@ -188,6 +188,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9800be_ec003aad",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-02T17:24:05Z",
+      "side": 1,
+      "message": "He is suggesting using something like using typeName()",
+      "parentUuid": "f58e1940_64507c31",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
