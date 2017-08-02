@@ -164,6 +164,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58e1940_64507c31",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-02T16:38:52Z",
+      "side": 1,
+      "message": "What is \"a generic API to ask for it\". T could be Type (not NamedType!), could be LocalIdentifier. Please, explain your suggestion in detail.",
+      "parentUuid": "a12ac572_7507eac0",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
