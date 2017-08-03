@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2e47ea3_19afe4de",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2017-08-03T22:23:13Z",
+      "side": 1,
+      "message": "Looks like something missed by clang-tidy.\nOn the other hand, the simple pattern matcher in clang-tidy usually gives false positive warnings when a macro parameter is used as part of a type expression.",
+      "parentUuid": "b9340a9b_74ec9546",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "012e63ff45ad69154a66254c8b7618f6c183e823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24aae3d8_141277af",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
