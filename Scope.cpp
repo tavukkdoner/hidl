@@ -103,7 +103,7 @@ bool Scope::containsInterfaces() const {
     return false;
 }
 
-status_t Scope::forEachType(std::function<status_t(Type *)> func) const {
+status_t Scope::forEachType(const std::function<status_t(Type*)>& func) const {
     for (size_t i = 0; i < mTypes.size(); ++i) {
         status_t err = func(mTypes[i]);
 
@@ -140,8 +140,7 @@ status_t Scope::emitJavaTypeDeclarations(
     });
 }
 
-status_t Scope::emitTypeDefinitions(
-        Formatter &out, const std::string prefix) const {
+status_t Scope::emitTypeDefinitions(Formatter& out, const std::string& prefix) const {
     return forEachType([&](Type *type) {
         return type->emitTypeDefinitions(out, prefix);
     });
