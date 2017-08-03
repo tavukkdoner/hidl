@@ -22,6 +22,29 @@
       "revId": "20442cdda741d05b343e10d8243054e8bcbe39db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb84f26_7e199b65",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-03T22:17:55Z",
+      "side": 1,
+      "message": "ah, oops. Added this above and below while resolving merge conflicts.",
+      "range": {
+        "startLine": 554,
+        "startChar": 41,
+        "endLine": 554,
+        "endChar": 43
+      },
+      "revId": "20442cdda741d05b343e10d8243054e8bcbe39db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
