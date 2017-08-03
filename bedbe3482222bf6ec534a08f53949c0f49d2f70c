@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac62e6a8_bd585ea0",
+        "filename": "Interface.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "nit: if you are just going to copy it anyway, why don\u0027t you make it Reference\u003cInterface\u003e superType, then mSuperType(superType) ?",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bf7cf9_41b6df9a",
+        "filename": "Location.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "Don\u0027t include a logging header in a header, please. This make logs hard to keep track of.\n\nPlease create Location.cpp and implement Location::begin() and Location::end() there.\n\n(In fact, it is a little bit trivial to check isValid in begin() and end(), so it might be also good to just remove them)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d7585d_cc043b9a",
+        "filename": "Method.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 245,
+        "startChar": 37,
+        "endLine": 245,
+        "endChar": 64
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1d73efc_819caba0",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 13
@@ -13,6 +82,70 @@
       "writtenOn": "2017-08-02T22:33:39Z",
       "side": 1,
       "message": "case insensitive sort pls :(",
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01122d9_7e749397",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "I like case sensitive sort though. What does clang say? (if this were a .cpp file)",
+      "parentUuid": "f1d73efc_819caba0",
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704c6374_33ef9201",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "nit: remove this? I don\u0027t think this is very necessary.",
+      "range": {
+        "startLine": 617,
+        "startChar": 10,
+        "endLine": 617,
+        "endChar": 31
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff719163_fd5358cb",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T00:27:28Z",
+      "side": 1,
+      "message": "nice! (better than using nullptrs)",
+      "range": {
+        "startLine": 618,
+        "startChar": 10,
+        "endLine": 618,
+        "endChar": 32
+      },
       "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
