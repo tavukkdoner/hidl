@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77cbea29_02a86d9b",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T18:06:40Z",
+      "side": 1,
+      "message": "why don\u0027t we need this check before?",
+      "range": {
+        "startLine": 540,
+        "startChar": 4,
+        "endLine": 540,
+        "endChar": 34
+      },
+      "revId": "20442cdda741d05b343e10d8243054e8bcbe39db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
