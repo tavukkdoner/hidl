@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3fcc565c_31ab8486",
+        "filename": "AST.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-03T21:18:16Z",
+      "side": 1,
+      "message": "just fix this, will +2",
+      "parentUuid": "10d6aca2_90c03d7d",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb7a906e_cbf725fa",
         "filename": "EnumType.h",
         "patchSetId": 15
@@ -82,6 +106,30 @@
       "writtenOn": "2017-08-03T21:08:23Z",
       "side": 1,
       "message": "nit: Doesn\u0027t template specializations need to be in headers? Or at least declare this in Reference.h?\n\n(But if it works it should be good)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63968197_4acac27f",
+        "filename": "Reference.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-03T21:18:16Z",
+      "side": 1,
+      "message": "Specializations don\u0027t need to be in headers. Since it is known what type needs to be generated in this compilation unit, there is no need to expose how to create Reference\u003cInterface\u003e in other compilation units.",
+      "parentUuid": "16f3f1bd_075b3970",
       "range": {
         "startLine": 29,
         "startChar": 0,
