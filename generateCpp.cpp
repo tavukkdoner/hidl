@@ -784,7 +784,7 @@ status_t AST::generatePassthroughMethod(Formatter &out,
     return OK;
 }
 
-status_t AST::generateMethods(Formatter &out, MethodGenerator gen) const {
+status_t AST::generateMethods(Formatter& out, const MethodGenerator& gen) const {
     const Interface* iface = mRootScope.getInterface();
 
     const Interface *prevIterface = nullptr;
