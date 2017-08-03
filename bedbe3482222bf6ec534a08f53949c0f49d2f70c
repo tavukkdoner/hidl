@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bdefa530_d2253aa2",
+        "filename": "Interface.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "Talked about this offline. The only reason we prefer Reference\u003cInterface\u003e to const Reference\u003cInterface\u003e\u0026 here is that users of this function would be able to:\n\n     Interface(... , std::move(superType)) \n\nBut, if you don\u0027t care, that\u0027s okay too.",
+      "parentUuid": "3a252f34_ee9c7b6f",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7bf7cf9_41b6df9a",
         "filename": "Location.h",
         "patchSetId": 13
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "It\u0027s common to make same file first.",
       "parentUuid": "514ed3dc_913982cd",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36ba93e_d0a0cd69",
+        "filename": "Reference.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "+1 this is correct",
+      "parentUuid": "ba07d312_08831f69",
       "range": {
         "startLine": 21,
         "startChar": 0,

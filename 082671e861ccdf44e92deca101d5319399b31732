@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5211e603_e8eec083",
+        "filename": "AST.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "nit: next time you do these kind of refactoring (that\u0027s unrelated to the commit message), please do this in a separate CL. It is easier for reviewers to review and +2. It is also easier to revert in case any problem occurs.\n\n(For example, in this CL you can just remove the usage of addTypeDef. You can totally \"Add Reference Type\" without removing the definition of addTypeDef. Then in a follow up CL, write this commit message: \"Remove unused AST::addTypeDef\" and remove the function. Then another CL: \"Merge addScopedType with addScopedTypeInternal\" and merge them.\n\nThis way, each CL is small and solve a distinct problem.)",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 77
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d6aca2_90c03d7d",
+        "filename": "AST.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "you don\u0027t need this",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7a906e_cbf725fa",
+        "filename": "EnumType.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "Now that I look at it I really should have named it BitfieldType. But meh :P",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 19
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f3f1bd_075b3970",
+        "filename": "Reference.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T21:08:23Z",
+      "side": 1,
+      "message": "nit: Doesn\u0027t template specializations need to be in headers? Or at least declare this in Reference.h?\n\n(But if it works it should be good)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "082671e861ccdf44e92deca101d5319399b31732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
