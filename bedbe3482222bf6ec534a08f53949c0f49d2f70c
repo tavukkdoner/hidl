@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a252f34_ee9c7b6f",
+        "filename": "Interface.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "Does it matter?",
+      "parentUuid": "ac62e6a8_bd585ea0",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7bf7cf9_41b6df9a",
         "filename": "Location.h",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-03T00:27:28Z",
       "side": 1,
       "message": "Don\u0027t include a logging header in a header, please. This make logs hard to keep track of.\n\nPlease create Location.cpp and implement Location::begin() and Location::end() there.\n\n(In fact, it is a little bit trivial to check isValid in begin() and end(), so it might be also good to just remove them)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e1cca0_4d84d5ca",
+        "filename": "Location.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "Deleted checks.",
+      "parentUuid": "c7bf7cf9_41b6df9a",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ba07d312_08831f69",
+        "filename": "Reference.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "It\u0027s common to make same file first.",
+      "parentUuid": "514ed3dc_913982cd",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50e3bc72_8e85aace",
         "filename": "Reference.h",
         "patchSetId": 13
@@ -114,6 +186,30 @@
       "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267577e1_126e5e06",
+        "filename": "Reference.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e3bc72_8e85aace",
+      "range": {
+        "startLine": 73,
+        "startChar": 42,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "2ca20252_6dde370f",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704c6374_33ef9201",
+      "range": {
+        "startLine": 617,
+        "startChar": 10,
+        "endLine": 617,
+        "endChar": 31
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff719163_fd5358cb",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 13
@@ -221,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "da2cb3c2_85e2d3d5",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f8dac44_ed1c2564",
+      "range": {
+        "startLine": 646,
+        "startChar": 10,
+        "endLine": 646,
+        "endChar": 23
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d288921_1d565012",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 13
@@ -232,6 +376,30 @@
       "writtenOn": "2017-08-02T17:55:36Z",
       "side": 1,
       "message": "TODO(b/***)",
+      "range": {
+        "startLine": 769,
+        "startChar": 17,
+        "endLine": 769,
+        "endChar": 21
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64778de8_7051dc17",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 13
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-03T20:11:39Z",
+      "side": 1,
+      "message": "I think, it doesn\u0027t matter as it is already done in follow up change.",
+      "parentUuid": "1d288921_1d565012",
       "range": {
         "startLine": 769,
         "startChar": 17,
