@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c87645_f7f3379e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T22:48:19Z",
+      "side": 1,
+      "message": "That comment is made before I evaluate the constant expression. See the commit message of CL:1327038 : \"Do not evaluate the expression, but rather only check\nfor syntatic errors and resolve for precedence.\"\n\nI didn\u0027t remove the comment after I put up the change to evaluate them... what a shame.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b172a7ca_3cd1e0eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T22:48:19Z",
+      "side": 1,
+      "message": "Make sure you compile\nandroid.hardware.tests.expression@1.0\nand inspect the compiled code, and make sure there are no surprises. (You should see all ones).\n\n(There should have been automated tests for this, but I wasn\u0027t familiar enough with the code base to write that... shame on me)\n\nAnd, do a boot test, just for sanity purposes.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4bad1f4_a50a5279",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T22:48:19Z",
+      "side": 1,
+      "message": "nit: std::string::operator\u003d\u003d to force both sides to be std::string s? \n\n(Not sure if it works that way though)",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891ac395_d6d2a1b8",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-03T22:48:19Z",
+      "side": 1,
+      "message": "nit I was trying to say to keep evaluation code in evaluate() and let the constructor to call it... but NVM this is good too",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 1
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
