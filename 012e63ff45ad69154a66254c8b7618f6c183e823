@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b9340a9b_74ec9546",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-03T21:55:13Z",
+      "side": 1,
+      "message": "also, why is it okay for this to not be in parentheses?",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "012e63ff45ad69154a66254c8b7618f6c183e823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24aae3d8_141277af",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
