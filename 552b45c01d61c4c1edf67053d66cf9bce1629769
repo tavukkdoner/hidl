@@ -284,6 +284,30 @@
       "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beefde19_c233e1bb",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-03T09:28:03Z",
+      "side": 1,
+      "message": "Nah I guess this is okay; what kind of bothered me is that classes like ArrayType now have a Reference\u003cT\u003e member, yet they should not be calling any methods like getFqName() on Reference; they should only use operator -\u003e (or */get()). The other methods in Reference are only used during parsing and type resolution, and not afterwards. I can\u0027t really think of a way to separate this cleanly right now, so using CHECK to enforce this seems reasonable.",
+      "parentUuid": "90df8049_54b8a539",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "552b45c01d61c4c1edf67053d66cf9bce1629769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

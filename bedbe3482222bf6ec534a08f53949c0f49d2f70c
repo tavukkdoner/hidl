@@ -71,6 +71,52 @@
     },
     {
       "key": {
+        "uuid": "514ed3dc_913982cd",
+        "filename": "Reference.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-03T09:28:03Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e3bc72_8e85aace",
+        "filename": "Reference.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-03T09:28:03Z",
+      "side": 1,
+      "message": "perhaps ref.get()-\u003efqName() to make this more clear",
+      "range": {
+        "startLine": 73,
+        "startChar": 42,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "bedbe3482222bf6ec534a08f53949c0f49d2f70c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1d73efc_819caba0",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 13
