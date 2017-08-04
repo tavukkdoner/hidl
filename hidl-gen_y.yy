@@ -997,6 +997,30 @@ enum_values
 
           static_cast<EnumType *>(*scope)->addValue($3);
       }
+    | error ',' enum_value
+      {
+          ast->addSyntaxError();
+
+          if (!(*scope)->isEnum()) {
+              std::cerr << "ERROR: unknown error in enum declaration at "
+                  << @3 << "\n";
+              YYERROR;
+          }
+
+          static_cast<EnumType *>(*scope)->addValue($3);
+      }
+    | enum_values ',' error ',' enum_value
+      {
+          ast->addSyntaxError();
+
+          if (!(*scope)->isEnum()) {
+              std::cerr << "ERROR: unknown error in enum declaration at "
+                  << @3 << "\n";
+              YYERROR;
+          }
+
+          static_cast<EnumType *>(*scope)->addValue($5);
+      }
     ;
 
 array_type_base
