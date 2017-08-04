@@ -186,6 +186,30 @@
       "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d0e802_4669deb0",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-04T00:51:21Z",
+      "side": 1,
+      "message": "1. Most of the fields are constants or private \u0026 have no set function.\n\n2. enum E {\n  ZERO, ONE\n};\nIf we call ZERO.evaluate(), ONE.evaluate(), it will evaluate ZERO twice. (Or we will need to add a check before each evaluation.)\n\nI do think, it is ok as it is now.",
+      "parentUuid": "26fedca3_e733f68f",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 30
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
