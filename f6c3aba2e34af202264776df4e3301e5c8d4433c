@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "019477e5_22ce2651",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-04T17:39:11Z",
+      "side": 1,
+      "message": "yeah, I think we should CHECK. If we enter enum_declaration_body w/o being in an EnumType, it\u0027s from an inconsistent parser.",
+      "range": {
+        "startLine": 945,
+        "startChar": 37,
+        "endLine": 945,
+        "endChar": 45
+      },
+      "revId": "f6c3aba2e34af202264776df4e3301e5c8d4433c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "937daa82_8f4d74b1",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 1
