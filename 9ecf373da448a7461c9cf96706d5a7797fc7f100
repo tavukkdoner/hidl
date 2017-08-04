@@ -16,6 +16,24 @@
       "revId": "9ecf373da448a7461c9cf96706d5a7797fc7f100",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106fc262_e11fa8fe",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-04T19:33:24Z",
+      "side": 1,
+      "message": "I originally put this, but it doesn\u0027t print the right errors because without a \u0027,\u0027 after error, it tries to skip many more tokens.\n\nI also considered: \"enum_value , enum_values\" above and then \"error , enum_values\" here, but this adds enum values in the wrong order and also causes a shift-reduce conflict.",
+      "parentUuid": "f813a826_24a410a9",
+      "revId": "9ecf373da448a7461c9cf96706d5a7797fc7f100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
