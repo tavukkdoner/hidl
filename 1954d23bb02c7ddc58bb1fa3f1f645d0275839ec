@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6860d34_caf92c53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-04T00:32:37Z",
+      "side": 1,
+      "message": "Diff is empty, I will add that to commit message.",
+      "parentUuid": "91c87645_f7f3379e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b172a7ca_3cd1e0eb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f7df5525_516d2cee",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-04T00:32:37Z",
+      "side": 1,
+      "message": "Yeah",
+      "parentUuid": "d4bad1f4_a50a5279",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "891ac395_d6d2a1b8",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 8
@@ -82,6 +130,30 @@
       "writtenOn": "2017-08-03T22:48:19Z",
       "side": 1,
       "message": "nit I was trying to say to keep evaluation code in evaluate() and let the constructor to call it... but NVM this is good too",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 1
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f500b53e_3c3ce596",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-04T00:32:37Z",
+      "side": 1,
+      "message": "That would require to store fields, that could be of 2 different kinds.",
+      "parentUuid": "891ac395_d6d2a1b8",
       "range": {
         "startLine": 230,
         "startChar": 0,
