@@ -163,6 +163,29 @@
       "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26fedca3_e733f68f",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-04T00:40:31Z",
+      "side": 1,
+      "message": "Can we CHECK(!isEvaluated()) here instead or re-evaluate? It\u0027s not 100% clear to me that subvalues can\u0027t be changed.",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 30
+      },
+      "revId": "1954d23bb02c7ddc58bb1fa3f1f645d0275839ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
