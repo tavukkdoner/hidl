@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f813a826_24a410a9",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-04T19:22:16Z",
+      "side": 1,
+      "message": "how about enum_values \u0027,\u0027 error ?",
+      "revId": "9ecf373da448a7461c9cf96706d5a7797fc7f100",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
