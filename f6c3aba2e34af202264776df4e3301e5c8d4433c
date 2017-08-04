@@ -22,6 +22,30 @@
       "revId": "f6c3aba2e34af202264776df4e3301e5c8d4433c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2544c994_beab6d8b",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-04T17:37:58Z",
+      "side": 1,
+      "message": "or, actually, why don\u0027t we just CHECK((*scope)-\u003eisEnum())?",
+      "parentUuid": "937daa82_8f4d74b1",
+      "range": {
+        "startLine": 1004,
+        "startChar": 10,
+        "endLine": 1010,
+        "endChar": 56
+      },
+      "revId": "f6c3aba2e34af202264776df4e3301e5c8d4433c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
