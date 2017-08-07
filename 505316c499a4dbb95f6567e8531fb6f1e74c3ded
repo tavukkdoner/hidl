@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc5249d_6d50ec7e",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-07T16:45:26Z",
+      "side": 1,
+      "message": "this should technically be a check given 562-564, but since this will be cleaned up soon, I think it\u0027s fine.",
+      "range": {
+        "startLine": 581,
+        "startChar": 10,
+        "endLine": 585,
+        "endChar": 11
+      },
+      "revId": "505316c499a4dbb95f6567e8531fb6f1e74c3ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
