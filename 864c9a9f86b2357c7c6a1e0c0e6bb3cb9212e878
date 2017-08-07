@@ -175,6 +175,30 @@
       "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513eec52_502fbe69",
+        "filename": "EnumType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-07T23:04:28Z",
+      "side": 1,
+      "message": "Moreover, this way doesn\u0027t require \"prev-\u003emValue\" to be evaluated.",
+      "parentUuid": "da4ffe8b_5e8738c1",
+      "range": {
+        "startLine": 702,
+        "startChar": 38,
+        "endLine": 702,
+        "endChar": 53
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
