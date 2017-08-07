@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "c1f3bdde_f6d2d1fe",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-07T23:21:37Z",
+      "side": 1,
+      "message": "No, I mean the raw uint64_t value should not be used by clients of ConstantExpression. They should always get the value via castSizeT() and cast(). \n\n\u003e Child class can access only its own protected fields, so evaluate method needs to get values it depends on via public getters.\n\nHence innerValue() should at least be protected, right?",
+      "parentUuid": "7d0d3b1c_f9fe54f4",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fbca906_c84396c6",
         "filename": "EnumType.cpp",
         "patchSetId": 11
@@ -190,6 +214,30 @@
       "side": 1,
       "message": "Moreover, this way doesn\u0027t require \"prev-\u003emValue\" to be evaluated.",
       "parentUuid": "da4ffe8b_5e8738c1",
+      "range": {
+        "startLine": 702,
+        "startChar": 38,
+        "endLine": 702,
+        "endChar": 53
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da7a252_9ac0f2c9",
+        "filename": "EnumType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-07T23:21:37Z",
+      "side": 1,
+      "message": "\u003e For me, using enum kind for \"1\" is more clear.\nWhat do you mean?\n\n\u003e Moreover, this way doesn\u0027t require \"prev-\u003emValue\" to be evaluated.\nThat\u0027s also true, but that shouldn\u0027t be fixed in this way. \n\nThe reason I think addOne shouldn\u0027t have a Kind argument is that the type of a constant expression should NOT depend on the environment (shouldn\u0027t depend on which enum scope it is in), but should be inferred using integral promotion and usual arithmetic conversions and *then* cast to the target enum base type. \n\nSo the result of addOne should have the kind from operands, not assigned like so. In this case it probably doesn\u0027t matter since the two kinds are the same, but if you open the API and allow users of this function to do it, it can be abused.",
+      "parentUuid": "513eec52_502fbe69",
       "range": {
         "startLine": 702,
         "startChar": 38,
