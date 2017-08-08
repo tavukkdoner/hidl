@@ -92,6 +92,30 @@
       "revId": "a0aa0334b7447867145006985b7c762f06cea5ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9c12b7_c5833a23",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T22:04:22Z",
+      "side": 1,
+      "message": "grep -rnP \"const [a-zA-Z]*\\ ?\u0026\" | wc -l -\u003e 366\n\nconst references are really common in HIDL. In fact, I wish I would have caught this earlier (and made Reference::get return a reference). Since it can never be nullptr, reference makes more sense.\n\nYifan?",
+      "parentUuid": "a2698062_ba2e4d28",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "a0aa0334b7447867145006985b7c762f06cea5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
