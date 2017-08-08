@@ -150,6 +150,30 @@
     },
     {
       "key": {
+        "uuid": "5c40412f_b9c5dafc",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T21:42:01Z",
+      "side": 1,
+      "message": "Timur pointed out offline he doesn\u0027t want to create a static variable for each ScalarType::Kind. I am okay with this.",
+      "parentUuid": "d34ba95a_e997cfaa",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34dee001_407c35c0",
         "filename": "ConstantExpression.h",
         "patchSetId": 11
