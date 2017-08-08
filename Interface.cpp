@@ -310,8 +310,8 @@ bool Interface::fillHashChainMethod(Method *method) const {
     if (method->name() != "getHashChain") {
         return false;
     }
-    const VectorType *chainType = static_cast<const VectorType *>(&method->results()[0]->type());
-    const ArrayType *digestType = static_cast<const ArrayType *>(chainType->getElementType());
+    const VectorType* chainType = static_cast<const VectorType*>(method->results()[0]->type());
+    const ArrayType* digestType = static_cast<const ArrayType*>(chainType->getElementType());
 
     method->fillImplementation(
         HIDL_HASH_CHAIN_TRANSACTION,
@@ -403,9 +403,9 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
             }
         }, /* cppImpl */
         { { IMPL_INTERFACE, [method](auto &out) {
-            const Type &refInfo = method->results().front()->type();
-            out << refInfo.getJavaType(false /* forInitializer */) << " info = new "
-                << refInfo.getJavaType(true /* forInitializer */) << "();\n"
+            const Type* refInfo = method->results().front()->type();
+            out << refInfo->getJavaType(false /* forInitializer */) << " info = new "
+                << refInfo->getJavaType(true /* forInitializer */) << "();\n"
                 // TODO(b/34777099): PID for java.
                 << "info.pid = -1;\n"
                 << "info.ptr = 0;\n"
@@ -808,7 +808,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         for (const auto &result : method->results()) {
             out << "return_type_hidl: {\n";
             out.indent();
-            status_t status = result->type().emitVtsAttributeType(out);
+            status_t status = result->type()->emitVtsAttributeType(out);
             if (status != OK) {
                 return status;
             }
@@ -819,7 +819,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         for (const auto &arg : method->args()) {
             out << "arg: {\n";
             out.indent();
-            status_t status = arg->type().emitVtsAttributeType(out);
+            status_t status = arg->type()->emitVtsAttributeType(out);
             if (status != OK) {
                 return status;
             }

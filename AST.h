@@ -31,13 +31,15 @@
 namespace android {
 
 struct Coordinator;
+struct EnumValue;
 struct Formatter;
 struct Interface;
 struct Location;
 struct Method;
 struct NamedType;
-struct TypedVar;
-struct EnumValue;
+template<class T>
+struct NamedReference;
+struct Type;
 
 struct AST {
     AST(const Coordinator *coordinator, const std::string &path);
@@ -237,31 +239,31 @@ struct AST {
 
     void declareCppReaderLocals(
             Formatter &out,
-            const std::vector<TypedVar *> &arg,
+            const std::vector<NamedReference<Type>*>& arg,
             bool forResults) const;
 
     void emitCppReaderWriter(
-            Formatter &out,
-            const std::string &parcelObj,
+            Formatter& out,
+            const std::string& parcelObj,
             bool parcelObjIsPointer,
-            const TypedVar *arg,
+            const NamedReference<Type>* arg,
             bool isReader,
             Type::ErrorMode mode,
             bool addPrefixToName) const;
 
     void emitCppResolveReferences(
-            Formatter &out,
-            const std::string &parcelObj,
+            Formatter& out,
+            const std::string& parcelObj,
             bool parcelObjIsPointer,
-            const TypedVar *arg,
+            const NamedReference<Type>* arg,
             bool isReader,
             Type::ErrorMode mode,
             bool addPrefixToName) const;
 
     void emitJavaReaderWriter(
-            Formatter &out,
-            const std::string &parcelObj,
-            const TypedVar *arg,
+            Formatter& out,
+            const std::string& parcelObj,
+            const NamedReference<Type>* arg,
             bool isReader,
             bool addPrefixToName) const;
 
