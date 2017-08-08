@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e0baba_1d83c02a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-08T18:54:59Z",
+      "side": 1,
+      "message": "why do we need to do this? (because __def__ is not in () below?)\n\n(BTW I think it is better to keep __def__ here and use NOLINT below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "46344c19f54fcd4ebefcd7be5dcf76ffd11d87dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d894f70d_f53e31de",
+        "filename": "test/hidl_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-08T18:54:59Z",
+      "side": 1,
+      "message": "This really should be a function not a macro; let\u0027s see if we can fix this in follow-up. +smoreland",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "46344c19f54fcd4ebefcd7be5dcf76ffd11d87dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
