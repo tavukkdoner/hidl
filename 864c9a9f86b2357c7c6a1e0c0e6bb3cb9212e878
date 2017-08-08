@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6e6c7272_93962131",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T17:15:56Z",
+      "side": 1,
+      "message": "You still don\u0027t need the import.",
+      "parentUuid": "148de385_8b19aa39",
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f52b993_f6dfeaf9",
         "filename": "ConstantExpression.h",
         "patchSetId": 11
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Because ConstantExpression is a polymorphic type now. We either use std::unique_ptr or raw ConstantExpression* .",
       "parentUuid": "3f52b993_f6dfeaf9",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e53eee_8df45793",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T17:15:56Z",
+      "side": 1,
+      "message": "You can make them LiteralConstantExpression value types (whether they are exposed in the header as ConstantExpression or not. This also avoids repeatedly creating them.",
+      "parentUuid": "e6aa53b3_0a3ebab2",
       "range": {
         "startLine": 35,
         "startChar": 27,
