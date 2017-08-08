@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637e7ca8_7b099c83",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T21:27:24Z",
+      "side": 1,
+      "message": "wrap line",
+      "range": {
+        "startLine": 110,
+        "startChar": 77,
+        "endLine": 110,
+        "endChar": 82
+      },
+      "revId": "a0aa0334b7447867145006985b7c762f06cea5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b50605_1aa40f75",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-08T21:27:24Z",
+      "side": 1,
+      "message": "I know you asked me about this, but why not return a reference? This requires a lot of unnecessary code change, and also people might falsely assume it can be nullptr.",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "a0aa0334b7447867145006985b7c762f06cea5ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
