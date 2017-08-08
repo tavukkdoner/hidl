@@ -1,0 +1,10 @@
+Verified+1: Timur Iskhakov <iskhakovt@google.com>
+Autosubmit+1: Timur Iskhakov <iskhakovt@google.com>
+Code-Review+1: Yifan Hong <elsk@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 08 Aug 2017 23:22:18 +0000
+Reviewed-on: https://android-review.googlesource.com/448315
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
