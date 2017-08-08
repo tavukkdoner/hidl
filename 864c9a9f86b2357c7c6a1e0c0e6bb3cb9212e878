@@ -337,6 +337,30 @@
       "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab3cccf_f0e78cd3",
+        "filename": "EnumType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-08T21:09:50Z",
+      "side": 1,
+      "message": "Discussed offline. 1 itself can have whatever integral Kind and the result won\u0027t change, so it should be fine.",
+      "parentUuid": "69c5de78_decda732",
+      "range": {
+        "startLine": 702,
+        "startChar": 38,
+        "endLine": 702,
+        "endChar": 53
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
