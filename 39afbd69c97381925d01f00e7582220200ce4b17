@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce83b071_17362494",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-08T23:36:21Z",
+      "side": 1,
+      "message": "const auto\u0026\n\nit is iterated through a const iterator.",
+      "range": {
+        "startLine": 1376,
+        "startChar": 12,
+        "endLine": 1376,
+        "endChar": 18
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c498e285_9155a51f",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-08T23:36:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1787,
+        "startChar": 12,
+        "endLine": 1787,
+        "endChar": 18
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
