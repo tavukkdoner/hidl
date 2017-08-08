@@ -247,6 +247,30 @@
       "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c5de78_decda732",
+        "filename": "EnumType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-08T01:11:47Z",
+      "side": 1,
+      "message": "Kind arg sets Kind for \"1\", not for result.",
+      "parentUuid": "5da7a252_9ac0f2c9",
+      "range": {
+        "startLine": 702,
+        "startChar": 38,
+        "endLine": 702,
+        "endChar": 53
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
