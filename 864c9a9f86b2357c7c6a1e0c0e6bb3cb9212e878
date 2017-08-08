@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fa7b033c_1c4979d6",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-08T21:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6c7272_93962131",
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f52b993_f6dfeaf9",
         "filename": "ConstantExpression.h",
         "patchSetId": 11
@@ -233,6 +251,30 @@
       "side": 1,
       "message": "No, I mean the raw uint64_t value should not be used by clients of ConstantExpression. They should always get the value via castSizeT() and cast(). \n\n\u003e Child class can access only its own protected fields, so evaluate method needs to get values it depends on via public getters.\n\nHence innerValue() should at least be protected, right?",
       "parentUuid": "7d0d3b1c_f9fe54f4",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "864c9a9f86b2357c7c6a1e0c0e6bb3cb9212e878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dae2920_6ed7cbc1",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-08T21:46:05Z",
+      "side": 1,
+      "message": "struct CE { protected: mValue }\nstruct Child : CE { CE lhs, rhs }\n\nChild::foo() {\n  this-\u003emValue (OK) \u003d lhs-\u003emValue (NO ACCESS) + rhs-\u003emValue (NO ACCESS)\n}\n\nSo, CE should whether have a public getter or make all child classes to be friends. I\u0027ve changed that to second option.",
+      "parentUuid": "c1f3bdde_f6d2d1fe",
       "range": {
         "startLine": 62,
         "startChar": 0,
