@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "cf3dce2e_f494e08d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-09T16:57:56Z",
+      "side": 1,
+      "message": "I mean, this one is obviously not reachable. If for all variants of:\n\nif (!a)\n   func();\n\nfunc() {\n   CHECK(!a);\n}\n\nyou have to add a CHECK, you can add CHECKs all over the place.\n\nI don\u0027t really care :)",
+      "parentUuid": "0e883d5c_558ec5eb",
+      "range": {
+        "startLine": 1771,
+        "startChar": 17,
+        "endLine": 1771,
+        "endChar": 22
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c498e285_9155a51f",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -248,6 +272,30 @@
       "side": 1,
       "message": "If I do this, then I also have to (void)_hidl_err.",
       "parentUuid": "a367def0_5cfb83f9",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f1e4ed_b4aabe68",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-09T16:57:56Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "a0218ffd_600fa8ee",
       "range": {
         "startLine": 1796,
         "startChar": 3,
