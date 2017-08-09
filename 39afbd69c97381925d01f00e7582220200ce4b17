@@ -401,6 +401,30 @@
       "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5482603_649222fe",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-09T18:17:19Z",
+      "side": 1,
+      "message": "(nit btw)",
+      "parentUuid": "05b0ffe2_3090fbea",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
