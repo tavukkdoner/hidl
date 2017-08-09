@@ -115,6 +115,18 @@ status_t Scope::forEachType(std::function<status_t(Type *)> func) const {
     return OK;
 }
 
+status_t Scope::evaluate() {
+    status_t err = forEachType(&Type::evaluate);
+    if (err != OK) return err;
+    return NamedType::evaluate();
+}
+
+status_t Scope::validate() const {
+    status_t err = forEachType(&Type::validate);
+    if (err != OK) return err;
+    return NamedType::validate();
+}
+
 status_t Scope::emitTypeDeclarations(Formatter &out) const {
     return forEachType([&](Type *type) {
         return type->emitTypeDeclarations(out);
@@ -202,6 +214,15 @@ bool LocalIdentifier::isEnumValue() const {
 
 ConstantExpression* LocalIdentifier::constExpr() const {
     return nullptr;
+}
+
+status_t LocalIdentifier::evaluate() {
+    return OK;
+}
+
+status_t LocalIdentifier::validate() const {
+    CHECK(isEnumValue());
+    return OK;
 }
 
 }  // namespace android
