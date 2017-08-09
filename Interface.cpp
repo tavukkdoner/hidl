@@ -454,26 +454,86 @@ bool Interface::addMethod(Method *method) {
     }
 
     CHECK(!method->isHidlReserved());
-    if (lookupMethod(method->name()) != nullptr) {
-        LOG(ERROR) << "Redefinition of method " << method->name();
-        return false;
-    }
-    size_t serial = FIRST_CALL_TRANSACTION;
-
-    serial += userDefinedMethods().size();
-
-    const Interface* ancestor = superType();
-    while (ancestor != nullptr) {
-        serial += ancestor->userDefinedMethods().size();
-        ancestor = ancestor->superType();
-    }
-
-    CHECK(serial <= LAST_CALL_TRANSACTION) << "More than "
-            << LAST_CALL_TRANSACTION << " methods are not allowed.";
-    method->setSerialId(serial);
     mUserMethods.push_back(method);
 
     return true;
+}
+
+status_t Interface::resolveInheritance() {
+    size_t serial = FIRST_CALL_TRANSACTION;
+    const Interface* ancestor = superType();
+    while (ancestor != nullptr) {
+        serial += ancestor->mUserMethods.size();
+        ancestor = ancestor->superType();
+    }
+
+    for (Method* method : mUserMethods) {
+        CHECK(serial <= LAST_CALL_TRANSACTION)
+            << "More than " << LAST_CALL_TRANSACTION << " methods are not allowed.";
+
+        method->setSerialId(serial);
+        serial++;
+    }
+
+    return Scope::resolveInheritance();
+}
+
+status_t Interface::evaluate() {
+    for (auto* method : methods()) {
+        status_t err = method->evaluate();
+        if (err != OK) return err;
+    }
+
+    return Scope::evaluate();
+}
+
+status_t Interface::validate() const {
+    CHECK(isIBase() == mSuperType.isEmptyReference());
+
+    std::vector<InterfaceAndMethod> superMethodsFromRoot;
+    if (superType()) {
+        superMethodsFromRoot = superType()->allMethodsFromRoot();
+    }
+
+    std::set<std::string> registeredMethodNames;
+    for (auto const& tuple : superMethodsFromRoot) {
+        // TODO explain
+        registeredMethodNames.insert(tuple.method()->name());
+    }
+
+    for (const Method* method : mUserMethods) {
+        if (registeredMethodNames.find(method->name()) != registeredMethodNames.end()) {
+            auto registered = std::find_if(superMethodsFromRoot.begin(), superMethodsFromRoot.end(),
+                                           [&](const InterfaceAndMethod& tuple) {
+                                               return tuple.method()->name() == method->name();
+                                           });
+
+            if (registered == superMethodsFromRoot.end()) {
+                // Declared in this interface
+                // TODO better error
+                LOG(ERROR) << "Redefinition of method " << method->name();
+            } else {
+                // Declared in one of ancestors
+                if (registered->interface()->isIBase()) {
+                    // TODO better error
+                    LOG(ERROR) << "Method name is reserved " << method->name();
+                } else {
+                    // TODO better error
+                    LOG(ERROR) << "Redefinition of method " << method->name();
+                }
+            }
+            return UNKNOWN_ERROR;
+        }
+
+        registeredMethodNames.insert(method->name());
+    }
+
+    for (const auto* method : methods()) {
+        status_t err = method->validate();
+        if (err != OK) return err;
+    }
+
+    return Scope::validate();
 }
 
 bool Interface::addAllReservedMethods() {

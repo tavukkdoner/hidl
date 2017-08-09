@@ -31,35 +31,47 @@ CompoundType::Style CompoundType::style() const {
     return mStyle;
 }
 
-bool CompoundType::setFields(std::vector<NamedReference<Type>*>* fields, std::string* errorMsg) {
+void CompoundType::setFields(std::vector<NamedReference<Type>*>* fields) {
     mFields = fields;
+}
 
-    for (const auto &field : *fields) {
-        const Type &type = field->type();
+status_t CompoundType::evaluate() {
+    for (auto* field : *mFields) {
+        status_t err = (*field)->referenceEvaluate();
+        if (err != OK) return err;
+    }
 
-        if (type.isBinder()
-                || (type.isVector()
-                    && static_cast<const VectorType *>(
-                        &type)->isVectorOfBinders())) {
-            *errorMsg =
-                "Structs/Unions must not contain references to interfaces.";
+    return Scope::evaluate();
+}
 
-            return false;
+status_t CompoundType::validate() const {
+    for (const auto* field : *mFields) {
+        status_t err = (*field)->referenceValidate();
+        if (err != OK) return err;
+
+        const Type& type = field->type();
+
+        if (type.isBinder() ||
+            (type.isVector() && static_cast<const VectorType&>(type).isVectorOfBinders())) {
+            //*errorMsg =
+            //    "Structs/Unions must not contain references to interfaces.";
+
+            return UNKNOWN_ERROR;
         }
 
         if (mStyle == STYLE_UNION) {
             if (type.needsEmbeddedReadWrite()) {
                 // Can't have those in a union.
 
-                *errorMsg =
-                    "Unions must not contain any types that need fixup.";
+                //*errorMsg =
+                //    "Unions must not contain any types that need fixup.";
 
-                return false;
+                return UNKNOWN_ERROR;
             }
         }
     }
 
-    return true;
+    return Scope::validate();
 }
 
 bool CompoundType::isCompoundType() const {

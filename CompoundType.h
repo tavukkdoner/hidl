@@ -35,13 +35,18 @@ struct CompoundType : public Scope {
 
     Style style() const;
 
-    bool setFields(std::vector<NamedReference<Type>*>* fields, std::string* errorMsg);
+    void setFields(std::vector<NamedReference<Type>*>* fields);
 
     bool isCompoundType() const override;
 
     bool canCheckEquality() const override;
 
     std::string typeName() const override;
+
+    // References could be not evaluated
+    // ex.: int32_t[42] -- size is relative to reference
+    status_t evaluate() override;
+    status_t validate() const override;
 
     std::string getCppType(StorageMode mode,
                            bool specifyNamespaces) const override;
