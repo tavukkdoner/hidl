@@ -102,8 +102,9 @@ struct NamedReference {
         : mName(name), mReference(reference) {}
 
     const std::string& name() const { return mName; }
-    const T& type() const { return *mReference.get(); }
-    const T* operator->() const { return mReference.get(); }
+    T& type() const { return *mReference.get(); }
+    T* operator->() const { return mReference.get(); }
+    const Location& getLocation() const { return mReference.getLocation(); }
 
    private:
     const std::string mName;

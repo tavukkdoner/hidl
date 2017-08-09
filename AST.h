@@ -67,6 +67,15 @@ struct AST {
 
     void addImportedAST(AST *ast);
 
+    /* TODO explain */
+    status_t resolveInheritance();
+
+    /* TODO explain */
+    status_t evaluate();
+
+    /* TODO explain */
+    status_t validate() const;
+
     status_t generateCpp(const std::string &outputPath) const;
     status_t generateCppHeaders(const std::string &outputPath) const;
     status_t generateCppSources(const std::string &outputPath) const;

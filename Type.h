@@ -19,10 +19,11 @@
 #define TYPE_H_
 
 #include <android-base/macros.h>
-#include <string>
 #include <utils/Errors.h>
-#include <vector>
+#include <functional>
 #include <set>
+#include <string>
+#include <vector>
 
 #include "Reference.h"
 
@@ -52,6 +53,19 @@ struct Type {
     virtual bool isTemplatedType() const;
     virtual bool isTypeDef() const;
     virtual bool isVector() const;
+
+    /* TODO explain */
+    virtual status_t resolveInheritance();
+
+    /* TODO explain */
+    virtual status_t evaluate();
+
+    /* TODO explain */
+    virtual status_t validate() const;
+
+    /* TODO explain */
+    status_t callForReference(std::function<status_t(Type*)> func);
+    status_t callForReference(std::function<status_t(const Type*)> func) const;
 
     virtual const ScalarType *resolveToScalarType() const;
 
@@ -257,7 +271,11 @@ struct TemplatedType : public Type {
     virtual bool isCompatibleElementType(Type* elementType) const = 0;
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
     status_t emitVtsAttributeType(Formatter &out) const override;
-protected:
+
+    virtual status_t evaluate() override;
+    virtual status_t validate() const override;
+
+   protected:
     TemplatedType();
     Reference<Type> mElementType;
 
