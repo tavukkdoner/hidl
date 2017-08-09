@@ -91,6 +91,29 @@
       "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a367def0_5cfb83f9",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-09T13:50:32Z",
+      "side": 1,
+      "message": "nit: just return ::android::BAD_TYPE;",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
