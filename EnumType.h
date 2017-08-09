@@ -60,6 +60,11 @@ struct EnumType : public Scope {
     // Return the type that corresponds to bitfield<T>.
     BitFieldType *getBitfieldType() const;
 
+    status_t resolveInheritance() override;
+    status_t evaluate() override;
+    status_t validate() const override;
+    status_t validateUniqueNames() const;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,
@@ -138,6 +143,8 @@ struct EnumValue : public LocalIdentifier {
     bool isAutoFill() const;
     bool isEnumValue() const override;
 
+    status_t evaluate() override;
+    status_t validate() const override;
 
     std::string mName;
     ConstantExpression* mValue;
