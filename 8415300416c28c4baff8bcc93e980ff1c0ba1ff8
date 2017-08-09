@@ -22,6 +22,30 @@
       "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1fed5f_2b4f7928",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-09T18:09:00Z",
+      "side": 1,
+      "message": "I am not sure. When it returns `not OK` an error is already printed.",
+      "parentUuid": "7d0c3f5f_375d747e",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 5
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
