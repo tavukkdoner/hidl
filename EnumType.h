@@ -60,6 +60,11 @@ struct EnumType : public Scope {
     // Return the type that corresponds to bitfield<T>.
     BitFieldType *getBitfieldType() const;
 
+    status_t resolveInheritance() override;
+    status_t evaluate() override;
+    status_t validate() const override;
+    status_t validateUniqueNames() const;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,
@@ -125,7 +130,7 @@ struct EnumType : public Scope {
 };
 
 struct EnumValue : public LocalIdentifier {
-    EnumValue(const char *name, ConstantExpression *value = nullptr);
+    EnumValue(const char* name, ConstantExpression* value, const Location& location);
 
     std::string name() const;
     std::string value(ScalarType::Kind castKind) const;
@@ -138,10 +143,16 @@ struct EnumValue : public LocalIdentifier {
     bool isAutoFill() const;
     bool isEnumValue() const override;
 
+    status_t evaluate() override;
+    status_t validate() const override;
 
+    const Location& location() const;
+
+   private:
     std::string mName;
     ConstantExpression* mValue;
-    bool mIsAutoFill;
+    const Location mLocation;
+    bool mIsAutoFill = false;
 
     DISALLOW_COPY_AND_ASSIGN(EnumValue);
 };
