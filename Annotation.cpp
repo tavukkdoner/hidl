@@ -29,6 +29,14 @@ const std::string& AnnotationParam::getName() const {
     return mName;
 }
 
+status_t AnnotationParam::evaluate() {
+    return OK;
+}
+
+status_t AnnotationParam::validate() const {
+    return OK;
+}
+
 std::string AnnotationParam::getSingleString() const {
     std::string value = getSingleValue();
 
@@ -85,6 +93,13 @@ std::string ConstantExpressionAnnotationParam::getSingleValue() const {
     return convertToString(mValues->at(0));
 }
 
+status_t ConstantExpressionAnnotationParam::evaluate() {
+    for (auto* ce : *mValues) {
+        ce->evaluate();
+    }
+    return AnnotationParam::evaluate();
+}
+
 std::string ConstantExpressionAnnotationParam::convertToString(const ConstantExpression* ce) {
     return ce->value() + " /* " + ce->description() + " */";
 }
@@ -108,6 +123,22 @@ const AnnotationParam *Annotation::getParam(const std::string &name) const {
     }
 
     return nullptr;
+}
+
+status_t Annotation::evaluate() {
+    for (auto* param : *mParams) {
+        status_t err = param->evaluate();
+        if (err != OK) return err;
+    }
+    return OK;
+}
+
+status_t Annotation::validate() const {
+    for (auto* param : *mParams) {
+        status_t err = param->validate();
+        if (err != OK) return err;
+    }
+    return OK;
 }
 
 void Annotation::dump(Formatter &out) const {

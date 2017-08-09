@@ -67,6 +67,31 @@ std::string ArrayType::typeName() const {
     return std::to_string(dimension()) + "d array of " + mElementType->typeName();
 }
 
+status_t ArrayType::evaluate() {
+    for (auto* ce : mSizes) {
+        ce->evaluate();
+    }
+
+    status_t err = mElementType->referenceEvaluate();
+    if (err != OK) return err;
+
+    return Type::evaluate();
+}
+
+status_t ArrayType::validate() const {
+    status_t err = mElementType->referenceValidate();
+    if (err != OK) return err;
+
+    if (mElementType->isBinder()) {
+        // TODO print error
+        // std::cerr << "ERROR: Arrays of interface types are not supported."
+        //           << " at " << @1 << "\n";
+
+        return UNKNOWN_ERROR;
+    }
+    return Type::validate();
+}
+
 std::string ArrayType::getCppType(StorageMode mode,
                                   bool specifyNamespaces) const {
     const std::string base = mElementType->getCppStackType(specifyNamespaces);
