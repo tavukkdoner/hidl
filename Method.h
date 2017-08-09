@@ -26,6 +26,7 @@
 #include <string>
 #include <vector>
 
+#include "Location.h"
 #include "Reference.h"
 
 namespace android {
@@ -49,7 +50,7 @@ using MethodImpl = std::map<MethodImplType, std::function<void(Formatter &)>>;
 struct Method {
     Method(const char* name, std::vector<NamedReference<Type>*>* args,
            std::vector<NamedReference<Type>*>* results, bool oneway,
-           std::vector<Annotation*>* annotations);
+           std::vector<Annotation*>* annotations, const Location& locationn);
 
     std::string name() const;
     const std::vector<NamedReference<Type>*>& args() const;
@@ -95,7 +96,9 @@ struct Method {
 
     bool isJavaCompatible() const;
 
-private:
+    const Location& location() const;
+
+   private:
     std::string mName;
     size_t mSerial = 0;
     std::vector<NamedReference<Type>*>* mArgs;
@@ -108,6 +111,8 @@ private:
     // hard-coded implementation for HIDL reserved methods.
     MethodImpl mCppImpl;
     MethodImpl mJavaImpl;
+
+    const Location& mLocation;
 
     DISALLOW_COPY_AND_ASSIGN(Method);
 };

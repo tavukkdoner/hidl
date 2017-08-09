@@ -391,11 +391,11 @@ annotation_params
 annotation_param
     : IDENTIFIER '=' annotation_string_value
       {
-          $$ = new AnnotationParam($1, $3);
+          $$ = new StringAnnotationParam($1, $3);
       }
     | IDENTIFIER '=' annotation_const_expr_value
       {
-          $$ = new AnnotationParam($1, $3);
+          $$ = new ConstantExpressionAnnotationParam($1, $3);
       }
     ;
 
@@ -425,7 +425,6 @@ annotation_const_expr_value
     : const_expr
       {
           $$ = new std::vector<ConstantExpression *>;
-          $1->evaluate();
           $$->push_back($1);
       }
     | '{' annotation_const_expr_values '}' { $$ = $2; }
@@ -435,13 +434,11 @@ annotation_const_expr_values
     : const_expr
       {
           $$ = new std::vector<ConstantExpression *>;
-          $1->evaluate();
           $$->push_back($1);
       }
     | annotation_const_expr_values ',' const_expr
       {
           $$ = $1;
-          $3->evaluate();
           $$->push_back($3);
       }
     ;
@@ -562,6 +559,8 @@ opt_extends
       }
     | EXTENDS fqtype
       {
+          // TODO(b/31827278)
+          // While deleting lookup calls, move this check
           if (!(*$2)->isInterface()) {
               std::cerr << "ERROR: You can only extend interfaces. at " << @2
                         << "\n";
@@ -569,30 +568,17 @@ opt_extends
               YYERROR;
           }
 
-          // TODO(b/31827278)
-          // While deleting lookup calls, clear this messy conversion
-          $2->clearResolved();
-          $$ = new Reference<Interface>(*$2);
-
-          Type* type = ast->lookupType($$->getLookupFqName(), *scope);
-          if (type == nullptr) {
-              std::cerr << "ERROR: Failed to lookup type '" << $$->getLookupFqName().string() << "' at "
-                        << @2
-                        << "\n";
-              YYERROR;
-          }
-          if (!type->isInterface()) {
-              std::cerr << "ERROR: You can only extend interfaces. at " << @2
-                        << "\n";
-              YYERROR;
-          }
-          $$->set(static_cast<Interface*>(type));
+          // TODO comment
+          $$ = new Reference<Interface>(static_cast<Interface*>($2->get()), $2->getLocation());
       }
+    ;
 
 interface_declarations
     : /* empty */
     | interface_declarations type_declaration
       {
+          CHECK((*scope)->isInterface());
+
           std::string errorMsg;
           if ($2 != nullptr && $2->isNamedType() &&
               !isValidInterfaceField(static_cast<NamedType*>($2)->localName().c_str(),
@@ -604,6 +590,8 @@ interface_declarations
       }
     | interface_declarations method_declaration
       {
+          CHECK((*scope)->isInterface());
+
           std::string errorMsg;
           if ($2 != nullptr &&
               !isValidInterfaceField($2->name().c_str(), &errorMsg)) {
@@ -613,19 +601,13 @@ interface_declarations
           }
 
           if ($2 != nullptr) {
-            if (!(*scope)->isInterface()) {
-                std::cerr << "ERROR: unknown error in interface declaration at "
-                    << @2 << "\n";
-                YYERROR;
-            }
+              Interface *iface = static_cast<Interface*>(*scope);
+              if (!iface->addMethod($2)) {
+                  std::cerr << "ERROR: Unable to add method '" << $2->name()
+                            << "' at " << @2 << "\n";
 
-            Interface *iface = static_cast<Interface*>(*scope);
-            if (!iface->addMethod($2)) {
-                std::cerr << "ERROR: Unable to add method '" << $2->name()
-                          << "' at " << @2 << "\n";
-
-                YYERROR;
-            }
+                  YYERROR;
+              }
           }
           // ignore if $2 is nullptr (from error recovery)
       }
@@ -722,12 +704,7 @@ interface_declaration
       }
       '{' interface_declarations '}'
       {
-          if (!(*scope)->isInterface()) {
-              std::cerr << "ERROR: unknown error in interface declaration at "
-                  << @5 << "\n";
-              YYERROR;
-          }
-
+          CHECK((*scope)->isInterface());
           Interface *iface = static_cast<Interface *>(*scope);
           if (!iface->addAllReservedMethods()) {
               std::cerr << "ERROR: unknown error in adding reserved methods at "
@@ -776,11 +753,6 @@ const_expr
               if(!iden) {
                   std::cerr << "ERROR: identifier " << $1->string()
                             << " could not be found at " << @1 << ".\n";
-                  YYERROR;
-              }
-              if(!iden->isEnumValue()) {
-                  std::cerr << "ERROR: identifier " << $1->string()
-                            << " is not an enum value at " << @1 << ".\n";
                   YYERROR;
               }
               $$ = new ReferenceConstantExpression(
@@ -836,15 +808,15 @@ method_declaration
     : error_stmt { $$ = nullptr; }
     | opt_annotations valid_identifier '(' typed_vars ')' require_semicolon
       {
-          $$ = new Method($2, $4, new std::vector<NamedReference<Type>*>, false, $1);
+          $$ = new Method($2, $4, new std::vector<NamedReference<Type>*>, false, $1, convertYYLoc(@$));
       }
     | opt_annotations ONEWAY valid_identifier '(' typed_vars ')' require_semicolon
       {
-          $$ = new Method($3, $5, new std::vector<NamedReference<Type>*>, true, $1);
+          $$ = new Method($3, $5, new std::vector<NamedReference<Type>*>, true, $1, convertYYLoc(@$));
       }
     | opt_annotations valid_identifier '(' typed_vars ')' GENERATES '(' typed_vars ')' require_semicolon
       {
-          $$ = new Method($2, $4, $8, false, $1);
+          $$ = new Method($2, $4, $8, false, $1, convertYYLoc(@$));
       }
     ;
 
@@ -890,21 +862,13 @@ named_struct_or_union_declaration
       }
       struct_or_union_body
       {
-          if (!(*scope)->isCompoundType()) {
-              std::cerr << "ERROR: unknown error in struct or union declaration at "
-                  << @4 << "\n";
-              YYERROR;
-          }
+          CHECK((*scope)->isCompoundType());
           CompoundType *container = static_cast<CompoundType *>(*scope);
-
-          std::string errorMsg;
-          if (!container->setFields($4, &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at " << @4 << "\n";
-              YYERROR;
-          }
+          container->setFields($4);
 
           leaveScope(ast, scope);
 
+          std::string errorMsg;
           if (!ast->addScopedType(container, &errorMsg, *scope)) {
               std::cerr << "ERROR: " << errorMsg << " at " << @2 << "\n";
               YYERROR;
@@ -978,16 +942,8 @@ compound_declaration
 enum_storage_type
     : ':' fqtype
       {
+          CHECK($2 != nullptr);
           $$ = $2;
-
-          if ($$ != NULL && !(*$$)->isValidEnumStorageType()) {
-              std::cerr << "ERROR: Invalid enum storage type ("
-                        << (*$2)->typeName()
-                        << ") specified. at "
-                        << @2 << "\n";
-
-              YYERROR;
-          }
       }
     ;
 
@@ -1024,7 +980,7 @@ enum_declaration_body
 
 enum_value
     : valid_identifier { $$ = new EnumValue($1); }
-    | valid_identifier '=' const_expr { $3->evaluate(); $$ = new EnumValue($1, $3); }
+    | valid_identifier '=' const_expr { $$ = new EnumValue($1, $3); }
     ;
 
 enum_values
@@ -1060,30 +1016,12 @@ array_type_base
     : fqtype { $$ = $1; }
     | TEMPLATED '<' type '>'
       {
-          if (!$1->isCompatibleElementType($3->get())) {
-              std::cerr << "ERROR: " << $1->typeName() << " of " << (*$3)->typeName()
-                        << " is not supported. at " << @3 << "\n";
-
-              YYERROR;
-          }
           $1->setElementType(*$3);
           $$ = new Reference<Type>($1, convertYYLoc(@1));
       }
     | TEMPLATED '<' TEMPLATED '<' type RSHIFT
       {
-          if (!$3->isCompatibleElementType($5->get())) {
-              std::cerr << "ERROR: " << $3->typeName() << " of " << (*$5)->typeName()
-                        << " is not supported. at " << @5 << "\n";
-
-              YYERROR;
-          }
           $3->setElementType(*$5);
-          if (!$1->isCompatibleElementType($3)) {
-              std::cerr << "ERROR: " << $1->typeName() << " of " << $3->typeName()
-                        << " is not supported. at " << @3 << "\n";
-
-              YYERROR;
-          }
           $1->setElementType(Reference<Type>($3, convertYYLoc(@3)));
           $$ = new Reference<Type>($1, convertYYLoc(@1));
       }
@@ -1094,14 +1032,6 @@ array_type
       {
           Reference<Type> type = *$1;
 
-          if (type->isBinder()) {
-              std::cerr << "ERROR: Arrays of interface types are not supported."
-                        << " at " << @1 << "\n";
-
-              YYERROR;
-          }
-
-          $3->evaluate();
           if (type.isResolved() && type->isArray()) {
               $$ = new ArrayType(static_cast<ArrayType*>(type.get()), $3);
           } else {
@@ -1111,7 +1041,6 @@ array_type
     | array_type '[' const_expr ']'
       {
           $$ = $1;
-          $3->evaluate();
           $$->appendDimension($3);
       }
     ;

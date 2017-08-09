@@ -19,35 +19,23 @@
 #include <android-base/logging.h>
 #include <hidl-util/Formatter.h>
 #include <hidl-util/StringHelper.h>
+#include <algorithm>
 #include <vector>
 
 namespace android {
 
-
-AnnotationParam::AnnotationParam(const std::string &name,
-                std::vector<std::string> *values)
-: mName(name), mValues(values) {}
-
-AnnotationParam::AnnotationParam(const std::string &name,
-                std::vector<ConstantExpression *> *values)
-        : mName(name) {
-    mValues = new std::vector<std::string>();
-    for(ConstantExpression *ce : *values) {
-        mValues->push_back(ce->value() + " /* " + ce->description() + " */");
-    }
-}
+AnnotationParam::AnnotationParam(const std::string& name) : mName(name) {}
 
 const std::string &AnnotationParam::getName() const {
     return mName;
 }
 
-const std::vector<std::string> *AnnotationParam::getValues() const {
-    return mValues;
+status_t AnnotationParam::evaluate() {
+    return OK;
 }
 
-const std::string &AnnotationParam::getSingleValue() const {
-    CHECK_EQ(mValues->size(), 1u) << mName << " requires one values but has multiple";
-    return mValues->at(0);
+status_t AnnotationParam::validate() const {
+    return OK;
 }
 
 std::string AnnotationParam::getSingleString() const {
@@ -75,10 +63,47 @@ bool AnnotationParam::getSingleBool() const {
     return false;
 }
 
-Annotation::Annotation(const char *name,AnnotationParamVector *params)
-        : mName(name),
-          mParams(params) {
+StringAnnotationParam::StringAnnotationParam(const std::string& name,
+                                             std::vector<std::string>* values)
+    : AnnotationParam(name), mValues(values) {}
+
+std::vector<std::string> StringAnnotationParam::getValues() const {
+    return *mValues;
 }
+
+std::string StringAnnotationParam::getSingleValue() const {
+    CHECK_EQ(mValues->size(), 1u) << mName << " requires one values but has multiple";
+    return mValues->at(0);
+}
+
+ConstantExpressionAnnotationParam::ConstantExpressionAnnotationParam(
+    const std::string& name, std::vector<ConstantExpression*>* values)
+    : AnnotationParam(name), mValues(values) {}
+
+std::vector<std::string> ConstantExpressionAnnotationParam::getValues() const {
+    std::vector<std::string> ret;
+    std::transform(mValues->begin(), mValues->end(), ret.begin(), convertToString);
+    return ret;
+}
+
+std::string ConstantExpressionAnnotationParam::getSingleValue() const {
+    CHECK_EQ(mValues->size(), 1u) << mName << " requires one values but has multiple";
+    return convertToString(mValues->at(0));
+}
+
+status_t ConstantExpressionAnnotationParam::evaluate() {
+    for (auto* ce : *mValues) {
+        ce->evaluate();
+    }
+    return AnnotationParam::evaluate();
+}
+
+std::string ConstantExpressionAnnotationParam::convertToString(ConstantExpression* ce) {
+    return ce->value() + " /* " + ce->description() + " */";
+}
+
+Annotation::Annotation(const char* name, AnnotationParamVector* params)
+    : mName(name), mParams(params) {}
 
 std::string Annotation::name() const {
     return mName;
@@ -96,6 +121,22 @@ const AnnotationParam *Annotation::getParam(const std::string &name) const {
     }
 
     return nullptr;
+}
+
+status_t Annotation::evaluate() {
+    for (auto* param : *mParams) {
+        status_t err = param->evaluate();
+        if (err != OK) return err;
+    }
+    return OK;
+}
+
+status_t Annotation::validate() const {
+    for (auto* param : *mParams) {
+        status_t err = param->validate();
+        if (err != OK) return err;
+    }
+    return OK;
 }
 
 void Annotation::dump(Formatter &out) const {
@@ -116,14 +157,14 @@ void Annotation::dump(Formatter &out) const {
 
         out << param->getName() << "=";
 
-        const std::vector<std::string> *values = param->getValues();
-        if (values->size() > 1) {
+        const std::vector<std::string> values = param->getValues();
+        if (values.size() > 1) {
             out << "{";
         }
 
-        out << StringHelper::JoinStrings(*values, ", ");
+        out << StringHelper::JoinStrings(values, ", ");
 
-        if (values->size() > 1) {
+        if (values.size() > 1) {
             out << "}";
         }
     }
