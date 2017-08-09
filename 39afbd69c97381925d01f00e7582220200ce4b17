@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "98533426_3e397dbb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-09T18:15:55Z",
+      "side": 1,
+      "message": "ping",
+      "parentUuid": "ce83b071_17362494",
+      "range": {
+        "startLine": 1376,
+        "startChar": 12,
+        "endLine": 1376,
+        "endChar": 18
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6398a69b_727291dc",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I needed it temporarily for some reason why I was developing this. I\u0027m going to remove them altogether though since there are only CHECKs below this (all validation should be preformed earlier and no errors should be thrown by code that is called by this). All this status_t creep business just introduces the possibility of programmer error (when they are not checked).",
       "parentUuid": "6398a69b_727291dc",
+      "range": {
+        "startLine": 1552,
+        "startChar": 84,
+        "endLine": 1552,
+        "endChar": 96
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68031873_17207898",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-09T18:15:55Z",
+      "side": 1,
+      "message": "(I mean you don\u0027t need to type \"-\u003e status_t\" because the compiler can infer the return type from the lambda function)",
+      "parentUuid": "f76504d0_273c2a4c",
       "range": {
         "startLine": 1552,
         "startChar": 84,
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "d820d6a0_40d2db83",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-09T18:15:55Z",
+      "side": 1,
+      "message": "ping",
+      "parentUuid": "c498e285_9155a51f",
+      "range": {
+        "startLine": 1787,
+        "startChar": 12,
+        "endLine": 1787,
+        "endChar": 18
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a367def0_5cfb83f9",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -296,6 +368,30 @@
       "side": 1,
       "message": "ack.",
       "parentUuid": "a0218ffd_600fa8ee",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b0ffe2_3090fbea",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-09T18:15:55Z",
+      "side": 1,
+      "message": "well technically you could\n\n    return (_hidl_err \u003d ::android::BAD_TYPE);",
+      "parentUuid": "56f1e4ed_b4aabe68",
       "range": {
         "startLine": 1796,
         "startChar": 3,
