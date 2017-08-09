@@ -46,7 +46,10 @@ struct Reference {
     template <class OtherT>
     Reference(const Reference<OtherT>& ref)
         : mResolved(nullptr), mFqName(ref.mFqName), mLocation(ref.mLocation) {
-        CHECK(!ref.isResolved());
+        // TODO(b/31827278)
+        // Turn it on when it would be really used
+        LOG(FATAL) << "Reference<T>::Reference<O> should not be called";
+        // CHECK(!ref.isResolved());
     }
 
     /* Returns true iff referred type is resolved
@@ -61,8 +64,6 @@ struct Reference {
         CHECK(mResolved != nullptr);
         return mResolved;
     }
-
-    void clearResolved() { mResolved = nullptr; }
 
     void set(T* resolved) {
         CHECK(!isResolved());

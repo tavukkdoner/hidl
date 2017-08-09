@@ -194,6 +194,7 @@ LiteralConstantExpression::LiteralConstantExpression(const std::string& value) {
     std::string newVal(value.begin(), rbegin.base());
     CHECK(!newVal.empty());
     bool parseOK = base::ParseUint(newVal, &mValue);
+    // TODO: Make it to be user-related error
     CHECK(parseOK) << "Could not parse as integer: " << value;
 
     // guess literal type.
@@ -341,6 +342,7 @@ void ReferenceConstantExpression::evaluate() {
 }
 
 std::unique_ptr<ConstantExpression> ConstantExpression::addOne(ScalarType::Kind baseKind) {
+    // TODO ?
     auto ret = std::make_unique<BinaryConstantExpression>(
         this, "+", ConstantExpression::One(baseKind).release());
     ret->mTrivialDescription = true;

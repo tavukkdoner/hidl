@@ -37,13 +37,15 @@ struct CompoundType : public Scope {
 
     Style style() const;
 
-    bool setFields(std::vector<CompoundField *> *fields, std::string *errorMsg);
+    void setFields(std::vector<CompoundField*>* fields);
 
     bool isCompoundType() const override;
 
     bool canCheckEquality() const override;
 
     std::string typeName() const override;
+
+    virtual status_t validate() const override;
 
     std::string getCppType(StorageMode mode,
                            bool specifyNamespaces) const override;

@@ -84,6 +84,9 @@ struct Interface : public Scope {
     std::string getJavaType(bool forInitializer) const override;
     std::string getVtsType() const override;
 
+    status_t resolveInheritance() override;
+    status_t validate() const override;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,

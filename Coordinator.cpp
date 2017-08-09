@@ -107,7 +107,8 @@ AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
 
     status_t err = parseFile(ast);
 
-    if (err != OK) {
+    if (err != OK || ast->resolveInheritance() != OK || ast->evaluate() != OK ||
+        ast->validate() != OK) {
         delete ast;
         ast = nullptr;
 
