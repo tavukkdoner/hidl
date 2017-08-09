@@ -102,6 +102,34 @@ bool Type::isPointer() const {
     return false;
 }
 
+status_t Type::resolveInheritance() {
+    return OK;
+}
+
+status_t Type::evaluate() {
+    return forEachAnnotation(&Annotation::evaluate);
+}
+
+status_t Type::validate() const {
+    // Typedef prohibits some is... calls
+    if (isTypeDef() || (!isInterface() && !isCompoundType() && !isEnum())) {
+        // TODO ?
+        CHECK(mAnnotations == nullptr || mAnnotations->empty())
+            << " annotations for type '" << typeName() << "' are not supported.";
+    }
+    return forEachAnnotation(&Annotation::validate);
+}
+
+status_t Type::referenceEvaluate() {
+    if (isScope()) return OK;
+    return evaluate();
+}
+
+status_t Type::referenceValidate() const {
+    if (isScope()) return OK;
+    return validate();
+}
+
 const ScalarType *Type::resolveToScalarType() const {
     return NULL;
 }
@@ -468,6 +496,20 @@ status_t Type::emitExportedHeader(
     return OK;
 }
 
+status_t Type::forEachAnnotation(std::function<status_t(Annotation*)> func) const {
+    if (mAnnotations == nullptr) return OK;
+
+    for (Annotation* annotation : *mAnnotations) {
+        status_t err = func(annotation);
+
+        if (err != OK) {
+            return err;
+        }
+    }
+
+    return OK;
+}
+
 ////////////////////////////////////////
 
 TemplatedType::TemplatedType() {}
@@ -477,7 +519,6 @@ void TemplatedType::setElementType(const Reference<Type>& elementType) {
     CHECK(mElementType.isEmptyReference());
     CHECK(!elementType.isEmptyReference());
 
-    CHECK(isCompatibleElementType(elementType));
     mElementType = elementType;
 }
 
@@ -487,6 +528,24 @@ Type* TemplatedType::getElementType() const {
 
 bool TemplatedType::isTemplatedType() const {
     return true;
+}
+
+status_t TemplatedType::evaluate() {
+    status_t err = mElementType->referenceEvaluate();
+    if (err != OK) return err;
+    return Type::evaluate();
+}
+
+status_t TemplatedType::validate() const {
+    if (!isCompatibleElementType(mElementType)) {
+        std::cerr << "ERROR: " << typeName() /* contains element type */
+                  << " is not supported at " << mElementType.getLocation() << "\n";
+        return UNKNOWN_ERROR;
+    }
+
+    status_t err = mElementType->referenceValidate();
+    if (err != OK) return err;
+    return Type::validate();
 }
 
 status_t TemplatedType::emitVtsTypeDeclarations(Formatter &out) const {
