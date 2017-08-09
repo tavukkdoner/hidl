@@ -28,8 +28,13 @@ namespace android {
 
 Method::Method(const char* name, std::vector<NamedReference<Type>*>* args,
                std::vector<NamedReference<Type>*>* results, bool oneway,
-               std::vector<Annotation*>* annotations)
-    : mName(name), mArgs(args), mResults(results), mOneway(oneway), mAnnotations(annotations) {}
+               std::vector<Annotation*>* annotations, const Location& location)
+    : mName(name),
+      mArgs(args),
+      mResults(results),
+      mOneway(oneway),
+      mAnnotations(annotations),
+      mLocation(location) {}
 
 void Method::fillImplementation(
         size_t serial,
@@ -98,7 +103,7 @@ bool Method::overridesJavaImpl(MethodImplType type) const {
 }
 
 Method *Method::copySignature() const {
-    return new Method(mName.c_str(), mArgs, mResults, mOneway, mAnnotations);
+    return new Method(mName.c_str(), mArgs, mResults, mOneway, mAnnotations, Location());
 }
 
 void Method::setSerialId(size_t serial) {
@@ -231,6 +236,10 @@ const NamedReference<Type>* Method::canElideCallback() const {
     }
 
     return nullptr;
+}
+
+const Location& Method::location() const {
+    return mLocation;
 }
 
 ////////////////////////////////////////////////////////////////////////////////

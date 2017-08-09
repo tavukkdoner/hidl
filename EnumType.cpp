@@ -42,22 +42,74 @@ const std::vector<EnumValue *> &EnumType::values() const {
     return mValues;
 }
 
-void EnumType::addValue(EnumValue *value) {
+void EnumType::addValue(EnumValue* value) {
     CHECK(value != nullptr);
+    mValues.push_back(value);
+}
 
-    EnumValue *prev = nullptr;
-    std::vector<const EnumType *> chain;
+status_t EnumType::resolveInheritance() {
+    EnumValue* prev = nullptr;
+    std::vector<const EnumType*> chain;
     getTypeChain(&chain);
-    for (auto it = chain.begin(); it != chain.end(); ++it) {
-        const auto &type = *it;
-        if(!type->values().empty()) {
+    for (auto it = chain.begin() + 1 /* ignore itself */; it != chain.end(); ++it) {
+        const auto& type = *it;
+        if (!type->values().empty()) {
             prev = type->values().back();
             break;
         }
     }
 
-    value->autofill(prev, resolveToScalarType());
-    mValues.push_back(value);
+    for (auto* value : mValues) {
+        value->autofill(prev, mStorageType->resolveToScalarType());
+        prev = value;
+    }
+
+    return Scope::resolveInheritance();
+}
+
+status_t EnumType::evaluate() {
+    for (auto* value : mValues) {
+        status_t err = value->evaluate();
+        if (err != OK) return err;
+    }
+    return Scope::evaluate();
+}
+
+status_t EnumType::validate() const {
+    if (!isElidableType()) {
+        // TODO print error
+        return UNKNOWN_ERROR;
+    }
+
+    if (!mStorageType->isValidEnumStorageType()) {
+        // TODO print error
+        return UNKNOWN_ERROR;
+    }
+
+    std::vector<const EnumType*> chain;
+    getTypeChain(&chain);
+
+    std::map<std::string, const EnumType*> registeredValueNames;
+
+    for (auto it = chain.begin() + 1 /* ignore itself */; it != chain.end(); ++it) {
+        for (const auto* enumValue : (*it)->mValues) {
+            // TODO explain
+            registeredValueNames[enumValue->name()] = *it;
+        }
+    }
+
+    for (const auto* value : mValues) {
+        auto registered = registeredValueNames.find(value->name());
+
+        if (registered != registeredValueNames.end()) {
+            // TODO print error
+            return UNKNOWN_ERROR;
+        }
+
+        registeredValueNames[value->name()] = this;
+    }
+
+    return Scope::validate();
 }
 
 bool EnumType::isElidableType() const {
@@ -701,7 +753,6 @@ void EnumValue::autofill(const EnumValue* prev, const ScalarType* type) {
         CHECK(prev->mValue != nullptr);
         mValue = prev->mValue->addOne(type->getKind()).release();
     }
-    mValue->evaluate();
 }
 
 bool EnumValue::isAutoFill() const {
@@ -710,6 +761,17 @@ bool EnumValue::isAutoFill() const {
 
 bool EnumValue::isEnumValue() const {
     return true;
+}
+
+status_t EnumValue::evaluate() {
+    // TODO ?
+    mValue->evaluate();
+    return OK;
+}
+
+status_t EnumValue::validate() const {
+    // TODO ?
+    return OK;
 }
 
 ////////////////////////////////////////////////////////////////////////////////

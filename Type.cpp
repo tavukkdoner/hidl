@@ -102,6 +102,25 @@ bool Type::isPointer() const {
     return false;
 }
 
+status_t Type::resolveInheritance() {
+    return OK;
+}
+
+status_t Type::evaluate() {
+    return forEachAnnotaion(&Annotation::evaluate);
+}
+
+status_t Type::validate() const {
+    // TODO WTF, talk
+    /*
+    if (!isInterface() && !isCompoundType() && !isEnum()) {
+        CHECK(mAnnotations->empty())
+            << " annotations for type '" << typeName() << "' are not supported.";
+    }
+    */
+    return forEachAnnotaion(&Annotation::validate);
+}
+
 const ScalarType *Type::resolveToScalarType() const {
     return NULL;
 }
@@ -468,6 +487,20 @@ status_t Type::emitExportedHeader(
     return OK;
 }
 
+status_t Type::forEachAnnotaion(std::function<status_t(Annotation*)> func) const {
+    if (mAnnotations == nullptr) return OK;
+
+    for (Annotation* const annotation : *mAnnotations) {
+        status_t err = func(annotation);
+
+        if (err != OK) {
+            return err;
+        }
+    }
+
+    return OK;
+}
+
 ////////////////////////////////////////
 
 TemplatedType::TemplatedType() {}
@@ -477,7 +510,6 @@ void TemplatedType::setElementType(const Reference<Type>& elementType) {
     CHECK(mElementType.isEmptyReference());
     CHECK(!elementType.isEmptyReference());
 
-    CHECK(isCompatibleElementType(elementType));
     mElementType = elementType;
 }
 
@@ -487,6 +519,23 @@ Type* TemplatedType::getElementType() const {
 
 bool TemplatedType::isTemplatedType() const {
     return true;
+}
+
+status_t TemplatedType::evaluate() {
+    status_t err = mElementType->evaluate();
+    if (err != OK) return err;
+    return Type::evaluate();
+}
+
+status_t TemplatedType::validate() const {
+    if (!isCompatibleElementType(mElementType)) {
+        // TODO print error
+        return UNKNOWN_ERROR;
+    }
+
+    status_t err = mElementType->validate();
+    if (err != OK) return err;
+    return Type::validate();
 }
 
 status_t TemplatedType::emitVtsTypeDeclarations(Formatter &out) const {
