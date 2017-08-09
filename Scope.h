@@ -49,6 +49,9 @@ struct Scope : public NamedType {
 
     bool containsInterfaces() const;
 
+    virtual status_t evaluate() override;
+    virtual status_t validate() const override;
+
     status_t emitTypeDeclarations(Formatter &out) const override;
     status_t emitGlobalTypeDeclarations(Formatter &out) const override;
     status_t emitGlobalHwDeclarations(Formatter &out) const override;
@@ -89,6 +92,9 @@ struct LocalIdentifier {
     LocalIdentifier();
     virtual ~LocalIdentifier();
     virtual bool isEnumValue() const;
+
+    virtual status_t evaluate();
+    virtual status_t validate() const;
 
     virtual ConstantExpression* constExpr() const;
 };
