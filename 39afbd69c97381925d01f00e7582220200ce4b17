@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "650ab57b_ab1e7ae6",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T18:20:23Z",
+      "side": 1,
+      "message": "I know. I meant to fix this as well. Will do when I add consts",
+      "parentUuid": "68031873_17207898",
+      "range": {
+        "startLine": 1552,
+        "startChar": 84,
+        "endLine": 1552,
+        "endChar": 96
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3b66701_dd62a31a",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -415,6 +439,30 @@
       "writtenOn": "2017-08-09T18:17:19Z",
       "side": 1,
       "message": "(nit btw)",
+      "parentUuid": "05b0ffe2_3090fbea",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfe0ffa_431a48fa",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T18:20:23Z",
+      "side": 1,
+      "message": "I think what is currently here or (void) is cleaner.",
       "parentUuid": "05b0ffe2_3090fbea",
       "range": {
         "startLine": 1796,
