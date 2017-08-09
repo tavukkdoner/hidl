@@ -72,7 +72,7 @@ struct Reference {
 
     bool hasLocation() const { return mLocation.isValid(); }
 
-    const Location& getLocation() const {
+    const Location& location() const {
         CHECK(hasLocation());
         return mLocation;
     }
@@ -102,8 +102,9 @@ struct NamedReference {
         : mName(name), mReference(reference) {}
 
     const std::string& name() const { return mName; }
-    const T& type() const { return *mReference.get(); }
-    const T* operator->() const { return mReference.get(); }
+    T& type() const { return *mReference.get(); }
+    T* operator->() const { return mReference.get(); }
+    const Location& location() const { return mReference.location(); }
 
    private:
     const std::string mName;
