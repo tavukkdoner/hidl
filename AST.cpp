@@ -82,6 +82,29 @@ bool AST::containsInterfaces() const {
     return mRootScope.containsInterfaces();
 }
 
+status_t AST::forEachType(std::function<status_t(Type*)> func) const {
+    for (const auto& tuple : mDefinedTypesByFullName) {
+        status_t err = func(tuple.second);
+        if (err != OK) return err;
+    }
+    return OK;
+}
+
+status_t AST::resolveInheritance() {
+    // Calls overridden method
+    return forEachType(&Type::resolveInheritance);
+}
+
+status_t AST::evaluate() {
+    // Calls overriden method
+    return forEachType(&Type::evaluate);
+}
+
+status_t AST::validate() const {
+    // Calls overriden method
+    return forEachType(&Type::validate);
+}
+
 bool AST::addImport(const char *import) {
     FQName fqName(import);
     CHECK(fqName.isValid());
