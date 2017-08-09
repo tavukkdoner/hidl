@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49b3068c_93256457",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T16:26:17Z",
+      "side": 1,
+      "message": "Hmmm. This is very strange. I must have cherry-picked the wrong patchset.",
+      "parentUuid": "d8657bb1_593afef9",
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce83b071_17362494",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "f76504d0_273c2a4c",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T16:26:17Z",
+      "side": 1,
+      "message": "I needed it temporarily for some reason why I was developing this. I\u0027m going to remove them altogether though since there are only CHECKs below this (all validation should be preformed earlier and no errors should be thrown by code that is called by this). All this status_t creep business just introduces the possibility of programmer error (when they are not checked).",
+      "parentUuid": "6398a69b_727291dc",
+      "range": {
+        "startLine": 1552,
+        "startChar": 84,
+        "endLine": 1552,
+        "endChar": 96
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3b66701_dd62a31a",
         "filename": "generateCpp.cpp",
         "patchSetId": 1
@@ -76,6 +118,30 @@
       "writtenOn": "2017-08-09T13:48:05Z",
       "side": 1,
       "message": "nit: stub. Also I don\u0027t think this CHECK is reachable because you don\u0027t call  generateStaticStubMethodSource() when this condition is true (L1640).",
+      "range": {
+        "startLine": 1771,
+        "startChar": 17,
+        "endLine": 1771,
+        "endChar": 22
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e883d5c_558ec5eb",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T16:26:17Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s why I put it here. IMO CHECKs should never be reachable. They are just for internal inconsistencies.",
+      "parentUuid": "b3b66701_dd62a31a",
       "range": {
         "startLine": 1771,
         "startChar": 17,
@@ -122,6 +188,30 @@
       "writtenOn": "2017-08-09T13:50:32Z",
       "side": 1,
       "message": "nit: just return ::android::BAD_TYPE;",
+      "range": {
+        "startLine": 1796,
+        "startChar": 3,
+        "endLine": 1799,
+        "endChar": 19
+      },
+      "revId": "39afbd69c97381925d01f00e7582220200ce4b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0218ffd_600fa8ee",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-09T16:26:17Z",
+      "side": 1,
+      "message": "If I do this, then I also have to (void)_hidl_err.",
+      "parentUuid": "a367def0_5cfb83f9",
       "range": {
         "startLine": 1796,
         "startChar": 3,
