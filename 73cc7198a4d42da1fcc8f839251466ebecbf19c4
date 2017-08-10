@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "e4003fb9_99f8f77b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-10T21:31:48Z",
+      "side": 1,
+      "message": "std::string::operator\u003d\u003d doesn\u0027t work even when one of args is char*.",
+      "parentUuid": "a0a34a7e_9e0a6352",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb271593_0a6253dd",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
