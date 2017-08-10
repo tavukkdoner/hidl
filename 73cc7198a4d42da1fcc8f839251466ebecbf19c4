@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9694e4e_0ae8523f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-10T21:13:12Z",
+      "side": 1,
+      "message": "Well, op is already a string. Why do we have this macro anyway?\n\nWhy not just say op \u003d\u003d \"__y__\"? Seems like a leftover from when we used char*",
+      "parentUuid": "c75b04f7_48667271",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb271593_0a6253dd",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
