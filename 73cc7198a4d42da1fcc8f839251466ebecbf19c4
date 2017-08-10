@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c75b04f7_48667271",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-10T21:11:39Z",
+      "side": 1,
+      "message": "No, don\u0027t do this please. \n\nThe reason of this change is style issues. If you do this you change some function argument names to mOp, which is bad.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb271593_0a6253dd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-10T21:11:39Z",
+      "side": 1,
+      "message": "don\u0027t do this",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 60
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403c7459_5be5c961",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-10T21:11:39Z",
+      "side": 1,
+      "message": "don\u0027t do these",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 1
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0d6def_5afeb9d6",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-10T21:11:39Z",
+      "side": 1,
+      "message": "might want to fix this instead",
+      "range": {
+        "startLine": 285,
+        "startChar": 20,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
