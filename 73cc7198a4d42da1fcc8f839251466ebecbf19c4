@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e3130d41_ef355838",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-10T21:20:22Z",
+      "side": 1,
+      "message": "I\u0027ve suggested std::string::operator\u003d\u003d(op, __y__) to avoid copying. But I think the copying is not a big deal so +2\u0027d it.\n\nI\u0027ve suggested so, so that it still works even if op is a char* (although it never is).",
+      "parentUuid": "a9694e4e_0ae8523f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "73cc7198a4d42da1fcc8f839251466ebecbf19c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb271593_0a6253dd",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
