@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0799cc30_ec3ed52e",
+        "filename": "Annotation.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T18:07:07Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "7f1ea8b8_575fcc7e",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b08cea30_13743525",
         "filename": "Annotation.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bb3846f9_00690974",
+        "filename": "Annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T18:07:07Z",
+      "side": 1,
+      "message": "It couldn\u0027t be called anyway, AnnotationParam is now pure virtual",
+      "parentUuid": "b08cea30_13743525",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "314d54f7_445d7a53",
         "filename": "Annotation.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-11T17:39:26Z",
       "side": 1,
       "message": "remove this",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc96a45a_db5f3864",
+        "filename": "Annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T18:07:07Z",
+      "side": 1,
+      "message": "Oups :)",
+      "parentUuid": "314d54f7_445d7a53",
       "range": {
         "startLine": 48,
         "startChar": 4,
