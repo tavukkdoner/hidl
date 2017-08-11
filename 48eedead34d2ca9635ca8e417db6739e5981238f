@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f1ea8b8_575fcc7e",
+        "filename": "Annotation.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T17:39:26Z",
+      "side": 1,
+      "message": "I bet you can use const vector\u003cstring\u003e\u0026 here, so that if getValues() return const vector\u003cstring\u003e\u0026 in the future, this line can still avoid the copy.\n\nhttps://stackoverflow.com/questions/11560339/returning-temporary-object-and-binding-to-const-reference",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08cea30_13743525",
+        "filename": "Annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T17:39:26Z",
+      "side": 1,
+      "message": "nit: mark constructor protected if you don\u0027t use it directly",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314d54f7_445d7a53",
+        "filename": "Annotation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T17:39:26Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "48eedead34d2ca9635ca8e417db6739e5981238f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
