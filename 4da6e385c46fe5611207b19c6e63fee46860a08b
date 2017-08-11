@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "a214ccfa_cbfd2bed",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "If you\u0027ve explained it in docstrings you don\u0027t have to explain it again here (:",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b25320_d469cc17",
+        "filename": "Annotation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "sort includes (or does clang format produce this?)\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85eea21_b5d7cdb6",
+        "filename": "Annotation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "this is wip? or is it intended to not do anything",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3fad776_4a1f1061",
         "filename": "Annotation.h",
         "patchSetId": 2
@@ -48,6 +117,231 @@
     },
     {
       "key": {
+        "uuid": "d07fa9bb_b512fc59",
+        "filename": "Annotation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "Thank you, appreciate the split",
+      "parentUuid": "480f872a_64c09a1a",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56b49b9_24208f9f",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "nit: I prefer\n\n    status_t ret \u003d Type::evaluate();\n    for (auto* ce : mSizes) {\n        ce-\u003eevaluate();\n    }\n    return ret;\n\n(Same for all places. But it doesn\u0027t matter in your case, so you don\u0027t have to change it)",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3af91ac_a35a3520",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "So, are you going to add string* to validate() arguments, or do something better?",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e78e55_0288e9bc",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "split in separate CL",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 45
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e484f8c_7e5f31aa",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "just change this to parseFile(ast) directly if err is not used at all",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad90b74_d1f6a443",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "If we look at this function only without looking at getTypeChain(), this code will incur a segfault when chain() is empty (because of it !\u003d chain.end() call).\n\nIt would be best to do one of the following:\n1. CHECK(!chain.empty()); OR\n2. it \u003c chain.end(); (since it is a random access iterator)\n\nAlso, that\u0027s why we have superTypeChain() in Interface! (But of course, if you want to add superTypeChain, do this in a separate CL.)",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 56
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cab432_e2971584",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "prev doesn\u0027t seem to be used anywhere. possibly legacy code?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37043e9_1231dc03",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "nit: for (auto* value : mValues) { value-\u003eevaluate(); }",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 90
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5edfb70e_6593afe6",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "Can you explain? to me if the constructor should not be called it should be removed as a build time check.",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6409e9_1124e785",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "where does isCompatibleElementType go?",
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "702ffb90_3d531c1f",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 2
@@ -59,6 +353,30 @@
       "writtenOn": "2017-08-11T02:34:04Z",
       "side": 1,
       "message": "All of that is to be splitted to another CL.",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 41
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333b237f_ab5cb610",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T18:15:48Z",
+      "side": 1,
+      "message": "Thank you for splitting them!",
+      "parentUuid": "702ffb90_3d531c1f",
       "range": {
         "startLine": 580,
         "startChar": 0,
