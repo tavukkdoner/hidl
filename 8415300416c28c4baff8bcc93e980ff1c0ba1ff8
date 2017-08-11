@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "e324aa86_231fdf68",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T19:15:53Z",
+      "side": 1,
+      "message": "I think that\u0027s just a copy paste",
+      "parentUuid": "d8d0cdf5_e4c2cc13",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c380360_b0ab1f5f",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -401,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "201d489f_1bc6c525",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T19:15:53Z",
+      "side": 1,
+      "message": "+1 should be user error",
+      "parentUuid": "1119177c_c1e87f71",
+      "range": {
+        "startLine": 472,
+        "startChar": 31,
+        "endLine": 472,
+        "endChar": 52
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2908b355_e02ca67c",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -412,6 +460,30 @@
       "writtenOn": "2017-08-09T22:32:06Z",
       "side": 1,
       "message": "serial++ ? :(",
+      "range": {
+        "startLine": 474,
+        "startChar": 28,
+        "endLine": 474,
+        "endChar": 34
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad61ae47_a6898f38",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-11T19:15:53Z",
+      "side": 1,
+      "message": "-1, I like serial++ in a separate line (since serial is used multiple times in the loop, not once)",
+      "parentUuid": "2908b355_e02ca67c",
       "range": {
         "startLine": 474,
         "startChar": 28,
