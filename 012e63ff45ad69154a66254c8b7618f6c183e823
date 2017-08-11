@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "75acf302_e24408f8",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-11T19:32:13Z",
+      "side": 1,
+      "message": "I agree. I just don\u0027t like \u0027NOLINT\u0027 tags in our code that are for a tool unrelated to the code itself. It\u0027s messy.",
+      "parentUuid": "9486b29e_2cb38810",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "012e63ff45ad69154a66254c8b7618f6c183e823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46a3bc0c_49e7b56c",
         "filename": "utils/Formatter.cpp",
         "patchSetId": 1
