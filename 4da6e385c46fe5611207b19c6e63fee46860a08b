@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a69dec84_28da9d52",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "Nope, I need to say that Type::resolveInheritance actuallyu calls overridden function.",
+      "parentUuid": "a214ccfa_cbfd2bed",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36b25320_d469cc17",
         "filename": "Annotation.cpp",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2017-08-11T18:15:48Z",
       "side": 1,
       "message": "this is wip? or is it intended to not do anything",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ccddb6_941118db",
+        "filename": "Annotation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "Oups",
+      "parentUuid": "c85eea21_b5d7cdb6",
       "range": {
         "startLine": 34,
         "startChar": 11,
@@ -187,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "a1e4c3e2_aa83fb1a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "I will just print the error right here",
+      "parentUuid": "e3af91ac_a35a3520",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e78e55_0288e9bc",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 2
@@ -198,6 +270,30 @@
       "writtenOn": "2017-08-11T18:15:48Z",
       "side": 1,
       "message": "split in separate CL",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 45
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72fdcb87_af680f30",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "It\u0027s just one comment...\nbtw, it is the motivation to make evaluate return status_t\n(Another one is that evaluate would probably check cycles)",
+      "parentUuid": "03e78e55_0288e9bc",
       "range": {
         "startLine": 197,
         "startChar": 4,
@@ -230,6 +326,30 @@
       "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5a1c3d_c97bda33",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e484f8c_7e5f31aa",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -267,6 +387,30 @@
       "writtenOn": "2017-08-11T18:15:48Z",
       "side": 1,
       "message": "prev doesn\u0027t seem to be used anywhere. possibly legacy code?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49da76c_b086905b",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "One line above! :)",
+      "parentUuid": "32cab432_e2971584",
       "range": {
         "startLine": 64,
         "startChar": 8,
@@ -336,6 +480,24 @@
       "writtenOn": "2017-08-11T18:15:48Z",
       "side": 1,
       "message": "where does isCompatibleElementType go?",
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88ad49f_8f8eb2ee",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T23:27:47Z",
+      "side": 1,
+      "message": "Probably, oups",
+      "parentUuid": "7f6409e9_1124e785",
       "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
