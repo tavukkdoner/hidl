@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "87d52123_a03ed854",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "Why would it matter?",
+      "parentUuid": "2e6a9e60_20791df7",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38d77912_f21184e9",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2017-08-09T22:32:06Z",
       "side": 1,
       "message": "hmmm, usually shouldn\u0027t be since this is guaranteed to be [0-9]+, but if it\u0027s 678908421429763598491832024794378564724091302774389249081320793468742091343657843532490, then it will be a problem :(",
+      "range": {
+        "startLine": 197,
+        "startChar": 7,
+        "endLine": 197,
+        "endChar": 11
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d41d41_3cd1b06b",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "Exactly.",
+      "parentUuid": "38d77912_f21184e9",
       "range": {
         "startLine": 197,
         "startChar": 7,
@@ -188,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "5725826a_4b477770",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "Why not, I can even change lambda to \u0026EnumValue::evaluate",
+      "parentUuid": "2bb856ec_ec395b33",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b958e7c_6ddfe953",
         "filename": "EnumType.cpp",
         "patchSetId": 1
@@ -234,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "d8d0cdf5_e4c2cc13",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "Yeah",
+      "parentUuid": "58d0ce3c_83c3e9e0",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c380360_b0ab1f5f",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -245,6 +341,30 @@
       "writtenOn": "2017-08-09T22:32:06Z",
       "side": 1,
       "message": "shouldn\u0027t be a check ;)",
+      "range": {
+        "startLine": 472,
+        "startChar": 31,
+        "endLine": 472,
+        "endChar": 52
+      },
+      "revId": "8415300416c28c4baff8bcc93e980ff1c0ba1ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1119177c_c1e87f71",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "reproducible :)",
+      "parentUuid": "9c380360_b0ab1f5f",
       "range": {
         "startLine": 472,
         "startChar": 31,

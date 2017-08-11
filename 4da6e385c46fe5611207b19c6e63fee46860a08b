@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3fad776_4a1f1061",
+        "filename": "Annotation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "To be splitted to another CL.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480f872a_64c09a1a",
+        "filename": "Annotation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "To be splitted to another CL.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702ffb90_3d531c1f",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-11T02:34:04Z",
+      "side": 1,
+      "message": "All of that is to be splitted to another CL.",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 41
+      },
+      "revId": "4da6e385c46fe5611207b19c6e63fee46860a08b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
