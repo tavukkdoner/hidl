@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ca895c2_c223b9dd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-11T19:31:27Z",
+      "side": 1,
+      "message": "I agree btw",
+      "parentUuid": "d7e0baba_1d83c02a",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "46344c19f54fcd4ebefcd7be5dcf76ffd11d87dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d894f70d_f53e31de",
         "filename": "test/hidl_test.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-08T18:54:59Z",
       "side": 1,
       "message": "This really should be a function not a macro; let\u0027s see if we can fix this in follow-up. +smoreland",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "46344c19f54fcd4ebefcd7be5dcf76ffd11d87dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bdb0962_bf92f525",
+        "filename": "test/hidl_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-11T19:31:27Z",
+      "side": 1,
+      "message": "Hmmm. I don\u0027t actually know of a way to make this a function without heavy template mess.",
+      "parentUuid": "d894f70d_f53e31de",
       "range": {
         "startLine": 4,
         "startChar": 0,
