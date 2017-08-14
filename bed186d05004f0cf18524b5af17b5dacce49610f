@@ -22,6 +22,30 @@
       "revId": "bed186d05004f0cf18524b5af17b5dacce49610f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623251ac_ee72c9f3",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:42:34Z",
+      "side": 1,
+      "message": "There was type() in TypedVar and CompoundField.\nI am actually not planning to remove that soon.",
+      "parentUuid": "28baaaa4_232f4c75",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "bed186d05004f0cf18524b5af17b5dacce49610f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
