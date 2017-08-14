@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75df70c_362d5843",
+        "filename": "EnumType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T07:32:20Z",
+      "side": 1,
+      "message": "Need to make it more descriptive",
+      "range": {
+        "startLine": 772,
+        "startChar": 59,
+        "endLine": 772,
+        "endChar": 67
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
