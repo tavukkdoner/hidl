@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd4fd9b0_3745d502",
+        "filename": "AST.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "75c69042_617cee0d",
+      "range": {
+        "startLine": 87,
+        "startChar": 28,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e2a42d0_e4030c27",
         "filename": "AST.cpp",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-14T16:59:01Z",
       "side": 1,
       "message": "If you have to make this comment, you shouldn\u0027t code like this. Use a lambda?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa2f226_93e8c340",
+        "filename": "AST.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "Well, I do like this way more.",
+      "parentUuid": "4e2a42d0_e4030c27",
       "range": {
         "startLine": 94,
         "startChar": 4,
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "268bf462_00fed807",
+        "filename": "Annotation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "Yeah, fixed",
+      "parentUuid": "c3917a5b_27e7113f",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9028080c_6e748af8",
         "filename": "ArrayType.cpp",
         "patchSetId": 10
@@ -182,6 +254,23 @@
         "endLine": 87,
         "endChar": 57
       },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9264fac0_de51fce2",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "Well, I will get rid of periods.",
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -392,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "0f9acbd3_ebfe907b",
+        "filename": "CompoundType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53e078cf_c5e7f926",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1b53af2_5eee6ab4",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 10
@@ -521,6 +634,30 @@
       "writtenOn": "2017-08-14T16:59:01Z",
       "side": 1,
       "message": "yeah, in fact, why not use a loop everywhere you were using forEachType(..., ...::...) before?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f9fe37_be2c6da2",
+        "filename": "EnumType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T20:37:17Z",
+      "side": 1,
+      "message": "If there is forEachType, I think it\u0027s better to use forEachType.",
+      "parentUuid": "e77b3e9e_accb6bd2",
       "range": {
         "startLine": 71,
         "startChar": 0,
