@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28baaaa4_232f4c75",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T20:14:19Z",
+      "side": 1,
+      "message": "open a bug to remove this if that\u0027s the plan? Are you referring to the const\u0026 being legacy?",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "bed186d05004f0cf18524b5af17b5dacce49610f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
