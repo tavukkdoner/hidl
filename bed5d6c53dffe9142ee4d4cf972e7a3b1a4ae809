@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f175bc23_c28cbfe5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "Use LOG(ERROR) instead?\n\nboth are used in hidl-gen but LOG(ERROR/FATAL) appears more",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df31770_28b9ee6b",
+        "filename": "CompoundType.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "please explain more",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011675e6_e982c5b9",
+        "filename": "CompoundType.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "private?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c2d116_78613f54",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "why remove (because mExpr.empty() below) ?\n\nnit it should be in a new CL",
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9bc938e_875a3140",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "FANTASTIC!",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d57d556_8da06c42",
+        "filename": "EnumType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "This is clang format? If so, we probably need to fix the configuration for it.\n\nAccording to\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nOrder should be:\n\nEnumType.h\nC system includes\nC++ system includes\nOther library includes\nSame library includes\n\nSo:\n#define LOG_TAG ...\nandroid-base/logging.h // This is special so that LOG_TAG works\n\nEnumType.h\n\ninttypes.h\n\nunordered_map\n\nhidl-util/Formatter.h\n\nAnnotation.h\nLocation.h\nScalarType.h",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "bed5d6c53dffe9142ee4d4cf972e7a3b1a4ae809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

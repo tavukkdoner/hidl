@@ -142,6 +142,29 @@
     },
     {
       "key": {
+        "uuid": "c3917a5b_27e7113f",
+        "filename": "Annotation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-14T20:11:33Z",
+      "side": 1,
+      "message": "nit: if it is a private static function, I prefer not to put it in the header, and make it a static function in the CPP file (so that the function is only valid in Annotation.cpp)",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9028080c_6e748af8",
         "filename": "ArrayType.cpp",
         "patchSetId": 10
