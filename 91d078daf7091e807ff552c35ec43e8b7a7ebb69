@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "75c69042_617cee0d",
+        "filename": "AST.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "nit: name tuple elements when you unpack them.\n\nconst Type *type \u003d tuple.second;\nstatus_t err \u003d func(type);",
+      "range": {
+        "startLine": 87,
+        "startChar": 28,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2a42d0_e4030c27",
+        "filename": "AST.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "If you have to make this comment, you shouldn\u0027t code like this. Use a lambda?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9880a246_d675fc1a",
+        "filename": "Annotation.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "nit: value",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5dfc9bb_57e86356",
         "filename": "Annotation.cpp",
         "patchSetId": 10
@@ -25,6 +94,46 @@
     },
     {
       "key": {
+        "uuid": "9028080c_6e748af8",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "Make sure you test to verify this string hasn\u0027t changed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 57
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98d1c5d_91285f2b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "evaluateReferences? What is the intention of this method?",
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b4dcc61_0ad13fea",
         "filename": "CompoundType.cpp",
         "patchSetId": 10
@@ -41,6 +150,29 @@
         "startChar": 60,
         "endLine": 57,
         "endChar": 67
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef0e8df_337539e5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "preferred is to unpack into a bool to make it more readable\n\nbool isVectorOfBinders \u003d ...\nif (type.isBinder() \u0026\u0026 isV....)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 89
       },
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -94,6 +226,76 @@
     },
     {
       "key": {
+        "uuid": "601101de_b166493c",
+        "filename": "CompoundType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "Hmmm?",
+      "parentUuid": "57ce1d61_55589c87",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e078cf_c5e7f926",
+        "filename": "CompoundType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "explain more",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b53af2_5eee6ab4",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "When is it valid for mExpr to be empty and why isn\u0027t mTrivialDescription set in that case?",
+      "range": {
+        "startLine": 356,
+        "startChar": 31,
+        "endLine": 356,
+        "endChar": 47
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd37c9b9_87819a97",
         "filename": "Coordinator.cpp",
         "patchSetId": 10
@@ -114,6 +316,76 @@
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f896386a_a252c103",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "Well, we would need to use shared_ptr here I think because of how much we pass around AST (otherwise I think the memory management would get tricky).\n\nOr just don\u0027t delete ast. hidl-gen is intentionally leaky, and this won\u0027t actually do anything (it won\u0027t even help catch errors on ASAN builds because so many objects that AST owns aren\u0027t actually deallocated here).",
+      "parentUuid": "cd37c9b9_87819a97",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e77b3e9e_accb6bd2",
+        "filename": "EnumType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "yeah, in fact, why not use a loop everywhere you were using forEachType(..., ...::...) before?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f09e3b7_34d4dfc5",
+        "filename": "EnumType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "remove periods (since you print \u0027 at location\u0027)",
+      "range": {
+        "startLine": 115,
+        "startChar": 84,
+        "endLine": 115,
+        "endChar": 85
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -187,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "fabc620c_dea2ebd7",
+        "filename": "EnumType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "In fact, I think there is a reason to move it to a parent class \"Locatable\" of LocalIdentifier, Type, Method, etc.. (not in this CL, and definitely not really necessary right now)",
+      "parentUuid": "0f695b01_661e67e7",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f69ed7cc_cf2b549c",
         "filename": "EnumType.h",
         "patchSetId": 10
@@ -210,6 +506,75 @@
     },
     {
       "key": {
+        "uuid": "973d73bf_2605d5a8",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "Let\u0027s add a test to make sure these serials don\u0027t change (since they are part of the ABI) before merging this CL. It\u0027s something I\u0027m worried about, and it should provide peace of mind.",
+      "range": {
+        "startLine": 477,
+        "startChar": 16,
+        "endLine": 477,
+        "endChar": 27
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b292e6f_58f779db",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "This is a duplicate data structure. Why not just search for the methods in superMethodsFromRoot and add to it rather than keeping two things around?\n\nAlternatively, why not build a map [string] -\u003e [interface] here. Then you won\u0027t need to do a linear search over the vector in the failure case. You would also no longer need the local variable superMethodsFromRoot.",
+      "range": {
+        "startLine": 510,
+        "startChar": 4,
+        "endLine": 514,
+        "endChar": 5
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45685811_70e47978",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "drop periods for \u0027 at location\u0027 here as well (and elsewhere if I missed somewhere)",
+      "range": {
+        "startLine": 526,
+        "startChar": 86,
+        "endLine": 526,
+        "endChar": 87
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a42b855a_5740dff9",
         "filename": "Type.cpp",
         "patchSetId": 10
@@ -221,6 +586,30 @@
       "writtenOn": "2017-08-14T13:01:27Z",
       "side": 1,
       "message": "this seems like a fragile list to maintain...do we need something like supportsAnnotations()? Also, isn\u0027t this really a user error?",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 72
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "252a67bc_201ac1e4",
+        "filename": "Type.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a42b855a_5740dff9",
       "range": {
         "startLine": 115,
         "startChar": 24,
@@ -256,6 +645,29 @@
     },
     {
       "key": {
+        "uuid": "f48efbef_abe8277f",
+        "filename": "Type.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "period should be after location. Perhaps you should parenthesize the locations? Whatever the case, just make sure they are consistent.",
+      "range": {
+        "startLine": 542,
+        "startChar": 39,
+        "endLine": 542,
+        "endChar": 41
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2eefe0f_8d934c91",
         "filename": "Type.h",
         "patchSetId": 10
@@ -276,6 +688,29 @@
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8580044_ee086efd",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 10
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-14T16:59:01Z",
+      "side": 1,
+      "message": "nit: Not sure these are worth maintaining comments for since the fact that it is a name is shown directly above as \u0027valid_identifier\u0027",
+      "range": {
+        "startLine": 822,
+        "startChar": 29,
+        "endLine": 822,
+        "endChar": 39
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
