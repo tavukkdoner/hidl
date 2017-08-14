@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "1b4dcc61_0ad13fea",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T08:04:30Z",
+      "side": 1,
+      "message": "Change back",
+      "range": {
+        "startLine": 57,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 67
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ce1d61_55589c87",
+        "filename": "CompoundType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T08:04:30Z",
+      "side": 1,
+      "message": "Add this comment to referenceEvaluate.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f75df70c_362d5843",
         "filename": "EnumType.cpp",
         "patchSetId": 10
@@ -18,6 +64,29 @@
         "startChar": 59,
         "endLine": 772,
         "endChar": 67
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f695b01_661e67e7",
+        "filename": "EnumType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T08:04:30Z",
+      "side": 1,
+      "message": "Is there any reason to move this to LocalIdentifier?",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 29
       },
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
