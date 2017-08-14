@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "50a86378_be6a0daf",
+        "filename": "Annotation.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Changed",
+      "parentUuid": "9880a246_d675fc1a",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5dfc9bb_57e86356",
         "filename": "Annotation.cpp",
         "patchSetId": 10
@@ -82,6 +106,30 @@
       "writtenOn": "2017-08-14T13:01:27Z",
       "side": 1,
       "message": "I guess the compiler will do this for you, but \u0027const auto*\u0027 would be nice?",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 13
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3c9426b_fdba5617",
+        "filename": "Annotation.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Changed",
+      "parentUuid": "a5dfc9bb_57e86356",
       "range": {
         "startLine": 137,
         "startChar": 9,
@@ -180,6 +228,30 @@
     },
     {
       "key": {
+        "uuid": "30ab72e2_9ff9c560",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "That\u0027s not mine",
+      "parentUuid": "8ef0e8df_337539e5",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 89
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b36ae62d_8cacaf1d",
         "filename": "CompoundType.cpp",
         "patchSetId": 10
@@ -191,6 +263,30 @@
       "writtenOn": "2017-08-14T13:01:27Z",
       "side": 1,
       "message": "field",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33698f70_5c712cb7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "b36ae62d_8cacaf1d",
       "range": {
         "startLine": 83,
         "startChar": 49,
@@ -296,6 +392,30 @@
     },
     {
       "key": {
+        "uuid": "b02e1ae9_0e753bcd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "You could set empty expression to ReferenceCE manually.",
+      "parentUuid": "e1b53af2_5eee6ab4",
+      "range": {
+        "startLine": 356,
+        "startChar": 31,
+        "endLine": 356,
+        "endChar": 47
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd37c9b9_87819a97",
         "filename": "Coordinator.cpp",
         "patchSetId": 10
@@ -331,6 +451,30 @@
       "side": 1,
       "message": "Well, we would need to use shared_ptr here I think because of how much we pass around AST (otherwise I think the memory management would get tricky).\n\nOr just don\u0027t delete ast. hidl-gen is intentionally leaky, and this won\u0027t actually do anything (it won\u0027t even help catch errors on ASAN builds because so many objects that AST owns aren\u0027t actually deallocated here).",
       "parentUuid": "cd37c9b9_87819a97",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af524f11_376fec4b",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Well, would be nice to think about it, but not in this CL.",
+      "parentUuid": "f896386a_a252c103",
       "range": {
         "startLine": 110,
         "startChar": 8,
@@ -386,6 +530,30 @@
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f87ea8_411ecfe7",
+        "filename": "EnumType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f09e3b7_34d4dfc5",
+      "range": {
+        "startLine": 115,
+        "startChar": 84,
+        "endLine": 115,
+        "endChar": 85
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -483,6 +651,30 @@
     },
     {
       "key": {
+        "uuid": "ca0bcf5b_5dffd647",
+        "filename": "EnumType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fabc620c_dea2ebd7",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f69ed7cc_cf2b549c",
         "filename": "EnumType.h",
         "patchSetId": 10
@@ -494,6 +686,30 @@
       "writtenOn": "2017-08-14T13:01:27Z",
       "side": 1,
       "message": "init this in constructor to keep it consistent",
+      "range": {
+        "startLine": 155,
+        "startChar": 23,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c10cea6_9bdea84c",
+        "filename": "EnumType.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Is it really better to keep that in constructor?",
+      "parentUuid": "f69ed7cc_cf2b549c",
       "range": {
         "startLine": 155,
         "startChar": 23,
@@ -552,6 +768,30 @@
     },
     {
       "key": {
+        "uuid": "12f55f51_71a59982",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve already came up with that in another change.",
+      "parentUuid": "3b292e6f_58f779db",
+      "range": {
+        "startLine": 510,
+        "startChar": 4,
+        "endLine": 514,
+        "endChar": 5
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45685811_70e47978",
         "filename": "Interface.cpp",
         "patchSetId": 10
@@ -572,6 +812,30 @@
       "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad94b968_2cf8b75f",
+        "filename": "Interface.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45685811_70e47978",
+      "range": {
+        "startLine": 526,
+        "startChar": 86,
+        "endLine": 526,
+        "endChar": 87
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -645,6 +909,30 @@
     },
     {
       "key": {
+        "uuid": "7f76b6a1_05adfb7f",
+        "filename": "Type.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Nope, I\u0027ll change it to Annotation*.",
+      "parentUuid": "b98dcced_770e969d",
+      "range": {
+        "startLine": 502,
+        "startChar": 9,
+        "endLine": 502,
+        "endChar": 26
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f48efbef_abe8277f",
         "filename": "Type.cpp",
         "patchSetId": 10
@@ -668,6 +956,30 @@
     },
     {
       "key": {
+        "uuid": "2fa3b3d2_29ec3ecc",
+        "filename": "Type.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f48efbef_abe8277f",
+      "range": {
+        "startLine": 542,
+        "startChar": 39,
+        "endLine": 542,
+        "endChar": 41
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2eefe0f_8d934c91",
         "filename": "Type.h",
         "patchSetId": 10
@@ -679,6 +991,30 @@
       "writtenOn": "2017-08-14T13:01:27Z",
       "side": 1,
       "message": "forEachAnnotation",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "91d078daf7091e807ff552c35ec43e8b7a7ebb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72753381_44a6abe5",
+        "filename": "Type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-14T18:28:13Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d2eefe0f_8d934c91",
       "range": {
         "startLine": 115,
         "startChar": 13,
