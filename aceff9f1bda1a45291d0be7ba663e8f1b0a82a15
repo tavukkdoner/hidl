@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c540650f_9d5fa10e",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-15T01:18:38Z",
+      "side": 1,
+      "message": "needs to be type !\u003d nullptr, or we\u0027ll get clang tidy errors IIRC",
+      "range": {
+        "startLine": 489,
+        "startChar": 38,
+        "endLine": 489,
+        "endChar": 42
+      },
+      "revId": "aceff9f1bda1a45291d0be7ba663e8f1b0a82a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
