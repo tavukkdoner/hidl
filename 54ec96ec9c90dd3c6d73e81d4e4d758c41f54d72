@@ -69,6 +69,30 @@
       "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1cac982_c5f18851",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-15T18:12:10Z",
+      "side": 1,
+      "message": "Having opt_annotations in front of type_declaration body makes sense to me. I think it would be even better to get rid of annotated_compound_declaration.",
+      "parentUuid": "0905dbea_c9d6b2a1",
+      "range": {
+        "startLine": 655,
+        "startChar": 6,
+        "endLine": 655,
+        "endChar": 25
+      },
+      "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
