@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbaac42c_690581be",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-15T17:50:09Z",
+      "side": 1,
+      "message": "why are we doing case sensitive sort again?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a003a2_05e5ca08",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-15T17:50:09Z",
+      "side": 1,
+      "message": "now this won\u0027t parse:\n\n@foo\ntypedef asdf fdsa;\n\nBut we want this to be parsed (and we want a nice error message when someone makes this mistake).\n\nIn fact, we want to do this as much as possible. We want to parse a large superset of the language, and then give clean errors for the parts of it we disallow.\n\nFor instance, note that \"foo::foo::1.0@foo\" is a valid FQ name even though it barely resembles the format.",
+      "range": {
+        "startLine": 655,
+        "startChar": 6,
+        "endLine": 655,
+        "endChar": 25
+      },
+      "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
