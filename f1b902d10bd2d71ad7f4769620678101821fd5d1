@@ -22,6 +22,30 @@
       "revId": "f1b902d10bd2d71ad7f4769620678101821fd5d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f531bf76_224fc73f",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-15T17:42:04Z",
+      "side": 1,
+      "message": "That would be added in new passes.",
+      "parentUuid": "af64d965_9aae348c",
+      "range": {
+        "startLine": 576,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 10
+      },
+      "revId": "f1b902d10bd2d71ad7f4769620678101821fd5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
