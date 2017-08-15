@@ -70,6 +70,30 @@
       "revId": "bed186d05004f0cf18524b5af17b5dacce49610f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6458260_f560f118",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-15T17:40:20Z",
+      "side": 1,
+      "message": "There is: T* get(), which returns pointer to type which is more common for hidl-gen.\nMoreover, `type` is a bad function name, as NamedReference stores templated T, not Type.\nSo, I preserved `type` only due to legacy reason.",
+      "parentUuid": "e04bcab0_8bda60e9",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "bed186d05004f0cf18524b5af17b5dacce49610f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
