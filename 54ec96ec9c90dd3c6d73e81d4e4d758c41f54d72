@@ -45,6 +45,30 @@
       "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0905dbea_c9d6b2a1",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-15T18:06:48Z",
+      "side": 1,
+      "message": "Well, I could add annotated_typedef_declaration like\nif annotation !\u003d nullptr: print error\n\nWould that be better than not touching anything?",
+      "parentUuid": "41a003a2_05e5ca08",
+      "range": {
+        "startLine": 655,
+        "startChar": 6,
+        "endLine": 655,
+        "endChar": 25
+      },
+      "revId": "54ec96ec9c90dd3c6d73e81d4e4d758c41f54d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
