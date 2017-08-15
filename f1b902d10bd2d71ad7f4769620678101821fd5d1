@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af64d965_9aae348c",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-15T16:38:44Z",
+      "side": 1,
+      "message": "nit: CHECK(superType() \u003d\u003d nullptr)",
+      "range": {
+        "startLine": 576,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 10
+      },
+      "revId": "f1b902d10bd2d71ad7f4769620678101821fd5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
