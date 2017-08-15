@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "da7c2374_dd610c5a",
+        "filename": "Scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-15T22:17:43Z",
+      "side": 1,
+      "message": "Do you know, how huge is std::function?",
+      "parentUuid": "daf427c9_23f2f071",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 67
+      },
+      "revId": "93266df151f01fa786115411e9fd960f9c9c120d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5078d25b_8881f503",
         "filename": "generateCpp.cpp",
         "patchSetId": 4
