@@ -29,22 +29,25 @@ FQNAME                  ({COMPONENT}|{VERSION})(({DOT}|":"+){COMPONENT}|{VERSION
 
 %{
 
-#include "Annotation.h"
 #include "AST.h"
+#include "Annotation.h"
 #include "ArrayType.h"
 #include "CompoundType.h"
 #include "ConstantExpression.h"
 #include "DeathRecipientType.h"
 #include "EnumType.h"
+#include "FmqType.h"
 #include "HandleType.h"
+#include "Interface.h"
 #include "MemoryType.h"
 #include "Method.h"
 #include "PointerType.h"
-#include "ScalarType.h"
-#include "StringType.h"
-#include "VectorType.h"
 #include "RefType.h"
-#include "FmqType.h"
+#include "ScalarType.h"
+#include "Scope.h"
+#include "StringType.h"
+#include "TypeDef.h"
+#include "VectorType.h"
 
 #include "hidl-gen_y.h"
 
