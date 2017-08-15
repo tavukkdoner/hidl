@@ -265,9 +265,12 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %type<referenceToType> array_type_base
 %type<arrayType> array_type
 %type<referenceToInterface> opt_extends
-%type<type> type_declaration type_declaration_body interface_declaration typedef_declaration
-%type<type> named_struct_or_union_declaration named_enum_declaration
-%type<type> compound_declaration annotated_compound_declaration
+%type<type> type_declaration
+%type<interface> annotated_interface_declaration interface_declaration
+%type<typeDef> typedef_declaration
+%type<compoundType> named_struct_or_union_declaration
+%type<enumType> named_enum_declaration
+%type<scope> compound_declaration annotated_compound_declaration
 
 %type<field> field_declaration
 %type<fields> field_declarations struct_or_union_body
@@ -295,7 +298,11 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
     android::ArrayType *arrayType;
     android::TemplatedType *templatedType;
     android::FQName *fqName;
-    android::CompoundType *compoundType;
+    android::CompoundType* compoundType;
+    android::EnumType* enumType;
+    android::Interface* interface;
+    android::Scope* scope;
+    android::TypeDef* typeDef;
     android::NamedReference<android::Type>* field;
     std::vector<android::NamedReference<android::Type>*>* fields;
     android::EnumValue *enumValue;
@@ -574,6 +581,14 @@ opt_extends
           $$ = new Reference<Interface>(static_cast<Interface*>($2->get()), $2->getLocation());
       }
 
+annotated_interface_declaration
+    : opt_annotations interface_declaration
+      {
+          $2->setAnnotations($1);
+          $$ = $2;
+      }
+    ;
+
 interface_declarations
     : /* empty */
     | interface_declarations type_declaration
@@ -621,29 +636,9 @@ type_declarations
     ;
 
 type_declaration
-    : opt_annotations type_declaration_body
-      {
-          if (!$2->isTypeDef()) {
-              CHECK($2->isScope());
-              static_cast<Scope*>($2)->setAnnotations($1);
-          } else if (!$1->empty()) {
-              // Since typedefs are always resolved to their target it makes
-              // little sense to annotate them and have their annotations
-              // impose semantics other than their target type.
-              std::cerr << "ERROR: typedefs cannot be annotated. at " << @2
-                        << "\n";
-
-              YYERROR;
-          }
-          $$ = $2;
-      }
-    ;
-
-type_declaration_body
-    : named_struct_or_union_declaration require_semicolon
-    | named_enum_declaration require_semicolon
-    | typedef_declaration require_semicolon
-    | interface_declaration require_semicolon
+    : annotated_compound_declaration require_semicolon { $$ = $1; }
+    | typedef_declaration require_semicolon { $$ = $1; }
+    | annotated_interface_declaration require_semicolon { $$ = $1; }
     ;
 
 interface_declaration
@@ -938,8 +933,7 @@ field_declaration
 annotated_compound_declaration
     : opt_annotations compound_declaration
       {
-          CHECK($2->isScope());
-          static_cast<Scope*>($2)->setAnnotations($1);
+          $2->setAnnotations($1);
           $$ = $2;
       }
     ;
