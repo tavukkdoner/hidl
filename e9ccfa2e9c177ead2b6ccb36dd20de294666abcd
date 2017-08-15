@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83351f4_d5e95871",
+        "filename": "Annotation.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-15T20:31:40Z",
+      "side": 0,
+      "message": "I will add trivial description case in future CL.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "e9ccfa2e9c177ead2b6ccb36dd20de294666abcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
