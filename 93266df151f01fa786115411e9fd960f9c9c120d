@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "27096e13_85cf8f2a",
+        "filename": "Scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2017-08-15T22:48:54Z",
+      "side": 1,
+      "message": "Yes, small objects can be passed in register more efficiently.\nThis clang-tidy check should give warnings only to ExpensiveToCopy object types:\nhttps://clang.llvm.org/extra/clang-tidy/checks/performance-unnecessary-value-param.html",
+      "parentUuid": "e766c04d_42c95e5f",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 67
+      },
+      "revId": "93266df151f01fa786115411e9fd960f9c9c120d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5078d25b_8881f503",
         "filename": "generateCpp.cpp",
         "patchSetId": 4
