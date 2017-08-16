@@ -126,6 +126,14 @@ status_t Scope::forEachType(const std::function<status_t(Type *)> &func) const {
     return OK;
 }
 
+status_t Scope::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+    status_t err = forEachType([&](Type* type) { return type->checkAcyclic(registeredTypes); });
+    if (err != OK) return err;
+    leaveLocalScope(registeredTypes);
+    return NamedType::checkAcyclic(registeredTypes);
+}
+
 status_t Scope::resolveInheritance() {
     status_t err = forEachType(&Type::resolveInheritance);
     if (err != OK) return err;

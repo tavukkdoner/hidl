@@ -22,6 +22,7 @@
 #include "Reference.h"
 #include "Scope.h"
 
+#include <unordered_set>
 #include <vector>
 
 namespace android {
@@ -59,6 +60,8 @@ struct EnumType : public Scope {
 
     // Return the type that corresponds to bitfield<T>.
     BitFieldType *getBitfieldType() const;
+
+    status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const override;
 
     status_t resolveInheritance() override;
     status_t evaluate() override;

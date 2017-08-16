@@ -87,6 +87,10 @@ struct Interface : public Scope {
     std::string getJavaType(bool forInitializer) const override;
     std::string getVtsType() const override;
 
+    status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const override;
+    status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                   const Location& refLocation) const override;
+
     status_t resolveInheritance() override;
     status_t evaluate() override;
     status_t validate() const override;

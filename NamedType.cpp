@@ -16,6 +16,8 @@
 
 #include "NamedType.h"
 
+#include <iostream>
+
 namespace android {
 
 NamedType::NamedType(const char* localName, const Location& loc, Scope* parent)
@@ -55,6 +57,16 @@ const Location &NamedType::location() const {
 
 Scope* NamedType::parent() const {
     return mParent;
+}
+
+status_t NamedType::checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                          const Location& refLocation) const {
+    if (registeredTypes.find(this) != registeredTypes.end()) {
+        std::cerr << "ERROR: Using incomplete type '" << fullName() << "' at " << refLocation
+                  << "\n";
+        return UNKNOWN_ERROR;
+    }
+    return OK;
 }
 
 void NamedType::emitDump(

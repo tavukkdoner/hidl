@@ -21,6 +21,7 @@
 #include "NamedType.h"
 
 #include <map>
+#include <unordered_set>
 #include <vector>
 
 namespace android {
@@ -53,6 +54,8 @@ struct Scope : public NamedType {
     const std::vector<Annotation*>& annotations() const;
 
     void setAnnotations(std::vector<Annotation*>* annotations);
+
+    virtual status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const;
 
     virtual status_t resolveInheritance() override;
     virtual status_t evaluate() override;

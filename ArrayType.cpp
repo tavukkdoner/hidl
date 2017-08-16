@@ -67,6 +67,13 @@ std::string ArrayType::typeName() const {
     return std::to_string(dimension()) + "d array of " + mElementType->typeName();
 }
 
+status_t ArrayType::checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                          const Location& refLocation) const {
+    status_t err = mElementType->checkAcyclicReference(registeredTypes, mElementType.location());
+    if (err != OK) return OK;
+    return Type::checkAcyclicReference(registeredTypes, refLocation);
+}
+
 status_t ArrayType::evaluate() {
     for (auto* size : mSizes) {
         size->evaluate();

@@ -32,6 +32,8 @@
 #include <stdlib.h>
 #include <algorithm>
 #include <iostream>
+#include <memory>
+#include <unordered_set>
 
 namespace android {
 
@@ -80,6 +82,11 @@ bool AST::isInterface() const {
 
 bool AST::containsInterfaces() const {
     return mRootScope.containsInterfaces();
+}
+
+status_t AST::checkAcyclic() const {
+    auto scope = std::make_shared<std::unordered_set<const Type*>>();
+    return mRootScope.checkAcyclic(scope.get());
 }
 
 status_t AST::resolveInheritance() {

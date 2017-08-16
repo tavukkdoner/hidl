@@ -81,6 +81,12 @@ bool VectorType::canCheckEquality() const {
     return mElementType->canCheckEquality();
 }
 
+status_t VectorType::checkAcyclicReference(
+    const std::unordered_set<const Type*>& /* registeredTypes */,
+    const Location& /* refLocation */) const {
+    return OK;
+}
+
 std::string VectorType::getCppType(StorageMode mode,
                                    bool specifyNamespaces) const {
     const std::string base =
