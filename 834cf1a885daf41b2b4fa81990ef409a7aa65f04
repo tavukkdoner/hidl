@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "f0f53713_9a890eda",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-16T23:55:28Z",
+      "side": 1,
+      "message": "Well, that is not related to this CL.",
+      "parentUuid": "0d8b4317_b2c13d23",
+      "range": {
+        "startLine": 108,
+        "startChar": 37,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72ff2d06_456f37a1",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -122,6 +146,30 @@
       "writtenOn": "2017-08-16T23:46:49Z",
       "side": 1,
       "message": "yeah. we really need to fix clang-format configuration",
+      "parentUuid": "62845977_851ce3e0",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 4
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61194_3236021c",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-16T23:55:28Z",
+      "side": 1,
+      "message": "Yes",
       "parentUuid": "62845977_851ce3e0",
       "range": {
         "startLine": 483,
