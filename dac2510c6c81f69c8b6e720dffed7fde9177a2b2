@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726e9400_f5404d2a",
+        "filename": "AST.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "nit: add comments explaining the various passes of the AST.\n\nI don\u0027t really think Coordinator should be calling these functions. What if AST just has a function like \"do passes\" which calls each of these in the right order on root scope? Otherwise, all clients of AST must remember the right order to call these in.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9009f619_cdb43b00",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "rename",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66cd6787_db8c8c06",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "nit: add status_t later for errors",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f105fde7_eaa1d740",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "I really do like your idea of adding Reference::evaluate(). This could be dangerous though if someone accidentally called \"mRef-\u003eevaluate()\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 75,
+        "endChar": 49
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c90d1275_34da522e",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "we should ideally still print this even if previous errors are present.\n\nstatus_t err \u003d ....\nerr |\u003d ...\nerr |\u003d ...\nreturn err;\n\nPotentially, you could add a function that will collapse two errs into another error. Not sure what Yifan + Martijn think here.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6f27f31_60797ada",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "probably not relevant to this CL, but it would be nice if mFields was vec\u003cvalue\u003e",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cca798c_96f5135e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "same on all of these",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de4a9128_8a655da3",
+        "filename": "EnumType.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T00:32:08Z",
+      "side": 1,
+      "message": "were we not going to add the period back at the end? meh, alright",
+      "revId": "dac2510c6c81f69c8b6e720dffed7fde9177a2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
