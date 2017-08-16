@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f14cdee_21c1802f",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T18:04:09Z",
+      "side": 1,
+      "message": "actually, it\u0027s incorrect for this to be moved as well. Let me just upload a new patchset and also run the test to make sure nothing is broken.",
+      "range": {
+        "startLine": 129,
+        "startChar": 10,
+        "endLine": 129,
+        "endChar": 19
+      },
+      "revId": "82b8e39e4ddafd109094078daf0be65238b5c49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
