@@ -47,6 +47,14 @@ void EnumType::addValue(EnumValue* value) {
     mValues.push_back(value);
 }
 
+status_t EnumType::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+    status_t err = mStorageType->checkAcyclicReference(*registeredTypes, mStorageType.location());
+    if (err != OK) return err;
+    leaveLocalScope(registeredTypes);
+    return Scope::checkAcyclic(registeredTypes);
+}
+
 status_t EnumType::resolveInheritance() {
     const EnumType* prevType = nullptr;
     EnumValue* prevValue = nullptr;

@@ -91,6 +91,27 @@ bool Type::isPointer() const {
     return false;
 }
 
+void Type::enterLocalScope(std::unordered_set<const Type*>* registeredTypes) const {
+    CHECK(registeredTypes->find(this) == registeredTypes->end());
+    registeredTypes->insert(this);
+}
+
+void Type::leaveLocalScope(std::unordered_set<const Type*>* registeredTypes) const {
+    CHECK(registeredTypes->find(this) != registeredTypes->end());
+    registeredTypes->erase(this);
+}
+
+status_t Type::checkAcyclic(std::unordered_set<const Type*>* /* registeredTypes */) const {
+    return OK;
+}
+
+status_t Type::checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                     const Location& refLocation) const {
+    CHECK(registeredTypes.find(this) == registeredTypes.end())
+        << "ERROR: Using incomplete type '" << typeName() << "' at " << refLocation << "\n";
+    return OK;
+}
+
 status_t Type::resolveInheritance() {
     return OK;
 }
@@ -496,6 +517,13 @@ Type* TemplatedType::getElementType() const {
 
 bool TemplatedType::isTemplatedType() const {
     return true;
+}
+
+status_t TemplatedType::checkAcyclicReference(
+    const std::unordered_set<const Type*>& registeredTypes, const Location& refLocation) const {
+    status_t err = mElementType->checkAcyclicReference(registeredTypes, mElementType.location());
+    if (err != OK) return OK;
+    return Type::checkAcyclicReference(registeredTypes, refLocation);
 }
 
 status_t TemplatedType::evaluate() {

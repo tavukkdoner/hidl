@@ -25,6 +25,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "Location.h"
@@ -64,6 +65,9 @@ struct Method {
     bool isHidlReserved() const { return mIsHidlReserved; }
     bool isHiddenFromJava() const;
     const std::vector<Annotation *> &annotations() const;
+
+    status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                   const Location& refLocation) const;
 
     status_t evaluate();
     status_t validate() const;

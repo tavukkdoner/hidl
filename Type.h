@@ -22,8 +22,10 @@
 #include <utils/Errors.h>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
+#include "Location.h"
 #include "Reference.h"
 
 namespace android {
@@ -52,6 +54,14 @@ struct Type {
     virtual bool isTemplatedType() const;
     virtual bool isTypeDef() const;
     virtual bool isVector() const;
+
+    // Recursive tree pass that checks that there are no cyclic type definitions
+    virtual status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const;
+
+    // Recursive tree pass that checks that there are no cyclic type definitions
+    // called from reference (no definitions would occur inside, only checks)
+    virtual status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                           const Location& refLocation) const;
 
     // Recursive tree pass that completes type declarations
     // that depend on super types
@@ -234,35 +244,28 @@ struct Type {
     virtual status_t emitExportedHeader(Formatter &out, bool forJava) const;
 
 protected:
-    void handleError(Formatter &out, ErrorMode mode) const;
+ // Pushes this to local scope
+ void enterLocalScope(std::unordered_set<const Type*>* registeredTypes) const;
 
-    void emitReaderWriterEmbeddedForTypeName(
-            Formatter &out,
-            const std::string &name,
-            bool nameIsPointer,
-            const std::string &parcelObj,
-            bool parcelObjIsPointer,
-            bool isReader,
-            ErrorMode mode,
-            const std::string &parentName,
-            const std::string &offsetText,
-            const std::string &typeName,
-            const std::string &childName,
-            const std::string &funcNamespace) const;
+ // Pops this from local scope
+ void leaveLocalScope(std::unordered_set<const Type*>* registeredTypes) const;
 
-    void emitJavaReaderWriterWithSuffix(
-            Formatter &out,
-            const std::string &parcelObj,
-            const std::string &argName,
-            bool isReader,
-            const std::string &suffix,
-            const std::string &extra) const;
+ void handleError(Formatter& out, ErrorMode mode) const;
 
-    void emitDumpWithMethod(
-            Formatter &out,
-            const std::string &streamName,
-            const std::string &methodName,
-            const std::string &name) const;
+ void emitReaderWriterEmbeddedForTypeName(Formatter& out, const std::string& name,
+                                          bool nameIsPointer, const std::string& parcelObj,
+                                          bool parcelObjIsPointer, bool isReader, ErrorMode mode,
+                                          const std::string& parentName,
+                                          const std::string& offsetText,
+                                          const std::string& typeName, const std::string& childName,
+                                          const std::string& funcNamespace) const;
+
+ void emitJavaReaderWriterWithSuffix(Formatter& out, const std::string& parcelObj,
+                                     const std::string& argName, bool isReader,
+                                     const std::string& suffix, const std::string& extra) const;
+
+ void emitDumpWithMethod(Formatter& out, const std::string& streamName,
+                         const std::string& methodName, const std::string& name) const;
 
 private:
     DISALLOW_COPY_AND_ASSIGN(Type);
@@ -276,6 +279,9 @@ struct TemplatedType : public Type {
     virtual bool isCompatibleElementType(Type* elementType) const = 0;
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
     status_t emitVtsAttributeType(Formatter &out) const override;
+
+    status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                   const Location& refLocation) const override;
 
     virtual status_t evaluate() override;
     virtual status_t validate() const override;

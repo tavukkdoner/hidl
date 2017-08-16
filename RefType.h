@@ -18,6 +18,9 @@
 
 #define REF_TYPE_H_
 
+#include <unordered_set>
+
+#include "Location.h"
 #include "Type.h"
 
 namespace android {
@@ -27,6 +30,9 @@ struct RefType : public TemplatedType {
 
     std::string typeName() const override;
     bool isCompatibleElementType(Type *elementType) const override;
+
+    status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                   const Location& refLocation) const override;
 
     std::string getCppType(StorageMode mode,
                            bool specifyNamespaces) const override;

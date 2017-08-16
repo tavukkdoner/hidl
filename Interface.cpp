@@ -460,6 +460,30 @@ bool Interface::addMethod(Method *method) {
     return true;
 }
 
+status_t Interface::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+
+    const Interface* superClass = superType();
+    if (superClass != nullptr) {
+        status_t err = superClass->checkAcyclicReference(*registeredTypes, mSuperType.location());
+        if (err != OK) return err;
+    }
+
+    for (const auto* method : methods()) {
+        status_t err = method->checkAcyclicReference(*registeredTypes, method->location());
+        if (err != OK) return err;
+    }
+
+    leaveLocalScope(registeredTypes);
+    return Scope::checkAcyclic(registeredTypes);
+}
+
+status_t Interface::checkAcyclicReference(
+    const std::unordered_set<const Type*>& /* registeredTypes */,
+    const Location& /* refLocation */) const {
+    return OK;
+}
+
 status_t Interface::resolveInheritance() {
     size_t serial = FIRST_CALL_TRANSACTION;
     for (const auto* ancestor : superTypeChain()) {
