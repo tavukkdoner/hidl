@@ -67,6 +67,9 @@ struct AST {
 
     void addImportedAST(AST *ast);
 
+    // Recursive tree pass that checks that there are no cyclic type definitions in AST
+    status_t checkAcyclic() const;
+
     // Recursive tree pass that completes type declarations
     // that depend on super types
     status_t resolveInheritance();

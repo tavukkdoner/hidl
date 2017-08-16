@@ -68,6 +68,26 @@ const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
 }
 
+status_t Method::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    for (const auto* arg : *mArgs) {
+        status_t err = (*arg)->checkAcyclicReference(*registeredTypes, arg->location());
+        if (err != OK) return err;
+        err = (*arg)->callForReference(
+            [&](const Type* type) { return type->checkAcyclic(registeredTypes); });
+        if (err != OK) return err;
+    }
+
+    for (const auto* result : *mResults) {
+        status_t err = (*result)->checkAcyclicReference(*registeredTypes, result->location());
+        if (err != OK) return err;
+        err = (*result)->callForReference(
+            [&](const Type* type) { return type->checkAcyclic(registeredTypes); });
+        if (err != OK) return err;
+    }
+
+    return OK;
+}
+
 status_t Method::evaluate() {
     for (auto* arg : *mArgs) {
         status_t err = (*arg)->callForReference(&Type::evaluate);

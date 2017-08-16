@@ -67,6 +67,19 @@ std::string ArrayType::typeName() const {
     return std::to_string(dimension()) + "d array of " + mElementType->typeName();
 }
 
+status_t ArrayType::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+
+    status_t err = mElementType->checkAcyclicReference(*registeredTypes, mElementType.location());
+    if (err != OK) return err;
+    err = mElementType->callForReference(
+        [&](const Type* type) { return type->checkAcyclic(registeredTypes); });
+    if (err != OK) return err;
+
+    leaveLocalScope(registeredTypes);
+    return Type::checkAcyclic(registeredTypes);
+}
+
 status_t ArrayType::evaluate() {
     for (auto* size : mSizes) {
         size->evaluate();

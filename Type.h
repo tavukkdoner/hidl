@@ -22,8 +22,10 @@
 #include <utils/Errors.h>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
+#include "Location.h"
 #include "Reference.h"
 
 namespace android {
@@ -53,6 +55,13 @@ struct Type {
     virtual bool isTypeDef() const;
     virtual bool isVector() const;
 
+    // Recursive tree pass that checks that there are no cyclic type definitions
+    virtual status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const;
+
+    // Checks that this referenced type is not incomplete
+    virtual status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                           const Location& refLocation) const;
+
     // Recursive tree pass that completes type declarations
     // that depend on super types
     virtual status_t resolveInheritance();
@@ -70,8 +79,8 @@ struct Type {
     // contain array as element type)
     // A special call is needed to avoid recursive loop. ex:
     // struct S { S[42] arr; }; -- we need to avoid pass call for S from array
-    status_t callForReference(std::function<status_t(Type*)> func);
-    status_t callForReference(std::function<status_t(const Type*)> func) const;
+    status_t callForReference(const std::function<status_t(Type*)>& func);
+    status_t callForReference(const std::function<status_t(const Type*)>& func) const;
 
     virtual const ScalarType *resolveToScalarType() const;
 
@@ -233,7 +242,13 @@ struct Type {
 
     virtual status_t emitExportedHeader(Formatter &out, bool forJava) const;
 
-protected:
+   protected:
+    // Pushes this to local scope
+    void enterLocalScope(std::unordered_set<const Type*>* registeredTypes) const;
+
+    // Pops this from local scope
+    void leaveLocalScope(std::unordered_set<const Type*>* registeredTypes) const;
+
     void handleError(Formatter &out, ErrorMode mode) const;
 
     void emitReaderWriterEmbeddedForTypeName(
@@ -264,7 +279,7 @@ protected:
             const std::string &methodName,
             const std::string &name) const;
 
-private:
+   private:
     DISALLOW_COPY_AND_ASSIGN(Type);
 };
 
@@ -276,6 +291,8 @@ struct TemplatedType : public Type {
     virtual bool isCompatibleElementType(Type* elementType) const = 0;
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
     status_t emitVtsAttributeType(Formatter &out) const override;
+
+    status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const override;
 
     virtual status_t evaluate() override;
     virtual status_t validate() const override;

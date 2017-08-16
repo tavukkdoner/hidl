@@ -460,6 +460,31 @@ bool Interface::addMethod(Method *method) {
     return true;
 }
 
+status_t Interface::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+
+    const Interface* superClass = superType();
+    if (superClass != nullptr) {
+        // Inheritance doesn't permit incomplete type
+        mSuperType->NamedType::checkAcyclicReference(*registeredTypes, mSuperType.location());
+    }
+
+    for (const auto* method : methods()) {
+        status_t err = method->checkAcyclic(registeredTypes);
+        if (err != OK) return err;
+    }
+
+    leaveLocalScope(registeredTypes);
+    return Scope::checkAcyclic(registeredTypes);
+}
+
+status_t Interface::checkAcyclicReference(
+    const std::unordered_set<const Type*>& /* registeredTypes */,
+    const Location& /* refLocation */) const {
+    // Interface is referenced by pointer, so incomplete type works here
+    return OK;
+}
+
 status_t Interface::resolveInheritance() {
     size_t serial = FIRST_CALL_TRANSACTION;
     for (const auto* ancestor : superTypeChain()) {
