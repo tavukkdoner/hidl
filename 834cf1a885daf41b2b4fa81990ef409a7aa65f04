@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8b4317_b2c13d23",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T23:37:22Z",
+      "side": 1,
+      "message": "can we go ahead and move these checks into AST itself?",
+      "range": {
+        "startLine": 108,
+        "startChar": 37,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62845977_851ce3e0",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-16T23:37:22Z",
+      "side": 1,
+      "message": "did clang-format line these up? It\u0027s not very clear.",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 4
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
