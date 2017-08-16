@@ -21,6 +21,7 @@
 #include "Reference.h"
 #include "Type.h"
 
+#include <unordered_set>
 #include <vector>
 
 namespace android {
@@ -43,6 +44,8 @@ struct ArrayType : public Type {
     size_t countDimensions() const;
 
     std::string typeName() const override;
+
+    status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const override;
 
     status_t evaluate() override;
     status_t validate() const override;

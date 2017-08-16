@@ -31,6 +31,14 @@ std::string RefType::typeName() const {
     return "ref" + (mElementType == nullptr ? "" : (" of " + mElementType->typeName()));
 }
 
+status_t RefType::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    std::unordered_set<const Type*> localRegisteredTypes{this};
+    status_t err = mElementType->callForReference(
+        [&](const Type* type) { return type->checkAcyclic(&localRegisteredTypes); });
+    if (err != OK) return err;
+    return Type::checkAcyclic(registeredTypes);
+}
+
 std::string RefType::getVtsType() const {
     return "TYPE_REF";
 }

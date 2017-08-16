@@ -37,6 +37,21 @@ void CompoundType::setFields(std::vector<NamedReference<Type>*>* fields) {
     mFields = fields;
 }
 
+status_t CompoundType::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+
+    for (const auto* field : *mFields) {
+        status_t err = (*field)->checkAcyclicReference(*registeredTypes, field->location());
+        if (err != OK) return err;
+        err = (*field)->callForReference(
+            [&](const Type* type) { return type->checkAcyclic(registeredTypes); });
+        if (err != OK) return err;
+    }
+
+    leaveLocalScope(registeredTypes);
+    return Scope::checkAcyclic(registeredTypes);
+}
+
 status_t CompoundType::evaluate() {
     for (auto* field : *mFields) {
         status_t err = (*field)->callForReference(&Type::evaluate);

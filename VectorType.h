@@ -18,6 +18,9 @@
 
 #define VECTOR_TYPE_H_
 
+#include <unordered_set>
+
+#include "Location.h"
 #include "Type.h"
 
 namespace android {
@@ -31,6 +34,8 @@ struct VectorType : public TemplatedType {
     bool isCompatibleElementType(Type *elementType) const override;
 
     bool canCheckEquality() const override;
+
+    status_t checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const override;
 
     std::string getCppType(
             StorageMode mode,

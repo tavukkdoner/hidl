@@ -24,6 +24,7 @@
 #include <hidl-util/FQName.h>
 
 #include <string>
+#include <unordered_set>
 
 namespace android {
 
@@ -48,6 +49,9 @@ struct NamedType : public Type {
     std::string fullJavaName() const;
 
     const Location& location() const;
+
+    virtual status_t checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                           const Location& refLocation) const override;
 
     void emitDump(
             Formatter &out,

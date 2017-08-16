@@ -91,6 +91,27 @@ bool Type::isPointer() const {
     return false;
 }
 
+void Type::enterLocalScope(std::unordered_set<const Type*>* registeredTypes) const {
+    CHECK(registeredTypes->find(this) == registeredTypes->end());
+    registeredTypes->insert(this);
+}
+
+void Type::leaveLocalScope(std::unordered_set<const Type*>* registeredTypes) const {
+    CHECK(registeredTypes->find(this) != registeredTypes->end());
+    registeredTypes->erase(this);
+}
+
+status_t Type::checkAcyclic(std::unordered_set<const Type*>* /* registeredTypes */) const {
+    return OK;
+}
+
+status_t Type::checkAcyclicReference(const std::unordered_set<const Type*>& registeredTypes,
+                                     const Location& refLocation) const {
+    CHECK(registeredTypes.find(this) == registeredTypes.end())
+        << "ERROR: Using incomplete type '" << typeName() << "' at " << refLocation << "\n";
+    return OK;
+}
+
 status_t Type::resolveInheritance() {
     return OK;
 }
@@ -103,12 +124,12 @@ status_t Type::validate() const {
     return OK;
 }
 
-status_t Type::callForReference(std::function<status_t(Type*)> func) {
+status_t Type::callForReference(const std::function<status_t(Type*)>& func) {
     if (isScope()) return OK;
     return func(this);
 }
 
-status_t Type::callForReference(std::function<status_t(const Type*)> func) const {
+status_t Type::callForReference(const std::function<status_t(const Type*)>& func) const {
     if (isScope()) return OK;
     return func(this);
 }
@@ -496,6 +517,19 @@ Type* TemplatedType::getElementType() const {
 
 bool TemplatedType::isTemplatedType() const {
     return true;
+}
+
+status_t TemplatedType::checkAcyclic(std::unordered_set<const Type*>* registeredTypes) const {
+    enterLocalScope(registeredTypes);
+
+    status_t err = mElementType->checkAcyclicReference(*registeredTypes, mElementType.location());
+    if (err != OK) return err;
+    err = mElementType->callForReference(
+        [&](const Type* type) { return type->checkAcyclic(registeredTypes); });
+    if (err != OK) return err;
+
+    leaveLocalScope(registeredTypes);
+    return Type::checkAcyclic(registeredTypes);
 }
 
 status_t TemplatedType::evaluate() {
