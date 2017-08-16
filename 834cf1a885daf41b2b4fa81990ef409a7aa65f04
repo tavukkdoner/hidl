@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b91d624_d0c32ba1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "explain more",
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea2ffeb_524696e9",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "Just create it on stack",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 33
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d8b4317_b2c13d23",
         "filename": "Coordinator.cpp",
         "patchSetId": 2
@@ -25,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "72ff2d06_456f37a1",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "what does this line do if Interface::checkAcyclicReference doesn\u0027t do anything?\n\nEDIT: see comment below",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 98
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62845977_851ce3e0",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -45,6 +108,76 @@
       "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dca5078_6da1fa93",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "yeah. we really need to fix clang-format configuration",
+      "parentUuid": "62845977_851ce3e0",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 4
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73e2ecea_ceed3ee2",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "got it. This is to disable the check in Type::checkAcyclicReference?\nI prefer doing less things in parent classes and more things in child classes...",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 14
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea86dd6_1e451407",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-16T23:46:49Z",
+      "side": 1,
+      "message": "why \u003d\u003d here but !\u003d in NamedType?\n\nAlso, is this a user error or a compiler error? It looks like a user error to me.",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
