@@ -112,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "e0ee0541_37d7dcb3",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-18T02:07:16Z",
+      "side": 1,
+      "message": "Oh. Yeah, that is totally wrong...",
+      "parentUuid": "72ff2d06_456f37a1",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 98
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62845977_851ce3e0",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -206,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "0965b8ad_50da0614",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-18T02:07:16Z",
+      "side": 1,
+      "message": "This is because you are free to reference IFoo inside of IFoo.",
+      "parentUuid": "73e2ecea_ceed3ee2",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 14
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ea86dd6_1e451407",
         "filename": "Type.cpp",
         "patchSetId": 2
@@ -217,6 +265,30 @@
       "writtenOn": "2017-08-16T23:46:49Z",
       "side": 1,
       "message": "why \u003d\u003d here but !\u003d in NamedType?\n\nAlso, is this a user error or a compiler error? It looks like a user error to me.",
+      "range": {
+        "startLine": 110,
+        "startChar": 37,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "834cf1a885daf41b2b4fa81990ef409a7aa65f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9f6422_af6554b0",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-18T02:07:16Z",
+      "side": 1,
+      "message": "\u003d\u003d is because of CHECK\nThis is compiler error, user errors are in NamedType.",
+      "parentUuid": "9ea86dd6_1e451407",
       "range": {
         "startLine": 110,
         "startChar": 37,
