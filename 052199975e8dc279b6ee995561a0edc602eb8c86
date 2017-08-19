@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90fc87a3_cb479506",
+        "filename": "Scope.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-19T00:19:15Z",
+      "side": 1,
+      "message": "I wish we didn\u0027t have this pattern:\nenterLocalScope(..)\n...\nleaveLocalScope(..)\nreturn {\n   enterLocalScope(..)\n   ..\n   leaveLocalScope(..)\n}",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "052199975e8dc279b6ee995561a0edc602eb8c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
