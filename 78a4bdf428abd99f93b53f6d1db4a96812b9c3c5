@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffae6b3d_89daf772",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "explain (for future reference)",
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebceb4b_462eb20a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "I suggest this everywhere:\n\n    std::bind(\u0026Type::checkAcyclic, _1, registeredTypes)\n\n(callForReference would need to accept a template Callable object not a std::function if you do this)",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 81
+      },
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0594b9_f16de0cd",
+        "filename": "EnumType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "check\n\nAlso, why do you rely on this fact (that only Interface overrides checkAcyclicReference) here? What happens if one of the storage types does override checkAcyclicReference? Explain in code comments.",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8336d3a3_63142b60",
+        "filename": "EnumType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "I agree, this pattern has occur many times.\n\nThough you might not enclose this in a single member function, you can still make a static Type::blah function.\n\nAny suggestion on the name?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103aafd7_671f677f",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "FATAL",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2897e7d2_1ed5bec0",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-21T18:25:02Z",
+      "side": 1,
+      "message": "Explain better.\n\n\"Referring to a user-defined type which doesn\u0027t resolved to a NamedType...\"\n\n(at least make something different from the error message in NamedType)",
+      "range": {
+        "startLine": 111,
+        "startChar": 19,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "78a4bdf428abd99f93b53f6d1db4a96812b9c3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
