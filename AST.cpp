@@ -82,16 +82,73 @@ bool AST::containsInterfaces() const {
     return mRootScope.containsInterfaces();
 }
 
+status_t AST::postParse() {
+    status_t err = resolveInheritance();
+    if (err != OK) return err;
+    err = evaluate();
+    if (err != OK) return err;
+    err = validate();
+    if (err != OK) return err;
+
+    return OK;
+}
+
+status_t AST::proceedRecursivePass(const std::function<status_t(Type*)>& func, Type* type,
+                                   std::unordered_set<const Type*>* visited) {
+    if (visited->find(type) != visited->end()) return OK;
+    visited->insert(type);
+
+    status_t err = func(type);
+    if (err != OK) return err;
+
+    for (Type* nextType : type->getDefinedTypes()) {
+        err = proceedRecursivePass(func, nextType, visited);
+        if (err != OK) return err;
+    }
+
+    for (const Reference<Type>& nextType : type->getReferences()) {
+        err = proceedRecursivePass(func, nextType.get(), visited);
+        if (err != OK) return err;
+    }
+
+    return OK;
+}
+
+status_t AST::proceedRecursivePass(const std::function<status_t(const Type*)>& func,
+                                   const Type* type,
+                                   std::unordered_set<const Type*>* visited) const {
+    if (visited->find(type) != visited->end()) return OK;
+    visited->insert(type);
+
+    status_t err = func(type);
+    if (err != OK) return err;
+
+    for (const Type* nextType : type->getDefinedTypes()) {
+        err = proceedRecursivePass(func, nextType, visited);
+        if (err != OK) return err;
+    }
+
+    for (const Reference<Type>& nextType : type->getReferences()) {
+        err = proceedRecursivePass(func, nextType.get(), visited);
+        if (err != OK) return err;
+    }
+
+    return OK;
+}
+
 status_t AST::resolveInheritance() {
-    return mRootScope.resolveInheritance();
+    std::unordered_set<const Type*> visited;
+    return proceedRecursivePass(&Type::resolveInheritance, &mRootScope, &visited);
 }
 
 status_t AST::evaluate() {
-    return mRootScope.evaluate();
+    std::unordered_set<const Type*> visited;
+    return proceedRecursivePass(&Type::evaluate, &mRootScope, &visited);
 }
 
 status_t AST::validate() const {
-    return mRootScope.validate();
+    std::unordered_set<const Type*> visited;
+    return proceedRecursivePass(&Type::validate, &mRootScope, &visited);
 }
 
 bool AST::addImport(const char *import) {
