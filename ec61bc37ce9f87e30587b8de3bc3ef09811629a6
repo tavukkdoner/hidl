@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "1168665d_79d28fd0",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "maybe \"don\u0027t build it if it is built\" ?",
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53ad47d_72a851a2",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "\"at\" can throw an exception. Better to \"find\" then CHECK(iterator !\u003d end())",
+      "range": {
+        "startLine": 127,
+        "startChar": 41,
+        "endLine": 127,
+        "endChar": 44
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af9d417d_9c1f4bb6",
         "filename": "AST.h",
         "patchSetId": 1
@@ -49,6 +89,70 @@
     },
     {
       "key": {
+        "uuid": "6f791aea_1779ad3e",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "efficiency is not a concern as long as it is not super slow :)",
+      "parentUuid": "15f7dba2_2a41b713",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ac7226_f1e9491b",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "start with m",
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e00c15_2abfc890",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "just *field is fine? since *field is already a NamedReference?",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c06de51_da1fda47",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -89,6 +193,75 @@
         "startChar": 37,
         "endLine": 470,
         "endChar": 51
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521f5193_f97f1352",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "const auto\u0026\n\nit works no matter getReferences returns std::vector\u003c\u003e or const std::vector\u003c\u003e\u0026",
+      "range": {
+        "startLine": 472,
+        "startChar": 8,
+        "endLine": 472,
+        "endChar": 12
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a7c426_9fa94ff7",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "just delete it :)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ee426a_3935477c",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-22T23:22:48Z",
+      "side": 1,
+      "message": "const std::vector\u003cNamedType*\u003e \u0026getDefinedTypes() const { return mTypes; }\n\n?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 38
       },
       "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
