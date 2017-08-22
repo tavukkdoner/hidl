@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af9d417d_9c1f4bb6",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-22T17:38:21Z",
+      "side": 1,
+      "message": "why do we need a method to build a graph when we can just get references to edges lazily?",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c06de51_da1fda47",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-22T17:38:21Z",
+      "side": 1,
+      "message": "example?",
+      "range": {
+        "startLine": 470,
+        "startChar": 37,
+        "endLine": 470,
+        "endChar": 51
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
