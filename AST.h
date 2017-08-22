@@ -23,6 +23,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "Scope.h"
@@ -66,6 +67,17 @@ struct AST {
     Type* lookupType(const FQName& fqName, Scope* scope);
 
     void addImportedAST(AST *ast);
+
+    // Calls all passes after parsing required before
+    // being ready to generate output.
+    status_t postParse();
+
+    // Proceeds recursive pass on the whole AST
+    // Makes sure to visit each node only once.
+    status_t proceedRecursivePass(const std::function<status_t(Type*)>& func, Type* type,
+                                  std::unordered_set<const Type*>* visited);
+    status_t proceedRecursivePass(const std::function<status_t(const Type*)>& func,
+                                  const Type* type, std::unordered_set<const Type*>* visited) const;
 
     // Recursive tree pass that completes type declarations
     // that depend on super types
