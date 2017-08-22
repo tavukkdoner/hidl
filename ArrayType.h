@@ -34,6 +34,7 @@ struct ArrayType : public Type {
     ArrayType(const Reference<Type>& elementType, ConstantExpression* size);
 
     bool isArray() const override;
+    bool isDefinedByReference() const override;
     bool canCheckEquality() const override;
 
     Type* getElementType() const;
@@ -43,6 +44,8 @@ struct ArrayType : public Type {
     size_t countDimensions() const;
 
     std::string typeName() const override;
+
+    std::vector<Reference<Type>> getReferences() const override;
 
     status_t evaluate() override;
     status_t validate() const override;

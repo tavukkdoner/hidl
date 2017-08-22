@@ -23,8 +23,10 @@
 #include <map>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
+#include "Reference.h"
 #include "Scope.h"
 #include "Type.h"
 
@@ -66,6 +68,16 @@ struct AST {
     Type* lookupType(const FQName& fqName, Scope* scope);
 
     void addImportedAST(AST *ast);
+
+    // TODO ...
+    status_t postParse();
+
+    // TODO ...
+    void buildGraph();
+
+    status_t proceedRecursivePass(const std::function<status_t(Type*)>& func, Type* type);
+    status_t proceedRecursivePass(const std::function<status_t(const Type*)>& func,
+                                  const Type* type) const;
 
     // Recursive tree pass that completes type declarations
     // that depend on super types
@@ -155,6 +167,12 @@ struct AST {
 
     // used by the parser.
     size_t mSyntaxErrors = 0;
+
+    // TODO ...
+    std::unordered_map<const Type*, std::vector<Type*>> mDefinitionGraph;
+    std::unordered_map<const Type*, std::vector<Reference<Type>>> mReferenceGraph;
+
+    void buildGraphFromNode(const Type* type);
 
     // Helper functions for lookupType.
     Type* lookupTypeLocally(const FQName& fqName, Scope* scope);
