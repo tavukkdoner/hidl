@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15f7dba2_2a41b713",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-22T17:59:05Z",
+      "side": 1,
+      "message": "It seems to be more efficient to build the graph once.",
+      "parentUuid": "af9d417d_9c1f4bb6",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c06de51_da1fda47",
         "filename": "Interface.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-22T17:38:21Z",
       "side": 1,
       "message": "example?",
+      "range": {
+        "startLine": 470,
+        "startChar": 37,
+        "endLine": 470,
+        "endChar": 51
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861a3ab0_7b58c280",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-22T17:59:05Z",
+      "side": 1,
+      "message": "I wanted to change in AST::buildGraphFromNode\n`if (definitionGraph.find(type) !\u003d definitionGraph.end()) return` into\n`CHECK(definitionGraph.find(type) \u003d\u003d definitionGraph.end())`,\nso I was wondering if all of occurrences of one reserved method have same types\n( IBase::reserved(S s), IFoo::reserved(S s) \u003d\u003e is Type* to S same in both methods )\n\nHowever, same types also appear after typedef lookup:\n( typedef A B; struct S { A a; B b; }; Type* to A and B are same )\n\nSo, there\u0027s no need to care about methods. Comment is to be deleted.",
+      "parentUuid": "2c06de51_da1fda47",
       "range": {
         "startLine": 470,
         "startChar": 37,
