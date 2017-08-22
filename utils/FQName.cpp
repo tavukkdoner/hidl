@@ -504,7 +504,8 @@ bool FQName::inPackage(const std::string &package) const {
     std::vector<std::string> inComponents;
     StringHelper::SplitString(package, '.', &inComponents);
 
-    if (inComponents.size() > components.size()) {
+    // FQName needs to have at least one word for name not package
+    if (inComponents.size() >= components.size()) {
         return false;
     }
 
