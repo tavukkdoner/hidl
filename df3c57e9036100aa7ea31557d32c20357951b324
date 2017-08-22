@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e6f6ee_73ab23e9",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-22T20:02:04Z",
+      "side": 1,
+      "message": "\u0027;\u0027 reduces number of error, but doesn\u0027t fix all of them",
+      "range": {
+        "startLine": 922,
+        "startChar": 34,
+        "endLine": 922,
+        "endChar": 51
+      },
+      "revId": "df3c57e9036100aa7ea31557d32c20357951b324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
