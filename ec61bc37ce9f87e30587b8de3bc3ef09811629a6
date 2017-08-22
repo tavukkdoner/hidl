@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "9cd99dad_1d70dcda",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-22T23:43:18Z",
+      "side": 1,
+      "message": "Also, it introduces the possibility for divergence from the graph and the \"built\" graph (especially during different passes). In the future, we\u0027ll change all these methods that return vectors with lazy iterators.",
+      "parentUuid": "6f791aea_1779ad3e",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05ac7226_f1e9491b",
         "filename": "AST.h",
         "patchSetId": 1
