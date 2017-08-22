@@ -91,6 +91,18 @@ bool Type::isPointer() const {
     return false;
 }
 
+bool Type::isDefinedByReference() const {
+    return false;
+}
+
+std::vector<Type*> Type::getDefinedTypes() const {
+    return {};
+}
+
+std::vector<Reference<Type>> Type::getReferences() const {
+    return {};
+}
+
 status_t Type::resolveInheritance() {
     return OK;
 }
@@ -103,6 +115,7 @@ status_t Type::validate() const {
     return OK;
 }
 
+/*
 status_t Type::callForReference(std::function<status_t(Type*)> func) {
     if (isScope()) return OK;
     return func(this);
@@ -112,6 +125,7 @@ status_t Type::callForReference(std::function<status_t(const Type*)> func) const
     if (isScope()) return OK;
     return func(this);
 }
+*/
 
 const ScalarType *Type::resolveToScalarType() const {
     return NULL;
@@ -498,10 +512,12 @@ bool TemplatedType::isTemplatedType() const {
     return true;
 }
 
-status_t TemplatedType::evaluate() {
-    status_t err = mElementType->callForReference(&Type::evaluate);
-    if (err != OK) return err;
-    return Type::evaluate();
+bool TemplatedType::isDefinedByReference() const {
+    return true;
+}
+
+std::vector<Reference<Type>> TemplatedType::getReferences() const {
+    return {mElementType};
 }
 
 status_t TemplatedType::validate() const {
@@ -511,8 +527,6 @@ status_t TemplatedType::validate() const {
         return UNKNOWN_ERROR;
     }
 
-    status_t err = mElementType->callForReference(&Type::validate);
-    if (err != OK) return err;
     return Type::validate();
 }
 

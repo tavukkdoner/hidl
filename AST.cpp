@@ -82,16 +82,91 @@ bool AST::containsInterfaces() const {
     return mRootScope.containsInterfaces();
 }
 
+void AST::buildGraph() {
+    buildGraphFromNode(&mRootScope);
+}
+
+void AST::buildGraphFromNode(const Type* type) {
+    bool isDefined = definitionGraph.find(type) != definitionGraph.end();
+    CHECK(isDefined == (referenceGraph.find(type) != referenceGraph.end()));
+
+    // Typedefs could cause that
+    if (isDefined) return;
+
+    definitionGraph[type] = type->getDefinedTypes();
+    referenceGraph[type] = type->getReferences();
+
+    for (const Type* nextType : definitionGraph[type]) {
+        buildGraphFromNode(nextType);
+    }
+
+    for (const Reference<Type>& nextType : referenceGraph[type]) {
+        if (nextType->isDefinedByReference()) {
+            buildGraphFromNode(nextType.get());
+        }
+    }
+}
+
+status_t AST::postParse() {
+    buildGraph();
+
+    status_t err = resolveInheritance();
+    if (err != OK) return err;
+    err = evaluate();
+    if (err != OK) return err;
+    err = validate();
+    if (err != OK) return err;
+
+    return OK;
+}
+
+status_t AST::proceedRecursivePass(const std::function<status_t(Type*)>& func, Type* type) {
+    status_t err = func(type);
+    if (err != OK) return err;
+
+    for (Type* nextType : definitionGraph.at(type)) {
+        err = proceedRecursivePass(func, nextType);
+        if (err != OK) return err;
+    }
+
+    for (const Reference<Type>& nextType : referenceGraph.at(type)) {
+        if (!nextType->isDefinedByReference()) continue;
+        err = proceedRecursivePass(func, nextType.get());
+        if (err != OK) return err;
+    }
+
+    return OK;
+}
+
+status_t AST::proceedRecursivePass(const std::function<status_t(const Type*)>& func,
+                                   const Type* type) const {
+    status_t err = func(type);
+    if (err != OK) return err;
+
+    for (const Type* nextType : definitionGraph.at(type)) {
+        err = proceedRecursivePass(func, nextType);
+        if (err != OK) return err;
+    }
+
+    for (const Reference<Type>& nextType : referenceGraph.at(type)) {
+        if (!nextType->isDefinedByReference()) continue;
+        err = proceedRecursivePass(func, nextType.get());
+        if (err != OK) return err;
+    }
+
+    return OK;
+}
+
 status_t AST::resolveInheritance() {
-    return mRootScope.resolveInheritance();
+    return proceedRecursivePass(&Type::resolveInheritance, &mRootScope);
 }
 
 status_t AST::evaluate() {
-    return mRootScope.evaluate();
+    return proceedRecursivePass(&Type::evaluate, &mRootScope);
 }
 
 status_t AST::validate() const {
-    return mRootScope.validate();
+    return proceedRecursivePass(&Type::validate, &mRootScope);
 }
 
 bool AST::addImport(const char *import) {
