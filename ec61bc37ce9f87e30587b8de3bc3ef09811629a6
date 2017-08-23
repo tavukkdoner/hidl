@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "7063f01f_39427521",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "So, how do we want it to be now?",
+      "parentUuid": "9cd99dad_1d70dcda",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05ac7226_f1e9491b",
         "filename": "AST.h",
         "patchSetId": 1
@@ -154,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "13ec5750_9ce7e96b",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05ac7226_f1e9491b",
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54e00c15_2abfc890",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
@@ -165,6 +207,30 @@
       "writtenOn": "2017-08-22T23:22:48Z",
       "side": 1,
       "message": "just *field is fine? since *field is already a NamedReference?",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1913c242_8582d091",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "Yes, fixed in other places.",
+      "parentUuid": "54e00c15_2abfc890",
       "range": {
         "startLine": 43,
         "startChar": 22,
@@ -247,6 +313,30 @@
     },
     {
       "key": {
+        "uuid": "071e872e_3c72e78e",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "521f5193_f97f1352",
+      "range": {
+        "startLine": 472,
+        "startChar": 8,
+        "endLine": 472,
+        "endChar": 12
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84a7c426_9fa94ff7",
         "filename": "Reference.h",
         "patchSetId": 1
@@ -270,6 +360,30 @@
     },
     {
       "key": {
+        "uuid": "1d3393a5_329cea5c",
+        "filename": "Reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "Yeah, it was WIP",
+      "parentUuid": "84a7c426_9fa94ff7",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85ee426a_3935477c",
         "filename": "Scope.h",
         "patchSetId": 1
@@ -281,6 +395,30 @@
       "writtenOn": "2017-08-22T23:22:48Z",
       "side": 1,
       "message": "const std::vector\u003cNamedType*\u003e \u0026getDefinedTypes() const { return mTypes; }\n\n?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "ec61bc37ce9f87e30587b8de3bc3ef09811629a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74d6361_6e916810",
+        "filename": "Scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-23T20:27:47Z",
+      "side": 1,
+      "message": "It is usually a temporary object.",
+      "parentUuid": "85ee426a_3935477c",
       "range": {
         "startLine": 57,
         "startChar": 4,
