@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69adc38c_3a9850dc",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:06:14Z",
+      "side": 1,
+      "message": "(not actionable) both tenses actually work here but mean different things :D",
+      "range": {
+        "startLine": 126,
+        "startChar": 38,
+        "endLine": 126,
+        "endChar": 39
+      },
+      "revId": "e6b2555bbd56e43219d727a851d02cc5956b5961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d56e4ef5_ac1d174b",
+        "filename": "test/error_test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:06:14Z",
+      "side": 1,
+      "message": "(not actionable in this CL) yeah, we really do need to change this to a loop. Either you or I can followup and fix it. We could also make the output better (so it tells you which test fails/what the output is) and also retain this in the build system (so it can never break).",
+      "revId": "e6b2555bbd56e43219d727a851d02cc5956b5961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd70a14_7ab4b75b",
+        "filename": "test/error_test/enum_unique_field_names_extends/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:06:14Z",
+      "side": 1,
+      "message": "Package name is wrong ;)",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "e6b2555bbd56e43219d727a851d02cc5956b5961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a438155_416b72f1",
+        "filename": "test/error_test/enum_unique_field_names_extends/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:06:14Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt to add a comment saying \u0027// error here\u0027 or similar",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "e6b2555bbd56e43219d727a851d02cc5956b5961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
