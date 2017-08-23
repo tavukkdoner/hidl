@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4000ffb2_9ec963a5",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-23T09:38:41Z",
+      "side": 1,
+      "message": "This seems to me like the wrong place to fix this problem; if FQName is android.hardware.nfc@1.0::INfc, I certainly would expect inPackage(\"android.hardware.nfc\") to return true - the FQName *is* in that package. \n\nIt\u0027s just that we don\u0027t want others to directly use the top-level packages we have defined (eg android.hardware). I think that can be enforced in other ways, but if you want to use this function, I would give it a different name and make the behavior clear in the comments.",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 507,
+        "endChar": 66
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
