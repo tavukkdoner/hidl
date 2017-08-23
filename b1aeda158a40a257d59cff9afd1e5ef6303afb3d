@@ -22,6 +22,30 @@
       "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72f221ab_a3267c6b",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T16:43:17Z",
+      "side": 1,
+      "message": "+1, in fact I think we are depending on this behavior somewhere else (there are many incl. on device things that depend on libhidl-gen-utils).",
+      "parentUuid": "4000ffb2_9ec963a5",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 507,
+        "endChar": 66
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
