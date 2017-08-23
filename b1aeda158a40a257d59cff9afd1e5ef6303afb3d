@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd6642b6_bd0196c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T16:49:05Z",
+      "side": 1,
+      "message": "this is prohibited in practice since it doesn\u0027t match a package root and package roots are required to not be inside each other.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 9
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51855fb1_d43a8372",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T16:49:05Z",
+      "side": 1,
+      "message": "I kind of like allowing this. HAL files directly in the package root. Why not?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4000ffb2_9ec963a5",
         "filename": "utils/FQName.cpp",
         "patchSetId": 4
