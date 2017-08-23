@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e067f573_bdeeca36",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:46:53Z",
+      "side": 1,
+      "message": "nit: \u0027opt_annotations scope_declaration\u0027 directly here, same with typedefs",
+      "revId": "df3c57e9036100aa7ea31557d32c20357951b324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1557c0e4_eacf7ffe",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:46:53Z",
+      "side": 1,
+      "message": "maybe: ERROR: typedefs cannot be annotated",
+      "range": {
+        "startLine": 709,
+        "startChar": 35,
+        "endLine": 709,
+        "endChar": 38
+      },
+      "revId": "df3c57e9036100aa7ea31557d32c20357951b324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6e6f6ee_73ab23e9",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -18,6 +58,29 @@
         "startChar": 34,
         "endLine": 922,
         "endChar": 51
+      },
+      "revId": "df3c57e9036100aa7ea31557d32c20357951b324",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd325e4_b7204749",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-23T17:46:53Z",
+      "side": 1,
+      "message": "can you also add a test that we don\u0027t have:\nstruct Foo {\n    interface IBar {\n        ...;\n    };\n};\nnow?",
+      "range": {
+        "startLine": 922,
+        "startChar": 6,
+        "endLine": 922,
+        "endChar": 33
       },
       "revId": "df3c57e9036100aa7ea31557d32c20357951b324",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
