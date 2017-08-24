@@ -82,6 +82,9 @@ struct AST {
     // syntax restrictions
     status_t validate() const;
 
+    // TODO: ...
+    status_t checkAcyclic() const;
+
     status_t generateCpp(const std::string &outputPath) const;
     status_t generateCppHeaders(const std::string &outputPath) const;
     status_t generateCppSources(const std::string &outputPath) const;

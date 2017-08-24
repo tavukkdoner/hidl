@@ -475,6 +475,16 @@ std::vector<Reference<Type>> Interface::getReferences() const {
     return ret;
 }
 
+std::vector<Reference<Type>> Interface::getStrongReferences() const {
+    // TODO ...
+
+    std::vector<Reference<Type>> ret;
+    if (superType() != nullptr) {
+        ret.push_back(mSuperType);
+    }
+    return ret;
+}
+
 status_t Interface::resolveInheritance() {
     size_t serial = FIRST_CALL_TRANSACTION;
     for (const auto* ancestor : superTypeChain()) {
