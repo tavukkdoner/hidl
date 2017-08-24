@@ -504,7 +504,7 @@ status_t AST::generateInterfaceHeader(const std::string &outputPath) const {
 
             if (elidedReturn) {
                 out << "virtual ::android::hardware::Return<";
-                out << elidedReturn->type().getCppResultType() << "> ";
+                out << elidedReturn->type()->getCppResultType() << "> ";
             } else {
                 out << "virtual ::android::hardware::Return<void> ";
             }
@@ -627,31 +627,31 @@ status_t AST::emitTypeDeclarations(Formatter &out) const {
 
 static void wrapPassthroughArg(Formatter& out, const NamedReference<Type>* arg,
                                bool addPrefixToName, std::function<void(void)> handleError) {
-    if (!arg->type().isInterface()) {
+    if (!arg->type()->isInterface()) {
         return;
     }
     std::string name = (addPrefixToName ? "_hidl_out_" : "") + arg->name();
     std::string wrappedName = (addPrefixToName ? "_hidl_out_wrapped_" : "_hidl_wrapped_")
             + arg->name();
-    const Interface &iface = static_cast<const Interface &>(arg->type());
-    out << iface.getCppStackType() << " " << wrappedName << ";\n";
+    const Interface* iface = static_cast<const Interface*>(arg->type());
+    out << iface->getCppStackType() << " " << wrappedName << ";\n";
     // TODO(elsk): b/33754152 Should not wrap this if object is Bs*
-    out.sIf(name + " != nullptr && !" + name + "->isRemote()", [&] {
-        out << wrappedName
-            << " = "
-            << iface.fqName().cppName()
-            << "::castFrom(::android::hardware::details::wrapPassthrough<"
-            << iface.fqName().cppName()
-            << ">("
-            << name << "));\n";
-        out.sIf(wrappedName + " == nullptr", [&] {
-            // Fatal error. Happens when the BsFoo class is not found in the binary
-            // or any dynamic libraries.
-            handleError();
-        }).endl();
-    }).sElse([&] {
-        out << wrappedName << " = " << name << ";\n";
-    }).endl().endl();
+    out.sIf(name + " != nullptr && !" + name + "->isRemote()",
+            [&] {
+                out << wrappedName << " = " << iface->fqName().cppName()
+                    << "::castFrom(::android::hardware::details::wrapPassthrough<"
+                    << iface->fqName().cppName() << ">(" << name << "));\n";
+                out.sIf(wrappedName + " == nullptr",
+                        [&] {
+                            // Fatal error. Happens when the BsFoo class is not found in the binary
+                            // or any dynamic libraries.
+                            handleError();
+                        })
+                    .endl();
+            })
+        .sElse([&] { out << wrappedName << " = " << name << ";\n"; })
+        .endl()
+        .endl();
 }
 
 status_t AST::generatePassthroughMethod(Formatter &out,
@@ -702,9 +702,7 @@ status_t AST::generatePassthroughMethod(Formatter &out,
                "mInstrumentationCallbacks = this->mInstrumentationCallbacks\n"
             << "#endif // __ANDROID_DEBUGGABLE__\n";
         for (const auto &arg : method->args()) {
-            out << ", "
-                << (arg->type().isInterface() ? "_hidl_wrapped_" : "")
-                << arg->name();
+            out << ", " << (arg->type()->isInterface() ? "_hidl_wrapped_" : "") << arg->name();
         }
         out << "] {\n";
         out.indent();
@@ -714,8 +712,8 @@ status_t AST::generatePassthroughMethod(Formatter &out,
         << method->name()
         << "(";
 
-    out.join(method->args().begin(), method->args().end(), ", ", [&](const auto &arg) {
-        out << (arg->type().isInterface() ? "_hidl_wrapped_" : "") << arg->name();
+    out.join(method->args().begin(), method->args().end(), ", ", [&](const auto& arg) {
+        out << (arg->type()->isInterface() ? "_hidl_wrapped_" : "") << arg->name();
     });
     if (returnsValue && elidedReturn == nullptr) {
         // never true if oneway since oneway methods don't return values
@@ -748,8 +746,8 @@ status_t AST::generatePassthroughMethod(Formatter &out,
         }
 
         out << "_hidl_cb(";
-        out.join(method->results().begin(), method->results().end(), ", ", [&](const auto &arg) {
-            out << (arg->type().isInterface() ? "_hidl_out_wrapped_" : "_hidl_out_")
+        out.join(method->results().begin(), method->results().end(), ", ", [&](const auto& arg) {
+            out << (arg->type()->isInterface() ? "_hidl_out_wrapped_" : "_hidl_out_")
                 << arg->name();
         });
         out << ");\n";
@@ -761,7 +759,7 @@ status_t AST::generatePassthroughMethod(Formatter &out,
         // used by generateCppInstrumentationCall
         if (elidedReturn != nullptr) {
             out << "#ifdef __ANDROID_DEBUGGABLE__\n"
-                << elidedReturn->type().getCppResultType() << " _hidl_out_" << elidedReturn->name()
+                << elidedReturn->type()->getCppResultType() << " _hidl_out_" << elidedReturn->name()
                 << " = _hidl_return;\n"
                 << "#endif // __ANDROID_DEBUGGABLE__\n";
         }
@@ -1242,11 +1240,9 @@ void AST::declareCppReaderLocals(Formatter& out, const std::vector<NamedReferenc
     }
 
     for (const auto &arg : args) {
-        const Type &type = arg->type();
+        const Type* type = arg->type();
 
-        out << type.getCppResultType()
-            << " "
-            << (forResults ? "_hidl_out_" : "") + arg->name()
+        out << type->getCppResultType() << " " << (forResults ? "_hidl_out_" : "") + arg->name()
             << ";\n";
     }
 
@@ -1256,31 +1252,22 @@ void AST::declareCppReaderLocals(Formatter& out, const std::vector<NamedReferenc
 void AST::emitCppReaderWriter(Formatter& out, const std::string& parcelObj, bool parcelObjIsPointer,
                               const NamedReference<Type>* arg, bool isReader, Type::ErrorMode mode,
                               bool addPrefixToName) const {
-    const Type &type = arg->type();
+    const Type* type = arg->type();
 
-    type.emitReaderWriter(
-            out,
-            addPrefixToName ? ("_hidl_out_" + arg->name()) : arg->name(),
-            parcelObj,
-            parcelObjIsPointer,
-            isReader,
-            mode);
+    type->emitReaderWriter(out, addPrefixToName ? ("_hidl_out_" + arg->name()) : arg->name(),
+                           parcelObj, parcelObjIsPointer, isReader, mode);
 }
 
 void AST::emitCppResolveReferences(Formatter& out, const std::string& parcelObj,
                                    bool parcelObjIsPointer, const NamedReference<Type>* arg,
                                    bool isReader, Type::ErrorMode mode,
                                    bool addPrefixToName) const {
-    const Type &type = arg->type();
-    if(type.needsResolveReferences()) {
-        type.emitResolveReferences(
-                out,
-                addPrefixToName ? ("_hidl_out_" + arg->name()) : arg->name(),
-                isReader, // nameIsPointer
-                parcelObj,
-                parcelObjIsPointer,
-                isReader,
-                mode);
+    const Type* type = arg->type();
+    if (type->needsResolveReferences()) {
+        type->emitResolveReferences(out,
+                                    addPrefixToName ? ("_hidl_out_" + arg->name()) : arg->name(),
+                                    isReader,  // nameIsPointer
+                                    parcelObj, parcelObjIsPointer, isReader, mode);
     }
 }
 
@@ -1397,7 +1384,7 @@ status_t AST::generateStaticProxyMethodSource(Formatter &out,
     bool hasInterfaceArgument = false;
     // First DFS: write all buffers and resolve pointers for parent
     for (const auto &arg : method->args()) {
-        if (arg->type().isInterface()) {
+        if (arg->type()->isInterface()) {
             hasInterfaceArgument = true;
         }
         emitCppReaderWriter(
@@ -1472,12 +1459,13 @@ status_t AST::generateStaticProxyMethodSource(Formatter &out,
         if (returnsValue && elidedReturn == nullptr) {
             out << "_hidl_cb(";
 
-            out.join(method->results().begin(), method->results().end(), ", ", [&] (const auto &arg) {
-                if (arg->type().resultNeedsDeref()) {
-                    out << "*";
-                }
-                out << "_hidl_out_" << arg->name();
-            });
+            out.join(method->results().begin(), method->results().end(), ", ",
+                     [&](const auto& arg) {
+                         if (arg->type()->resultNeedsDeref()) {
+                             out << "*";
+                         }
+                         out << "_hidl_out_" << arg->name();
+                     });
 
             out << ");\n\n";
         }
@@ -1491,8 +1479,8 @@ status_t AST::generateStaticProxyMethodSource(Formatter &out,
     if (elidedReturn != nullptr) {
         out << "_hidl_status.setFromStatusT(_hidl_err);\n";
         out << "return ::android::hardware::Return<";
-        out << elidedReturn->type().getCppResultType()
-            << ">(_hidl_out_" << elidedReturn->name() << ");\n\n";
+        out << elidedReturn->type()->getCppResultType() << ">(_hidl_out_" << elidedReturn->name()
+            << ");\n\n";
     } else {
         out << "_hidl_status.setFromStatusT(_hidl_err);\n";
         out << "return ::android::hardware::Return<void>();\n\n";
@@ -1504,7 +1492,7 @@ status_t AST::generateStaticProxyMethodSource(Formatter &out,
     out << "_hidl_status.setFromStatusT(_hidl_err);\n";
     out << "return ::android::hardware::Return<";
     if (elidedReturn != nullptr) {
-        out << method->results().at(0)->type().getCppResultType();
+        out << method->results().at(0)->type()->getCppResultType();
     } else {
         out << "void";
     }
@@ -1826,15 +1814,11 @@ status_t AST::generateStaticStubMethodSource(Formatter &out,
     }
 
     if (elidedReturn != nullptr) {
-        out << elidedReturn->type().getCppResultType()
-            << " _hidl_out_"
-            << elidedReturn->name()
-            << " = "
-            << callee << "->" << method->name()
-            << "(";
+        out << elidedReturn->type()->getCppResultType() << " _hidl_out_" << elidedReturn->name()
+            << " = " << callee << "->" << method->name() << "(";
 
-        out.join(method->args().begin(), method->args().end(), ", ", [&] (const auto &arg) {
-            if (arg->type().resultNeedsDeref()) {
+        out.join(method->args().begin(), method->args().end(), ", ", [&](const auto& arg) {
+            if (arg->type()->resultNeedsDeref()) {
                 out << "*";
             }
             out << arg->name();
@@ -1844,13 +1828,10 @@ status_t AST::generateStaticStubMethodSource(Formatter &out,
         out << "::android::hardware::writeToParcel(::android::hardware::Status::ok(), "
             << "_hidl_reply);\n\n";
 
-        elidedReturn->type().emitReaderWriter(
-                out,
-                "_hidl_out_" + elidedReturn->name(),
-                "_hidl_reply",
-                true, /* parcelObjIsPointer */
-                false, /* isReader */
-                Type::ErrorMode_Ignore);
+        elidedReturn->type()->emitReaderWriter(out, "_hidl_out_" + elidedReturn->name(),
+                                               "_hidl_reply", true, /* parcelObjIsPointer */
+                                               false,               /* isReader */
+                                               Type::ErrorMode_Ignore);
 
         emitCppResolveReferences(
                 out,
@@ -1874,8 +1855,8 @@ status_t AST::generateStaticStubMethodSource(Formatter &out,
 
         out << callee << "->" << method->name() << "(";
 
-        out.join(method->args().begin(), method->args().end(), ", ", [&] (const auto &arg) {
-            if (arg->type().resultNeedsDeref()) {
+        out.join(method->args().begin(), method->args().end(), ", ", [&](const auto& arg) {
+            if (arg->type()->resultNeedsDeref()) {
                 out << "*";
             }
 
@@ -2239,9 +2220,7 @@ void AST::generateCppInstrumentationCall(
             event_str = "InstrumentationEvent::SERVER_API_ENTRY";
             for (const auto &arg : method->args()) {
                 out << "_hidl_args.push_back((void *)"
-                    << (arg->type().resultNeedsDeref() ? "" : "&")
-                    << arg->name()
-                    << ");\n";
+                    << (arg->type()->resultNeedsDeref() ? "" : "&") << arg->name() << ");\n";
             }
             break;
         }
@@ -2270,9 +2249,7 @@ void AST::generateCppInstrumentationCall(
             event_str = "InstrumentationEvent::CLIENT_API_EXIT";
             for (const auto &arg : method->results()) {
                 out << "_hidl_args.push_back((void *)"
-                    << (arg->type().resultNeedsDeref() ? "" : "&")
-                    << "_hidl_out_"
-                    << arg->name()
+                    << (arg->type()->resultNeedsDeref() ? "" : "&") << "_hidl_out_" << arg->name()
                     << ");\n";
             }
             break;

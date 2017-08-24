@@ -310,7 +310,7 @@ bool Interface::fillHashChainMethod(Method *method) const {
     if (method->name() != "getHashChain") {
         return false;
     }
-    const VectorType *chainType = static_cast<const VectorType *>(&method->results()[0]->type());
+    const VectorType* chainType = static_cast<const VectorType*>(method->results()[0]->type());
     const ArrayType *digestType = static_cast<const ArrayType *>(chainType->getElementType());
 
     method->fillImplementation(
@@ -377,41 +377,38 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
 
     method->fillImplementation(
         HIDL_GET_REF_INFO_TRANSACTION,
-        {
-            {IMPL_INTERFACE,
-                [](auto &out) {
-                    // getDebugInfo returns N/A for local objects.
-                    out << "_hidl_cb({ -1 /* pid */, 0 /* ptr */, \n"
-                        << sArch
-                        << "});\n"
-                        << "return ::android::hardware::Void();";
-                }
-            },
-            {IMPL_STUB_IMPL,
-                [](auto &out) {
-                    out << "_hidl_cb(";
-                    out.block([&] {
-                        out << "::android::hardware::details::debuggable()"
-                            << "? getpid() : -1 /* pid */,\n"
-                            << "::android::hardware::details::debuggable()"
-                            << "? reinterpret_cast<uint64_t>(this) : 0 /* ptr */,\n"
-                            << sArch << "\n";
-                    });
-                    out << ");\n"
-                        << "return ::android::hardware::Void();";
-                }
-            }
-        }, /* cppImpl */
-        { { IMPL_INTERFACE, [method](auto &out) {
-            const Type &refInfo = method->results().front()->type();
-            out << refInfo.getJavaType(false /* forInitializer */) << " info = new "
-                << refInfo.getJavaType(true /* forInitializer */) << "();\n"
-                // TODO(b/34777099): PID for java.
-                << "info.pid = -1;\n"
-                << "info.ptr = 0;\n"
-                << "info.arch = android.hidl.base.V1_0.DebugInfo.Architecture.UNKNOWN;"
-                << "return info;";
-        } } } /* javaImpl */
+        {{IMPL_INTERFACE,
+          [](auto& out) {
+              // getDebugInfo returns N/A for local objects.
+              out << "_hidl_cb({ -1 /* pid */, 0 /* ptr */, \n"
+                  << sArch << "});\n"
+                  << "return ::android::hardware::Void();";
+          }},
+         {IMPL_STUB_IMPL,
+          [](auto& out) {
+              out << "_hidl_cb(";
+              out.block([&] {
+                  out << "::android::hardware::details::debuggable()"
+                      << "? getpid() : -1 /* pid */,\n"
+                      << "::android::hardware::details::debuggable()"
+                      << "? reinterpret_cast<uint64_t>(this) : 0 /* ptr */,\n"
+                      << sArch << "\n";
+              });
+              out << ");\n"
+                  << "return ::android::hardware::Void();";
+          }}}, /* cppImpl */
+        {{IMPL_INTERFACE,
+          [method](auto& out) {
+              const Type* refInfo = method->results().front()->type();
+              out << refInfo->getJavaType(false /* forInitializer */) << " info = new "
+                  << refInfo->getJavaType(true /* forInitializer */)
+                  << "();\n"
+                  // TODO(b/34777099): PID for java.
+                  << "info.pid = -1;\n"
+                  << "info.ptr = 0;\n"
+                  << "info.arch = android.hidl.base.V1_0.DebugInfo.Architecture.UNKNOWN;"
+                  << "return info;";
+          }}} /* javaImpl */
     );
 
     return true;
@@ -871,7 +868,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         for (const auto &result : method->results()) {
             out << "return_type_hidl: {\n";
             out.indent();
-            status_t status = result->type().emitVtsAttributeType(out);
+            status_t status = result->type()->emitVtsAttributeType(out);
             if (status != OK) {
                 return status;
             }
@@ -882,7 +879,7 @@ status_t Interface::emitVtsMethodDeclaration(Formatter &out) const {
         for (const auto &arg : method->args()) {
             out << "arg: {\n";
             out.indent();
-            status_t status = arg->type().emitVtsAttributeType(out);
+            status_t status = arg->type()->emitVtsAttributeType(out);
             if (status != OK) {
                 return status;
             }
