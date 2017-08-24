@@ -47,19 +47,19 @@ std::vector<Reference<Type>> CompoundType::getReferences() const {
 
 status_t CompoundType::validate() const {
     for (const auto* field : *mFields) {
-        const Type& type = field->type();
+        const Type* type = field->get();
 
-        if (type.isBinder()
-                || (type.isVector()
+        if (type->isBinder()
+                || (type->isVector()
                     && static_cast<const VectorType *>(
-                        &type)->isVectorOfBinders())) {
+                        type)->isVectorOfBinders())) {
             std::cerr << "ERROR: Struct/Union must not contain references to interfaces at "
                       << field->location() << "\n";
             return UNKNOWN_ERROR;
         }
 
         if (mStyle == STYLE_UNION) {
-            if (type.needsEmbeddedReadWrite()) {
+            if (type->needsEmbeddedReadWrite()) {
                 std::cerr << "ERROR: Union must not contain any types that need fixup at "
                           << field->location() << "\n";
                 return UNKNOWN_ERROR;
@@ -97,7 +97,7 @@ bool CompoundType::canCheckEquality() const {
         return false;
     }
     for (const auto &field : *mFields) {
-        if (!field->type().canCheckEquality()) {
+        if (!(*field)->canCheckEquality()) {
             return false;
         }
     }
@@ -384,7 +384,7 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
 
     if (containsPointer()) {
         for (const auto &field : *mFields) {
-            out << field->type().getCppStackType()
+            out << (*field)->getCppStackType()
                 << " "
                 << field->name()
                 << ";\n";
@@ -400,7 +400,7 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
         size_t offset = 0;
         for (const auto &field : *mFields) {
             size_t fieldAlign, fieldSize;
-            field->type().getAlignmentAndSize(&fieldAlign, &fieldSize);
+            (*field)->getAlignmentAndSize(&fieldAlign, &fieldSize);
 
             size_t pad = offset % fieldAlign;
             if (pad > 0) {
@@ -408,7 +408,7 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
             }
 
             if (pass == 0) {
-                out << field->type().getCppStackType()
+                out << (*field)->getCppStackType()
                     << " "
                     << field->name()
                     << " __attribute__ ((aligned("
@@ -552,7 +552,7 @@ status_t CompoundType::emitTypeDefinitions(Formatter& out, const std::string& pr
                 out << ", ";
             }
             out << "." << field->name() << " = \";\n";
-            field->type().emitDump(out, "os", "o." + field->name());
+            (*field)->emitDump(out, "os", "o." + field->name());
         }
 
         out << "os += \"}\"; return os;\n";
@@ -602,7 +602,7 @@ status_t CompoundType::emitJavaTypeDeclarations(
     for (const auto &field : *mFields) {
         out << "public ";
 
-        field->type().emitJavaFieldInitializer(out, field->name());
+        (*field)->emitJavaFieldInitializer(out, field->name());
     }
 
     if (!mFields->empty()) {
@@ -626,7 +626,7 @@ status_t CompoundType::emitJavaTypeDeclarations(
             }).endl();
             out << fullJavaName() << " other = (" << fullJavaName() << ")otherObject;\n";
             for (const auto &field : *mFields) {
-                std::string condition = (field->type().isScalar() || field->type().isEnum())
+                std::string condition = ((*field)->isScalar() || (*field)->isEnum())
                     ? "this." + field->name() + " != other." + field->name()
                     : ("!android.os.HidlSupport.deepEquals(this." + field->name()
                             + ", other." + field->name() + ")");
@@ -663,7 +663,7 @@ status_t CompoundType::emitJavaTypeDeclarations(
                 out << ", ";
             }
             out << "." << field->name() << " = \");\n";
-            field->type().emitJavaDump(out, "builder", "this." + field->name());
+            (*field)->emitJavaDump(out, "builder", "this." + field->name());
         }
         out << "builder.append(\"}\");\nreturn builder.toString();\n";
     }).endl().endl();
@@ -723,14 +723,14 @@ status_t CompoundType::emitJavaTypeDeclarations(
     size_t offset = 0;
     for (const auto &field : *mFields) {
         size_t fieldAlign, fieldSize;
-        field->type().getAlignmentAndSize(&fieldAlign, &fieldSize);
+        (*field)->getAlignmentAndSize(&fieldAlign, &fieldSize);
 
         size_t pad = offset % fieldAlign;
         if (pad > 0) {
             offset += fieldAlign - pad;
         }
 
-        field->type().emitJavaFieldReaderWriter(
+        (*field)->emitJavaFieldReaderWriter(
                 out,
                 0 /* depth */,
                 "parcel",
@@ -797,14 +797,14 @@ status_t CompoundType::emitJavaTypeDeclarations(
     offset = 0;
     for (const auto &field : *mFields) {
         size_t fieldAlign, fieldSize;
-        field->type().getAlignmentAndSize(&fieldAlign, &fieldSize);
+        (*field)->getAlignmentAndSize(&fieldAlign, &fieldSize);
 
         size_t pad = offset % fieldAlign;
         if (pad > 0) {
             offset += fieldAlign - pad;
         }
 
-        field->type().emitJavaFieldReaderWriter(
+        (*field)->emitJavaFieldReaderWriter(
                 out,
                 0 /* depth */,
                 "parcel",
@@ -839,7 +839,7 @@ void CompoundType::emitStructReaderWriter(
 
     bool useName = false;
     for (const auto &field : *mFields) {
-        if (field->type().useNameInEmitReaderWriterEmbedded(isReader)) {
+        if ((*field)->useNameInEmitReaderWriterEmbedded(isReader)) {
             useName = true;
             break;
         }
@@ -868,11 +868,11 @@ void CompoundType::emitStructReaderWriter(
     out << "::android::status_t _hidl_err = ::android::OK;\n\n";
 
     for (const auto &field : *mFields) {
-        if (!field->type().needsEmbeddedReadWrite()) {
+        if (!(*field)->needsEmbeddedReadWrite()) {
             continue;
         }
 
-        field->type().emitReaderWriterEmbedded(
+        (*field)->emitReaderWriterEmbedded(
                 out,
                 0 /* depth */,
                 name + "." + field->name() + error,
@@ -903,7 +903,7 @@ void CompoundType::emitResolveReferenceDef(Formatter& out, const std::string& pr
 
     bool useParent = false;
     for (const auto &field : *mFields) {
-        if (field->type().useParentInEmitResolveReferencesEmbedded()) {
+        if ((*field)->useParentInEmitResolveReferencesEmbedded()) {
             useParent = true;
             break;
         }
@@ -942,11 +942,11 @@ void CompoundType::emitResolveReferenceDef(Formatter& out, const std::string& pr
     std::string error = useParent ? "" : "\n#error\n";
 
     for (const auto &field : *mFields) {
-        if (!field->type().needsResolveReferences()) {
+        if (!(*field)->needsResolveReferences()) {
             continue;
         }
 
-        field->type().emitResolveReferencesEmbedded(
+        (*field)->emitResolveReferencesEmbedded(
             out,
             0 /* depth */,
             nameDeref + field->name(),
@@ -978,7 +978,7 @@ bool CompoundType::needsEmbeddedReadWrite() const {
     }
 
     for (const auto &field : *mFields) {
-        if (field->type().needsEmbeddedReadWrite()) {
+        if ((*field)->needsEmbeddedReadWrite()) {
             return true;
         }
     }
@@ -992,7 +992,7 @@ bool CompoundType::needsResolveReferences() const {
     }
 
     for (const auto &field : *mFields) {
-        if (field->type().needsResolveReferences()) {
+        if ((*field)->needsResolveReferences()) {
             return true;
         }
     }
@@ -1047,7 +1047,7 @@ status_t CompoundType::emitVtsTypeDeclarations(Formatter &out) const {
         }
         out.indent();
         out << "name: \"" << field->name() << "\"\n";
-        status_t status = field->type().emitVtsAttributeType(out);
+        status_t status = (*field)->emitVtsAttributeType(out);
         if (status != OK) {
             return status;
         }
@@ -1070,7 +1070,7 @@ bool CompoundType::isJavaCompatible() const {
     }
 
     for (const auto &field : *mFields) {
-        if (!field->type().isJavaCompatible()) {
+        if (!(*field)->isJavaCompatible()) {
             return false;
         }
     }
@@ -1084,7 +1084,7 @@ bool CompoundType::containsPointer() const {
     }
 
     for (const auto &field : *mFields) {
-        if (field->type().containsPointer()) {
+        if ((*field)->containsPointer()) {
             return true;
         }
     }
@@ -1103,7 +1103,7 @@ void CompoundType::getAlignmentAndSize(size_t *align, size_t *size) const {
         // fields' aligments.
 
         size_t fieldAlign, fieldSize;
-        field->type().getAlignmentAndSize(&fieldAlign, &fieldSize);
+        (*field)->getAlignmentAndSize(&fieldAlign, &fieldSize);
 
         size_t pad = offset % fieldAlign;
         if (pad > 0) {
