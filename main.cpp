@@ -1310,6 +1310,11 @@ extern "C" const char *__asan_default_options() {
     return "detect_leaks=0";
 }
 
+extern "C" {
+#include <dirent.h>
+#include <sys/types.h>
+}
+
 int main(int argc, char **argv) {
     std::string outputPath;
     std::string rootPath;
@@ -1441,6 +1446,14 @@ int main(int argc, char **argv) {
         {
             if (outputPath.empty()) {
                 outputPath = rootPath;
+            } else {
+                DIR* dir = opendir(outputPath.c_str());
+                if (dir) {
+                    if (outputPath[outputPath.size() - 1] != '/') {
+                        outputPath += "/";
+                    }
+                    closedir(dir);
+                }
             }
 
             break;
