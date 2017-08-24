@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40bafbb0_eacc30d6",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T23:09:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7f808a2_5d5ff15a",
+      "revId": "2dea638c17fe2736b62a2c136aa75d7ec6f1e75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36356db2_6c7039b7",
         "filename": "Type.h",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "2dea638c17fe2736b62a2c136aa75d7ec6f1e75f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e24081_fe3122d8",
+        "filename": "Type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T23:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36356db2_6c7039b7",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "2dea638c17fe2736b62a2c136aa75d7ec6f1e75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
