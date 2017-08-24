@@ -66,7 +66,7 @@ status_t AST::generateJavaTypes(
         path.append(".java");
 
         CHECK(Coordinator::MakeParentHierarchy(path)) << path;
-        FILE *file = fopen(path.c_str(), "w");
+        FILE *file = GenerateFile(path);
 
         if (file == NULL) {
             return -errno;
@@ -123,7 +123,7 @@ status_t AST::generateJava(
     path.append(".java");
 
     CHECK(Coordinator::MakeParentHierarchy(path));
-    FILE *file = fopen(path.c_str(), "w");
+    FILE *file = GenerateFile(path);
 
     if (file == NULL) {
         return -errno;

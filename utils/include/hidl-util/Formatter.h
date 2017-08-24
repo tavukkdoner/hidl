@@ -20,9 +20,15 @@
 
 #include <android-base/macros.h>
 #include <functional>
+#include <iostream>
 #include <string>
 
 namespace android {
+
+inline FILE* GenerateFile(std::string path) {
+  std::cout << "-> " << path << std::endl;
+  return fopen(path.c_str(), "w");
+}
 
 // Two styles to use a Formatter.
 // One is with .indent() calls and operator<<.

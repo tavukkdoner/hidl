@@ -94,7 +94,7 @@ status_t AST::generateStubImplHeader(const std::string &outputPath) const {
     path.append(".h");
 
     CHECK(Coordinator::MakeParentHierarchy(path));
-    FILE *file = fopen(path.c_str(), "w");
+    FILE *file = GenerateFile(path);
 
     if (file == NULL) {
         return -errno;
@@ -181,7 +181,7 @@ status_t AST::generateStubImplSource(const std::string &outputPath) const {
     path.append(".cpp");
 
     CHECK(Coordinator::MakeParentHierarchy(path));
-    FILE *file = fopen(path.c_str(), "w");
+    FILE *file = GenerateFile(path);
 
     if (file == NULL) {
         return -errno;

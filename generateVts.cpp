@@ -64,7 +64,7 @@ status_t AST::generateVts(const std::string &outputPath) const {
     path.append(".vts");
 
     CHECK(Coordinator::MakeParentHierarchy(path));
-    FILE *file = fopen(path.c_str(), "w");
+    FILE *file = GenerateFile(path);
 
     if (file == NULL) {
         return -errno;

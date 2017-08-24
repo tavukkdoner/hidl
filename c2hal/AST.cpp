@@ -258,7 +258,7 @@ status_t AST::generateCode() const {
 status_t AST::generateFile(CompositeDeclaration* declaration) const {
     std::string fileName = declaration->getInterfaceName() + ".hal";
 
-    FILE *file = fopen((getFileDir() + fileName).c_str(), "w");
+    FILE *file = GenerateFile(getFileDir() + fileName);
 
     if(file == NULL) {
         return -errno;
