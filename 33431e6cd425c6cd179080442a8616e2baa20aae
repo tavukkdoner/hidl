@@ -70,6 +70,76 @@
       "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582da63e_6b807a9a",
+        "filename": "AST.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-24T23:40:55Z",
+      "side": 1,
+      "message": "You know, if you really want to simplify this:\n\nstatus_t err;\nreturn ((err \u003d resolveInheritance() || (err \u003d evaluate()) || (err \u003d validate())\n    ? err : OK;\n\nBut I don\u0027t care as well :P",
+      "parentUuid": "d521ce57_f75e2cc6",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a6626f_1476b290",
+        "filename": "EnumType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-24T23:40:55Z",
+      "side": 1,
+      "message": "I was wondering why it is just mStorageType, then I realize that this is actually mSuperType. Okay then...",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e40f6f_ac83b676",
+        "filename": "Interface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-24T23:40:55Z",
+      "side": 1,
+      "message": "mSuperType should be superType()?",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
