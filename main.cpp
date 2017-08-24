@@ -1441,6 +1441,8 @@ int main(int argc, char **argv) {
         {
             if (outputPath.empty()) {
                 outputPath = rootPath;
+            } else if (outputPath.back() != '/') {
+                outputPath += "/";
             }
 
             break;
