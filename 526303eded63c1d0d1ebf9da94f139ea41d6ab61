@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3a74804_97f01699",
+        "filename": "AST.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T20:25:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "464c1cfb_712272eb",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "526303eded63c1d0d1ebf9da94f139ea41d6ab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16debdff_b15a5184",
         "filename": "AST.cpp",
         "patchSetId": 5
@@ -59,6 +83,24 @@
       "writtenOn": "2017-08-24T18:25:45Z",
       "side": 1,
       "message": "this function should really be on Type or Scope. Why not make AST::recursivePass always start from the root scope?",
+      "revId": "526303eded63c1d0d1ebf9da94f139ea41d6ab61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccfecc86_15bf1bd0",
+        "filename": "AST.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T20:25:01Z",
+      "side": 1,
+      "message": "Makes sense",
+      "parentUuid": "1cf1d904_b855b853",
       "revId": "526303eded63c1d0d1ebf9da94f139ea41d6ab61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
