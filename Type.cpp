@@ -16,6 +16,7 @@
 
 #include "Type.h"
 
+#include "NamedType.h"
 #include "ScalarType.h"
 
 #include <hidl-util/Formatter.h>
@@ -99,6 +100,10 @@ std::vector<Reference<Type>> Type::getReferences() const {
     return {};
 }
 
+std::vector<Reference<Type>> Type::getStrongReferences() const {
+    return getReferences();
+}
+
 status_t Type::recursivePass(const std::function<status_t(Type*)>& func,
                              std::unordered_set<const Type*>* visited) {
     if (visited->find(this) != visited->end()) return OK;
@@ -152,6 +157,56 @@ status_t Type::evaluate() {
 
 status_t Type::validate() const {
     return OK;
+}
+
+std::pair<status_t, const Type*> Type::checkAcyclic(std::unordered_set<const Type*>* visited,
+                                                    std::unordered_set<const Type*>* stack) const {
+    if (stack->find(this) != stack->end()) {
+        std::cerr << "ERROR: Cyclic declaration:\n";
+        return {UNKNOWN_ERROR, this};
+    }
+
+    if (visited->find(this) != visited->end()) return {OK, nullptr};
+    visited->insert(this);
+    stack->insert(this);
+
+    for (const Type* nextType : getDefinedTypes()) {
+        auto tuple = nextType->checkAcyclic(visited, stack);
+        status_t err = tuple.first;
+        const Type* cycleEndType = tuple.second;
+
+        if (err != OK) {
+            std::cerr << "  '" << typeName() << "'";
+            if (nextType->isNamedType()) {
+                std::cerr << " at " << static_cast<const NamedType*>(nextType)->location();
+            }
+            std::cerr << "\n";
+
+            if (cycleEndType == nextType) {
+                cycleEndType = nullptr;
+            }
+            return {err, cycleEndType};
+        }
+    }
+
+    for (const Reference<Type>& nextType : getStrongReferences()) {
+        auto tuple = nextType->checkAcyclic(visited, stack);
+        status_t err = tuple.first;
+        const Type* cycleEndType = tuple.second;
+
+        if (err != OK) {
+            std::cerr << "  '" << nextType->typeName() << "' at " << nextType.location() << "\n";
+
+            if (cycleEndType == nextType) {
+                cycleEndType = nullptr;
+            }
+            return {err, cycleEndType};
+        }
+    }
+
+    CHECK(stack->find(this) != stack->end());
+    stack->erase(this);
+    return {OK, nullptr};
 }
 
 const ScalarType *Type::resolveToScalarType() const {
