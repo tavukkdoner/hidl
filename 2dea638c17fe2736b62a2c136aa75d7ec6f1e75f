@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7f808a2_5d5ff15a",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-24T21:42:32Z",
+      "side": 1,
+      "message": "nullptr?",
+      "revId": "2dea638c17fe2736b62a2c136aa75d7ec6f1e75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36356db2_6c7039b7",
+        "filename": "Type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-24T21:42:32Z",
+      "side": 1,
+      "message": "maybe:\nstruct AcyclicReturn {\n    status_t status;\n    const Type* ???;\n};",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "2dea638c17fe2736b62a2c136aa75d7ec6f1e75f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
