@@ -27,7 +27,7 @@
 
 namespace android {
 
-const Hash &Hash::getHash(const std::string &path) {
+Hash& Hash::getMutableHash(const std::string& path) {
     static std::map<std::string, Hash> hashes;
 
     auto it = hashes.find(path);
@@ -37,6 +37,14 @@ const Hash &Hash::getHash(const std::string &path) {
     }
 
     return it->second;
+}
+
+const Hash& Hash::getHash(const std::string& path) {
+    return getMutableHash(path);
+}
+
+void Hash::clearHash(const std::string& path) {
+    getMutableHash(path).mHash.clear();
 }
 
 static std::vector<uint8_t> sha256File(const std::string &path) {
