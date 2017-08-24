@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f342daf_136f8ecb",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-24T00:33:17Z",
+      "side": 1,
+      "message": "I think it\u0027s kind of gross to do it here. Part of the problem is that Interface.cpp can\u0027t link against Coordinator.cpp.\n\nI could pass down the data into Interface/Methods, but that\u0027s kind of gross as well. Another solution is just adding an additional method to Hash which moves all of this logic here to the hash lib and clears the has as it is being read.",
+      "range": {
+        "startLine": 567,
+        "startChar": 18,
+        "endLine": 567,
+        "endChar": 27
+      },
+      "revId": "28537ff87e2cbbcdffa7939b117b7f1978bfe6b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
