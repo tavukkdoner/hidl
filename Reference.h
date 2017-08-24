@@ -49,6 +49,7 @@ struct Reference {
     bool isResolved() const { return mResolved != nullptr; }
 
     operator T*() const { return get(); }
+    // operator const T*() const { return get(); }
 
     T* operator->() const { return get(); }
 
