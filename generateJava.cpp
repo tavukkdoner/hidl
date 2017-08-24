@@ -31,16 +31,12 @@ void AST::emitJavaReaderWriter(Formatter& out, const std::string& parcelObj,
                                const NamedReference<Type>* arg, bool isReader,
                                bool addPrefixToName) const {
     if (isReader) {
-        out << arg->type().getJavaType()
-            << " "
-            << (addPrefixToName ? "_hidl_out_" : "")
-            << arg->name()
-            << " = ";
+        out << arg->type()->getJavaType() << " " << (addPrefixToName ? "_hidl_out_" : "")
+            << arg->name() << " = ";
     }
 
-    arg->type().emitJavaReaderWriter(out, parcelObj,
-            (addPrefixToName ? "_hidl_out_" : "") + arg->name(),
-            isReader);
+    arg->type()->emitJavaReaderWriter(
+        out, parcelObj, (addPrefixToName ? "_hidl_out_" : "") + arg->name(), isReader);
 }
 
 status_t AST::generateJavaTypes(
@@ -284,7 +280,7 @@ status_t AST::generateJava(
         }
 
         if (returnsValue && !needsCallback) {
-            out << method->results()[0]->type().getJavaType();
+            out << method->results()[0]->type()->getJavaType();
         } else {
             out << "void";
         }
@@ -360,7 +356,7 @@ status_t AST::generateJava(
 
         out << "@Override\npublic ";
         if (returnsValue && !needsCallback) {
-            out << method->results()[0]->type().getJavaType();
+            out << method->results()[0]->type()->getJavaType();
         } else {
             out << "void";
         }
@@ -493,8 +489,8 @@ status_t AST::generateJava(
 
         // b/32383557 this is a hack. We need to change this if we have more reserved methods.
         CHECK_LE(method->results().size(), 1u);
-        std::string resultType = method->results().size() == 0 ? "void" :
-                method->results()[0]->type().getJavaType();
+        std::string resultType =
+            method->results().size() == 0 ? "void" : method->results()[0]->type()->getJavaType();
         out << "@Override\npublic final "
             << resultType
             << " "
@@ -602,10 +598,7 @@ status_t AST::generateJava(
         if (!needsCallback && returnsValue) {
             const NamedReference<Type>* returnArg = method->results()[0];
 
-            out << returnArg->type().getJavaType()
-                << " _hidl_out_"
-                << returnArg->name()
-                << " = ";
+            out << returnArg->type()->getJavaType() << " _hidl_out_" << returnArg->name() << " = ";
         }
 
         out << method->name()

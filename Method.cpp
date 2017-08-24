@@ -164,9 +164,7 @@ void Method::generateCppReturnType(Formatter &out, bool specifyNamespaces) const
     if (elidedReturn == nullptr) {
         out << space << "Return<void> ";
     } else {
-        out << space
-            << "Return<"
-            << elidedReturn->type().getCppResultType( specifyNamespaces)
+        out << space << "Return<" << elidedReturn->type()->getCppResultType(specifyNamespaces)
             << "> ";
     }
 }
@@ -190,7 +188,7 @@ static void emitCppArgResultSignature(Formatter& out,
                                       const std::vector<NamedReference<Type>*>& args,
                                       bool specifyNamespaces) {
     out.join(args.begin(), args.end(), ", ", [&](auto arg) {
-        out << arg->type().getCppArgumentType(specifyNamespaces);
+        out << arg->type()->getCppArgumentType(specifyNamespaces);
         out << " ";
         out << arg->name();
     });
@@ -199,7 +197,7 @@ static void emitCppArgResultSignature(Formatter& out,
 static void emitJavaArgResultSignature(Formatter& out,
                                        const std::vector<NamedReference<Type>*>& args) {
     out.join(args.begin(), args.end(), ", ", [&](auto arg) {
-        out << arg->type().getJavaType();
+        out << arg->type()->getJavaType();
         out << " ";
         out << arg->name();
     });
@@ -269,7 +267,7 @@ const NamedReference<Type>* Method::canElideCallback() const {
 
     const NamedReference<Type>* typedVar = mResults->at(0);
 
-    if (typedVar->type().isElidableType()) {
+    if (typedVar->type()->isElidableType()) {
         return typedVar;
     }
 

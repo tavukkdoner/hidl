@@ -105,7 +105,7 @@ struct NamedReference : public Reference<T> {
     const std::string& name() const { return mName; }
 
     // TODO(b/64715470) Legacy
-    const T& type() const { return *Reference<T>::get(); }
+    const T* type() const { return Reference<T>::get(); }
 
    private:
     const std::string mName;
