@@ -69,7 +69,7 @@ status_t AST::generateStubImplMethod(Formatter &out,
         out << "return Void();\n";
     } else {
         out << "return "
-            << elidedReturn->type().getCppResultType()
+            << (*elidedReturn)->getCppResultType()
             << " {};\n";
     }
 
