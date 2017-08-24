@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "7520c7bc_e29cea6b",
+        "filename": "AST.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T23:45:47Z",
+      "side": 1,
+      "message": "Steven\u0027s simplification is unnecessary and makes it harder to update.\nYifan\u0027s one should look like ((err \u003d call()) \u003d\u003d OK) || , looks ugly.",
+      "parentUuid": "582da63e_6b807a9a",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31a6626f_1476b290",
         "filename": "EnumType.cpp",
         "patchSetId": 8
@@ -131,6 +155,30 @@
       "writtenOn": "2017-08-24T23:40:55Z",
       "side": 1,
       "message": "mSuperType should be superType()?",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "33431e6cd425c6cd179080442a8616e2baa20aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab15347_cdd5a146",
+        "filename": "Interface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T23:45:47Z",
+      "side": 1,
+      "message": "Nope, superType() returns Type*, but mSuperType is Reference\u003cType\u003e.",
+      "parentUuid": "22e40f6f_ac83b676",
       "range": {
         "startLine": 466,
         "startChar": 0,
