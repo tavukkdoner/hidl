@@ -22,6 +22,30 @@
       "revId": "f80f9f51607105e1519a26fd8604750e11cf5eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270d2108_6073d0f0",
+        "filename": "Type.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-24T21:04:15Z",
+      "side": 1,
+      "message": "How do you wish to get rid of it?",
+      "parentUuid": "7aa9ce9b_ef8aaa5a",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "f80f9f51607105e1519a26fd8604750e11cf5eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
