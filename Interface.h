@@ -88,6 +88,7 @@ struct Interface : public Scope {
     std::string getVtsType() const override;
 
     std::vector<Reference<Type>> getReferences() const override;
+    std::vector<Reference<Type>> getStrongReferences() const override;
 
     status_t resolveInheritance() override;
     status_t evaluate() override;
