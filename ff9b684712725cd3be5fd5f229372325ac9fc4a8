@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf9dbfc9_1eee5d4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T20:13:01Z",
+      "side": 1,
+      "message": "You cannot do that.\n\nhttps://stackoverflow.com/questions/922360/why-cant-i-make-a-vector-of-references",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "ff9b684712725cd3be5fd5f229372325ac9fc4a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85a025b_e042b1fe",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T20:13:01Z",
+      "side": 1,
+      "message": "nit wrap comments\n\nAlso can you link how is it caught in validate?",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 43
+      },
+      "revId": "ff9b684712725cd3be5fd5f229372325ac9fc4a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
