@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef7fb79a_942075e8",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T20:23:29Z",
+      "side": 1,
+      "message": "I think checking if it\u0027s nullptr is better than checking if we are IBase here. validate should check to make sure that IBase -\u003e mSuperType \u003d\u003d nullptr, but this code should work regardless of whether that is the case.",
+      "range": {
+        "startLine": 597,
+        "startChar": 4,
+        "endLine": 597,
+        "endChar": 34
+      },
+      "revId": "62f3cea44dacc56c8fef41c54d481805ae7d812d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1aa774_6f315b03",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T20:23:29Z",
+      "side": 1,
+      "message": "I\u0027d rather explicitly check this in validate, but returning nullptr here is a good idea.",
+      "range": {
+        "startLine": 599,
+        "startChar": 8,
+        "endLine": 600,
+        "endChar": 43
+      },
+      "revId": "62f3cea44dacc56c8fef41c54d481805ae7d812d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
