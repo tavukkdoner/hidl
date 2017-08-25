@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d86648bc_7ac96e5e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-08-25T07:28:30Z",
+      "side": 1,
+      "message": "Thank you so much for the great and quick response. I\u0027d love to use clang-format. Though, using clang-format here brings too many differences which makes it hard for reviewing. One thing I can think of is to have one big patch to clang-format all and we can use something like git-clang-format after then.",
+      "parentUuid": "1f9da5be_b9cda590",
+      "range": {
+        "startLine": 636,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 72
+      },
+      "revId": "8111a58d49799ee92c11992f5f2b4214f9c88f46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9bf9c12_ee817887",
         "filename": "generateCpp.cpp",
         "patchSetId": 3
