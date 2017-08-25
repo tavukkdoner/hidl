@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b8447cd_d9f7ac6f",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T21:12:55Z",
+      "side": 1,
+      "message": "nit: remove, This error message provides no more information than the body of CHECK. Note CHECK(\u003cthis will be printed\u003e)\n\ncs/android/system/core/base/include/android-base/logging.h?l\u003d255\u0026rcl\u003d672e4048fa7e2d9a7eb85df84e8fe2718217b5e6",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 69
+      },
+      "revId": "1492f1b9041f00ce74319977580506faef3caa1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8cb9a4e_c33d14e5",
+        "filename": "Type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T21:12:55Z",
+      "side": 1,
+      "message": "note, should probably comment to explain this because it will always be nullptr for mRootScope-\u003echeckAcyclic(...)",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "1492f1b9041f00ce74319977580506faef3caa1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
