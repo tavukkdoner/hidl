@@ -180,6 +180,30 @@
       "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79af483f_0457b927",
+        "filename": "VectorType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T03:57:11Z",
+      "side": 1,
+      "message": "Hm. hidl_vec\u003cT\u003e stores details::hidl_pointer\u003cT\u003e mBuffer.\nI guess, that means that vec\u003c\u003e doesn\u0027t support incomplete types.\nSteven?",
+      "parentUuid": "2a441825_32924add",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 68
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
