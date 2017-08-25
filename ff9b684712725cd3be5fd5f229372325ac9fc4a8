@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c407812_ee47cc87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T20:19:03Z",
+      "side": 1,
+      "message": "Oups. Changed to pointer.",
+      "parentUuid": "bf9dbfc9_1eee5d4c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "ff9b684712725cd3be5fd5f229372325ac9fc4a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a85a025b_e042b1fe",
         "filename": "Interface.cpp",
         "patchSetId": 2
