@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22192254_5d58e26a",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T22:18:09Z",
+      "side": 1,
+      "message": "I would prefer to use similar code to this this out into a common utility method/etc or have Coordinator handle it.",
+      "range": {
+        "startLine": 1438,
+        "startChar": 16,
+        "endLine": 1441,
+        "endChar": 17
+      },
+      "revId": "f320fefd2dd375a6aeadd10e955584cbb06c4d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "784eea8e_d679225b",
         "filename": "main.cpp",
         "patchSetId": 2
@@ -13,6 +36,30 @@
       "writtenOn": "2017-08-25T16:51:46Z",
       "side": 1,
       "message": "Why do you need to call opendir to append \u0027/\u0027?",
+      "range": {
+        "startLine": 1450,
+        "startChar": 16,
+        "endLine": 1450,
+        "endChar": 55
+      },
+      "revId": "f320fefd2dd375a6aeadd10e955584cbb06c4d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a13a95_2e3298cb",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T22:18:09Z",
+      "side": 1,
+      "message": "Also, it\u0027s not necessarily going to exist. If you notice before the output files are opened for writing, hidl-gen will create the directories when they don\u0027t exist. I think it\u0027s safe to assume that -o dir is always a directory.",
+      "parentUuid": "784eea8e_d679225b",
       "range": {
         "startLine": 1450,
         "startChar": 16,
@@ -59,6 +106,30 @@
       "writtenOn": "2017-08-25T16:51:46Z",
       "side": 1,
       "message": "nit: \u0027/\u0027",
+      "range": {
+        "startLine": 1453,
+        "startChar": 38,
+        "endLine": 1453,
+        "endChar": 41
+      },
+      "revId": "f320fefd2dd375a6aeadd10e955584cbb06c4d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674e06e4_558ee27a",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T22:18:09Z",
+      "side": 1,
+      "message": "Another possibility:\nStringHelper::RTrim(outputPath, \"/\") + \"/\";",
+      "parentUuid": "f1a453af_677908d4",
       "range": {
         "startLine": 1453,
         "startChar": 38,
