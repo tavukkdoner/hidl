@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "51962515_4f0708d4",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T01:14:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3727436_7aeb84f2",
+      "range": {
+        "startLine": 164,
+        "startChar": 46,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3697f1a_3061cfc0",
         "filename": "Type.cpp",
         "patchSetId": 4
@@ -83,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "bc250ca1_21a39e94",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T01:14:51Z",
+      "side": 1,
+      "message": "Oups, that\u0027s my fault.\nIt should be:\n\nif (err.status !\u003d OK) {\n    if (err.cycleEnd \u003d\u003d nullptr) return err;\n    ...\n}",
+      "parentUuid": "b0bc2b4f_eafec61e",
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e78bcce1_70267667",
         "filename": "Type.cpp",
         "patchSetId": 4
@@ -97,6 +139,24 @@
       "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05324b75_b3a9b26f",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T01:14:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e78bcce1_70267667",
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
