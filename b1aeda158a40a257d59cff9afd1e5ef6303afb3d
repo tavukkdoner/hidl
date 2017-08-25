@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "99b3dcfc_b3f5a9d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T21:17:31Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "20cf7e5c_b06a78ae",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 9
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51855fb1_d43a8372",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "How is supposed to be now according to docs?",
       "parentUuid": "51855fb1_d43a8372",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "b1aeda158a40a257d59cff9afd1e5ef6303afb3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447f5d99_062ae479",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-25T21:17:31Z",
+      "side": 1,
+      "message": "The docs aren\u0027t explicit about this AFAIK, but there\u0027s no reason to exclude it.",
+      "parentUuid": "1bb2f3a2_e49b6664",
       "range": {
         "startLine": 29,
         "startChar": 2,
