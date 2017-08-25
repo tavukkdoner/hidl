@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3af489ea_cc363790",
+        "filename": "AST.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T00:12:04Z",
+      "side": 1,
+      "message": "nit split",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3727436_7aeb84f2",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T00:12:04Z",
+      "side": 1,
+      "message": "nit better error message please (I know it is a CHECK)",
+      "range": {
+        "startLine": 164,
+        "startChar": 46,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3697f1a_3061cfc0",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T00:12:04Z",
+      "side": 1,
+      "message": "return err here?\n\nwhat if status !\u003d OK but cycleEnd \u003d\u003d nullptr (say from line 189)?\n\nI get that this may allow you to discover more cycles, but the error might be lost.",
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78bcce1_70267667",
+        "filename": "Type.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T00:12:04Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a441825_32924add",
+        "filename": "VectorType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-25T00:12:04Z",
+      "side": 1,
+      "message": "not sure about this. In C++ do you need a full definition of class Foo to use hidl_vec\u003cFoo\u003e?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 68
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
