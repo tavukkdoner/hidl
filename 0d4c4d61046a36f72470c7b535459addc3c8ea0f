@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "977d2e60_f6ecf124",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T03:49:13Z",
+      "side": 1,
+      "message": "Replace all type() calls with get() and delete this method.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "0d4c4d61046a36f72470c7b535459addc3c8ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
