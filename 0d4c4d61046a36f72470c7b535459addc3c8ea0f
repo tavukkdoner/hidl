@@ -22,6 +22,52 @@
       "revId": "0d4c4d61046a36f72470c7b535459addc3c8ea0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114d6635_7c25b626",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T03:54:39Z",
+      "side": 1,
+      "message": "(*arg)-\u003eisInterface()\n(Check out Reference\u003cT\u003e::operator-\u003e)\n\n\nSame in lots of other places",
+      "range": {
+        "startLine": 705,
+        "startChar": 28,
+        "endLine": 705,
+        "endChar": 54
+      },
+      "revId": "0d4c4d61046a36f72470c7b535459addc3c8ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0700b0_890aaff2",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T03:54:39Z",
+      "side": 1,
+      "message": "Could this be replaced with const NamedReference\u003cType\u003e\u0026?\nThen, it would be arg-\u003eemitReaderWriter(...)\n\nsame in other places",
+      "range": {
+        "startLine": 1253,
+        "startChar": 30,
+        "endLine": 1253,
+        "endChar": 57
+      },
+      "revId": "0d4c4d61046a36f72470c7b535459addc3c8ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
