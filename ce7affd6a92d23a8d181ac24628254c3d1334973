@@ -204,6 +204,30 @@
       "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f7cc47_31011a03",
+        "filename": "VectorType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T18:07:35Z",
+      "side": 1,
+      "message": "As far as I (and Steven) understood, hidl_vec works fine with incomplete types.",
+      "parentUuid": "79af483f_0457b927",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 68
+      },
+      "revId": "ce7affd6a92d23a8d181ac24628254c3d1334973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
