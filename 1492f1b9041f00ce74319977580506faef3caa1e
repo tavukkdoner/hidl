@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db54cc95_b52ca345",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T21:16:56Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/system/tools/hidl/+/468079/4/Type.cpp#164",
+      "parentUuid": "6b8447cd_d9f7ac6f",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 69
+      },
+      "revId": "1492f1b9041f00ce74319977580506faef3caa1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8cb9a4e_c33d14e5",
         "filename": "Type.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1492f1b9041f00ce74319977580506faef3caa1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae36acd_43aa3c5e",
+        "filename": "Type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-25T21:16:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8cb9a4e_c33d14e5",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "1492f1b9041f00ce74319977580506faef3caa1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
