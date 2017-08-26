@@ -57,6 +57,7 @@
 namespace android {
 
 static inline bool isSupported(ScalarType::Kind kind) {
+    // TODO(b/64358435) move isSupported to EnumValue
     return SK(BOOL) == kind || ScalarType(kind).isValidEnumStorageType();
 }
 
@@ -163,22 +164,16 @@ std::unique_ptr<ConstantExpression> ConstantExpression::ValueOf(ScalarType::Kind
     return std::make_unique<LiteralConstantExpression>(kind, value);
 }
 
-bool ConstantExpression::isEvaluated() const {
-    return mIsEvaluated;
-}
-
 LiteralConstantExpression::LiteralConstantExpression(ScalarType::Kind kind, uint64_t value) {
     CHECK(isSupported(kind));
     mTrivialDescription = true;
     mExpr = std::to_string(value);
     mValueKind = kind;
     mValue = value;
-    mIsEvaluated = true;
 }
 
 LiteralConstantExpression::LiteralConstantExpression(const std::string& value) {
     CHECK(!value.empty());
-    mIsEvaluated = true;
     mTrivialDescription = true;
     mExpr = value;
 
@@ -231,14 +226,9 @@ LiteralConstantExpression::LiteralConstantExpression(const std::string& value) {
 
 void LiteralConstantExpression::evaluate() {
     // Evaluated in constructor
-    CHECK(isEvaluated());
 }
 
 void UnaryConstantExpression::evaluate() {
-    if (isEvaluated()) return;
-    mUnary->evaluate();
-    mIsEvaluated = true;
-
     mExpr = std::string("(") + mOp + mUnary->description() + ")";
     mValueKind = mUnary->mValueKind;
 
@@ -250,11 +240,6 @@ void UnaryConstantExpression::evaluate() {
 }
 
 void BinaryConstantExpression::evaluate() {
-    if (isEvaluated()) return;
-    mLval->evaluate();
-    mRval->evaluate();
-    mIsEvaluated = true;
-
     mExpr = std::string("(") + mLval->description() + " " + mOp + " " + mRval->description() + ")";
 
     bool isArithmeticOrBitflip = OP_IS_BIN_ARITHMETIC || OP_IS_BIN_BITFLIP;
@@ -309,12 +294,6 @@ void BinaryConstantExpression::evaluate() {
 }
 
 void TernaryConstantExpression::evaluate() {
-    if (isEvaluated()) return;
-    mCond->evaluate();
-    mTrueVal->evaluate();
-    mFalseVal->evaluate();
-    mIsEvaluated = true;
-
     mExpr = std::string("(") + mCond->description() + "?" + mTrueVal->description() + ":" +
             mFalseVal->description() + ")";
 
@@ -330,15 +309,10 @@ void TernaryConstantExpression::evaluate() {
 }
 
 void ReferenceConstantExpression::evaluate() {
-    if (isEvaluated()) return;
-
+    CHECK(mReference->constExpr() != nullptr);
     ConstantExpression* expr = mReference->constExpr();
-    CHECK(expr != nullptr);
-    expr->evaluate();
-
     mValueKind = expr->mValueKind;
     mValue = expr->mValue;
-    mIsEvaluated = true;
 }
 
 std::unique_ptr<ConstantExpression> ConstantExpression::addOne(ScalarType::Kind baseKind) {
@@ -349,32 +323,26 @@ std::unique_ptr<ConstantExpression> ConstantExpression::addOne(ScalarType::Kind 
 }
 
 const std::string& ConstantExpression::description() const {
-    CHECK(isEvaluated());
     return mExpr;
 }
 
 bool ConstantExpression::descriptionIsTrivial() const {
-    CHECK(isEvaluated());
     return mTrivialDescription;
 }
 
 std::string ConstantExpression::value() const {
-    CHECK(isEvaluated());
     return rawValue(mValueKind);
 }
 
 std::string ConstantExpression::value(ScalarType::Kind castKind) const {
-    CHECK(isEvaluated());
     return rawValue(castKind);
 }
 
 std::string ConstantExpression::cppValue() const {
-    CHECK(isEvaluated());
     return cppValue(mValueKind);
 }
 
 std::string ConstantExpression::cppValue(ScalarType::Kind castKind) const {
-    CHECK(isEvaluated());
     std::string literal(rawValue(castKind));
     // this is a hack to translate
     //       enum x : int64_t {  y = 1l << 63 };
@@ -397,12 +365,10 @@ std::string ConstantExpression::cppValue(ScalarType::Kind castKind) const {
 }
 
 std::string ConstantExpression::javaValue() const {
-    CHECK(isEvaluated());
     return javaValue(mValueKind);
 }
 
 std::string ConstantExpression::javaValue(ScalarType::Kind castKind) const {
-    CHECK(isEvaluated());
     switch(castKind) {
         case SK(UINT64): return rawValue(SK(INT64)) + "L";
         case SK(INT64):  return rawValue(SK(INT64)) + "L";
@@ -417,8 +383,6 @@ std::string ConstantExpression::javaValue(ScalarType::Kind castKind) const {
 }
 
 std::string ConstantExpression::rawValue(ScalarType::Kind castKind) const {
-    CHECK(isEvaluated());
-
 #define CASE_STR(__type__) return std::to_string(this->cast<__type__>());
 
     SWITCH_KIND(castKind, CASE_STR, SHOULD_NOT_REACH(); return 0; );
@@ -426,34 +390,69 @@ std::string ConstantExpression::rawValue(ScalarType::Kind castKind) const {
 
 template<typename T>
 T ConstantExpression::cast() const {
-    CHECK(isEvaluated());
-
 #define CASE_CAST_T(__type__) return static_cast<T>(static_cast<__type__>(mValue));
 
     SWITCH_KIND(mValueKind, CASE_CAST_T, SHOULD_NOT_REACH(); return 0; );
 }
 
 size_t ConstantExpression::castSizeT() const {
-    CHECK(isEvaluated());
     return this->cast<size_t>();
+}
+
+status_t ConstantExpression::recursivePass(const std::function<status_t(ConstantExpression*)>& func,
+                                           std::unordered_set<const ConstantExpression*>* visited) {
+    if (visited->find(this) != visited->end()) return OK;
+    visited->insert(this);
+
+    for (auto* nextCE : getConstantExpressions()) {
+        status_t err = nextCE->recursivePass(func, visited);
+        if (err != OK) return err;
+    }
+
+    // Unlike types, constant expressions need to be proceeded after dependencies
+    status_t err = func(this);
+    if (err != OK) return err;
+
+    return OK;
+}
+
+std::vector<ConstantExpression*> LiteralConstantExpression::getConstantExpressions() const {
+    return {};
 }
 
 UnaryConstantExpression::UnaryConstantExpression(const std::string& op, ConstantExpression* value)
     : mUnary(value), mOp(op) {}
 
+std::vector<ConstantExpression*> UnaryConstantExpression::getConstantExpressions() const {
+    return {mUnary};
+}
+
 BinaryConstantExpression::BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
                                                    ConstantExpression* rval)
     : mLval(lval), mRval(rval), mOp(op) {}
+
+std::vector<ConstantExpression*> BinaryConstantExpression::getConstantExpressions() const {
+    return {mLval, mRval};
+}
 
 TernaryConstantExpression::TernaryConstantExpression(ConstantExpression* cond,
                                                      ConstantExpression* trueVal,
                                                      ConstantExpression* falseVal)
     : mCond(cond), mTrueVal(trueVal), mFalseVal(falseVal) {}
 
+std::vector<ConstantExpression*> TernaryConstantExpression::getConstantExpressions() const {
+    return {mCond, mTrueVal, mFalseVal};
+}
+
 ReferenceConstantExpression::ReferenceConstantExpression(const Reference<LocalIdentifier>& value,
                                                          const std::string& expr)
     : mReference(value) {
     mExpr = expr;
+}
+
+std::vector<ConstantExpression*> ReferenceConstantExpression::getConstantExpressions() const {
+    CHECK(mReference->constExpr() != nullptr);
+    return {mReference->constExpr()};
 }
 
 /*
