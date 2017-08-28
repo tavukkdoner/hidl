@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc071592_fdfe1120",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:20:13Z",
+      "side": 1,
+      "message": "nit: constantExpressionRecursivePass for consistency?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4259a703_cbb6b67a",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:20:13Z",
+      "side": 1,
+      "message": "shouldn\u0027t these be private now? (separate change maybe)\n\nin fact, I think all of these methods are short enough (1-2 lines), it might be clean to move them into postParse, but meh",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5a4380_618d00a6",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:20:13Z",
+      "side": 1,
+      "message": "nit: more efficient to set the size of this first",
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
