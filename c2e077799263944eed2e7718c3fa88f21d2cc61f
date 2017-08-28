@@ -22,6 +22,30 @@
       "revId": "c2e077799263944eed2e7718c3fa88f21d2cc61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5cd246_8de64f7d",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:41:39Z",
+      "side": 1,
+      "message": "There\u0027s not such case right now, but it makes sense to assume that empty string is trivial.\nTalked in person, the only case it might used in setting the expression explicitly, so it makes sense to set mTrivialDescription is ReferenceCE constructor.",
+      "parentUuid": "1ce49d2f_56ccd274",
+      "range": {
+        "startLine": 357,
+        "startChar": 34,
+        "endLine": 357,
+        "endChar": 47
+      },
+      "revId": "c2e077799263944eed2e7718c3fa88f21d2cc61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

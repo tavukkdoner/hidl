@@ -22,6 +22,30 @@
       "revId": "0344e61434d7af537cbf33c86b47ec165593f7dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e12b99_7adbcd2a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:41:39Z",
+      "side": 0,
+      "message": "Talked in person, I don\u0027t think there\u0027s any need to do that.",
+      "parentUuid": "05c3a786_a71278ef",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "0344e61434d7af537cbf33c86b47ec165593f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
