@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8b3c93e_dc329179",
+        "filename": "include_hash/hidl-hash/Hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-28T22:30:07Z",
+      "side": 1,
+      "message": "nit I think\n\n    static const Hash kEmptyHash;\n    bool operator\u003d\u003d(const Hash\u0026) const;\n\nis better.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "bd822d3e6b02ea38e13af8c768a84425b1a5cfab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
