@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b3997d09_eeb294b5",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:33:17Z",
+      "side": 0,
+      "message": "*are there\n\nYou don\u0027t need to call evaluate anywhere else in the tree?",
+      "parentUuid": "f9f693e8_aa89016e",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccf4bcb8_1a8ae68f",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "fc2af01d_c5dc99f0",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:33:17Z",
+      "side": 0,
+      "message": "Yeah, but the problem is that we lose all of the CHECK(isEvaluated) things below :(",
+      "parentUuid": "941b4051_31a0cb21",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "375f609a_2227c1d9",
         "filename": "EnumType.cpp",
         "patchSetId": 1
@@ -131,6 +179,30 @@
       "side": 0,
       "message": "Let\u0027s do that in a follow up CL?",
       "parentUuid": "375f609a_2227c1d9",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2227d936_a594781f",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:33:17Z",
+      "side": 0,
+      "message": "You should do it locally ASAP just to make sure we don\u0027t have any more instances of https://android-review.googlesource.com/c/platform/system/tools/hidl/+/469423",
+      "parentUuid": "53ce011d_6dc3bafb",
       "range": {
         "startLine": 86,
         "startChar": 4,

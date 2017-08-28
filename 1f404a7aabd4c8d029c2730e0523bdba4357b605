@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "231ad26b_0ad828f9",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:33:17Z",
+      "side": 1,
+      "message": "\u003e separate change maybe\n\nyes, please follow up though",
+      "parentUuid": "912484de_444aa06f",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f5a4380_618d00a6",
         "filename": "Scope.cpp",
         "patchSetId": 1
@@ -101,6 +125,24 @@
       "side": 1,
       "message": "How would I get the size?",
       "parentUuid": "5f5a4380_618d00a6",
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d3a689_f810230b",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:33:17Z",
+      "side": 1,
+      "message": "sum of mAnnotations-\u003egetConstantExpressions().size(), but don\u0027t worry about it since this is on host",
+      "parentUuid": "05453639_51310539",
       "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
