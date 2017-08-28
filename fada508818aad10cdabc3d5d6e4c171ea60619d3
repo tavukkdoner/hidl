@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56db97e9_32801f5c",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T17:15:35Z",
+      "side": 1,
+      "message": "nit: this makes all of the \u0027comment !\u003d value\u0027 checks in this file redundant.\n\nAlso, we have this block repeated quite a few times:\n679                 std::string comment \u003d entry-\u003ecomment();\n680                 if (!comment.empty() \u0026\u0026 comment !\u003d value) {\n681                     out \u003c\u003c \" // \" \u003c\u003c comment;\n682                 }",
+      "revId": "fada508818aad10cdabc3d5d6e4c171ea60619d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
