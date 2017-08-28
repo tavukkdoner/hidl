@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50fe210_76bd3332",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T18:06:52Z",
+      "side": 1,
+      "message": "Yeah, but now we have different code that does the exact same thing only a couple of lines away. Let\u0027s make things consistent one way or another.",
+      "range": {
+        "startLine": 1433,
+        "startChar": 16,
+        "endLine": 1436,
+        "endChar": 17
+      },
+      "revId": "27ef8f4c24e252dc378c9d1aa4cc8f7ee262b858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
