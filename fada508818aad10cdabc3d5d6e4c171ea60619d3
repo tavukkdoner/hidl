@@ -16,6 +16,24 @@
       "revId": "fada508818aad10cdabc3d5d6e4c171ea60619d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c40e9a2_450ff801",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:22:06Z",
+      "side": 1,
+      "message": "Deleted \u0027comment !\u003d value\u0027 checks.\nI don\u0027t think that it\u0027s necessary to clean up that blocks.",
+      "parentUuid": "56db97e9_32801f5c",
+      "revId": "fada508818aad10cdabc3d5d6e4c171ea60619d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
