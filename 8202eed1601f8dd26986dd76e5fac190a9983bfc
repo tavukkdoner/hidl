@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9f693e8_aa89016e",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:27:56Z",
+      "side": 0,
+      "message": "Haven\u0027t got the question..",
+      "parentUuid": "1cf531d9_dd81e70e",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccf4bcb8_1a8ae68f",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "941b4051_31a0cb21",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:27:56Z",
+      "side": 0,
+      "message": "It\u0027s no longer needed, recursivePass does that by itself.\nWe could add some mock check in a follow up CL.",
+      "parentUuid": "ccf4bcb8_1a8ae68f",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "375f609a_2227c1d9",
         "filename": "EnumType.cpp",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-28T20:20:13Z",
       "side": 0,
       "message": "Can you also do something (for testing) like, add (Type|ConstantExpression)::onlyCallMeOnce() { this.foo +\u003d 1; CHECK(foo \u003d\u003d 1); }\n\nThen add two passes mRootScope.recursivePass(\u0026Type::test, ...) and proceedConstantExpressions(\u0026ConstantExpressions::test, ...)?\n\nMaybe you can think of a way to add it later as well.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ce011d_6dc3bafb",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:27:56Z",
+      "side": 0,
+      "message": "Let\u0027s do that in a follow up CL?",
+      "parentUuid": "375f609a_2227c1d9",
       "range": {
         "startLine": 86,
         "startChar": 4,

@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "912484de_444aa06f",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:27:56Z",
+      "side": 1,
+      "message": "Not related to this CL.",
+      "parentUuid": "4259a703_cbb6b67a",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f5a4380_618d00a6",
         "filename": "Scope.cpp",
         "patchSetId": 1
@@ -59,6 +83,24 @@
       "writtenOn": "2017-08-28T20:20:13Z",
       "side": 1,
       "message": "nit: more efficient to set the size of this first",
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05453639_51310539",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T20:27:56Z",
+      "side": 1,
+      "message": "How would I get the size?",
+      "parentUuid": "5f5a4380_618d00a6",
       "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
