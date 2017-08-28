@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "5f93664f_3fcdcdcd",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-28T21:20:33Z",
+      "side": 0,
+      "message": "Well, we don\u0027t check that for Type, but do for CE. We need to decide if we want to check that everywhere or nowhere.\nI prefer nowhere. That should probably be done by unit tests.",
+      "parentUuid": "fc2af01d_c5dc99f0",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "8202eed1601f8dd26986dd76e5fac190a9983bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "375f609a_2227c1d9",
         "filename": "EnumType.cpp",
         "patchSetId": 1
