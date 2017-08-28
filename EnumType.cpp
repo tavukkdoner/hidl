@@ -758,6 +758,7 @@ std::string EnumValue::javaValue(ScalarType::Kind castKind) const {
 
 std::string EnumValue::comment() const {
     CHECK(mValue != nullptr);
+    if (mValue->descriptionIsTrivial()) return "";
     return mValue->description();
 }
 

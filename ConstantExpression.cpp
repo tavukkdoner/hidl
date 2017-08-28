@@ -344,7 +344,6 @@ void ReferenceConstantExpression::evaluate() {
 std::unique_ptr<ConstantExpression> ConstantExpression::addOne(ScalarType::Kind baseKind) {
     auto ret = std::make_unique<BinaryConstantExpression>(
         this, "+", ConstantExpression::One(baseKind).release());
-    ret->mTrivialDescription = true;
     return ret;
 }
 
@@ -355,7 +354,7 @@ const std::string& ConstantExpression::description() const {
 
 bool ConstantExpression::descriptionIsTrivial() const {
     CHECK(isEvaluated());
-    return mTrivialDescription;
+    return mTrivialDescription || mExpr.empty();
 }
 
 std::string ConstantExpression::value() const {
