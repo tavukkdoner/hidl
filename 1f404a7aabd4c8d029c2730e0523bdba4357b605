@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cce42c7a_c36db1de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-28T22:54:09Z",
+      "side": 1,
+      "message": "Bug number",
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc071592_fdfe1120",
         "filename": "AST.h",
         "patchSetId": 1
@@ -13,6 +30,30 @@
       "writtenOn": "2017-08-28T20:20:13Z",
       "side": 1,
       "message": "nit: constantExpressionRecursivePass for consistency?",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307c3109_dbca42cb",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-28T22:54:09Z",
+      "side": 1,
+      "message": "+1\n\nor processConstantExpressions",
+      "parentUuid": "fc071592_fdfe1120",
       "range": {
         "startLine": 77,
         "startChar": 13,
@@ -89,6 +130,29 @@
         "startChar": 4,
         "endLine": 88,
         "endChar": 30
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76678217_f062e019",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-28T22:54:09Z",
+      "side": 1,
+      "message": "processed",
+      "range": {
+        "startLine": 412,
+        "startChar": 53,
+        "endLine": 412,
+        "endChar": 62
       },
       "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
