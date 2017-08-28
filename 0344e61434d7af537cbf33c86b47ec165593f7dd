@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05c3a786_a71278ef",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:24:09Z",
+      "side": 0,
+      "message": "also, I missed this before.\n\nThis might produce better behavior:\nret-\u003eisTrivialDescription \u003d this-\u003eisTrivialDescription;",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "0344e61434d7af537cbf33c86b47ec165593f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

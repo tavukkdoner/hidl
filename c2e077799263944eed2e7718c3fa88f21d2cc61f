@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ce49d2f_56ccd274",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T20:24:09Z",
+      "side": 1,
+      "message": "I think one of my comments didn\u0027t go through or similar.\n\nWhen is it empty but mTrivialDescription isn\u0027t already set?",
+      "range": {
+        "startLine": 357,
+        "startChar": 34,
+        "endLine": 357,
+        "endChar": 47
+      },
+      "revId": "c2e077799263944eed2e7718c3fa88f21d2cc61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
