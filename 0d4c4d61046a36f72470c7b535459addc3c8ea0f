@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "624f359f_88886f6f",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T17:00:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is any better (as you can see from the comment I put before this one).\n\nHonestly, it would be nice if mArgs was a std::vector\u003cTypedVar\u003e. Then arg-\u003eisInterface() would look very pretty, but that kind of thing would be too much work here.\n\nI think \u0027\u003csomething\u003e-\u003etype()-\u003efoo()\u0027 is more readable",
+      "parentUuid": "114d6635_7c25b626",
+      "range": {
+        "startLine": 705,
+        "startChar": 28,
+        "endLine": 705,
+        "endChar": 54
+      },
+      "revId": "0d4c4d61046a36f72470c7b535459addc3c8ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e0700b0_890aaff2",
         "filename": "generateCpp.cpp",
         "patchSetId": 2

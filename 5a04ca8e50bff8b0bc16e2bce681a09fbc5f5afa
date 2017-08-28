@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09d3e04c_593dc17b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-28T17:00:25Z",
+      "side": 1,
+      "message": "why not field-\u003etype()-\u003ecanCheckEquality()?",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "5a04ca8e50bff8b0bc16e2bce681a09fbc5f5afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
