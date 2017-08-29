@@ -115,7 +115,7 @@ void Scope::setAnnotations(std::vector<Annotation*>* annotations) {
     mAnnotations = *annotations;
 }
 
-std::vector<Type*> Scope::getDefinedTypes() const {
+std::vector<Type*> Scope::getDefinedTypes() {
     std::vector<Type*> ret;
     for (auto* type : mTypes) {
         ret.push_back(type);
@@ -123,9 +123,9 @@ std::vector<Type*> Scope::getDefinedTypes() const {
     return ret;
 }
 
-std::vector<ConstantExpression*> Scope::getConstantExpressions() const {
+std::vector<ConstantExpression*> Scope::getConstantExpressions() {
     std::vector<ConstantExpression*> ret;
-    for (const auto* annotation : mAnnotations) {
+    for (auto* annotation : mAnnotations) {
         const auto& retAnnotation = annotation->getConstantExpressions();
         ret.insert(ret.end(), retAnnotation.begin(), retAnnotation.end());
     }

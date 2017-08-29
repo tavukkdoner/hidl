@@ -86,10 +86,10 @@ struct Interface : public Scope {
     std::string getJavaType(bool forInitializer) const override;
     std::string getVtsType() const override;
 
-    std::vector<Reference<Type>> getReferences() const override;
-    std::vector<Reference<Type>> getStrongReferences() const override;
+    std::vector<Reference<Type>*> getReferences() override;
+    std::vector<Reference<Type>*> getStrongReferences() override;
 
-    std::vector<ConstantExpression*> getConstantExpressions() const override;
+    std::vector<ConstantExpression*> getConstantExpressions() override;
 
     status_t resolveInheritance() override;
     status_t validate() const override;

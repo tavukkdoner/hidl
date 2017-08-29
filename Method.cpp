@@ -69,20 +69,15 @@ const std::vector<Annotation *> &Method::annotations() const {
     return *mAnnotations;
 }
 
-std::vector<Reference<Type>> Method::getReferences() const {
-    std::vector<Reference<Type>> ret;
-    for (const auto* arg : *mArgs) {
-        ret.push_back(*arg);
-    }
-    for (const auto* result : *mResults) {
-        ret.push_back(*result);
-    }
+std::vector<Reference<Type>*> Method::getReferences() {
+    std::vector<Reference<Type>*> ret = mArgs;
+    ret.insert(ret.end(), mResults->begin(), mResults->end());
     return ret;
 }
 
-std::vector<ConstantExpression*> Method::getConstantExpressions() const {
+std::vector<ConstantExpression*> Method::getConstantExpressions() {
     std::vector<ConstantExpression*> ret;
-    for (const auto* annotation : *mAnnotations) {
+    for (auto* annotation : *mAnnotations) {
         const auto& retAnnotation = annotation->getConstantExpressions();
         ret.insert(ret.end(), retAnnotation.begin(), retAnnotation.end());
     }

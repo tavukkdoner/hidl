@@ -43,7 +43,7 @@ struct AnnotationParam {
     /* Returns value interpretted as a boolean */
     bool getSingleBool() const;
 
-    virtual std::vector<ConstantExpression*> getConstantExpressions() const;
+    virtual std::vector<ConstantExpression*> getConstantExpressions();
 
    protected:
     const std::string mName;
@@ -68,7 +68,7 @@ struct ConstantExpressionAnnotationParam : AnnotationParam {
     std::vector<std::string> getValues() const override;
     std::string getSingleValue() const override;
 
-    std::vector<ConstantExpression*> getConstantExpressions() const override;
+    std::vector<ConstantExpression*> getConstantExpressions() override;
 
    private:
     std::vector<ConstantExpression*>* const mValues;
@@ -83,7 +83,7 @@ struct Annotation {
     const AnnotationParamVector &params() const;
     const AnnotationParam *getParam(const std::string &name) const;
 
-    std::vector<ConstantExpression*> getConstantExpressions() const;
+    std::vector<ConstantExpression*> getConstantExpressions();
 
     void dump(Formatter &out) const;
 
