@@ -66,9 +66,9 @@ struct Method {
     bool isHiddenFromJava() const;
     const std::vector<Annotation *> &annotations() const;
 
-    std::vector<Reference<Type>> getReferences() const;
+    std::vector<Reference<Type>*> getReferences();
 
-    std::vector<ConstantExpression*> getConstantExpressions() const;
+    std::vector<ConstantExpression*> getConstantExpressions();
 
     // Make a copy with the same name, args, results, oneway, annotations.
     // Implementations, serial are not copied.
