@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "498d72f7_09e44272",
+        "filename": "Type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-29T23:13:03Z",
+      "side": 1,
+      "message": "This seems really wrong.\n\nNow you can do: \"\u003cconst Foo*\u003e-\u003eparent()-\u003echild()\" and you can edit it. :(",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 9
+      },
+      "revId": "7d2322743be4733c651a8dd76695d34783e43df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
