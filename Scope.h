@@ -54,9 +54,9 @@ struct Scope : public NamedType {
 
     void setAnnotations(std::vector<Annotation*>* annotations);
 
-    std::vector<Type*> getDefinedTypes() const override;
+    std::vector<Type*> getDefinedTypes() override;
 
-    std::vector<ConstantExpression*> getConstantExpressions() const override;
+    std::vector<ConstantExpression*> getConstantExpressions() override;
 
     status_t emitTypeDeclarations(Formatter &out) const override;
     status_t emitGlobalTypeDeclarations(Formatter &out) const override;

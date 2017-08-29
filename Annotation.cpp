@@ -29,7 +29,7 @@ const std::string& AnnotationParam::getName() const {
     return mName;
 }
 
-std::vector<ConstantExpression*> AnnotationParam::getConstantExpressions() const {
+std::vector<ConstantExpression*> AnnotationParam::getConstantExpressions() {
     return {};
 }
 
@@ -95,7 +95,7 @@ std::string ConstantExpressionAnnotationParam::getSingleValue() const {
     return convertToString(mValues->at(0));
 }
 
-std::vector<ConstantExpression*> ConstantExpressionAnnotationParam::getConstantExpressions() const {
+std::vector<ConstantExpression*> ConstantExpressionAnnotationParam::getConstantExpressions() {
     return *mValues;
 }
 
@@ -120,9 +120,9 @@ const AnnotationParam *Annotation::getParam(const std::string &name) const {
     return nullptr;
 }
 
-std::vector<ConstantExpression*> Annotation::getConstantExpressions() const {
+std::vector<ConstantExpression*> Annotation::getConstantExpressions() {
     std::vector<ConstantExpression*> ret;
-    for (const auto* param : *mParams) {
+    for (auto* param : *mParams) {
         const auto& retParam = param->getConstantExpressions();
         ret.insert(ret.end(), retParam.begin(), retParam.end());
     }

@@ -68,11 +68,11 @@ status_t EnumType::resolveInheritance() {
     return Scope::resolveInheritance();
 }
 
-std::vector<Reference<Type>> EnumType::getReferences() const {
-    return {mStorageType};
+std::vector<Reference<Type>*> EnumType::getReferences() {
+    return {&mStorageType};
 }
 
-std::vector<ConstantExpression*> EnumType::getConstantExpressions() const {
+std::vector<ConstantExpression*> EnumType::getConstantExpressions() {
     std::vector<ConstantExpression*> ret;
     for (const auto* value : mValues) {
         ret.push_back(value->constExpr());

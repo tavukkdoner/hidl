@@ -67,11 +67,11 @@ std::string ArrayType::typeName() const {
     return std::to_string(dimension()) + "d array of " + mElementType->typeName();
 }
 
-std::vector<Reference<Type>> ArrayType::getReferences() const {
-    return {mElementType};
+std::vector<Reference<Type>*> ArrayType::getReferences() {
+    return {&mElementType};
 }
 
-std::vector<ConstantExpression*> ArrayType::getConstantExpressions() const {
+std::vector<ConstantExpression*> ArrayType::getConstantExpressions() {
     return mSizes;
 }
 

@@ -43,7 +43,7 @@ struct CompoundType : public Scope {
 
     std::string typeName() const override;
 
-    std::vector<Reference<Type>> getReferences() const override;
+    std::vector<Reference<Type>*> getReferences() override;
 
     status_t validate() const override;
     status_t validateUniqueNames() const;

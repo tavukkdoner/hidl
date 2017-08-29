@@ -136,12 +136,12 @@ status_t AST::evaluate() {
     });
 }
 
-status_t AST::validate() const {
+status_t AST::validate() {
     std::unordered_set<const Type*> visited;
     return mRootScope.recursivePass(&Type::validate, &visited);
 }
 
-status_t AST::checkAcyclic() const {
+status_t AST::checkAcyclic() {
     std::unordered_set<const Type*> visited;
     std::unordered_set<const Type*> stack;
     return mRootScope.checkAcyclic(&visited, &stack).status;
