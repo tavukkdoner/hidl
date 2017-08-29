@@ -60,8 +60,6 @@ struct ConstantExpression {
 
     virtual std::vector<ConstantExpression*> getConstantExpressions() const = 0;
 
-    /* Returns true iff the value has already been evaluated. */
-    bool isEvaluated() const;
     /* Evaluated result in a string form. */
     std::string value() const;
     /* Evaluated result in a string form. */
@@ -88,8 +86,6 @@ struct ConstantExpression {
     void setPostParseCompleted();
 
    private:
-    /* If the result value has been evaluated. */
-    bool mIsEvaluated = false;
     /* The formatted expression. */
     std::string mExpr;
     /* The kind of the result value. */
