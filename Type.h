@@ -56,24 +56,22 @@ struct Type {
     virtual bool isVector() const;
 
     // All types defined in this type.
-    virtual std::vector<Type*> getDefinedTypes() const;
+    virtual std::vector<Type*> getDefinedTypes();
 
     // All types referenced in this type.
-    virtual std::vector<Reference<Type>> getReferences() const;
+    virtual std::vector<Reference<Type>*> getReferences();
 
     // All constant expressions referenced in this type.
-    virtual std::vector<ConstantExpression*> getConstantExpressions() const;
+    virtual std::vector<ConstantExpression*> getConstantExpressions();
 
     // All types referenced in this type that must have completed
     // definiton before being referenced.
-    virtual std::vector<Reference<Type>> getStrongReferences() const;
+    virtual std::vector<Reference<Type>*> getStrongReferences();
 
     // Proceeds recursive pass
     // Makes sure to visit each node only once.
     status_t recursivePass(const std::function<status_t(Type*)>& func,
                            std::unordered_set<const Type*>* visited);
-    status_t recursivePass(const std::function<status_t(const Type*)>& func,
-                           std::unordered_set<const Type*>* visited) const;
 
     // Recursive tree pass that completes type declarations
     // that depend on super types
@@ -100,7 +98,7 @@ struct Type {
     // If some cases allow using of incomplete types, these cases are to be
     // declared in Type::getStrongReferences.
     CheckAcyclicStatus checkAcyclic(std::unordered_set<const Type*>* visited,
-                                    std::unordered_set<const Type*>* stack) const;
+                                    std::unordered_set<const Type*>* stack);
 
     virtual const ScalarType *resolveToScalarType() const;
 
@@ -306,7 +304,7 @@ struct TemplatedType : public Type {
 
     virtual bool isCompatibleElementType(Type* elementType) const = 0;
 
-    std::vector<Reference<Type>> getReferences() const override;
+    std::vector<Reference<Type>*> getReferences() override;
 
     virtual status_t validate() const override;
 

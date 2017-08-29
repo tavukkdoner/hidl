@@ -37,10 +37,10 @@ void CompoundType::setFields(std::vector<NamedReference<Type>*>* fields) {
     mFields = fields;
 }
 
-std::vector<Reference<Type>> CompoundType::getReferences() const {
-    std::vector<Reference<Type>> ret;
-    for (const auto* field : *mFields) {
-        ret.push_back(*field);
+std::vector<Reference<Type>*> CompoundType::getReferences() {
+    std::vector<Reference<Type>*> ret;
+    for (auto* field : *mFields) {
+        ret.push_back(field);
     }
     return ret;
 }

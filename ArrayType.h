@@ -44,9 +44,9 @@ struct ArrayType : public Type {
 
     std::string typeName() const override;
 
-    std::vector<Reference<Type>> getReferences() const override;
+    std::vector<Reference<Type>*> getReferences() override;
 
-    std::vector<ConstantExpression*> getConstantExpressions() const override;
+    std::vector<ConstantExpression*> getConstantExpressions() override;
 
     status_t validate() const override;
 
