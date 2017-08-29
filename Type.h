@@ -33,9 +33,10 @@ struct ConstantExpression;
 struct Formatter;
 struct FQName;
 struct ScalarType;
+struct Scope;
 
 struct Type {
-    Type();
+    Type(Scope* parent);
     virtual ~Type();
 
     virtual bool isArray() const;
@@ -107,6 +108,8 @@ struct Type {
     bool isValidEnumStorageType() const;
     virtual bool isElidableType() const;
     virtual bool canCheckEquality() const;
+
+    Scope* parent() const;
 
     enum StorageMode {
         StorageMode_Stack,
@@ -291,7 +294,9 @@ protected:
             const std::string &methodName,
             const std::string &name) const;
 
-private:
+   private:
+    Scope* const mParent;
+
     DISALLOW_COPY_AND_ASSIGN(Type);
 };
 
@@ -312,7 +317,7 @@ struct TemplatedType : public Type {
     status_t emitVtsAttributeType(Formatter& out) const override;
 
    protected:
-    TemplatedType();
+    TemplatedType(Scope* parent);
     Reference<Type> mElementType;
 
    private:

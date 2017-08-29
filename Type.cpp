@@ -19,13 +19,14 @@
 #include "ConstantExpression.h"
 #include "NamedType.h"
 #include "ScalarType.h"
+#include "Scope.h"
 
 #include <hidl-util/Formatter.h>
 #include <android-base/logging.h>
 
 namespace android {
 
-Type::Type() {}
+Type::Type(Scope* parent) : mParent(parent) {}
 
 Type::~Type() {}
 
@@ -214,6 +215,10 @@ bool Type::isElidableType() const {
 
 bool Type::canCheckEquality() const {
     return false;
+}
+
+Scope* Type::parent() const {
+    return mParent;
 }
 
 std::string Type::getCppType(StorageMode, bool) const {
@@ -561,7 +566,7 @@ status_t Type::emitExportedHeader(
 
 ////////////////////////////////////////
 
-TemplatedType::TemplatedType() {}
+TemplatedType::TemplatedType(Scope* parent) : Type(parent) {}
 
 void TemplatedType::setElementType(const Reference<Type>& elementType) {
     // can only be set once.
