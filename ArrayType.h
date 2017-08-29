@@ -48,7 +48,7 @@ struct ArrayType : public Type {
 
     std::vector<ConstantExpression*> getConstantExpressions() const override;
 
-    status_t validate() const override;
+    status_t validate() override;
 
     std::string getCppType(StorageMode mode,
                            bool specifyNamespaces) const override;

@@ -505,7 +505,7 @@ status_t Interface::resolveInheritance() {
     return Scope::resolveInheritance();
 }
 
-status_t Interface::validate() const {
+status_t Interface::validate() {
     CHECK(isIBase() == mSuperType.isEmptyReference());
 
     if (!isIBase() && !mSuperType->isInterface()) {

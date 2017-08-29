@@ -152,10 +152,12 @@ status_t Type::recursivePass(const std::function<status_t(const Type*)>& func,
 }
 
 status_t Type::resolveInheritance() {
+    CHECK_CALLED_ONCE(&mIsResolved);
     return OK;
 }
 
-status_t Type::validate() const {
+status_t Type::validate() {
+    CHECK_CALLED_ONCE(&mIsValidated);
     return OK;
 }
 
@@ -529,6 +531,11 @@ status_t Type::emitExportedHeader(
     return OK;
 }
 
+void Type::CHECK_CALLED_ONCE(bool* status) {
+    CHECK(!*status);
+    *status = true;
+}
+
 ////////////////////////////////////////
 
 TemplatedType::TemplatedType() {}
@@ -553,7 +560,7 @@ std::vector<Reference<Type>> TemplatedType::getReferences() const {
     return {mElementType};
 }
 
-status_t TemplatedType::validate() const {
+status_t TemplatedType::validate() {
     if (!isCompatibleElementType(mElementType)) {
         std::cerr << "ERROR: " << typeName() /* contains element type */
                   << " is not supported at " << mElementType.location() << "\n";

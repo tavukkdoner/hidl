@@ -223,7 +223,7 @@ std::string RootScope::typeName() const {
     return "(root scope)";
 }
 
-status_t RootScope::validate() const {
+status_t RootScope::validate() {
     CHECK(annotations().empty());
     return Scope::validate();
 }

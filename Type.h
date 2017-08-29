@@ -77,7 +77,7 @@ struct Type {
 
     // Recursive tree pass that validates all type-related
     // syntax restrictions
-    virtual status_t validate() const;
+    virtual status_t validate();
 
     virtual const ScalarType *resolveToScalarType() const;
 
@@ -277,6 +277,10 @@ protected:
    private:
     bool mIsPostParseCompleted = false;
 
+    bool mIsResolved = false;
+    bool mIsValidated = false;
+    void CHECK_CALLED_ONCE(bool* status);
+
     DISALLOW_COPY_AND_ASSIGN(Type);
 };
 
@@ -291,7 +295,7 @@ struct TemplatedType : public Type {
 
     std::vector<Reference<Type>> getReferences() const override;
 
-    virtual status_t validate() const override;
+    virtual status_t validate() override;
 
     status_t emitVtsTypeDeclarations(Formatter& out) const override;
     status_t emitVtsAttributeType(Formatter& out) const override;

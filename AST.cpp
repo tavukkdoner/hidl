@@ -134,7 +134,7 @@ status_t AST::evaluate() {
     });
 }
 
-status_t AST::validate() const {
+status_t AST::validate() {
     std::unordered_set<const Type*> visited;
     return mRootScope.recursivePass(&Type::validate, &visited);
 }

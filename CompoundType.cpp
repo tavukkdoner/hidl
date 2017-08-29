@@ -45,7 +45,7 @@ std::vector<Reference<Type>> CompoundType::getReferences() const {
     return ret;
 }
 
-status_t CompoundType::validate() const {
+status_t CompoundType::validate() {
     for (const auto* field : *mFields) {
         const Type& type = field->type();
 

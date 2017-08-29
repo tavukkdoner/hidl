@@ -91,7 +91,7 @@ struct RootScope : public Scope {
     RootScope(const char* localName, const Location& location, Scope* parent);
     virtual ~RootScope();
 
-    virtual status_t validate() const override;
+    virtual status_t validate() override;
 
     std::string typeName() const override;
 };

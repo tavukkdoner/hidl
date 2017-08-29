@@ -86,7 +86,7 @@ struct AST {
 
     // Recursive tree pass that validates all type-related
     // syntax restrictions
-    status_t validate() const;
+    status_t validate();
 
     status_t generateCpp(const std::string &outputPath) const;
     status_t generateCppHeaders(const std::string &outputPath) const;

@@ -112,6 +112,9 @@ struct ConstantExpression {
     template <typename T>
     T cast() const;
 
+    bool mIsEvaluated = false;
+    void CHECK_CALLED_ONCE(bool* status);
+
     friend struct LiteralConstantExpression;
     friend struct UnaryConstantExpression;
     friend struct BinaryConstantExpression;

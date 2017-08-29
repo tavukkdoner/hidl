@@ -64,7 +64,7 @@ struct EnumType : public Scope {
     std::vector<ConstantExpression*> getConstantExpressions() const override;
 
     status_t resolveInheritance() override;
-    status_t validate() const override;
+    status_t validate() override;
     status_t validateUniqueNames() const;
 
     void emitReaderWriter(

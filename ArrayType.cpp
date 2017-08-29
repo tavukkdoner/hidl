@@ -75,7 +75,7 @@ std::vector<ConstantExpression*> ArrayType::getConstantExpressions() const {
     return mSizes;
 }
 
-status_t ArrayType::validate() const {
+status_t ArrayType::validate() {
     if (mElementType->isBinder()) {
         std::cerr << "ERROR: Arrays of interface types are not supported"
                   << " at " << mElementType.location() << "\n";

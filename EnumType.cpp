@@ -80,7 +80,7 @@ std::vector<ConstantExpression*> EnumType::getConstantExpressions() const {
     return ret;
 }
 
-status_t EnumType::validate() const {
+status_t EnumType::validate() {
     CHECK(getSubTypes().empty());
 
     if (!isElidableType() || !mStorageType->isValidEnumStorageType()) {

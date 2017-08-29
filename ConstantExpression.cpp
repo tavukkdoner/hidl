@@ -225,10 +225,14 @@ LiteralConstantExpression::LiteralConstantExpression(const std::string& value) {
 }
 
 void LiteralConstantExpression::evaluate() {
+    CHECK_CALLED_ONCE(&mIsEvaluated);
     // Evaluated in constructor
 }
 
 void UnaryConstantExpression::evaluate() {
+    CHECK_CALLED_ONCE(&mIsEvaluated);
+    CHECK(mUnary->mIsEvaluated);
+
     mExpr = std::string("(") + mOp + mUnary->description() + ")";
     mValueKind = mUnary->mValueKind;
 
@@ -240,6 +244,10 @@ void UnaryConstantExpression::evaluate() {
 }
 
 void BinaryConstantExpression::evaluate() {
+    CHECK_CALLED_ONCE(&mIsEvaluated);
+    CHECK(mLval->mIsEvaluated);
+    CHECK(mRval->mIsEvaluated);
+
     mExpr = std::string("(") + mLval->description() + " " + mOp + " " + mRval->description() + ")";
 
     bool isArithmeticOrBitflip = OP_IS_BIN_ARITHMETIC || OP_IS_BIN_BITFLIP;
@@ -294,6 +302,11 @@ void BinaryConstantExpression::evaluate() {
 }
 
 void TernaryConstantExpression::evaluate() {
+    CHECK_CALLED_ONCE(&mIsEvaluated);
+    CHECK(mCond->mIsEvaluated);
+    CHECK(mTrueVal->mIsEvaluated);
+    CHECK(mFalseVal->mIsEvaluated);
+
     mExpr = std::string("(") + mCond->description() + "?" + mTrueVal->description() + ":" +
             mFalseVal->description() + ")";
 
@@ -309,7 +322,11 @@ void TernaryConstantExpression::evaluate() {
 }
 
 void ReferenceConstantExpression::evaluate() {
+    CHECK_CALLED_ONCE(&mIsEvaluated);
+
     ConstantExpression* expr = mReference->constExpr();
+    CHECK(expr->mIsEvaluated);
+
     mValueKind = expr->mValueKind;
     mValue = expr->mValue;
 }
@@ -419,6 +436,11 @@ status_t ConstantExpression::recursivePass(const std::function<status_t(Constant
 void ConstantExpression::setPostParseCompleted() {
     CHECK(!mIsPostParseCompleted);
     mIsPostParseCompleted = true;
+}
+
+void ConstantExpression::CHECK_CALLED_ONCE(bool* status) {
+    CHECK(!*status);
+    *status = true;
 }
 
 std::vector<ConstantExpression*> LiteralConstantExpression::getConstantExpressions() const {
