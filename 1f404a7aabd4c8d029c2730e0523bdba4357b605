@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5e4069d1_10bff9b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-29T01:42:40Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "cce42c7a_c36db1de",
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc071592_fdfe1120",
         "filename": "AST.h",
         "patchSetId": 1
@@ -137,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "f44f4205_bbe77a85",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-29T01:42:40Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "231ad26b_0ad828f9",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76678217_f062e019",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 1
@@ -148,6 +190,30 @@
       "writtenOn": "2017-08-28T22:54:09Z",
       "side": 1,
       "message": "processed",
+      "range": {
+        "startLine": 412,
+        "startChar": 53,
+        "endLine": 412,
+        "endChar": 62
+      },
+      "revId": "1f404a7aabd4c8d029c2730e0523bdba4357b605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1cb220_aee63c38",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-29T01:42:40Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "76678217_f062e019",
       "range": {
         "startLine": 412,
         "startChar": 53,
