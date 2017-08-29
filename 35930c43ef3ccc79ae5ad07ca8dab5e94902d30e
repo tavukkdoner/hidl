@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ebac3ca_ad4105c4",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-29T18:31:00Z",
+      "side": 1,
+      "message": "Can you try CHECK(mIsPostParseCompleted) to see if we\u0027re missing anything? I guess that\u0027s another reason to delete/cleanup everything.",
+      "revId": "35930c43ef3ccc79ae5ad07ca8dab5e94902d30e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
