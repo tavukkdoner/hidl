@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93a93111_ede3bf83",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-29T17:31:10Z",
+      "side": 1,
+      "message": "rather than removing const, this should be mutable",
+      "revId": "e04845fbe98a00ebf636d91fb50c337e925d4082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
