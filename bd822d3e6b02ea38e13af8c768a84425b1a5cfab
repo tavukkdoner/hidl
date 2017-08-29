@@ -22,6 +22,30 @@
       "revId": "bd822d3e6b02ea38e13af8c768a84425b1a5cfab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1b6bfb_2d093b95",
+        "filename": "include_hash/hidl-hash/Hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-29T22:42:30Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t do this because right now a hash is always tied to a path.",
+      "parentUuid": "b8b3c93e_dc329179",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "bd822d3e6b02ea38e13af8c768a84425b1a5cfab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
