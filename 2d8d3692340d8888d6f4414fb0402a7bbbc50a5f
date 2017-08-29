@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a683e7bb_d9b7099c",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-08-29T23:19:06Z",
+      "side": 1,
+      "message": "nit: std::vector\u003cReference\u003cType\u003e*\u003e ret \u003d mArgs;",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "2d8d3692340d8888d6f4414fb0402a7bbbc50a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
