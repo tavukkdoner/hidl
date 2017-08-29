@@ -1,0 +1,9 @@
+Verified+1: Howard Chen <howardsoc@google.com>
+Autosubmit+1: Howard Chen <howardsoc@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Howard Chen <howardsoc@google.com>
+Submitted-by: Howard Chen <howardsoc@google.com>
+Submitted-at: Tue, 29 Aug 2017 06:14:56 +0000
+Reviewed-on: https://android-review.googlesource.com/468617
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
