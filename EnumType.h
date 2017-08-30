@@ -58,7 +58,7 @@ struct EnumType : public Scope {
     std::string getVtsType() const override;
 
     // Return the type that corresponds to bitfield<T>.
-    BitFieldType *getBitfieldType() const;
+    const BitFieldType* getBitfieldType() const;
 
     std::vector<const Reference<Type>*> getReferences() const override;
     std::vector<const ConstantExpression*> getConstantExpressions() const override;
@@ -162,7 +162,7 @@ struct BitFieldType : public TemplatedType {
 
     bool isBitField() const override;
 
-    bool isCompatibleElementType(Type *elementType) const override;
+    bool isCompatibleElementType(const Type* elementType) const override;
 
     bool isElidableType() const override;
 
@@ -181,7 +181,7 @@ struct BitFieldType : public TemplatedType {
 
     std::string getVtsType() const override;
 
-    EnumType *getEnumType() const;
+    const EnumType* getEnumType() const;
 
     status_t emitVtsAttributeType(Formatter &out) const override;
 

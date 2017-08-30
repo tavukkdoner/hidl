@@ -310,14 +310,15 @@ protected:
 /* Base type for VectorType and RefType. */
 struct TemplatedType : public Type {
     void setElementType(const Reference<Type>& elementType);
-    Type* getElementType() const;
+    // Type* getElementType() const;
+    const Type* getElementType() const;
 
     virtual std::string templatedTypeName() const = 0;
     std::string typeName() const override;
 
     bool isTemplatedType() const override;
 
-    virtual bool isCompatibleElementType(Type* elementType) const = 0;
+    virtual bool isCompatibleElementType(const Type* elementType) const = 0;
 
     std::vector<const Reference<Type>*> getReferences() const override;
 
