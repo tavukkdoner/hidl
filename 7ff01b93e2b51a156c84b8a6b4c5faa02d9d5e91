@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "690cac13_a48ef941",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T15:49:47Z",
+      "side": 1,
+      "message": "What I don\u0027t understand is why we moved away from this and towards (*...)-\u003e. arg-\u003etype()-\u003eisInterface() is very readable. \"is the arg\u0027s type an interface?\"",
+      "range": {
+        "startLine": 630,
+        "startChar": 9,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "7ff01b93e2b51a156c84b8a6b4c5faa02d9d5e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
