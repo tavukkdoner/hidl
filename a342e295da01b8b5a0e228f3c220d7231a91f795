@@ -22,6 +22,30 @@
       "revId": "a342e295da01b8b5a0e228f3c220d7231a91f795",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3056d569_40a50f3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T15:58:36Z",
+      "side": 1,
+      "message": "Wasn\u0027t addressed :)\n\nno worries though",
+      "parentUuid": "e6196764_b8abf0d1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "a342e295da01b8b5a0e228f3c220d7231a91f795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
