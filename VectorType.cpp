@@ -28,8 +28,8 @@ namespace android {
 VectorType::VectorType() {
 }
 
-std::string VectorType::typeName() const {
-    return "vector of " + mElementType->typeName();
+std::string VectorType::templatedTypeName() const {
+    return "vector";
 }
 
 bool VectorType::isCompatibleElementType(Type *elementType) const {

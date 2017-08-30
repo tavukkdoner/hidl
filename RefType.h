@@ -28,7 +28,7 @@ namespace android {
 struct RefType : public TemplatedType {
     RefType();
 
-    std::string typeName() const override;
+    std::string templatedTypeName() const override;
     bool isCompatibleElementType(Type *elementType) const override;
 
     std::vector<const Reference<Type>*> getStrongReferences() const override;
