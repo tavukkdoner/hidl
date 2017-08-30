@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1b11ba6_a1f94ad4",
+        "filename": "EnumType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T21:12:29Z",
+      "side": 1,
+      "message": "this should really be const Type\u0026 elementType",
+      "revId": "c025e98d4b9f8e2181f0d05179074054d3becd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b79cf5_f2cbc421",
+        "filename": "TypeDef.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T21:12:29Z",
+      "side": 1,
+      "message": "why not return Referency\u003cType\u003e\u0026?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "c025e98d4b9f8e2181f0d05179074054d3becd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa17460_b1891e10",
+        "filename": "VectorType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T21:12:29Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "c025e98d4b9f8e2181f0d05179074054d3becd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
