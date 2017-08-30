@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b3df2062_cfac9df1",
+        "filename": "TypeDef.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-30T22:56:41Z",
+      "side": 1,
+      "message": "It\u0027s a more common way for hidl-gen to return Type*.\nbtw, it\u0027s not related to my change.",
+      "parentUuid": "68b79cf5_f2cbc421",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "c025e98d4b9f8e2181f0d05179074054d3becd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5aa17460_b1891e10",
         "filename": "VectorType.h",
         "patchSetId": 1
