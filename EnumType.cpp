@@ -35,7 +35,7 @@ EnumType::EnumType(const char* localName, const Location& location,
 }
 
 const Type *EnumType::storageType() const {
-    return mStorageType;
+    return mStorageType.get();
 }
 
 const std::vector<EnumValue *> &EnumType::values() const {
@@ -170,7 +170,7 @@ std::string EnumType::getVtsType() const {
 }
 
 BitFieldType* EnumType::getBitfieldType() const {
-    return mBitfieldType;
+    return mBitfieldType.get();
 }
 
 LocalIdentifier *EnumType::lookupIdentifier(const std::string &name) const {
@@ -797,8 +797,8 @@ bool BitFieldType::isBitField() const {
     return true;
 }
 
-std::string BitFieldType::typeName() const {
-    return "mask" + (mElementType == nullptr ? "" : (" of " + mElementType->typeName()));
+std::string BitFieldType::templatedTypeName() const {
+    return "mask";
 }
 
 bool BitFieldType::isCompatibleElementType(Type* elementType) const {

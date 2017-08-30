@@ -27,8 +27,8 @@ namespace android {
 RefType::RefType() {
 }
 
-std::string RefType::typeName() const {
-    return "ref" + (mElementType == nullptr ? "" : (" of " + mElementType->typeName()));
+std::string RefType::templatedTypeName() const {
+    return "ref";
 }
 
 std::vector<const Reference<Type>*> RefType::getStrongReferences() const {
