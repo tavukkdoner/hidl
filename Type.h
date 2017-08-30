@@ -312,6 +312,9 @@ struct TemplatedType : public Type {
     void setElementType(const Reference<Type>& elementType);
     Type* getElementType() const;
 
+    virtual std::string templatedTypeName() const = 0;
+    std::string typeName() const override;
+
     bool isTemplatedType() const override;
 
     virtual bool isCompatibleElementType(Type* elementType) const = 0;
