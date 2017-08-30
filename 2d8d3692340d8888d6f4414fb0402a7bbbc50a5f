@@ -46,6 +46,30 @@
       "revId": "2d8d3692340d8888d6f4414fb0402a7bbbc50a5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0347c959_c00386fb",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-08-30T07:20:50Z",
+      "side": 1,
+      "message": "Oh, no, it doesn\u0027t work like that, as mArgs stores NamedReference.",
+      "parentUuid": "688bab11_62935f28",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "2d8d3692340d8888d6f4414fb0402a7bbbc50a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
