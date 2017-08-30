@@ -46,6 +46,30 @@
       "revId": "40731afa5f0e4e0e9bc36bd9c37e24b9bdaa3413",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908a0b89_41ce2aad",
+        "filename": "AST.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-30T17:53:10Z",
+      "side": 0,
+      "message": "I think maintaining both of these is better than accidentally leaking state-changing code into these methods. It would also be a much smaller change than this.",
+      "parentUuid": "a7414952_137de90e",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "40731afa5f0e4e0e9bc36bd9c37e24b9bdaa3413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
