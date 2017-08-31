@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81f19bf8_2bc6e41d",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-08-31T08:10:00Z",
+      "side": 1,
+      "message": "nit: indent looks off by 2 spaces here.",
+      "range": {
+        "startLine": 1667,
+        "startChar": 10,
+        "endLine": 1667,
+        "endChar": 19
+      },
+      "revId": "89e3a9c4c640db7f00df748df850323d6b29d2fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
