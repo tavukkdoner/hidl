@@ -172,7 +172,8 @@ std::string EnumType::getVtsType() const {
 BitFieldType::BitFieldType(Scope* parent) : TemplatedType(parent) {}
 
 const BitFieldType* EnumType::getBitfieldType() const {
-    return mBitfieldType.get();
+    CHECK(mBitfieldType->isBitField());
+    return static_cast<const BitFieldType*>(mBitfieldType.get());
 }
 
 LocalIdentifier *EnumType::lookupIdentifier(const std::string &name) const {
