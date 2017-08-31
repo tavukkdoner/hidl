@@ -38,10 +38,6 @@ const Type* TypeDef::referencedType() const {
     return mReferencedType.get();
 }
 
-bool TypeDef::isInterface() const {
-    return false;
-}
-
 bool TypeDef::isEnum() const {
     CHECK(!"Should not be here");
     return false;
@@ -55,12 +51,21 @@ bool TypeDef::isTypeDef() const {
     return true;
 }
 
+const Type* TypeDef::resolve() const {
+    return mReferencedType.get();
+}
+
 std::vector<const Reference<Type>*> TypeDef::getReferences() const {
     return {&mReferencedType};
 }
 
 std::vector<const Reference<Type>*> TypeDef::getStrongReferences() const {
-    return {};
+    // Typedef definition can be cyclic only if
+    // it is referenced by another typedef
+    if (!mReferencedType.getInner()->isTypeDef()) {
+        return {};
+    }
+    return {&mReferencedType};
 }
 
 bool TypeDef::needsEmbeddedReadWrite() const {

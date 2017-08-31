@@ -33,11 +33,12 @@ struct TypeDef : public NamedType {
     Type* referencedType();
     const Type* referencedType() const;
 
-    bool isInterface() const override;
     bool isEnum() const override;
     bool isTypeDef() const override;
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
+
+    const Type* resolve() const override;
 
     std::vector<const Reference<Type>*> getReferences() const override;
     std::vector<const Reference<Type>*> getStrongReferences() const override;
