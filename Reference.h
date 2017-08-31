@@ -51,11 +51,24 @@ struct Reference {
     T* operator->() { return get(); }
     const T* operator->() const { return get(); }
 
+    /* Returns referenced object.
+       If a type is referenced, all typedefs are unwraped. */
     T* get() {
+        CHECK(mResolved != nullptr);
+        return mResolved->resolve();
+    }
+    const T* get() const {
+        CHECK(mResolved != nullptr);
+        return mResolved->resolve();
+    }
+
+    /* Returns exact referenced object.
+       If a type is referenced, typedefs are not unwraped. */
+    T* getInner() {
         CHECK(mResolved != nullptr);
         return mResolved;
     }
-    const T* get() const {
+    const T* getInner() const {
         CHECK(mResolved != nullptr);
         return mResolved;
     }
