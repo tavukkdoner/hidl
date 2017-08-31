@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0089271f_86735b52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-08-31T23:35:10Z",
+      "side": 1,
+      "message": "note, please explain the bug above (with an example). External partners don\u0027t have access to the bug.",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "3c952c8c742bc49465b55afab97bec0c236ec23d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
