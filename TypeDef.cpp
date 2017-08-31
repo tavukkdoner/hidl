@@ -38,10 +38,6 @@ const Type* TypeDef::referencedType() const {
     return mReferencedType.get();
 }
 
-bool TypeDef::isInterface() const {
-    return false;
-}
-
 bool TypeDef::isEnum() const {
     CHECK(!"Should not be here");
     return false;
@@ -53,6 +49,10 @@ std::string TypeDef::typeName() const {
 
 bool TypeDef::isTypeDef() const {
     return true;
+}
+
+const Type* TypeDef::resolve() const {
+    return mReferencedType.get();
 }
 
 std::vector<const Reference<Type>*> TypeDef::getReferences() const {

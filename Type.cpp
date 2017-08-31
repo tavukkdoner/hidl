@@ -95,6 +95,14 @@ bool Type::isPointer() const {
     return false;
 }
 
+Type* Type::resolve() {
+    return const_cast<Type*>(static_cast<const Type*>(this)->resolve());
+}
+
+const Type* Type::resolve() const {
+    return this;
+}
+
 std::vector<Type*> Type::getDefinedTypes() {
     const auto& constRet = static_cast<const Type*>(this)->getDefinedTypes();
     std::vector<Type*> ret(constRet.size());
