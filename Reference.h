@@ -53,9 +53,20 @@ struct Reference {
 
     T* get() {
         CHECK(mResolved != nullptr);
-        return mResolved;
+        // Resolve unwraps typedefs
+        return mResolved->resolve();
     }
     const T* get() const {
+        CHECK(mResolved != nullptr);
+        // Resolve unwraps typedefs
+        return mResolved->resolve();
+    }
+
+    T* getInner() {
+        CHECK(mResolved != nullptr);
+        return mResolved;
+    }
+    const T* getInner() const {
         CHECK(mResolved != nullptr);
         return mResolved;
     }
