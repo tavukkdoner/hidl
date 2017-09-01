@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ed4066e_b846ebb7",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T19:19:35Z",
+      "side": 1,
+      "message": "Well, this\u0027s a very tiny change to split it.\nMoreover, it\u0027s needed only by this change:\nif we have Reference\u003cBitFieldType\u003e, than we need to have\nBitFieldType* BitFieldType::resolve which would conflict with\nType* Type::resolve.",
+      "parentUuid": "8361071f_b2778486",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "936a2fdc_f6dd9f08",
         "filename": "Reference.h",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "07a25ca8_ba3080df",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T19:19:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "936a2fdc_f6dd9f08",
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48041b26_34378631",
         "filename": "Type.h",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2017-09-01T17:38:15Z",
       "side": 1,
       "message": "resolveTypedef?",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f4e407_a0ae39aa",
+        "filename": "Type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T19:19:35Z",
+      "side": 1,
+      "message": "No, LocalIdentifier::resolveTypedef is weird.",
+      "parentUuid": "48041b26_34378631",
       "range": {
         "startLine": 60,
         "startChar": 10,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "096592f0_cbab4420",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T19:19:35Z",
+      "side": 1,
+      "message": "Well, they have an additional check: that typedef should not appear in most of generations.",
+      "parentUuid": "1abd5800_a3d29d5b",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35014a7c_9dadf8bd",
         "filename": "TypeDef.cpp",
         "patchSetId": 5
@@ -99,6 +189,30 @@
       "writtenOn": "2017-09-01T17:38:15Z",
       "side": 1,
       "message": "not sure about this. You need a full definition of the underlying type (even if it is a typedef) before having the typedef, no?\n\n// Need to define ExstingType first even if it is a typedef\ntypedef ... ExistingType;\ntypedef ExistingType NewType;\n\nso NewType actually \"strongly\" referred to ExistingType?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfe8906_4b910bc8",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T19:19:35Z",
+      "side": 1,
+      "message": "case 1:\ninterface IFoo {\n  typedef IFoo foo; // IFoo -\u003e foo -\u003e IFoo is a cycle, but is\u0027s ok\n}\n\ncase 2:\ntypedef A B;\ntypedef B A; // cycle, should be rejected\n\nThe only case when typedef declaration brings a \"bad\" cycle\nis when there\u0027s a cycle containing only typedef declarations.",
+      "parentUuid": "35014a7c_9dadf8bd",
       "range": {
         "startLine": 63,
         "startChar": 0,
