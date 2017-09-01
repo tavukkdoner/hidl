@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8361071f_b2778486",
+        "filename": "EnumType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-01T17:38:15Z",
+      "side": 1,
+      "message": "split to a different CL",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936a2fdc_f6dd9f08",
+        "filename": "Reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-01T17:38:15Z",
+      "side": 1,
+      "message": "document get + getInner",
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48041b26_34378631",
+        "filename": "Type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-01T17:38:15Z",
+      "side": 1,
+      "message": "resolveTypedef?",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1abd5800_a3d29d5b",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-01T17:38:15Z",
+      "side": 1,
+      "message": "why not delete this one as well?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35014a7c_9dadf8bd",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-01T17:38:15Z",
+      "side": 1,
+      "message": "not sure about this. You need a full definition of the underlying type (even if it is a typedef) before having the typedef, no?\n\n// Need to define ExstingType first even if it is a typedef\ntypedef ... ExistingType;\ntypedef ExistingType NewType;\n\nso NewType actually \"strongly\" referred to ExistingType?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "083dd20fb9c2296be10de0b7d632a6397fbd92c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
