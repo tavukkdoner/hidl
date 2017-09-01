@@ -235,6 +235,30 @@
       "revId": "0c172593d0efe8ad78e9c532edcff926c28fab55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca82595_7c986a1d",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-01T20:08:07Z",
+      "side": 1,
+      "message": "Discussed in person, CE::CheckAcyclicStatus will have an additional field, so cannot be merged.",
+      "parentUuid": "22f31077_3d8c7d9c",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "0c172593d0efe8ad78e9c532edcff926c28fab55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
