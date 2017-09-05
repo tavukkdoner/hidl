@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "035ecdde_c6b16a77",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T16:55:10Z",
+      "side": 1,
+      "message": "can we validate here instead of main?",
+      "revId": "1ab597c82799a30d1ca59492c6ea926b0b374dbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
