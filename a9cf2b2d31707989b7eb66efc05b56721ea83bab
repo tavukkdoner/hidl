@@ -93,6 +93,30 @@
       "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d7b219_de2eafc7",
+        "filename": "EnumType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-05T22:13:33Z",
+      "side": 0,
+      "message": "Why not. It\u0027s even not returned in getReferences.",
+      "parentUuid": "7cdce348_270c00ac",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
