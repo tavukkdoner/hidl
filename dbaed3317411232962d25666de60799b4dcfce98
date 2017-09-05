@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb44ddfc_65fa007c",
+        "filename": "Type.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T23:32:52Z",
+      "side": 1,
+      "message": "why don\u0027t we use shallowGet here? same below",
+      "revId": "dbaed3317411232962d25666de60799b4dcfce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
