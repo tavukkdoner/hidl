@@ -143,7 +143,26 @@ status_t Scope::forEachType(const std::function<status_t(Type *)> &func) const {
 }
 
 status_t Scope::emitTypeDeclarations(Formatter &out) const {
-    return forEachType([&](Type *type) {
+    status_t err;
+
+    // Forward declare types (scopes except interfaces).
+    // There is no need to forward declare interfaces, as
+    // they are always declared in global scope in dedicated file.
+    err = forEachType([&](Type* type) { return type->emitTypeForwardDeclaration(out); });
+    if (err != OK) return err;
+
+    // Declare typedefs.
+    // References to types declared in typedefs are unwrapped,
+    // so typedefs don't need other typedefs to be declared.
+    err = forEachType([&](Type* type) -> status_t {
+        if (!type->isTypeDef()) return OK;
+        return type->emitTypeDeclarations(out);
+    });
+    if (err != OK) return err;
+
+    // Declare other types.
+    return forEachType([&](Type* type) -> status_t {
+        if (type->isTypeDef()) return OK;
         return type->emitTypeDeclarations(out);
     });
 }

@@ -535,6 +535,10 @@ status_t Type::emitTypeDeclarations(Formatter &) const {
     return OK;
 }
 
+status_t Type::emitTypeForwardDeclaration(Formatter&) const {
+    return OK;
+}
+
 status_t Type::emitGlobalTypeDeclarations(Formatter &) const {
     return OK;
 }
