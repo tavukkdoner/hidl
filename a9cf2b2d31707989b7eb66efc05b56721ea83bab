@@ -45,6 +45,30 @@
       "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c4814c_46db5291",
+        "filename": "EnumType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-05T20:35:27Z",
+      "side": 0,
+      "message": "It was explained in some comment:\n\nif we have Reference\u003cBitFieldType\u003e, than we need to have\nBitFieldType* BitFieldType::resolve which would conflict with\nType* Type::resolve.",
+      "parentUuid": "5821210b_945ecb3e",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
