@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0f6cfce_c80bd231",
+        "filename": "EnumType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-05T23:45:38Z",
+      "side": 1,
+      "message": "Yes, There are two ways to fix Refernece\u003cBitFieldType\u003e:\n-\u003e Refernece\u003cType\u003e\n-\u003e BitFieldType*\nI\u0027ve selected the second one.",
+      "parentUuid": "5dc361d3_2857160b",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "dbaed3317411232962d25666de60799b4dcfce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb44ddfc_65fa007c",
         "filename": "Type.cpp",
         "patchSetId": 9
