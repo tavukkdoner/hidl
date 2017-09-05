@@ -451,6 +451,10 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
     return OK;
 }
 
+status_t CompoundType::emitTypeForwardDeclaration(Formatter& out) const {
+    out << ((mStyle == STYLE_STRUCT) ? "struct" : "union") << " " << localName() << ";\n";
+    return OK;
+}
 
 status_t CompoundType::emitGlobalTypeDeclarations(Formatter &out) const {
     Scope::emitGlobalTypeDeclarations(out);
