@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b307a1ee_8b9d3ca8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T23:57:32Z",
+      "side": 1,
+      "message": "why return status_t when it can never fail? All preconditions should be checked elsewhere.",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 8
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "848a7e13_95a2a0f8",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T23:57:32Z",
+      "side": 1,
+      "message": "this is an assumption. Other types should just not emit anything.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ab882e_0d0ba883",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T23:57:32Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
