@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc43cd3e_99cb1a49",
+        "filename": "AST.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T18:10:13Z",
+      "side": 0,
+      "message": "I\u0027m sad this was duplicated :( nice!",
+      "range": {
+        "startLine": 332,
+        "startChar": 12,
+        "endLine": 334,
+        "endChar": 13
+      },
+      "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5821210b_945ecb3e",
+        "filename": "EnumType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T18:10:13Z",
+      "side": 0,
+      "message": "why is this changing?",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "a9cf2b2d31707989b7eb66efc05b56721ea83bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

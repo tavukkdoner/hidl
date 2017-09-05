@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e418382e_5e50c6d4",
+        "filename": "Reference.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T18:10:13Z",
+      "side": 1,
+      "message": "nit; kind of funny this is still called \u0027resolved\u0027. May consider renaming it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "bf5353a008d2ffa4409da8be8ff2fe24fb0af756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
