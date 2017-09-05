@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92fe241a_b79156b3",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T21:12:25Z",
+      "side": 1,
+      "message": "nit: unrelated/I prefer the mSuperType check.",
+      "range": {
+        "startLine": 466,
+        "startChar": 9,
+        "endLine": 466,
+        "endChar": 16
+      },
+      "revId": "2d8d4984d776bb1a191390e36a13f5b7b3583e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca50f3cf_b2625c14",
+        "filename": "test/error_test/no_cyclic_declaration_1/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-05T21:12:25Z",
+      "side": 1,
+      "message": "What if we name these like \u0027no_cyclic_declaration_extend_self\u0027 etc..",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "2d8d4984d776bb1a191390e36a13f5b7b3583e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
