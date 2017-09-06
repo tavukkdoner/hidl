@@ -16,6 +16,24 @@
       "revId": "1ab597c82799a30d1ca59492c6ea926b0b374dbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba823e3_10e0b352",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2017-09-06T04:25:14Z",
+      "side": 1,
+      "message": "I replied in the internal gerrit. The check should be done for output formats other than androidbp.",
+      "parentUuid": "035ecdde_c6b16a77",
+      "revId": "1ab597c82799a30d1ca59492c6ea926b0b374dbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
