@@ -16,6 +16,24 @@
       "revId": "5361335c2e8fdb91cfd4572816fd2a9d44b23d21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfcd250_9cf9bcab",
+        "filename": "Location.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-06T20:41:15Z",
+      "side": 1,
+      "message": "nvm, nvm, it is right",
+      "parentUuid": "b08b1d3e_f433ce14",
+      "revId": "5361335c2e8fdb91cfd4572816fd2a9d44b23d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
