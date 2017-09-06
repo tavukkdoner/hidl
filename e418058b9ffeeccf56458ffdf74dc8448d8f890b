@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "490e0eac_c4959078",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-06T01:26:31Z",
+      "side": 1,
+      "message": "just to look like all other emit..., if you wish I will change it to void.",
+      "parentUuid": "b307a1ee_8b9d3ca8",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 8
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "848a7e13_95a2a0f8",
         "filename": "Scope.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-05T23:57:32Z",
       "side": 1,
       "message": "this is an assumption. Other types should just not emit anything.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065bed5b_dc2d3fc3",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-06T01:26:31Z",
+      "side": 1,
+      "message": "Haven\u0027t got it..\nI make typedefs output \"complete declaration\" before any other \"complete declaration\".",
+      "parentUuid": "848a7e13_95a2a0f8",
       "range": {
         "startLine": 158,
         "startChar": 8,
