@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9f7197e9_0cf3cb76",
+        "filename": "Scope.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-06T19:21:54Z",
+      "side": 1,
+      "message": "Actually, we don\u0027t need that, as typedefs are not used in hidl outputs, so they could be located anywhere after forward declaration.",
+      "parentUuid": "065bed5b_dc2d3fc3",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "e418058b9ffeeccf56458ffdf74dc8448d8f890b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46ab882e_0d0ba883",
         "filename": "Scope.cpp",
         "patchSetId": 2
