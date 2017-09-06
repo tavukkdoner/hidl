@@ -68,6 +68,30 @@
       "revId": "2d8d4984d776bb1a191390e36a13f5b7b3583e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2bb30c0_c71461b0",
+        "filename": "test/error_test/no_cyclic_declaration_1/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-06T23:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary.\nCurrent name is sort of balance between test.test_1 and too descriptive name.",
+      "parentUuid": "ca50f3cf_b2625c14",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "2d8d4984d776bb1a191390e36a13f5b7b3583e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
