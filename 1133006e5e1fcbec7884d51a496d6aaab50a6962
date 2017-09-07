@@ -45,6 +45,29 @@
       "revId": "1133006e5e1fcbec7884d51a496d6aaab50a6962",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ff4e17_fe13bc69",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T22:04:10Z",
+      "side": 1,
+      "message": "nit void\n\nEDIT: will print the character later",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "1133006e5e1fcbec7884d51a496d6aaab50a6962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
