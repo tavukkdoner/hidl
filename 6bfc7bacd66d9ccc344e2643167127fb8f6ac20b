@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c291e105_78d93fbd",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T17:56:25Z",
+      "side": 1,
+      "message": "\u003d true?",
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd17d71_1987a14b",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T17:56:25Z",
+      "side": 1,
+      "message": "Again, why change this check?",
+      "range": {
+        "startLine": 466,
+        "startChar": 9,
+        "endLine": 466,
+        "endChar": 18
+      },
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63963360_0203860f",
+        "filename": "test/error_test/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T17:56:25Z",
+      "side": 1,
+      "message": "needs dependencies as well",
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
