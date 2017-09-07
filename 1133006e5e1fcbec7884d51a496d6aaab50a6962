@@ -68,6 +68,30 @@
       "revId": "1133006e5e1fcbec7884d51a496d6aaab50a6962",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f54ada5_d42e169d",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T22:55:04Z",
+      "side": 1,
+      "message": "error in error_stmt and elsewhere will match any token, including this one, so error recovery still works with this patchset.",
+      "parentUuid": "b798f233_735d9c39",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 39
+      },
+      "revId": "1133006e5e1fcbec7884d51a496d6aaab50a6962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
