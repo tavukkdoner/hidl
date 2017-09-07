@@ -127,6 +127,24 @@
       "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f3149b_2e4069a3",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-07T21:39:42Z",
+      "side": 1,
+      "message": "Why not to do that in another package with meaningful name?",
+      "parentUuid": "a04dd422_0eb5838f",
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
