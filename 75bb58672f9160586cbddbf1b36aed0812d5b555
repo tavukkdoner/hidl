@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5099e74d_87bfe4c2",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:40:15Z",
+      "side": 1,
+      "message": "actually,\n\n\\n   { yylloc-\u003elines(); }\n\\s   { /* ignore */; }",
+      "parentUuid": "7a621f73_9fe34056",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a5d8457_15539fac",
         "filename": "test/error_test/bad_character/1.0/IFoo.hal",
         "patchSetId": 1
