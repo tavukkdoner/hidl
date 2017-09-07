@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a621f73_9fe34056",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:36:40Z",
+      "side": 1,
+      "message": "suggest:\n\n\\n|\\r\\n {yylloc-\u003elines();}\n\\s { /* spaces */}",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a5d8457_15539fac",
         "filename": "test/error_test/bad_character/1.0/IFoo.hal",
         "patchSetId": 1
@@ -22,6 +45,46 @@
       "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "add18e3b_d68e82c5",
+        "filename": "test/error_test/bad_character/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:36:40Z",
+      "side": 1,
+      "message": "😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795ccd89_11a7689e",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:36:40Z",
+      "side": 1,
+      "message": "What happen to this file? did you change \\r\\n to \\n, or \\n to \\r\\n?",
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
