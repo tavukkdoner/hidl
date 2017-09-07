@@ -63,11 +63,11 @@ bool PointerType::resultNeedsDeref() const {
     return false;
 }
 
-bool PointerType::isJavaCompatible() const {
+bool PointerType::isShallowJavaCompatible() const {
     return false;
 }
 
-bool PointerType::containsPointer() const {
+bool PointerType::hasShallowArchitectureIndependentSize() const {
     return true;
 }
 

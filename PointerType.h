@@ -48,8 +48,8 @@ struct PointerType : public Type {
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
 
-    bool isJavaCompatible() const override;
-    bool containsPointer() const override;
+    bool isShallowJavaCompatible() const override;
+    bool hasShallowArchitectureIndependentSize() const override;
 
     status_t emitVtsTypeDeclarations(Formatter &out) const override;
 };

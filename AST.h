@@ -99,6 +99,9 @@ struct AST {
     // Recursive tree pass that checks C++ forward declaration restrictions.
     status_t checkForwardReferenceRestrictions() const;
 
+    // TODO ...
+    void setTypeVariables();
+
     status_t generateCpp(const std::string &outputPath) const;
     status_t generateCppHeaders(const std::string &outputPath) const;
     status_t generateCppSources(const std::string &outputPath) const;

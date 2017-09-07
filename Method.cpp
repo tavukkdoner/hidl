@@ -238,22 +238,8 @@ void Method::dumpAnnotations(Formatter &out) const {
     out << "\n";
 }
 
-bool Method::isJavaCompatible() const {
-    if (isHiddenFromJava()) {
-        return true;
-    }
-
-    if (!std::all_of(mArgs->begin(), mArgs->end(),
-                     [](const auto* arg) { return (*arg)->isJavaCompatible(); })) {
-        return false;
-    }
-
-    if (!std::all_of(mResults->begin(), mResults->end(),
-                     [](const auto* arg) { return (*arg)->isJavaCompatible(); })) {
-        return false;
-    }
-
-    return true;
+bool Method::isShallowJavaCompatible() const {
+    return !isHiddenFromJava();
 }
 
 const NamedReference<Type>* Method::canElideCallback() const {

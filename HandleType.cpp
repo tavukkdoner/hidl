@@ -157,7 +157,7 @@ bool HandleType::needsEmbeddedReadWrite() const {
     return true;
 }
 
-bool HandleType::isJavaCompatible() const {
+bool HandleType::isShallowJavaCompatible() const {
     return false;
 }
 

@@ -381,7 +381,7 @@ status_t CompoundType::emitTypeDeclarations(Formatter &out) const {
 
     Scope::emitTypeDeclarations(out);
 
-    if (containsPointer()) {
+    if (!hasArchitectureIndependentSize()) {
         for (const auto &field : *mFields) {
             out << field->type().getCppStackType()
                 << " "
@@ -1066,35 +1066,13 @@ status_t CompoundType::emitVtsAttributeType(Formatter &out) const {
     return OK;
 }
 
-bool CompoundType::isJavaCompatible() const {
-    if (mStyle != STYLE_STRUCT || !Scope::isJavaCompatible()) {
-        return false;
-    }
-
-    for (const auto &field : *mFields) {
-        if (!field->type().isJavaCompatible()) {
-            return false;
-        }
-    }
-
-    return true;
-}
-
-bool CompoundType::containsPointer() const {
-    if (Scope::containsPointer()) {
-        return true;
-    }
-
-    for (const auto &field : *mFields) {
-        if (field->type().containsPointer()) {
-            return true;
-        }
-    }
-
-    return false;
+bool CompoundType::isShallowJavaCompatible() const {
+    return mStyle == STYLE_STRUCT;
 }
 
 void CompoundType::getAlignmentAndSize(size_t *align, size_t *size) const {
+    CHECK(hasArchitectureIndependentSize());
+
     *align = 1;
     *size = 0;
 

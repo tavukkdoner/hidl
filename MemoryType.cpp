@@ -145,7 +145,7 @@ bool MemoryType::isMemory() const {
     return true;
 }
 
-bool MemoryType::isJavaCompatible() const {
+bool MemoryType::isShallowJavaCompatible() const {
     return false;
 }
 

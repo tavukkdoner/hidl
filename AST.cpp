@@ -32,6 +32,8 @@
 #include <stdlib.h>
 #include <algorithm>
 #include <iostream>
+#include <unordered_map>
+#include <unordered_set>
 
 namespace android {
 
@@ -100,6 +102,8 @@ status_t AST::postParse() {
     if (err != OK) return err;
     err = checkForwardReferenceRestrictions();
     if (err != OK) return err;
+
+    setTypeVariables();
 
     // Make future packages not to call passes
     // for processed types and expressions
@@ -183,6 +187,55 @@ status_t AST::checkForwardReferenceRestrictions() const {
             return OK;
         },
         &visited);
+}
+
+void recursivePass(Type* type, const std::function<void(Type*)>& func,
+                   std::unordered_set<const Type*>* visited,
+                   const std::unordered_map<Type*, std::vector<Type*>>& graph) {
+    if (visited->find(type) != visited->end()) return;
+    visited->insert(type);
+
+    func(type);
+
+    auto nextIt = graph.find(type);
+    if (nextIt == graph.end()) return;
+
+    for (Type* nextType : nextIt->second) {
+        recursivePass(nextType, func, visited, graph);
+    }
+}
+
+void AST::setTypeVariables() {
+    std::unordered_map<Type*, std::vector<Type*>> reversedGraph;
+    std::unordered_set<const Type*> visited;
+
+    mRootScope.recursivePass(
+        [&](Type* type) {
+            for (Type* nextType : type->getDefinedTypes()) {
+                reversedGraph[nextType].push_back(type);
+            }
+            for (Reference<Type>* nextRef : type->getReferences()) {
+                reversedGraph[nextRef->shallowGet()].push_back(type);
+            }
+            return OK;
+        },
+        &visited);
+
+    visited.clear();
+    for (const auto& tuple : reversedGraph) {
+        Type* type = tuple.first;
+        if (!type->isShallowJavaCompatible()) {
+            recursivePass(type, &Type::setIsJavaIncompatible, &visited, reversedGraph);
+        }
+    }
+
+    visited.clear();
+    for (const auto& tuple : reversedGraph) {
+        Type* type = tuple.first;
+        if (!type->hasShallowArchitectureIndependentSize()) {
+            recursivePass(type, &Type::setHasArchitectureDependentSize, &visited, reversedGraph);
+        }
+    }
 }
 
 bool AST::addImport(const char *import) {
