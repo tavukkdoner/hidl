@@ -188,26 +188,6 @@ status_t Scope::emitVtsTypeDeclarations(Formatter &out) const {
     });
 }
 
-bool Scope::isJavaCompatible() const {
-    for (const auto &type : mTypes) {
-        if (!type->isJavaCompatible()) {
-            return false;
-        }
-    }
-
-    return true;
-}
-
-bool Scope::containsPointer() const {
-    for (const auto &type : mTypes) {
-        if (type->containsPointer()) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
 void Scope::appendToExportedTypesVector(
         std::vector<const Type *> *exportedTypes) const {
     forEachType([&](Type *type) {

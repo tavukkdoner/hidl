@@ -278,8 +278,15 @@ struct Type {
     virtual status_t emitVtsAttributeType(Formatter &out) const;
 
     // Returns true iff this type is supported through the Java backend.
-    virtual bool isJavaCompatible() const;
-    virtual bool containsPointer() const;
+    bool isJavaCompatible() const;
+    bool hasArchitectureIndependentSize() const;
+
+    void setIsJavaIncompatible();
+    void setHasArchitectureDependentSize();
+
+    virtual bool isShallowJavaCompatible() const;
+    virtual bool hasShallowArchitectureIndependentSize() const;
+
     virtual void getAlignmentAndSize(size_t *align, size_t *size) const;
 
     virtual void appendToExportedTypesVector(
@@ -321,6 +328,9 @@ protected:
    private:
     bool mIsPostParseCompleted = false;
     Scope* const mParent;
+
+    bool mIsJavaCompatible = true;
+    bool mHasArchitectureIndependentSize = false;
 
     DISALLOW_COPY_AND_ASSIGN(Type);
 };
