@@ -171,8 +171,9 @@ L?\"(\\.|[^\\"])*\"	{ yylval->str = strdup(yytext); return token::STRING_LITERAL
 {D}+\.{E}?{FS}?		{ yylval->str = strdup(yytext); return token::FLOAT; }
 {D}*\.{D}+{E}?{FS}?	{ yylval->str = strdup(yytext); return token::FLOAT; }
 
-[\n]		{ yylloc->lines(); }
-.			{ /* ignore bad characters */ }
+\t|[ ]      { /* ignore most whitespace */ }
+\n|\r\n     { yylloc->lines(); }
+.           { yylval->str = strdup(yytext); return token::UNKNOWN; }
 
 %%
 
