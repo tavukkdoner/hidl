@@ -16,6 +16,24 @@
       "revId": "ecdfaa7996d601180813034177c655554cc841da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10a8b5b_3cb15273",
+        "filename": "test/error_test/scope_unique_type_names/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-07T03:30:42Z",
+      "side": 1,
+      "message": "Will add in another CL.",
+      "parentUuid": "a84e25f4_d8138f00",
+      "revId": "ecdfaa7996d601180813034177c655554cc841da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
