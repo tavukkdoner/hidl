@@ -23,8 +23,8 @@
 namespace android {
 
 struct TypeDef : public NamedType {
-    TypeDef(const char* localName, const Location& location, Scope* parent,
-            const Reference<Type>& type);
+    TypeDef(const std::string& localName, const FQName& fullName, const Location& location,
+            Scope* parent, const Reference<Type>& type);
 
     const ScalarType *resolveToScalarType() const override;
 
