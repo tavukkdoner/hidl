@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b5f398a_82fb5328",
+        "filename": "test/error_test/interface_unique_method_names/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T21:30:05Z",
+      "side": 1,
+      "message": "four spaces (same elsewhere)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "af592a3a6221d4c7da913a0adde2c553cbe5daf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
