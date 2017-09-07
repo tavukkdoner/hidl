@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a5d8457_15539fac",
+        "filename": "test/error_test/bad_character/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-09-07T21:36:22Z",
+      "side": 1,
+      "message": "i\u0027ll allow it :)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
