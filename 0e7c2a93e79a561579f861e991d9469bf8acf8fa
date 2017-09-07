@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "01d1cf53_c4f01608",
+        "filename": "Location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:20:04Z",
+      "side": 1,
+      "message": "(I mean, split to different CL)",
+      "parentUuid": "9be17f38_9068086a",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "0e7c2a93e79a561579f861e991d9469bf8acf8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c3523a9_c2415b8a",
         "filename": "Location.h",
         "patchSetId": 8
@@ -102,6 +126,30 @@
       "range": {
         "startLine": 66,
         "startChar": 4,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "0e7c2a93e79a561579f861e991d9469bf8acf8fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e1f561_6ac6fd18",
+        "filename": "Location.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:20:04Z",
+      "side": 1,
+      "message": "(I mean, split to different CL)",
+      "parentUuid": "3c3523a9_c2415b8a",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
         "endLine": 66,
         "endChar": 46
       },
