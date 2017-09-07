@@ -34,6 +34,24 @@
       "revId": "5361335c2e8fdb91cfd4572816fd2a9d44b23d21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc309437_4bfbb343",
+        "filename": "Location.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:19:24Z",
+      "side": 1,
+      "message": "I was going to say the same. lhs.end \u003e\u003d rhs.begin \u0026\u0026 rhs.mEnd \u003e\u003d lhs.begin looks clearer to the current expression though.",
+      "parentUuid": "adfcd250_9cf9bcab",
+      "revId": "5361335c2e8fdb91cfd4572816fd2a9d44b23d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
