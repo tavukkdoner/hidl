@@ -722,11 +722,7 @@ bool VectorType::resultNeedsDeref() const {
     return !isVectorOfBinders();
 }
 
-bool VectorType::isJavaCompatible() const {
-    if (!mElementType->isJavaCompatible()) {
-        return false;
-    }
-
+bool VectorType::isShallowJavaCompatible() const {
     if (mElementType->isArray()) {
         return static_cast<const ArrayType*>(mElementType.get())->countDimensions() == 1;
     }
@@ -740,10 +736,6 @@ bool VectorType::isJavaCompatible() const {
     }
 
     return true;
-}
-
-bool VectorType::containsPointer() const {
-    return mElementType->containsPointer();
 }
 
 // All hidl_vec<T> have the same size.

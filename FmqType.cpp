@@ -137,7 +137,7 @@ void FmqType::emitReaderWriterEmbedded(
             mNamespace);
 }
 
-bool FmqType::isJavaCompatible() const {
+bool FmqType::isShallowJavaCompatible() const {
     return false;
 }
 

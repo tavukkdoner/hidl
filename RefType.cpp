@@ -242,12 +242,12 @@ bool RefType::resultNeedsDeref() const {
     return false;
 }
 
-bool RefType::isJavaCompatible() const {
+bool RefType::isShallowJavaCompatible() const {
     return false;
 }
 
-bool RefType::containsPointer() const {
-    return true;
+bool RefType::hasShallowArchitectureIndependentSize() const {
+    return false;
 }
 
 }  // namespace android

@@ -27,6 +27,7 @@
 
 #include <unistd.h>
 
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <sstream>
@@ -71,9 +72,7 @@ enum {
 
 Interface::Interface(const char* localName, const Location& location, Scope* parent,
                      const Reference<Type>& superType)
-    : Scope(localName, location, parent),
-      mSuperType(superType),
-      mIsJavaCompatibleInProgress(false) {}
+    : Scope(localName, location, parent), mSuperType(superType) {}
 
 std::string Interface::typeName() const {
     return "interface " + localName();
@@ -970,37 +969,13 @@ bool Interface::hasOnewayMethods() const {
     return false;
 }
 
-bool Interface::isJavaCompatible() const {
-    if (mIsJavaCompatibleInProgress) {
-        // We're currently trying to determine if this Interface is
-        // java-compatible and something is referencing this interface through
-        // one of its methods. Assume we'll ultimately succeed, if we were wrong
-        // the original invocation of Interface::isJavaCompatible() will then
-        // return the correct "false" result.
-        return true;
-    }
-
-    if (superType() != nullptr && !superType()->isJavaCompatible()) {
-        mIsJavaCompatibleInProgress = false;
-        return false;
-    }
-
-    mIsJavaCompatibleInProgress = true;
-
-    if (!Scope::isJavaCompatible()) {
-        mIsJavaCompatibleInProgress = false;
-        return false;
-    }
-
-    for (const auto &method : methods()) {
-        if (!method->isJavaCompatible()) {
-            mIsJavaCompatibleInProgress = false;
+bool Interface::isShallowJavaCompatible() const {
+    // Methods are not included in recursive pass.
+    for (auto const& method : methods()) {
+        if (!method->isShallowJavaCompatible()) {
             return false;
         }
     }
-
-    mIsJavaCompatibleInProgress = false;
-
     return true;
 }
 

@@ -102,7 +102,7 @@ struct Method {
 
     void dumpAnnotations(Formatter &out) const;
 
-    bool isJavaCompatible() const;
+    bool isShallowJavaCompatible() const;
 
     const Location& location() const;
 

@@ -664,16 +664,32 @@ status_t Type::emitVtsAttributeType(Formatter &out) const {
 }
 
 bool Type::isJavaCompatible() const {
+    return mIsJavaCompatible;
+}
+
+bool Type::hasArchitectureIndependentSize() const {
+    return mHasArchitectureIndependentSize;
+}
+
+void Type::setIsJavaIncompatible() {
+    mIsJavaCompatible = false;
+}
+
+void Type::setHasArchitectureDependentSize() {
+    mHasArchitectureIndependentSize = false;
+}
+
+bool Type::isShallowJavaCompatible() const {
+    return true;
+}
+
+bool Type::hasShallowArchitectureIndependentSize() const {
     return true;
 }
 
 void Type::getAlignmentAndSize(
         size_t * /* align */, size_t * /* size */) const {
     CHECK(!"Should not be here.");
-}
-
-bool Type::containsPointer() const {
-    return false;
 }
 
 void Type::appendToExportedTypesVector(
