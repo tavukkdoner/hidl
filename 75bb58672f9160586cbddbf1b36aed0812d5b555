@@ -169,6 +169,24 @@
       "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02f3304_adeb8538",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-07T21:45:11Z",
+      "side": 1,
+      "message": "If it is so, add a comment in this file to say \"keep carriage returns in this file because we are testing it\"",
+      "parentUuid": "42f3149b_2e4069a3",
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
