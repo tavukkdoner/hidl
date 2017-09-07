@@ -22,6 +22,30 @@
       "revId": "041fdfe5995b6c88b4aa1b40d668d2c891ab7e91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48aee40f_19b22c2f",
+        "filename": "Scope.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-07T22:46:30Z",
+      "side": 0,
+      "message": "Makes this sort of validation be in same function as for CompoundType, Interface and EnumType.\nWe also want to move all validation outside of parsing.",
+      "parentUuid": "99b6115e_6149173c",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "041fdfe5995b6c88b4aa1b40d668d2c891ab7e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
