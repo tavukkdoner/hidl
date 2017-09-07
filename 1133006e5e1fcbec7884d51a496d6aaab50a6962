@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1318da9_cf7508c0",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-07T21:55:34Z",
+      "side": 1,
+      "message": "\\s isn\u0027t supported in lex. After talking offline, went with \\f\\v since the lexer isn\u0027t the right place to enforce formatting standards (hidl-doc is).",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 8
+      },
+      "revId": "1133006e5e1fcbec7884d51a496d6aaab50a6962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
