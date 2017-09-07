@@ -22,6 +22,30 @@
       "revId": "af592a3a6221d4c7da913a0adde2c553cbe5daf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bdd440a_a7be6461",
+        "filename": "test/error_test/interface_unique_method_names/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-07T21:52:30Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "6b5f398a_82fb5328",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "af592a3a6221d4c7da913a0adde2c553cbe5daf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
