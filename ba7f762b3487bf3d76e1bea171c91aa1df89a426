@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "a1550d6f_4a87fabc",
+        "filename": "RefType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-08T00:40:33Z",
+      "side": 1,
+      "message": "maybe we should make it different for arguments and for pointers embedded in structs.\n\nstruct S { ref\u003cT\u003e t; };\nfoo(ref\u003cT\u003e t};\n\nbecomes\n\nstruct S { hidl_pointer\u003cT\u003e t; };\nfoo(T const* t);",
+      "parentUuid": "58b029d0_c83b78de",
+      "range": {
+        "startLine": 250,
+        "startChar": 11,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12a8313c_8604d54c",
         "filename": "Type.h",
         "patchSetId": 3
