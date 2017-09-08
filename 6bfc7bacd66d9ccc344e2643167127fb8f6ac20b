@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5cdee2b_7ddc6935",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-08T06:44:23Z",
+      "side": 1,
+      "message": "Let\u0027s keep it explicit?",
+      "parentUuid": "c291e105_78d93fbd",
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cd17d71_1987a14b",
         "filename": "Interface.cpp",
         "patchSetId": 5
@@ -42,6 +60,53 @@
     },
     {
       "key": {
+        "uuid": "d3b6a232_07a35509",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-08T06:44:23Z",
+      "side": 1,
+      "message": "const Interface* Interface::superType() const {\n    if (isIBase()) return nullptr;\n    if (!mSuperType-\u003eisInterface()) {\n        // This is actually an error\n        // that would be caught in validate\n        return nullptr;\n    }\n    return static_cast\u003cconst Interface*\u003e(mSuperType.get());\n}\n\nWe want getReferences to return reference in any case.\nI don\u0027t remember the exact reason, but it didn\u0027t work without this change.",
+      "parentUuid": "8cd17d71_1987a14b",
+      "range": {
+        "startLine": 466,
+        "startChar": 9,
+        "endLine": 466,
+        "endChar": 18
+      },
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f86d4c_116f8ebf",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-08T06:44:23Z",
+      "side": 1,
+      "message": "I shall probably change this as well for consistency.",
+      "range": {
+        "startLine": 496,
+        "startChar": 8,
+        "endLine": 496,
+        "endChar": 19
+      },
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63963360_0203860f",
         "filename": "test/error_test/Android.bp",
         "patchSetId": 5
@@ -56,6 +121,24 @@
       "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2651009d_8804363f",
+        "filename": "test/error_test/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-08T06:44:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63963360_0203860f",
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
