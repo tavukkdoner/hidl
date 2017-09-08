@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6ecb6cf_2017136e",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T16:08:17Z",
+      "side": 1,
+      "message": "interesting structure that deepIsJavaCompatible calls isJavaCompatible, but I don\u0027t really see a better way.",
+      "range": {
+        "startLine": 193,
+        "startChar": 19,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "7d0f26f10627d420c112835ae2fda9356946f514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
