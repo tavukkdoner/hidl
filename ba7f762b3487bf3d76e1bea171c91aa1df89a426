@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16b49fa_61a27db1",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T00:30:41Z",
+      "side": 1,
+      "message": "same name but different behavior?",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb19491a_7f3f5221",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T00:30:41Z",
+      "side": 1,
+      "message": "Please add a big comment as to why this is necessary. I don\u0027t think improving the order in this way will improve performance in practice, and this adds a lot of extra allocations, etc...\n\nConsider the simpler O(n^2) solution we talked about. When n is usually \u003c10, this will be more efficient and more readable.\n\nJust add some comments please.",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 5
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b029d0_c83b78de",
+        "filename": "RefType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T00:30:41Z",
+      "side": 1,
+      "message": "Yifan, we should make this true.",
+      "range": {
+        "startLine": 250,
+        "startChar": 11,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a8313c_8604d54c",
+        "filename": "Type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T00:30:41Z",
+      "side": 1,
+      "message": "nit: isFixedSize",
+      "range": {
+        "startLine": 282,
+        "startChar": 9,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
