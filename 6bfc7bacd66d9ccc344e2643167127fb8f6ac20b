@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ddd0ebba_fa2be88f",
+        "filename": "ConstantExpression.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T16:02:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5cdee2b_7ddc6935",
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cd17d71_1987a14b",
         "filename": "Interface.cpp",
         "patchSetId": 5
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "const Interface* Interface::superType() const {\n    if (isIBase()) return nullptr;\n    if (!mSuperType-\u003eisInterface()) {\n        // This is actually an error\n        // that would be caught in validate\n        return nullptr;\n    }\n    return static_cast\u003cconst Interface*\u003e(mSuperType.get());\n}\n\nWe want getReferences to return reference in any case.\nI don\u0027t remember the exact reason, but it didn\u0027t work without this change.",
       "parentUuid": "8cd17d71_1987a14b",
+      "range": {
+        "startLine": 466,
+        "startChar": 9,
+        "endLine": 466,
+        "endChar": 18
+      },
+      "revId": "6bfc7bacd66d9ccc344e2643167127fb8f6ac20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c2d1d9_fdfd1c7c",
+        "filename": "Interface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T16:02:16Z",
+      "side": 1,
+      "message": "because of the check in references? Alright. This is fine, just seems unrelated.",
+      "parentUuid": "d3b6a232_07a35509",
       "range": {
         "startLine": 466,
         "startChar": 9,
