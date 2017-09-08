@@ -187,6 +187,24 @@
       "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6456bef2_f4a3eb24",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-08T23:10:57Z",
+      "side": 1,
+      "message": "I still think that it\u0027s better to do such test in a dedicated file.",
+      "parentUuid": "b02f3304_adeb8538",
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
