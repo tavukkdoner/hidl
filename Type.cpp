@@ -664,16 +664,50 @@ status_t Type::emitVtsAttributeType(Formatter &out) const {
 }
 
 bool Type::isJavaCompatible() const {
+    std::unordered_set<const Type*> visited;
+    return isJavaCompatible(&visited);
+}
+
+bool Type::containsPointer() const {
+    std::unordered_set<const Type*> visited;
+    return containsPointer(&visited);
+}
+
+bool Type::isJavaCompatible(std::unordered_set<const Type*>* visited) const {
+    // We need to find al least one path from requested vertex
+    // to not java compatible.
+    // That means that if we have already visited some vertex,
+    // there is no need to determine whether it is java compatible
+    // (and we can assume that it is java compatible),
+    // as if not, the information about that would appear in the
+    // requested vertex through another path.
+    if (visited->find(this) != visited->end()) {
+        return true;
+    }
+    visited->insert(this);
+    return deepIsJavaCompatible(visited);
+}
+
+bool Type::containsPointer(std::unordered_set<const Type*>* visited) const {
+    // Read comment for Type::isJavaCompatible.
+    if (visited->find(this) != visited->end()) {
+        return true;
+    }
+    visited->insert(this);
+    return deepContainsPointer(visited);
+}
+
+bool Type::deepIsJavaCompatible(std::unordered_set<const Type*>* /* visited */) const {
     return true;
+}
+
+bool Type::deepContainsPointer(std::unordered_set<const Type*>* /* visited */) const {
+    return false;
 }
 
 void Type::getAlignmentAndSize(
         size_t * /* align */, size_t * /* size */) const {
     CHECK(!"Should not be here.");
-}
-
-bool Type::containsPointer() const {
-    return false;
 }
 
 void Type::appendToExportedTypesVector(
