@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a8016fa8_2045a1f4",
+        "filename": "RefType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-08T01:06:46Z",
+      "side": 1,
+      "message": "I think it should always be hidl_pointer, even as a function argument. Why not?",
+      "parentUuid": "a1550d6f_4a87fabc",
+      "range": {
+        "startLine": 250,
+        "startChar": 11,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "ba7f762b3487bf3d76e1bea171c91aa1df89a426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12a8313c_8604d54c",
         "filename": "Type.h",
         "patchSetId": 3
