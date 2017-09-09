@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36bc409c_f8b2c647",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-09T02:45:51Z",
+      "side": 1,
+      "message": "Doesn\u0027t work for strong references.",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "041fdfe5995b6c88b4aa1b40d668d2c891ab7e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
