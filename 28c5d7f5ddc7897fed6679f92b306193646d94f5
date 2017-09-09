@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f30c671_7ecd2b80",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-09T08:46:57Z",
+      "side": 1,
+      "message": "Should select smaller segment.",
+      "range": {
+        "startLine": 1726,
+        "startChar": 78,
+        "endLine": 1726,
+        "endChar": 86
+      },
+      "revId": "28c5d7f5ddc7897fed6679f92b306193646d94f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
