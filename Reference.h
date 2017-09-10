@@ -34,9 +34,9 @@ struct Reference {
     virtual ~Reference() {}
 
     Reference(const FQName& fqName, const Location& location)
-        : mResolved(nullptr), mFqName(fqName), mLocation(location) {}
+        : mLocation(location), mResolved(nullptr), mFqName(fqName) {}
 
-    Reference(T* type, const Location& location) : mResolved(type), mLocation(location) {
+    Reference(T* type, const Location& location) : mLocation(location), mResolved(type) {
         CHECK(type != nullptr);
     }
 
@@ -95,13 +95,16 @@ struct Reference {
         return mLocation;
     }
 
+   protected:
+    /* Reference location is mainly used for printing errors
+       and handling forward reference restrictions */
+    Location mLocation;
+
    private:
     /* Referred type */
     T* mResolved = nullptr;
     /* Reference name for lookup */
     FQName mFqName;
-    /* Reference location is mainly used for printing errors */
-    Location mLocation;
 
     bool hasLookupFqName() const {
         // Valid only while not resolved to prevent confusion when
@@ -116,8 +119,10 @@ struct Reference {
 
 template <class T>
 struct NamedReference : public Reference<T> {
-    NamedReference(const std::string& name, const Reference<T>& reference)
-        : Reference<T>(reference), mName(name) {}
+    NamedReference(const std::string& name, const Reference<T>& reference, const Location& location)
+        : Reference<T>(reference), mName(name) {
+        Reference<T>::mLocation = location;
+    }
 
     const std::string& name() const { return mName; }
 
