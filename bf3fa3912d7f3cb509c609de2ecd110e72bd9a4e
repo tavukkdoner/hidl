@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4bc26e23_fae56706",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T20:32:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4872ca6_1ca33306",
+      "range": {
+        "startLine": 1710,
+        "startChar": 41,
+        "endLine": 1710,
+        "endChar": 42
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a594b697_ff453733",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "No, don\u0027t. This test can\u0027t be flaky, and although this probably wouldn\u0027t hurt, setting random values will affect how long the test takes to run. This variance can make it harder to detect other issues.",
       "parentUuid": "cfc97770_43c0a528",
+      "range": {
+        "startLine": 1729,
+        "startChar": 9,
+        "endLine": 1729,
+        "endChar": 30
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd8c320_c02bb1f9",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T20:32:53Z",
+      "side": 1,
+      "message": "Yes, a constant seed value is good if that\u0027s not already the default.",
+      "parentUuid": "1bfdf5e8_b3041b1e",
       "range": {
         "startLine": 1729,
         "startChar": 9,
