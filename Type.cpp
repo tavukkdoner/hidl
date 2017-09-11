@@ -149,7 +149,13 @@ std::vector<Reference<Type>*> Type::getStrongReferences() {
 }
 
 std::vector<const Reference<Type>*> Type::getStrongReferences() const {
-    return getReferences();
+    std::vector<const Reference<Type>*> ret;
+    for (const auto* ref : getReferences()) {
+        if (!ref->shallowGet()->isInterface()) {
+            ret.push_back(ref);
+        }
+    }
+    return ret;
 }
 
 status_t Type::recursivePass(const std::function<status_t(Type*)>& func,
