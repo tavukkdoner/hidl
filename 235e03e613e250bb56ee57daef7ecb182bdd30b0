@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72c7d6af_be97ab64",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:24:41Z",
+      "side": 1,
+      "message": "Well, that change would not reduce the number of cases here, so what\u0027s the point?",
+      "parentUuid": "c588ffc4_741c8bb8",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 289,
+        "endChar": 9
+      },
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c5fe2ca_0f18dbe9",
         "filename": "Type.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-11T16:16:18Z",
       "side": 1,
       "message": "direct/indirect references would probably be better names come to think of it",
+      "range": {
+        "startLine": 302,
+        "startChar": 61,
+        "endLine": 302,
+        "endChar": 67
+      },
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9d06e1_925724ba",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:24:41Z",
+      "side": 1,
+      "message": "That\u0027s not \"direct\" and \"indirect\" to me.\nWhy should reference to S in ref\u003cS\u003e be called \"indirect\"?",
+      "parentUuid": "4c5fe2ca_0f18dbe9",
       "range": {
         "startLine": 302,
         "startChar": 61,
@@ -68,6 +116,30 @@
       "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab15072_345be9c3",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:24:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49c36119_6f6918e2",
+      "range": {
+        "startLine": 305,
+        "startChar": 33,
+        "endLine": 305,
+        "endChar": 41
+      },
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
