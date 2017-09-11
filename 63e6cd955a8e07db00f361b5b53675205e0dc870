@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "30de56eb_a99dc36b",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T19:51:25Z",
+      "side": 1,
+      "message": "+1 for leaving it here\n\nnit: I would say // See Type::isJavaCompatible",
+      "parentUuid": "a86838f8_897219dc",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 47
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0399e778_c4ecaeda",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T19:51:25Z",
+      "side": 1,
+      "message": "nit:\n\nusing F \u003d ...; // or template\u003ctypename F\u003e\nbool Type::recursiveGetBoolean(... visited, const F\u0026 f) {\n    // your big chunk of comment here\n    if (visited-\u003efind(this) !\u003d visited-\u003eend()) { return true; }\n    visited-\u003einsert(this);\n    return f(visited);\n}\nbool Type::canCheckEquality(... visited) {\n    return recursiveGetBoolean(visited, \u0026Type::deepCanCheckEquality);\n}\n// same for others",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5940b3de_711ed728",
         "filename": "VectorType.h",
         "patchSetId": 5
