@@ -45,6 +45,54 @@
       "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a57182cf_7d4c1921",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T22:50:25Z",
+      "side": 1,
+      "message": "TypeDef doesn\u0027t override getStrongReferences, so that\u0027s totally fine.",
+      "parentUuid": "c3677ea7_25ad8a06",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14ac9a8a_4c1e80da",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T22:50:25Z",
+      "side": 1,
+      "message": "Well, the only case is interface, isn\u0027t it?",
+      "parentUuid": "2950333c_7fe35b8a",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 43
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
