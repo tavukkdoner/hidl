@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3a1ab4c1_94a1f626",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T23:35:49Z",
+      "side": 1,
+      "message": "move to Method::getStrongReferences ?",
+      "range": {
+        "startLine": 498,
+        "startChar": 8,
+        "endLine": 502,
+        "endChar": 9
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3677ea7_25ad8a06",
         "filename": "Type.cpp",
         "patchSetId": 1
