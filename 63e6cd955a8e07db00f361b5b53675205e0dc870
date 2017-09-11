@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6571ec9_28c337e8",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:06:11Z",
+      "side": 1,
+      "message": "update or nit: remove",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 47
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5940b3de_711ed728",
+        "filename": "VectorType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:06:11Z",
+      "side": 1,
+      "message": "and the reason why this method and resultNeedsDeref don\u0027t need to be refactored is that they are always shallow?",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
