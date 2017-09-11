@@ -165,6 +165,71 @@
       "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78073754_654bcf1a",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T23:33:47Z",
+      "side": 1,
+      "message": "It is a strong ref to the typedef itself, but not a strong ref to the interface. +1 on current behavior.",
+      "parentUuid": "ef9fcc5b_8dab0c68",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73920296_11e974bd",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T23:33:47Z",
+      "side": 1,
+      "message": "nit: +1 for adding a new method",
+      "parentUuid": "3edfd3ec_1f41564a",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 43
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d5c1b53_dd905f4f",
+        "filename": "TypeDef.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T23:33:47Z",
+      "side": 1,
+      "message": "So the question becomes: why is this deleted? If you have typedef A B; you need the full definition of A to write that line in C++, right?",
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
