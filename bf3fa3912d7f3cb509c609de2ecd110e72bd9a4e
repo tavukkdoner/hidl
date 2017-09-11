@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eab6aa4_93c9fa7c",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "super nit since this is a test, but it would be cool if you didn\u0027t have to copy the whole data structure back and forth every time (i.e. trieInterface-\u003esetTrie setting a global trie or even better, returning an interface which you can set a trie on).",
+      "range": {
+        "startLine": 1707,
+        "startChar": 19,
+        "endLine": 1707,
+        "endChar": 34
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27efa028_231a271e",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "preferred is EXPECT_EQ here",
+      "range": {
+        "startLine": 1709,
+        "startChar": 49,
+        "endLine": 1709,
+        "endChar": 71
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab28546_e7b5120e",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "nit: remove extra parens",
+      "range": {
+        "startLine": 1710,
+        "startChar": 41,
+        "endLine": 1710,
+        "endChar": 42
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a594b697_ff453733",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "nit: no random numbers in unit tests, but since it doesn\u0027t look like we are actually seeding these random numbers, it\u0027s probably fine",
+      "range": {
+        "startLine": 1729,
+        "startChar": 9,
+        "endLine": 1729,
+        "endChar": 30
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711408a9_9382ccca",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "http://cs/android/system/libhidl/base/include/hidl/HidlSupport.h?l\u003d324\u0026rcl\u003d221accaa086644f587f82e7876aeb407e5b304d8 was added to avoid having to write this kind of thing",
+      "range": {
+        "startLine": 1734,
+        "startChar": 0,
+        "endLine": 1741,
+        "endChar": 1
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbe3ab6_c8ec552e",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "so, you mentioned this doesn\u0027t work if it\u0027s \u003e\u003d 10,000 because of some error? What error was this?",
+      "range": {
+        "startLine": 1744,
+        "startChar": 31,
+        "endLine": 1744,
+        "endChar": 35
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cace5de5_667788cf",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "nit: would be nice if we had newTrieWithStrings so that we could use the standard hidl pattern of:\n\ntriInterface-\u003enewTrieWithStrings([\u0026](...) {\n   // execute while holding onto shared memory\n   // to avoid copies\n}",
+      "range": {
+        "startLine": 1757,
+        "startChar": 4,
+        "endLine": 1759,
+        "endChar": 81
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7841fb3a_4ad7282e",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "nit: if they are already random strings, why do we shuffle them?",
+      "range": {
+        "startLine": 1764,
+        "startChar": 3,
+        "endLine": 1765,
+        "endChar": 0
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a59623_9182d911",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:47:46Z",
+      "side": 1,
+      "message": "expect in here:\n\ntrieInterface-\u003econtainsStrings(.. , [\u0026](..) {\n    EXPECT_EQ...\n};",
+      "range": {
+        "startLine": 1768,
+        "startChar": 49,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
