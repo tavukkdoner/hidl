@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5e915007_af193532",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T22:48:23Z",
+      "side": 1,
+      "message": "// See Type.cpp isJavaCompatible for similar structure\n\nIt just looks weird because you\u0027re seeing the comment on isJavaCompatible for canCheckEquality. Also, this is the cpp comment?",
+      "parentUuid": "30de56eb_a99dc36b",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 47
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0399e778_c4ecaeda",
         "filename": "Type.cpp",
         "patchSetId": 5
