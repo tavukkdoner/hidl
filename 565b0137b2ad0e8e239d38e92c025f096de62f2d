@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25265619_146a0f25",
+        "filename": "test/error_test/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:27:51Z",
+      "side": 0,
+      "message": "script is ignoring this.",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "565b0137b2ad0e8e239d38e92c025f096de62f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
