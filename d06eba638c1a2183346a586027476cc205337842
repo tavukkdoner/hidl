@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad2e48b7_05b12882",
+        "filename": "test/error_test/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T22:45:31Z",
+      "side": 1,
+      "message": "also, we need Yifan\u0027s approach to generate these. This is what I thought he was going for.",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "d06eba638c1a2183346a586027476cc205337842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e31aa2b_91d2a261",
         "filename": "test/error_test/hidl_error_test.sh",
         "patchSetId": 4
