@@ -121,6 +121,8 @@ struct Interface : public Scope {
 
     bool isJavaCompatible() const override;
 
+    bool isNeverStrongReference() const override;
+
    private:
     Reference<Type> mSuperType;
 
