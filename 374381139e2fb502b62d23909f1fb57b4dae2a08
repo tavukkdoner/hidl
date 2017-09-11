@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09f42120_b16173e2",
+        "filename": "Reference.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:22:44Z",
+      "side": 1,
+      "message": "why wasn\u0027t location getting set here before?",
+      "range": {
+        "startLine": 45,
+        "startChar": 58,
+        "endLine": 45,
+        "endChar": 82
+      },
+      "revId": "374381139e2fb502b62d23909f1fb57b4dae2a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
