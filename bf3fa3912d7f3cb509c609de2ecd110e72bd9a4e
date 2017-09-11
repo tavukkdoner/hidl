@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a58abf58_dbe1f416",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "?",
+      "parentUuid": "4eab6aa4_93c9fa7c",
+      "range": {
+        "startLine": 1707,
+        "startChar": 19,
+        "endLine": 1707,
+        "endChar": 34
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27efa028_231a271e",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e30f8cdf_d8aa2a5a",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27efa028_231a271e",
+      "range": {
+        "startLine": 1709,
+        "startChar": 49,
+        "endLine": 1709,
+        "endChar": 71
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cab28546_e7b5120e",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-09-11T15:47:46Z",
       "side": 1,
       "message": "nit: remove extra parens",
+      "range": {
+        "startLine": 1710,
+        "startChar": 41,
+        "endLine": 1710,
+        "endChar": 42
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4872ca6_1ca33306",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "You suggestion wouldn\u0027t build.",
+      "parentUuid": "cab28546_e7b5120e",
       "range": {
         "startLine": 1710,
         "startChar": 41,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cfc97770_43c0a528",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "I can set seed value.",
+      "parentUuid": "a594b697_ff453733",
+      "range": {
+        "startLine": 1729,
+        "startChar": 9,
+        "endLine": 1729,
+        "endChar": 30
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "711408a9_9382ccca",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d71f6e_869dceda",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "711408a9_9382ccca",
+      "range": {
+        "startLine": 1734,
+        "startChar": 0,
+        "endLine": 1741,
+        "endChar": 1
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "43f4c542_c757b9a8",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cace5de5_667788cf",
+      "range": {
+        "startLine": 1757,
+        "startChar": 4,
+        "endLine": 1759,
+        "endChar": 81
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7841fb3a_4ad7282e",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -174,6 +318,30 @@
       "writtenOn": "2017-09-11T15:47:46Z",
       "side": 1,
       "message": "nit: if they are already random strings, why do we shuffle them?",
+      "range": {
+        "startLine": 1764,
+        "startChar": 3,
+        "endLine": 1765,
+        "endChar": 0
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3bdf4b_052320d2",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "We mix \"definitely in trie\" with new random strings.",
+      "parentUuid": "7841fb3a_4ad7282e",
       "range": {
         "startLine": 1764,
         "startChar": 3,
@@ -206,6 +374,30 @@
       "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608d88e8_be63b89d",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:32:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2a59623_9182d911",
+      "range": {
+        "startLine": 1768,
+        "startChar": 49,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
