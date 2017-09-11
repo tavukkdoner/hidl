@@ -205,6 +205,24 @@
       "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3c05d8_decc6191",
+        "filename": "test/vendor/1.0/IVendor.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T15:18:18Z",
+      "side": 1,
+      "message": "I\u0027ll add a comment.\n\nThis file is for things that vendors hals do. One of these is have a package that doesn\u0027t start with android. Another is adding carriage returns.",
+      "parentUuid": "6456bef2_f4a3eb24",
+      "revId": "75bb58672f9160586cbddbf1b36aed0812d5b555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
