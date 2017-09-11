@@ -46,6 +46,30 @@
       "revId": "ad55063cf6a25e5e65a0e82340e0eec33a06dd3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480a25d4_2d9bcdc9",
+        "filename": "AST.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T22:49:21Z",
+      "side": 1,
+      "message": "Maybe \u0027as described by lookupEnumValue\u0027 or use FQName:valueName again?",
+      "parentUuid": "4c21b4f5_ed1bfbe9",
+      "range": {
+        "startLine": 65,
+        "startChar": 50,
+        "endLine": 65,
+        "endChar": 68
+      },
+      "revId": "ad55063cf6a25e5e65a0e82340e0eec33a06dd3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
