@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a86838f8_897219dc",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:16:44Z",
+      "side": 1,
+      "message": "What\u0027s wrong with that? I don\u0027t want to duplicate that comment,\nbut it\u0027s not obvious.",
+      "parentUuid": "f6571ec9_28c337e8",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 47
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5940b3de_711ed728",
         "filename": "VectorType.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-11T16:06:11Z",
       "side": 1,
       "message": "and the reason why this method and resultNeedsDeref don\u0027t need to be refactored is that they are always shallow?",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9015e5e9_0ddc854a",
+        "filename": "VectorType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-11T16:16:44Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "5940b3de_711ed728",
       "range": {
         "startLine": 123,
         "startChar": 9,
