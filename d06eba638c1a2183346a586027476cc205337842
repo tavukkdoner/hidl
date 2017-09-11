@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e31aa2b_91d2a261",
+        "filename": "test/error_test/hidl_error_test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T22:16:04Z",
+      "side": 1,
+      "message": "shouldn\u0027t assume 1.0, but okay for now",
+      "range": {
+        "startLine": 7,
+        "startChar": 65,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "d06eba638c1a2183346a586027476cc205337842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a732166d_cffa7261",
+        "filename": "test/error_test/hidl_error_test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-11T22:16:04Z",
+      "side": 1,
+      "message": "+1; should use $(location hidl-gen) from build system",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "d06eba638c1a2183346a586027476cc205337842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
