@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7eda3a29_49d436a7",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:35:59Z",
+      "side": 1,
+      "message": "isStrongRef",
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c588ffc4_741c8bb8",
         "filename": "Type.cpp",
         "patchSetId": 3
@@ -49,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "71544b78_20b6c20b",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:35:59Z",
+      "side": 1,
+      "message": "The point is that here, when X is in both getReferences and getStrongReferences, so wqe are calling checkForwardReferenceRestrictions on X twice (once with and without isStrongRef).",
+      "parentUuid": "72c7d6af_be97ab64",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 289,
+        "endChar": 9
+      },
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c5fe2ca_0f18dbe9",
         "filename": "Type.cpp",
         "patchSetId": 3
@@ -84,6 +125,30 @@
       "side": 1,
       "message": "That\u0027s not \"direct\" and \"indirect\" to me.\nWhy should reference to S in ref\u003cS\u003e be called \"indirect\"?",
       "parentUuid": "4c5fe2ca_0f18dbe9",
+      "range": {
+        "startLine": 302,
+        "startChar": 61,
+        "endLine": 302,
+        "endChar": 67
+      },
+      "revId": "235e03e613e250bb56ee57daef7ecb182bdd30b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d5e420e_769a669e",
+        "filename": "Type.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:35:59Z",
+      "side": 1,
+      "message": "Because it\u0027s references through a single layer of indirection (the pointer inside ref).",
+      "parentUuid": "cc9d06e1_925724ba",
       "range": {
         "startLine": 302,
         "startChar": 61,
