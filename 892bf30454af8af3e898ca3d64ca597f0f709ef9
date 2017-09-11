@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3677ea7_25ad8a06",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T22:47:17Z",
+      "side": 1,
+      "message": "Why shallowGet here? Won\u0027t this cause a problem if you have a typedef which eventually resolves to an interface?",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2950333c_7fe35b8a",
+        "filename": "Type.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T22:47:17Z",
+      "side": 1,
+      "message": "cleaner would be to add a method like \"isNeverStrongReference()\" or \"isAlwaysIndirect\"",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 43
+      },
+      "revId": "892bf30454af8af3e898ca3d64ca597f0f709ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
