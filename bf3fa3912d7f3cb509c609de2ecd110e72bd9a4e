@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1bfdf5e8_b3041b1e",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-11T16:49:41Z",
+      "side": 1,
+      "message": "No, don\u0027t. This test can\u0027t be flaky, and although this probably wouldn\u0027t hurt, setting random values will affect how long the test takes to run. This variance can make it harder to detect other issues.",
+      "parentUuid": "cfc97770_43c0a528",
+      "range": {
+        "startLine": 1729,
+        "startChar": 9,
+        "endLine": 1729,
+        "endChar": 30
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "711408a9_9382ccca",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
