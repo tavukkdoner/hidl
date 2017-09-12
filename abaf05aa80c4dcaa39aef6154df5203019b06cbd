@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e7370cd_a6e7f043",
+        "filename": "AST.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-12T23:00:32Z",
+      "side": 1,
+      "message": "nit: make consistent",
+      "range": {
+        "startLine": 402,
+        "startChar": 79,
+        "endLine": 402,
+        "endChar": 80
+      },
+      "revId": "abaf05aa80c4dcaa39aef6154df5203019b06cbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
