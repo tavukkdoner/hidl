@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "1141651a_685b3d59",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-12T02:18:10Z",
+      "side": 1,
+      "message": "03-17 23:04:55.809  4792  4792 F /data/nativetest64/hidl_test_client/hidl_test_client: Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): \u0027FAILED_TRANSACTION: \u0027\n03-17 23:04:55.810  4792  4792 F libc    : Fatal signal 6 (SIGABRT), code -6 in tid 4792 (hidl_test_clien), pid 4792 (hidl_test_clien)",
+      "parentUuid": "4fbe3ab6_c8ec552e",
+      "range": {
+        "startLine": 1744,
+        "startChar": 31,
+        "endLine": 1744,
+        "endChar": 35
+      },
+      "revId": "bf3fa3912d7f3cb509c609de2ecd110e72bd9a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cace5de5_667788cf",
         "filename": "test/hidl_test_client.cpp",
         "patchSetId": 3
