@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "78822773_2f6a60f8",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-12T01:26:28Z",
+      "side": 1,
+      "message": "Changed to \"See isJavaCompatible for similar structure\". Don\u0027t think that is\u0027s necessary to mention the file in the same file.",
+      "parentUuid": "5e915007_af193532",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 47
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0399e778_c4ecaeda",
         "filename": "Type.cpp",
         "patchSetId": 5
@@ -108,6 +132,30 @@
       "writtenOn": "2017-09-11T19:51:25Z",
       "side": 1,
       "message": "nit:\n\nusing F \u003d ...; // or template\u003ctypename F\u003e\nbool Type::recursiveGetBoolean(... visited, const F\u0026 f) {\n    // your big chunk of comment here\n    if (visited-\u003efind(this) !\u003d visited-\u003eend()) { return true; }\n    visited-\u003einsert(this);\n    return f(visited);\n}\nbool Type::canCheckEquality(... visited) {\n    return recursiveGetBoolean(visited, \u0026Type::deepCanCheckEquality);\n}\n// same for others",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "63e6cd955a8e07db00f361b5b53675205e0dc870",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadfd529_331e9a94",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-12T01:26:28Z",
+      "side": 1,
+      "message": "The problem is that we don\u0027t return true for all of them, moreover we don\u0027t always return same value as Type::func.",
+      "parentUuid": "0399e778_c4ecaeda",
       "range": {
         "startLine": 333,
         "startChar": 0,
