@@ -46,6 +46,30 @@
       "revId": "2ce62a8228b62ee6828a0bab88ad98b9de4c82aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "083c8865_20268e50",
+        "filename": "AST.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-12T18:32:35Z",
+      "side": 1,
+      "message": "We could use a set here:\n\nset\u003c...\u003e processed\nfor ref in getStrongReferences:\n  process ref\n  processed \u003c- ref\nfor ref in getReferences:\n  if ref is in processed: continue\n  process ref",
+      "parentUuid": "1da3e449_8864dea4",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 13
+      },
+      "revId": "2ce62a8228b62ee6828a0bab88ad98b9de4c82aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
