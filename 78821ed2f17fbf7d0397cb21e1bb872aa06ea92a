@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaa118eb_de1453cd",
+        "filename": "Type.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-12T22:37:59Z",
+      "side": 1,
+      "message": "this may make sense as two separate functions for strong and non-strong with common parts split into a third function, but for now, this works",
+      "range": {
+        "startLine": 266,
+        "startChar": 15,
+        "endLine": 266,
+        "endChar": 48
+      },
+      "revId": "78821ed2f17fbf7d0397cb21e1bb872aa06ea92a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
