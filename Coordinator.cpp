@@ -300,7 +300,18 @@ status_t Coordinator::getPackageInterfaceFiles(
 
     struct dirent *ent;
     while ((ent = readdir(dir)) != NULL) {
-        if (ent->d_type != DT_REG) {
+        bool isFile = ent->d_type == DT_REG;
+        if (ent->d_type == DT_UNKNOWN) {
+            struct stat statbuf;
+            if (stat(ent->d_name, &statbuf)) < 0) {
+                continue;
+            }
+            if (S_ISREG(statbuf.st_mode)) {
+                isFile = true;
+            }
+        }
+
+        if (!isFile) {
             continue;
         }
 
