@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "92b8efd2_3d653982",
+        "filename": "Type.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-13T21:40:53Z",
+      "side": 1,
+      "message": "-\u003einsert({this, index})\n\nthis is clearer because you might be changing the size\n\nI just suggest not to use the format (*...)[...], and use ::at / ::insert instead",
+      "parentUuid": "8b32191e_7741325a",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 26
+      },
+      "revId": "33b6e98ebf5f1a2217d42ef74608b646f6b86c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cae126df_5f6bc228",
         "filename": "Type.h",
         "patchSetId": 2
