@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae126df_5f6bc228",
+        "filename": "Type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-13T21:23:31Z",
+      "side": 1,
+      "message": "Needs to be updated.",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "33b6e98ebf5f1a2217d42ef74608b646f6b86c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
