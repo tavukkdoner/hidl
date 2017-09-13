@@ -16,6 +16,24 @@
       "revId": "5dc72fe4f6f1d2c03c75307a9bd80f055f752ed3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4dc19ea_c7a32af8",
+        "filename": "utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1203643
+      },
+      "writtenOn": "2017-09-13T19:56:28Z",
+      "side": 0,
+      "message": "I am ok to remove and ok to not remove.",
+      "parentUuid": "2088b30c_5a7fc2f6",
+      "revId": "5dc72fe4f6f1d2c03c75307a9bd80f055f752ed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
