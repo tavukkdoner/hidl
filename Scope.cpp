@@ -22,6 +22,7 @@
 
 #include <android-base/logging.h>
 #include <hidl-util/Formatter.h>
+#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -128,6 +129,17 @@ std::vector<const ConstantExpression*> Scope::getConstantExpressions() const {
     return ret;
 }
 
+void Scope::topologicalReorder(const std::unordered_map<const Type*, size_t>& reversedOrder) {
+    auto less = [&](const Type* lhs, const Type* rhs) {
+        return reversedOrder.at(lhs) > reversedOrder.at(rhs);
+    };
+
+    if (std::is_sorted(mTypes.begin(), mTypes.end(), less)) return;
+
+    mTypeOrderChanged = true;
+    std::sort(mTypes.begin(), mTypes.end(), less);
+}
+
 status_t Scope::forEachType(const std::function<status_t(Type *)> &func) const {
     for (size_t i = 0; i < mTypes.size(); ++i) {
         status_t err = func(mTypes[i]);
@@ -141,6 +153,10 @@ status_t Scope::forEachType(const std::function<status_t(Type *)> &func) const {
 }
 
 status_t Scope::emitTypeDeclarations(Formatter &out) const {
+    if (mTypeOrderChanged) {
+        out << "// Order of inner types was changed for forward reference.\n";
+    }
+
     forEachType([&](Type* type) {
         type->emitTypeForwardDeclaration(out);
         return OK;
