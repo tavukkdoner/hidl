@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd2afafa_62567d14",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-14T19:26:32Z",
+      "side": 1,
+      "message": "compound_field_type doesn\u0027t really sound like something that would be required to be a compound type.\n\nWhat if we just have type here and then have \"annotated_compound_declaration optional_valid_identifier\" below instead?",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 25
+      },
+      "revId": "6e31a7df58344ff9cd199781c82b115f43b4d41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
