@@ -318,6 +318,10 @@ std::string FQName::getInterfaceBaseName() const {
     return getInterfaceName().substr(1);
 }
 
+std::string FQName::getInterfaceAdapterName() const {
+    return "A" + getInterfaceBaseName();
+}
+
 std::string FQName::getInterfaceHwName() const {
     return "IHw" + getInterfaceBaseName();
 }

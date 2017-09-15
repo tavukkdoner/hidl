@@ -105,6 +105,15 @@ static status_t generateSourcesForFile(
     if (lang == "c++-impl-sources") {
         return ast->generateStubImplSource(outputDir);
     }
+    if (lang == "c++-adapter") {
+        return ast->generateCppAdapter(outputDir);
+    }
+    if (lang == "c++-adapter-headers") {
+        return ast->generateCppAdapterHeader(outputDir);
+    }
+    if (lang == "c++-adapter-sources") {
+        return ast->generateCppAdapterSource(outputDir);
+    }
     if (lang == "java") {
         return ast->generateJava(outputDir, limitToType);
     }
@@ -772,6 +781,22 @@ static void generateAndroidBpLibSection(
     out << "}\n";
 }
 
+static status_t generateAdapterMainSource(
+        const FQName & /* packageFQName */,
+        const char* /* hidl_gen */,
+        Coordinator * /* coordinator */,
+        const std::string &outputPath) {
+    const std::string path = outputPath + "main.cpp";
+    FILE *file = fopen(path.c_str(), "w");
+    if (file == NULL) {
+        return -errno;
+    }
+    Formatter out(file);
+    // FIXME
+    out << "int main() {return 0;}";
+    return OK;
+}
+
 static status_t generateAndroidBpForPackage(
         const FQName &packageFQName,
         const char *hidl_gen,
@@ -929,6 +954,83 @@ static status_t generateAndroidBpForPackage(
                 importedPackagesHierarchy);
         }
     }
+
+    const std::string adapterName = libraryName + "-adapter";
+    const std::string adapterLibraryName = adapterName + "-helper";
+    const std::string genAdapterMainName = adapterName + "_genc++";
+    const std::string genAdapterSourcesName = adapterLibraryName + "_genc++";
+    const std::string genAdapterHeadersName = adapterLibraryName + "_genc++_headers";
+
+    std::set<FQName> adapterPackages = importedPackagesHierarchy;
+    adapterPackages.insert(packageFQName);
+
+    out.endl();
+    generateAndroidBpGenSection(
+            out,
+            packageFQName,
+            hidl_gen,
+            coordinator,
+            halFilegroupName,
+            genAdapterSourcesName,
+            "c++-adapter-sources",
+            packageInterfaces,
+            adapterPackages,
+            [&pathPrefix](Formatter &out, const FQName &fqName) {
+                if (fqName.name() != "types") {
+                    out << "\"" << pathPrefix << fqName.getInterfaceAdapterName() << ".cpp\",\n";
+                }
+            });
+    generateAndroidBpGenSection(
+            out,
+            packageFQName,
+            hidl_gen,
+            coordinator,
+            halFilegroupName,
+            genAdapterHeadersName,
+            "c++-adapter-headers",
+            packageInterfaces,
+            adapterPackages,
+            [&pathPrefix](Formatter &out, const FQName &fqName) {
+                if (fqName.name() != "types") {
+                    out << "\"" << pathPrefix << fqName.getInterfaceAdapterName() << ".h\",\n";
+                }
+            });
+
+    out.endl();
+
+    generateAndroidBpLibSection(
+        out,
+        false /* generateVendor */, // FIXME: change to enum, don't need to enable VNDK here
+        packageFQName,
+        adapterLibraryName,
+        genAdapterSourcesName,
+        genAdapterHeadersName,
+        adapterPackages);
+    out.endl();
+
+    out << "genrule {\n";
+    out.indent();
+    out << "name: \"" << genAdapterMainName << "\",\n";
+    out << "tools: [\"" << hidl_gen << "\"],\n";
+    out << "cmd: \"$(location " << hidl_gen << ") -o $(genDir)" << " -Lc++-adapter-main ";
+    generatePackagePathsSection(out, coordinator, packageFQName, adapterPackages);
+    out << packageFQName.string() << "\",\n";
+    out << "out: [\"main.cpp\"]",
+    out.unindent();
+    out << "}\n";
+
+    out << "cc_test {\n";
+    out.indent();
+    out << "name: \"" << adapterName << "\",\n";
+    out << "shared_libs: [\n";
+    out.indent();
+    out << "\"libhidladapter\",\n";
+    out << "\"" << adapterLibraryName << "\",\n";
+    out.unindent();
+    out << "],\n";
+    out << "generated_sources: [\"" << genAdapterMainName << "\"],\n";
+    out.unindent();
+    out << "}\n";
 
     return OK;
 }
@@ -1199,14 +1301,12 @@ static std::vector<OutputHandler> formats = {
      validateForSource,
      generationFunctionForFileOrPackage("c++")
     },
-
     {"c++-headers",
      "(internal) Generates C++ headers for interface files for talking to HIDL interfaces.",
      OutputHandler::NEEDS_DIR /* mOutputMode */,
      validateForSource,
      generationFunctionForFileOrPackage("c++-headers")
     },
-
     {"c++-sources",
      "(internal) Generates C++ sources for interface files for talking to HIDL interfaces.",
      OutputHandler::NEEDS_DIR /* mOutputMode */,
@@ -1238,6 +1338,31 @@ static std::vector<OutputHandler> formats = {
      OutputHandler::NEEDS_DIR /* mOutputMode */,
      validateForSource,
      generationFunctionForFileOrPackage("c++-impl-sources")
+    },
+
+    {"c++-adapter",
+     "Takes a x.(y+n) interface and mocks an x.y interface.",
+     OutputHandler::NEEDS_DIR /* mOutputMode */,
+     validateForSource,
+     generationFunctionForFileOrPackage("c++-adapter")
+    },
+    {"c++-adapter-headers",
+     "c++-adapter but headers only",
+     OutputHandler::NEEDS_DIR /* mOutputMode */,
+     validateForSource,
+     generationFunctionForFileOrPackage("c++-adapter-headers")
+    },
+    {"c++-adapter-sources",
+     "c++-adapter but sources only",
+     OutputHandler::NEEDS_DIR /* mOutputMode */,
+     validateForSource,
+     generationFunctionForFileOrPackage("c++-adapter-sources")
+    },
+    {"c++-adapter-main",
+     "c++-adapter but sources only",
+     OutputHandler::NEEDS_DIR /* mOutputMode */,
+     validateIsPackage,
+     generateAdapterMainSource,
     },
 
     {"java",

@@ -122,6 +122,10 @@ struct AST {
     status_t generateStubImplHeader(const std::string& outputPath) const;
     status_t generateStubImplSource(const std::string& outputPath) const;
 
+    status_t generateCppAdapter(const std::string &outputPath) const;
+    status_t generateCppAdapterHeader(const std::string &outputPath) const;
+    status_t generateCppAdapterSource(const std::string &outputPath) const;
+
     status_t generateJava(
             const std::string &outputPath,
             const std::string &limitToType) const;
@@ -251,6 +255,7 @@ struct AST {
                                        const std::string &className,
                                        const Method *method,
                                        const Interface *superInterface) const;
+    void generateAdapterMethod(Formatter& out, const Method *method) const;
 
     void generateFetchSymbol(Formatter &out, const std::string &ifaceName) const;
 
