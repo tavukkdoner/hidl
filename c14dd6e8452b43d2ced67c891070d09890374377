@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e1ae4c1_2220d375",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-15T21:13:48Z",
+      "side": 1,
+      "message": "Alas, maybe some of the code below really belongs to BitFieldType::emitTypeDefinitions instead. idk",
+      "range": {
+        "startLine": 370,
+        "startChar": 19,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "c14dd6e8452b43d2ced67c891070d09890374377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
