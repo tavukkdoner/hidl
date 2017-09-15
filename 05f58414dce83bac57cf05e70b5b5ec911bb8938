@@ -22,6 +22,30 @@
       "revId": "05f58414dce83bac57cf05e70b5b5ec911bb8938",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7969092e_175cde72",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-15T23:54:43Z",
+      "side": 1,
+      "message": "meh, I think it\u0027s pretty readable given the name. Up to Yifan.",
+      "parentUuid": "c106cc02_546d7228",
+      "range": {
+        "startLine": 939,
+        "startChar": 51,
+        "endLine": 939,
+        "endChar": 61
+      },
+      "revId": "05f58414dce83bac57cf05e70b5b5ec911bb8938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
