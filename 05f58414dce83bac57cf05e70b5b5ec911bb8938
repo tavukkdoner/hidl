@@ -46,6 +46,30 @@
       "revId": "05f58414dce83bac57cf05e70b5b5ec911bb8938",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1165e16_e4d2bb47",
+        "filename": "test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-16T00:52:54Z",
+      "side": 1,
+      "message": "too lazy :P",
+      "parentUuid": "7969092e_175cde72",
+      "range": {
+        "startLine": 939,
+        "startChar": 51,
+        "endLine": 939,
+        "endChar": 61
+      },
+      "revId": "05f58414dce83bac57cf05e70b5b5ec911bb8938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
