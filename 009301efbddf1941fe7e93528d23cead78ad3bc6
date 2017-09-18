@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88ed8a3e_3b3172cf",
+        "filename": "utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-18T23:25:15Z",
+      "side": 1,
+      "message": "this adds the last section for cases like splitting \"a.\" and \"a.a\" with \".\", but it also leads to an error when you split empty string.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 5
+      },
+      "revId": "009301efbddf1941fe7e93528d23cead78ad3bc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
