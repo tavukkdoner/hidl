@@ -7,6 +7,8 @@ genrule {
     out: ["TODO_b_37575883.cpp"],
     srcs: [
         "bad_character/1.0/IFoo.hal",
+        "dependency_on_invalid/1.0/IBar.hal",
+        "dependency_on_invalid/invalid/1.0/IFoo.hal",
         "enum_unique_field_names/1.0/IFoo.hal",
         "enum_unique_field_names_extends/1.0/IFoo.hal",
         "interface_extends_only_interface/1.0/IFoo.hal",

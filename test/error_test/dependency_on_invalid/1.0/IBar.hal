@@ -1,0 +1,8 @@
+package test.dependency_on_invalid@1.0;
+
+import test.dependency_on_invalid.invalid@1.0::Something;
+
+interface IBar {
+    foo(Something lol);
+};
+

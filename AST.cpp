@@ -299,8 +299,7 @@ bool AST::addImport(const char *import) {
         }
 
         for (const auto &subFQName : packageInterfaces) {
-            // Do not enforce restrictions on imports.
-            AST* ast = mCoordinator->parse(subFQName, &mImportedASTs, Coordinator::Enforce::NONE);
+            AST* ast = mCoordinator->parse(subFQName, &mImportedASTs);
             if (ast == nullptr) {
                 return false;
             }
@@ -318,8 +317,7 @@ bool AST::addImport(const char *import) {
 
     // assume it is an interface, and try to import it.
     const FQName interfaceName = fqName.getTopLevelType();
-    // Do not enforce restrictions on imports.
-    importAST = mCoordinator->parse(interfaceName, &mImportedASTs, Coordinator::Enforce::NONE);
+    importAST = mCoordinator->parse(interfaceName, &mImportedASTs);
 
     if (importAST != nullptr) {
         // cases like android.hardware.foo@1.0::IFoo.Internal
@@ -348,8 +346,7 @@ bool AST::addImport(const char *import) {
     // probably a type in types.hal, like android.hardware.foo@1.0::Abc.Internal
     FQName typesFQName = fqName.getTypesForPackage();
 
-    // Do not enforce restrictions on imports.
-    importAST = mCoordinator->parse(typesFQName, &mImportedASTs, Coordinator::Enforce::NONE);
+    importAST = mCoordinator->parse(typesFQName, &mImportedASTs);
 
     if (importAST != nullptr) {
         // Attempt to find Abc.Internal in types.
@@ -680,7 +677,7 @@ void AST::getImportedPackagesHierarchy(std::set<FQName> *importSet) const {
 void AST::getAllImportedNames(std::set<FQName> *allImportNames) const {
     for (const auto& name : mImportedNames) {
         allImportNames->insert(name);
-        AST* ast = mCoordinator->parse(name, nullptr /* imported */, Coordinator::Enforce::NONE);
+        AST* ast = mCoordinator->parse(name, nullptr /* imported */);
         ast->getAllImportedNames(allImportNames);
     }
 }
