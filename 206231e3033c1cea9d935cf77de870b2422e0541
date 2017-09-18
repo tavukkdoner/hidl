@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05ad37e_006febc3",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:55:37Z",
+      "side": 1,
+      "message": "is it okay to modify this buffer pointed in ent? The readdir manual doesn\u0027t say that the client shouldn\u0027t modify the buffer, but I am just not so sure about this.\n\nI suggest this instead:\n\nbool isFile \u003d ent-\u003ed_type \u003d\u003d DT_REG;\nif (ent-\u003ed_type \u003d\u003d DT_UNKNOWN) {\n    ...\n    if (S_ISREG(statbuf.st_mode)) {\n        isFile \u003d true;\n    }\n}\n\nif (isFile) {\n    ...\n}",
+      "range": {
+        "startLine": 309,
+        "startChar": 16,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "206231e3033c1cea9d935cf77de870b2422e0541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24df6ee8_28a81ed4",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:55:37Z",
+      "side": 1,
+      "message": "smoreland@ / maco@, any one know why we don\u0027t like symbolic links?",
+      "range": {
+        "startLine": 313,
+        "startChar": 12,
+        "endLine": 313,
+        "endChar": 33
+      },
+      "revId": "206231e3033c1cea9d935cf77de870b2422e0541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
