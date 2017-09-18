@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "131dd430_e557aa4b",
+        "filename": "test/static_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-18T18:18:00Z",
+      "side": 1,
+      "message": "nit: I\u0027d much rather the hal say something like this:\n\n\"0 \u003d\u003d \u003csome expression\u003e\"\n\nand then this test in hidl_test just say \"static_assert(1 \u003d\u003d ..)\" for all values. This makes you be able to read the answer + expression in one file (the hal).",
+      "range": {
+        "startLine": 106,
+        "startChar": 54,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "c726d8658431b40630f946490b2e6bb10bbde079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
