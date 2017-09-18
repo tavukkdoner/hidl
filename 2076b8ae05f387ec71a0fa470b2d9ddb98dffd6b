@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "6991af08_4b71ac9d",
+        "filename": "test/utils_test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:49:35Z",
+      "side": 1,
+      "message": "fix this now that the other CL is abandoned",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "2076b8ae05f387ec71a0fa470b2d9ddb98dffd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9483fffa_3e1b1260",
         "filename": "test/utils_test/main.cpp",
         "patchSetId": 2
