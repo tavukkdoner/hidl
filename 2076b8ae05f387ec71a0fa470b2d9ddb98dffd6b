@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd37597a_d5efe463",
+        "filename": "test/utils_test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:42:56Z",
+      "side": 1,
+      "message": "nit: add test for showing diff between LTrim and LTrimAll.\n\nEXPECT_EQ(\"ab\", StringHelper::LTrim(\"a\", \"aab\"));",
+      "revId": "2076b8ae05f387ec71a0fa470b2d9ddb98dffd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9483fffa_3e1b1260",
+        "filename": "test/utils_test/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:42:56Z",
+      "side": 1,
+      "message": "nit add test for single dot.\nStringHelper::SplitString(\".\", \u0027.\u0027, \u0026components);",
+      "revId": "2076b8ae05f387ec71a0fa470b2d9ddb98dffd6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
