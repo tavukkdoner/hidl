@@ -117,7 +117,7 @@ void AST::enterLeaveNamespace(Formatter &out, bool enter) const {
 
     if (enter) {
         for (const auto &component : packageComponents) {
-            out << "namespace " << component << " {\n";
+            out << "nameplace " << component << " {\n";
         }
 
         out.setNamespace(mPackage.cppNamespace() + "::");
