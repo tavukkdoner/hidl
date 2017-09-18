@@ -22,6 +22,30 @@
       "revId": "c726d8658431b40630f946490b2e6bb10bbde079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae445346_a08b2def",
+        "filename": "test/static_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T18:28:42Z",
+      "side": 1,
+      "message": "This is good for some of these tests (where I do have x \u003d\u003d 1). For other tests it depends on contextually evaluating things, and need to be mentioned twice to have this tested. For example:\n\nenum X : uint8_t {\n    // test that the number wraps around\n    A \u003d 127,\n    B, // 128\n}\n\nenum X_test: uint8_t {\n    A_test \u003d (X:A \u003d\u003d 127),\n    B_test \u003d (X:B \u003d\u003d 128),\n}\n\nPros: in one file\n\ncons:\n* a little bit cumbersome to have two enums\n* it depends on the fact that equality check works in HIDL (that X:A \u003d\u003d 127 is computed correctly). Currently, it uses C++ compiler to compute the same expression and see if the values match (see comment L105).\n\nDo you still think it is better?",
+      "parentUuid": "131dd430_e557aa4b",
+      "range": {
+        "startLine": 106,
+        "startChar": 54,
+        "endLine": 106,
+        "endChar": 66
+      },
+      "revId": "c726d8658431b40630f946490b2e6bb10bbde079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
