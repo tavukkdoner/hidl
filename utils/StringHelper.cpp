@@ -205,6 +205,10 @@ void StringHelper::SplitString(
         const std::string &s, char c, std::vector<std::string> *components) {
     components->clear();
 
+    if (s.empty()) {
+        return;
+    }
+
     size_t startPos = 0;
     size_t matchPos;
     while ((matchPos = s.find(c, startPos)) != std::string::npos) {
