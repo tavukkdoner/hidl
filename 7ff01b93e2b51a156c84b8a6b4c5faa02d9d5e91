@@ -22,6 +22,30 @@
       "revId": "7ff01b93e2b51a156c84b8a6b4c5faa02d9d5e91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb894a1f_643139d0",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-18T23:59:52Z",
+      "side": 1,
+      "message": "+1, I like arg-\u003etype()-\u003eisInterface() better as well",
+      "parentUuid": "690cac13_a48ef941",
+      "range": {
+        "startLine": 630,
+        "startChar": 9,
+        "endLine": 630,
+        "endChar": 22
+      },
+      "revId": "7ff01b93e2b51a156c84b8a6b4c5faa02d9d5e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
