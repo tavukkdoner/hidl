@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7e3dd0d_e0f44433",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-09-19T04:15:02Z",
+      "side": 1,
+      "message": "nfc.test",
+      "range": {
+        "startLine": 247,
+        "startChar": 42,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "a93873845c97475ad292b9cad7ffbb30b632bf65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
