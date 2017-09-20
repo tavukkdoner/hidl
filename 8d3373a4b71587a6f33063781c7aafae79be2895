@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e255ee6_e4b983b9",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-20T17:27:26Z",
+      "side": 1,
+      "message": "I could delete most of this code now, but might as well keep the CHECK in place.",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 42
+      },
+      "revId": "8d3373a4b71587a6f33063781c7aafae79be2895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a89385_de98d5a2",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-20T17:27:26Z",
+      "side": 1,
+      "message": "we should followup and add a better error message for this.",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 65
+      },
+      "revId": "8d3373a4b71587a6f33063781c7aafae79be2895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
