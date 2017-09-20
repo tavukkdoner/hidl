@@ -701,24 +701,19 @@ static void generateAndroidBpGenSection(
 
 static void generateAndroidBpDependencyList(
         Formatter &out,
-        const std::set<FQName> &importedPackagesHierarchy,
-        bool generateVendor) {
+        const std::set<FQName> &importedPackagesHierarchy) {
     for (const auto &importedPackage : importedPackagesHierarchy) {
         if (isHidlTransportPackage(importedPackage)) {
             continue;
         }
 
         out << "\"" << makeLibraryName(importedPackage);
-        if (generateVendor && !isSystemPackage(importedPackage)) {
-            out << "_vendor";
-        }
         out << "\",\n";
     }
 }
 
 static void generateAndroidBpLibSection(
         Formatter &out,
-        bool generateVendor,
         const FQName &packageFQName,
         const std::string &libraryName,
         const std::string &genSourceName,
@@ -728,26 +723,23 @@ static void generateAndroidBpLibSection(
     // C++ library definition
     out << "cc_library {\n";
     out.indent();
-    out << "name: \"" << libraryName << (generateVendor ? "_vendor" : "") << "\",\n"
+    out << "name: \"" << libraryName << "\",\n"
         << "defaults: [\"hidl-module-defaults\"],\n"
         << "generated_sources: [\"" << genSourceName << "\"],\n"
         << "generated_headers: [\"" << genHeaderName << "\"],\n"
         << "export_generated_headers: [\"" << genHeaderName << "\"],\n";
 
-    if (generateVendor) {
-        out << "vendor: true,\n";
-    } else {
-        out << "vendor_available: true,\n";
-        if (!generateForTest) {
-            out << "vndk: ";
-            out.block([&]() {
-                out << "enabled: true,\n";
-                if (isSystemProcessSupportedPackage(packageFQName)) {
-                    out << "support_system_process: true,\n";
-                }
-            }) << ",\n";
-        }
+    out << "vendor_available: true,\n";
+    if (!generateForTest && isSystemPackage(packageFQName)) {
+        out << "vndk: ";
+        out.block([&]() {
+            out << "enabled: true,\n";
+            if (isSystemProcessSupportedPackage(packageFQName)) {
+                out << "support_system_process: true,\n";
+            }
+        }) << ",\n";
     }
+
     out << "shared_libs: [\n";
 
     out.indent();
@@ -757,7 +749,7 @@ static void generateAndroidBpLibSection(
         << "\"liblog\",\n"
         << "\"libutils\",\n"
         << "\"libcutils\",\n";
-    generateAndroidBpDependencyList(out, importedPackagesHierarchy, generateVendor);
+    generateAndroidBpDependencyList(out, importedPackagesHierarchy);
     out.unindent();
 
     out << "],\n";
@@ -768,7 +760,7 @@ static void generateAndroidBpLibSection(
         << "\"libhidltransport\",\n"
         << "\"libhwbinder\",\n"
         << "\"libutils\",\n";
-    generateAndroidBpDependencyList(out, importedPackagesHierarchy, generateVendor);
+    generateAndroidBpDependencyList(out, importedPackagesHierarchy);
     out.unindent();
     out << "],\n";
     out.unindent();
@@ -901,37 +893,11 @@ static status_t generateAndroidBpForPackage(
     } else {
         generateAndroidBpLibSection(
             out,
-            false /* generateVendor */,
             packageFQName,
             libraryName,
             genSourceName,
             genHeaderName,
             importedPackagesHierarchy);
-
-        // TODO(b/35813011): make all libraries vendor_available
-        // Explicitly create '_vendor' copies of libraries so that
-        // vendor code can link against the extensions. When this is
-        // used, framework code should link against vendor.awesome.foo@1.0
-        // and code on the vendor image should link against
-        // vendor.awesome.foo@1.0_vendor. For libraries with the below extensions,
-        // they will be available even on the generic system image.
-        // Because of this, they should always be referenced without the
-        // '_vendor' name suffix.
-        if (!isSystemPackage(packageFQName)) {
-
-            // Note, not using cc_defaults here since it's already not used and
-            // because generating this libraries will be removed when the VNDK
-            // is enabled (done by the build system itself).
-            out.endl();
-            generateAndroidBpLibSection(
-                out,
-                true /* generateVendor */,
-                packageFQName,
-                libraryName,
-                genSourceName,
-                genHeaderName,
-                importedPackagesHierarchy);
-        }
     }
 
     return OK;
