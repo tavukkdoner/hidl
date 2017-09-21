@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d0a0817_01d34383",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:22:10Z",
+      "side": 1,
+      "message": "nit: std::string* error?",
+      "range": {
+        "startLine": 57,
+        "startChar": 87,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380e75f6_5276daf6",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:22:10Z",
+      "side": 1,
+      "message": "clang-format?",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 23
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd08e0ce_4f79bdda",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:22:10Z",
+      "side": 1,
+      "message": "nit:\n\nI thought addDefaultPackagePath adds to a different list, and:\n\naddDefaultPackagePath(\"a\", ...);\naddPackagePath(\"a\", ...); // this is OK\n\nfindPackagePath() {\n   try to find in packagePath;\n   try to find in defaultPackagePath;\n   return null\n}\n\nMaybe the name \"default\" is a bit misleading here. Maybe add some documents?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4541b7_7339c0e0",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:22:10Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ada50c_62543eb9",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:22:10Z",
+      "side": 1,
+      "message": "nit: \u0026\u0026 strlen(ANDROID_BUILD_TOP) !\u003d 0\n\n(or is it intentional?)",
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
