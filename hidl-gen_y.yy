@@ -58,6 +58,19 @@ void leaveScope(AST* ast, Scope** scope) {
     );
 }
 
+void requireNoFields(AST* ast, const std::vector<android::NamedReference<android::Type>*> &fields, Scope* scope) {
+    if (fields.empty()) {
+        return;
+    }
+
+    ast->addSyntaxError();
+
+    std::cerr << "ERROR: Fields not supported in " << scope->typeName() << " at " << scope->location() << "\n";
+    for (const auto ref : fields) {
+        std::cerr << "ERROR: Invalid field " << ref->name() << " at " << ref->location() << "\n";
+    }
+}
+
 bool isValidInterfaceField(const std::string& identifier, std::string *errorMsg) {
     static const std::vector<std::string> reserved({
         // Injected names to C++ interfaces by auto-generated code
@@ -210,8 +223,9 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %pure-parser
 %glr-parser
 %skeleton "glr.cc"
+%debug
 
-%expect-rr 0
+// %expect-rr 0
 %error-verbose
 
 %token<void> ENUM "keyword `enum`"
@@ -263,7 +277,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %type<referenceToType> fqtype
 %type<str> valid_identifier valid_type_name
 
-%type<referenceToType> type enum_storage_type type_or_inplace_compound_declaration
+%type<referenceToType> type enum_storage_type
 %type<referenceToType> array_type_base
 %type<arrayType> array_type
 %type<referenceToType> opt_extends
@@ -272,13 +286,13 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %type<type> compound_declaration annotated_compound_declaration
 
 %type<field> field_declaration
-%type<fields> field_declarations struct_or_union_body
+%type<fields> declarations
 %type<constantExpression> const_expr
 %type<enumValue> enum_value
 %type<enumValues> enum_values enum_declaration_body
 %type<typedVars> typed_vars
 %type<typedVar> typed_var
-%type<method> method_declaration
+%type<method> method_format
 %type<compoundStyle> struct_or_union_keyword
 %type<stringVec> annotation_string_values annotation_string_value
 %type<constExprVec> annotation_const_expr_values annotation_const_expr_value
@@ -319,7 +333,10 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 program
     : package
       imports
-      type_declarations
+      declarations
+      {
+        requireNoFields(ast, *$3, *scope);
+      }
     ;
 
 valid_identifier
@@ -547,50 +564,56 @@ opt_extends
     | EXTENDS fqtype { $$ = $2; }
     ;
 
-interface_declarations
-    : /* empty */
-    | interface_declarations type_declaration
-      {
-          CHECK((*scope)->isInterface());
+// interface_declarations
+//     : /* empty */
+//     | interface_declarations type_declaration
+//       {
+//           CHECK((*scope)->isInterface());
 
-          std::string errorMsg;
-          if ($2 != nullptr && $2->isNamedType() &&
-              !isValidInterfaceField(static_cast<NamedType*>($2)->localName().c_str(),
-                    &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
-              YYERROR;
-          }
-      }
-    | interface_declarations method_declaration
-      {
-          CHECK((*scope)->isInterface());
+//           std::string errorMsg;
+//           if ($2 != nullptr && $2->isNamedType() &&
+//               !isValidInterfaceField(static_cast<NamedType*>($2)->localName().c_str(),
+//                     &errorMsg)) {
+//               std::cerr << "ERROR: " << errorMsg << " at "
+//                         << @2 << "\n";
+//               YYERROR;
+//           }
+//       }
+//     | interface_declarations method_declaration
+//       {
+//           CHECK((*scope)->isInterface());
 
-          std::string errorMsg;
-          if ($2 != nullptr &&
-              !isValidInterfaceField($2->name().c_str(), &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
-              YYERROR;
-          }
+//           std::string errorMsg;
+//           if ($2 != nullptr &&
+//               !isValidInterfaceField($2->name().c_str(), &errorMsg)) {
+//               std::cerr << "ERROR: " << errorMsg << " at "
+//                         << @2 << "\n";
+//               YYERROR;
+//           }
 
-          if ($2 != nullptr) {
-            Interface *iface = static_cast<Interface*>(*scope);
-            if (!iface->addMethod($2)) {
-                std::cerr << "ERROR: Unable to add method '" << $2->name()
-                          << "' at " << @2 << "\n";
+//           if ($2 != nullptr) {
+//             Interface *iface = static_cast<Interface*>(*scope);
+//             if (!iface->addMethod($2)) {
+//                 std::cerr << "ERROR: Unable to add method '" << $2->name()
+//                           << "' at " << @2 << "\n";
 
-                YYERROR;
-            }
-          }
-          // ignore if $2 is nullptr (from error recovery)
-      }
-    ;
+//                 YYERROR;
+//             }
+//           }
+//           // ignore if $2 is nullptr (from error recovery)
+//       }
+//     ;
 
-type_declarations
-    : /* empty */
-    | error_stmt
-    | type_declarations type_declaration
+declarations
+    : /* empty */ { $$ = new std::vector<android::NamedReference<android::Type>*>; }
+    // | declarations error_stmt { $$ = $1; }
+    | declarations type_declaration { $$ = $1; }
+    | declarations method_declaration { $$ = $1; }
+    | declarations field_declaration
+       {
+          $$ = $1;
+          $$->push_back($2);
+       }
     ;
 
 type_declaration
@@ -666,9 +689,11 @@ interface_declaration
 
           enterScope(ast, scope, iface);
       }
-      '{' interface_declarations '}'
+      '{' declarations '}'
       {
           CHECK((*scope)->isInterface());
+
+          requireNoFields(ast, *$6, *scope);
 
           Interface *iface = static_cast<Interface *>(*scope);
           CHECK(iface->addAllReservedMethods());
@@ -741,9 +766,8 @@ const_expr
       }
     ;
 
-method_declaration
-    : error_stmt { $$ = nullptr; }
-    | opt_annotations valid_identifier '(' typed_vars ')' require_semicolon
+method_format
+    : opt_annotations valid_identifier '(' typed_vars ')' require_semicolon
       {
           $$ = new Method($2 /* name */,
                           $4 /* args */,
@@ -771,6 +795,30 @@ method_declaration
                           convertYYLoc(@$));
       }
     ;
+
+method_declaration
+    : method_format
+      {
+          // CHECK((*scope)->isInterface());
+
+          // std::string errorMsg;
+          // if ($2 != nullptr &&
+          //     !isValidInterfaceField($2->name().c_str(), &errorMsg)) {
+          //     std::cerr << "ERROR: " << errorMsg << " at "
+          //               << @2 << "\n";
+          //     YYERROR;
+          // }
+
+          if ($1 != nullptr) {
+            Interface *iface = static_cast<Interface*>(*scope);
+            if (!iface->addMethod($1)) {
+                std::cerr << "ERROR: Unable to add method '" << $1->name()
+                          << "' at " << @1 << "\n";
+
+                YYERROR;
+            }
+          }
+      }
 
 typed_vars
     : /* empty */
@@ -817,11 +865,11 @@ named_struct_or_union_declaration
               $1, $2, ast->makeFullName($2, *scope), convertYYLoc(@2), *scope);
           enterScope(ast, scope, container);
       }
-      struct_or_union_body
+      '{' declarations '}'
       {
           CHECK((*scope)->isCompoundType());
           CompoundType *container = static_cast<CompoundType *>(*scope);
-          container->setFields($4);
+          container->setFields($5);
 
           leaveScope(ast, scope);
           ast->addScopedType(container, *scope);
@@ -829,53 +877,42 @@ named_struct_or_union_declaration
       }
     ;
 
-struct_or_union_body
-    : '{' field_declarations '}' { $$ = $2; }
-    ;
-
-field_declarations
-    : /* empty */ { $$ = new std::vector<NamedReference<Type>*>; }
-    | field_declarations field_declaration
-      {
-          $$ = $1;
-
-          // Compound declaration or error
-          if ($2 != nullptr) {
-              $$->push_back($2);
-          }
-      }
-    ;
-
 field_declaration
-    : error_stmt { $$ = nullptr; }
-    | type_or_inplace_compound_declaration valid_identifier require_semicolon
+    : type valid_identifier require_semicolon
       {
-          CHECK((*scope)->isCompoundType());
+          // CHECK((*scope)->isCompoundType());
 
-          std::string errorMsg;
-          if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
-              !isValidStructField($2, &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
-              YYERROR;
-          }
+          // std::string errorMsg;
+          // if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
+          //     !isValidStructField($2, &errorMsg)) {
+          //     std::cerr << "ERROR: " << errorMsg << " at "
+          //               << @2 << "\n";
+          //     YYERROR;
+          // }
           $$ = new NamedReference<Type>($2, *$1, convertYYLoc(@2));
       }
-    | annotated_compound_declaration ';'
+    | annotated_compound_declaration valid_identifier require_semicolon
       {
-          CHECK((*scope)->isCompoundType());
-
-          std::string errorMsg;
-          if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
-              $1 != nullptr && $1->isNamedType() &&
-              !isValidStructField(static_cast<NamedType*>($1)->localName().c_str(), &errorMsg)) {
-              std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
-              YYERROR;
-          }
-          // Returns fields only
-          $$ = nullptr;
+          $$ = new NamedReference<Type>($2, Reference<Type>($1, convertYYLoc(@1)), convertYYLoc(@2));
       }
+
+
+
+    // | annotated_compound_declaration ';'
+    //   {
+    //       CHECK((*scope)->isCompoundType());
+
+    //       std::string errorMsg;
+    //       if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
+    //           $1 != nullptr && $1->isNamedType() &&
+    //           !isValidStructField(static_cast<NamedType*>($1)->localName().c_str(), &errorMsg)) {
+    //           std::cerr << "ERROR: " << errorMsg << " at "
+    //                     << @2 << "\n";
+    //           YYERROR;
+    //       }
+    //       // Returns fields only
+    //       $$ = nullptr;
+    //   }
     ;
 
 annotated_compound_declaration
@@ -997,14 +1034,6 @@ type
       {
           // "interface" is a synonym of android.hidl.base@1.0::IBase
           $$ = new Reference<Type>(gIBaseFqName, convertYYLoc(@1));
-      }
-    ;
-
-type_or_inplace_compound_declaration
-    : type { $$ = $1; }
-    | annotated_compound_declaration
-      {
-          $$ = new Reference<Type>($1, convertYYLoc(@1));
       }
     ;
 
