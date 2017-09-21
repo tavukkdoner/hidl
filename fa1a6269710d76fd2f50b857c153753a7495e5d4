@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3e9e391d_c2cc3f0a",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T22:27:15Z",
+      "side": 1,
+      "message": "is broken: b/64769631",
+      "parentUuid": "380e75f6_5276daf6",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 23
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd08e0ce_4f79bdda",
         "filename": "Coordinator.h",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2017-09-21T22:22:10Z",
       "side": 1,
       "message": "nit:\n\nI thought addDefaultPackagePath adds to a different list, and:\n\naddDefaultPackagePath(\"a\", ...);\naddPackagePath(\"a\", ...); // this is OK\n\nfindPackagePath() {\n   try to find in packagePath;\n   try to find in defaultPackagePath;\n   return null\n}\n\nMaybe the name \"default\" is a bit misleading here. Maybe add some documents?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79507862_a6202328",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T22:27:15Z",
+      "side": 1,
+      "message": "It does the exact same thing it did before: add a package path if it hasn\u0027t already been added. We could also try to find like that, but meh. Either way, I added tests for the correct behavior.",
+      "parentUuid": "dd08e0ce_4f79bdda",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -105,6 +153,24 @@
       "writtenOn": "2017-09-21T22:22:10Z",
       "side": 1,
       "message": "nit: \u0026\u0026 strlen(ANDROID_BUILD_TOP) !\u003d 0\n\n(or is it intentional?)",
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad74109e_de5d8d7c",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T22:27:15Z",
+      "side": 1,
+      "message": "Isn\u0027t technically a regression, but right now this will have the exact same behavior whether we add that check here or not.",
+      "parentUuid": "f8ada50c_62543eb9",
       "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
