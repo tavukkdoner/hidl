@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc085951_afe56c56",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2017-09-21T08:51:41Z",
+      "side": 0,
+      "message": "better to rename to isSystemPackage",
+      "range": {
+        "startLine": 705,
+        "startChar": 13,
+        "endLine": 705,
+        "endChar": 27
+      },
+      "revId": "8f52c8a4d941cf360b1292de8addd92c16a245b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e291579c_292bf5ae",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2017-09-21T08:51:41Z",
+      "side": 0,
+      "message": "so, this should be !generateForTest \u0026\u0026 isSystemPackage",
+      "range": {
+        "startLine": 741,
+        "startChar": 8,
+        "endLine": 741,
+        "endChar": 31
+      },
+      "revId": "8f52c8a4d941cf360b1292de8addd92c16a245b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4db23c2_ca7bec45",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2017-09-21T08:51:41Z",
+      "side": 0,
+      "message": "what about hals defined by vendors and oems? they can\u0027t be marked as vndk. (if they put the hal interface libs in /system/lib/vndk, then they won\u0027t be able to run hal services implementing the interfaces with GSI.)\n\nthey should just be vendor_available:true without vndk:{enabled: true}.",
+      "range": {
+        "startLine": 920,
+        "startChar": 8,
+        "endLine": 934,
+        "endChar": 9
+      },
+      "revId": "8f52c8a4d941cf360b1292de8addd92c16a245b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
