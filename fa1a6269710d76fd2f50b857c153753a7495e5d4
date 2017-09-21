@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "62c7edc4_df890339",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:43:23Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "3e9e391d_c2cc3f0a",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 23
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd08e0ce_4f79bdda",
         "filename": "Coordinator.h",
         "patchSetId": 3
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "It does the exact same thing it did before: add a package path if it hasn\u0027t already been added. We could also try to find like that, but meh. Either way, I added tests for the correct behavior.",
       "parentUuid": "dd08e0ce_4f79bdda",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cfe8f0_da5610e9",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:43:23Z",
+      "side": 1,
+      "message": "I understand. I am just suggesting that \"default\" might be a little bit misleading. It is fine though.",
+      "parentUuid": "79507862_a6202328",
       "range": {
         "startLine": 40,
         "startChar": 0,
