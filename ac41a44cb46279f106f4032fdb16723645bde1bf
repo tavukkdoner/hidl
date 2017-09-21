@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cc56a51_e822efd8",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T21:37:51Z",
+      "side": 1,
+      "message": "This is incorrect here. It is dependent on the context and shouldn\u0027t be a to_string of value.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 34
+      },
+      "revId": "ac41a44cb46279f106f4032fdb16723645bde1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
