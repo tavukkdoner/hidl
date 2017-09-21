@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eda1470_4506dcb9",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T21:41:24Z",
+      "side": 1,
+      "message": "nit: Our default used to be int32_t. I don\u0027t like unsigned types here.",
+      "range": {
+        "startLine": 915,
+        "startChar": 45,
+        "endLine": 915,
+        "endChar": 56
+      },
+      "revId": "0ccf3a8a1213291213cabad2fc33b3ecef866b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
