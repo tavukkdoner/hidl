@@ -46,6 +46,30 @@
       "revId": "0ccf3a8a1213291213cabad2fc33b3ecef866b29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6fbc2a_1ed66962",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:51:08Z",
+      "side": 1,
+      "message": "ack. (I know it is not a default, but still.)",
+      "parentUuid": "4c690fb4_3138a43e",
+      "range": {
+        "startLine": 915,
+        "startChar": 45,
+        "endLine": 915,
+        "endChar": 56
+      },
+      "revId": "0ccf3a8a1213291213cabad2fc33b3ecef866b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
