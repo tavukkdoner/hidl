@@ -428,6 +428,57 @@ public:
     }
 };
 
+// header for parent
+
+template<typename T>
+struct ParentMixer : public T {
+    Return<void> doGrandparent() override;
+    Return<void> doParent() override;
+};
+
+typedef ParentMixer<IParent> Parent;
+
+// header for child
+
+template<typename T>
+struct ChildMixer : public T {
+    Return<void> doChild() override;
+};
+
+typedef ChildMixer<ParentMixer<IChild>> Child;
+
+// cpp class using them
+
+TEST_F(HidlTest, SharedImplementationTest) {
+    Child *child = new Child();
+    child->interfaceChain([&](const auto /*a*/){}); // IBase method
+    child->doChild();
+    child->doParent();
+    child->doGrandparent();
+
+    Parent *parent = new Parent();
+    parent->interfaceChain([&](const auto /*a*/){}); // IBase method
+    parent->doParent();
+    parent->doGrandparent();
+}
+
+// cpp file implementing ParentMixer
+
+template<typename T>
+Return<void> ParentMixer<T>::doGrandparent() { std::cout << "Parent::" << __func__ << std::endl; return Void(); }
+template<typename T>
+Return<void> ParentMixer<T>::doParent() { std::cout << "Parent::" << __func__ << std::endl; return Void(); }
+
+template struct ParentMixer<IParent>;
+template struct ParentMixer<IChild>; // can only be used with IParent and IChild
+
+// cpp file implementing ChildMixer
+
+template<typename T>
+Return<void> ChildMixer<T>::doChild() { std::cout << "Child::" << __func__ << std::endl; return Void(); }
+
+template struct ChildMixer<ParentMixer<IChild>>; // can only be used with ParentMixer<IChild>
+
 TEST_F(HidlTest, PreloadTest) {
     // in passthrough mode, this will already be opened
     if (mode == BINDERIZED) {
