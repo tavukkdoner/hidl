@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7a15ec73_ea8f15f1",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T22:41:24Z",
+      "side": 1,
+      "message": "Actually, let me do this too to make it more consistent with the rest of hidl-gen.",
+      "parentUuid": "a951556b_87cca75c",
+      "range": {
+        "startLine": 57,
+        "startChar": 87,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "fa1a6269710d76fd2f50b857c153753a7495e5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "380e75f6_5276daf6",
         "filename": "Coordinator.cpp",
         "patchSetId": 3
