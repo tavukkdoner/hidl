@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e9961c4_3b7facd0",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T17:45:40Z",
+      "side": 1,
+      "message": "This is the main piece of the change.",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 5
+      },
+      "revId": "23c4fac5a92ca62cf985c441117c4ac933196ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "018e3985_2db2e34a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T17:45:40Z",
+      "side": 1,
+      "message": "and notice instead of \u0027{\u0027 field_declarations \u0027}\u0027 etc, we have \u0027{\u0027 declarations \u0027}\u0027 everywhere",
+      "range": {
+        "startLine": 868,
+        "startChar": 6,
+        "endLine": 868,
+        "endChar": 26
+      },
+      "revId": "23c4fac5a92ca62cf985c441117c4ac933196ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6a6f276_98ef5ef8",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T17:45:40Z",
+      "side": 1,
+      "message": "not sure where these conflicts come from",
+      "range": {
+        "startLine": 881,
+        "startChar": 6,
+        "endLine": 881,
+        "endChar": 45
+      },
+      "revId": "23c4fac5a92ca62cf985c441117c4ac933196ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb658af3_28e5a8ab",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-21T17:45:40Z",
+      "side": 1,
+      "message": "this causes some conflicts, probably can fix it by merging this with type_declaration_body",
+      "range": {
+        "startLine": 894,
+        "startChar": 6,
+        "endLine": 894,
+        "endChar": 71
+      },
+      "revId": "23c4fac5a92ca62cf985c441117c4ac933196ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
