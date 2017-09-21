@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1918162d_22a3e053",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-21T22:30:01Z",
+      "side": 1,
+      "message": "We should follow up to change this:\n\n    #define CASE_TO_STRING(__type__)                                      \\\n        mExpr \u003d std::to_string(static_cast\u003c__type__\u003e(value));             \\\n        return;\n\n    SWITCH_KIND(kind, CASE_TO_STRING, SHOULD_NOT_REACH(); return;)",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 0
+      },
+      "revId": "d9d6dcbb14081aea0dd461346ed3cd5b74424d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
