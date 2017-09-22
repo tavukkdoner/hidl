@@ -22,6 +22,30 @@
       "revId": "cd2d60d3bdef4385d7f5c39a57ee125e853e71f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f24540_5322213a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-09-22T00:02:47Z",
+      "side": 1,
+      "message": "No, mmma is the version that takes a path (equivalent to `cd system/tools/hidl/c2hal; mma`)",
+      "parentUuid": "690099ac_917ec3c4",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "cd2d60d3bdef4385d7f5c39a57ee125e853e71f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
