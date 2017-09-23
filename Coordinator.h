@@ -20,6 +20,7 @@
 
 #include <android-base/macros.h>
 #include <hidl-util/FQName.h>
+#include <hidl-util/Result.h>
 #include <map>
 #include <set>
 #include <string>
@@ -54,8 +55,8 @@ struct Coordinator {
     // If "parsedASTs" is non-NULL, successfully parsed ASTs are inserted
     // into the set.
     // If !enforce, enforceRestrictionsOnPackage won't be run.
-    AST* parse(const FQName& fqName, std::set<AST*>* parsedASTs = nullptr,
-               Enforce enforcement = Enforce::FULL) const;
+    Result<AST*> parse(const FQName& fqName, std::set<AST*>* parsedASTs = nullptr,
+                 Enforce enforcement = Enforce::FULL) const;
 
     // Given package-root paths of ["hardware/interfaces",
     // "vendor/<something>/interfaces"], package roots of

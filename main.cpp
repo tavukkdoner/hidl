@@ -67,7 +67,7 @@ static status_t generateSourcesForFile(
         const std::string &lang) {
     CHECK(fqName.isFullyQualified());
 
-    AST *ast;
+    FQName toParse;
     std::string limitToType;
 
     if (fqName.name().find("types.") == 0) {
@@ -75,19 +75,19 @@ static status_t generateSourcesForFile(
 
         limitToType = fqName.name().substr(strlen("types."));
 
-        FQName typesName = fqName.getTypesForPackage();
-        ast = coordinator->parse(typesName);
+        toParse = fqName.getTypesForPackage();
     } else {
-        ast = coordinator->parse(fqName);
+        toParse = fqName;
     }
 
-    if (ast == NULL) {
-        fprintf(stderr,
-                "ERROR: Could not parse %s. Aborting.\n",
-                fqName.string().c_str());
+    Result<AST*> astRes = coordinator->parse(toParse);
 
+    if (!astRes.isOk()) {
+        astRes.emitError();
         return UNKNOWN_ERROR;
     }
+
+    AST* ast = astRes.value();
 
     if (lang == "check") {
         return OK; // only parsing, not generating
@@ -237,8 +237,8 @@ static void generateMakefileSectionForType(
         << fqName.name() << ".hal";
 
     {
-        AST *ast = coordinator->parse(fqName);
-        CHECK(ast != nullptr);
+        AST* ast = coordinator->parse(fqName).value(); // FIXME
+
         const std::set<FQName>& refs = ast->getImportedNames();
         for (const auto& depFQName : refs) {
             // If the package of depFQName is the same as this fqName's package,
@@ -358,7 +358,14 @@ static status_t isPackageJavaCompatible(
         const FQName fqName = todo.back();
         todo.pop_back();
 
-        AST *ast = coordinator->parse(fqName);
+        Result<AST*> astRes = coordinator->parse(fqName);
+
+        if (!astRes.isOk()) {
+            astRes.emitError();
+            return UNKNOWN_ERROR;
+        }
+
+        AST* ast = astRes.value();
 
         if (ast == nullptr) {
             return UNKNOWN_ERROR;
@@ -484,15 +491,14 @@ static status_t generateMakefileForPackage(
     std::vector<const Type *> exportedTypes;
 
     for (const auto &fqName : packageInterfaces) {
-        AST *ast = coordinator->parse(fqName);
+        Result<AST*> astRes = coordinator->parse(fqName);
 
-        if (ast == NULL) {
-            fprintf(stderr,
-                    "ERROR: Could not parse %s. Aborting.\n",
-                    fqName.string().c_str());
-
+        if (!astRes.isOk()) {
+            astRes.emitError();
             return UNKNOWN_ERROR;
         }
+
+        AST* ast = astRes.value();
 
         if (fqName.name() == "types") {
             typesAST = ast;
@@ -803,15 +809,14 @@ static status_t generateAndroidBpForPackage(
     AST *typesAST = nullptr;
 
     for (const auto &fqName : packageInterfaces) {
-        AST *ast = coordinator->parse(fqName);
+        Result<AST*> astRes = coordinator->parse(fqName);
 
-        if (ast == NULL) {
-            fprintf(stderr,
-                    "ERROR: Could not parse %s. Aborting.\n",
-                    fqName.string().c_str());
-
+        if (!astRes.isOk()) {
+            astRes.emitError();
             return UNKNOWN_ERROR;
         }
+
+        AST* ast = astRes.value();
 
         if (fqName.name() == "types") {
             typesAST = ast;
@@ -961,15 +966,14 @@ static status_t generateAndroidBpImplForPackage(
     std::set<FQName> importedPackages;
 
     for (const auto &fqName : packageInterfaces) {
-        AST *ast = coordinator->parse(fqName);
+        Result<AST*> astRes = coordinator->parse(fqName);
 
-        if (ast == NULL) {
-            fprintf(stderr,
-                    "ERROR: Could not parse %s. Aborting.\n",
-                    fqName.string().c_str());
-
+        if (!astRes.isOk()) {
+            astRes.emitError();
             return UNKNOWN_ERROR;
         }
+
+        AST* ast = astRes.value();
 
         ast->getImportedPackages(&importedPackages);
     }
@@ -1078,15 +1082,14 @@ OutputHandler::GenerationFunction generateExportHeaderForPackage(bool forJava) {
         std::vector<const Type *> exportedTypes;
 
         for (const auto &fqName : packageInterfaces) {
-            AST *ast = coordinator->parse(fqName);
+            Result<AST*> astRes = coordinator->parse(fqName);
 
-            if (ast == NULL) {
-                fprintf(stderr,
-                        "ERROR: Could not parse %s. Aborting.\n",
-                        fqName.string().c_str());
-
+            if (!astRes.isOk()) {
+                astRes.emitError();
                 return UNKNOWN_ERROR;
             }
+
+            AST* ast = astRes.value();
 
             ast->appendToExportedTypesVector(&exportedTypes);
         }
@@ -1173,16 +1176,15 @@ static status_t generateHashOutput(const FQName &fqName,
     }
 
     for (const auto &currentFqName : packageInterfaces) {
-        AST* ast = coordinator->parse(currentFqName, {} /* parsed */,
-                                      Coordinator::Enforce::NO_HASH /* enforcement */);
+        Result<AST*> astRes = coordinator->parse(currentFqName, {} /* parsed */,
+                                                 Coordinator::Enforce::NO_HASH /* enforcement */);
 
-        if (ast == NULL) {
-            fprintf(stderr,
-                    "ERROR: Could not parse %s. Aborting.\n",
-                    currentFqName.string().c_str());
-
+        if (!astRes.isOk()) {
+            astRes.emitError();
             return UNKNOWN_ERROR;
         }
+
+        AST* ast = astRes.value();
 
         printf("%s %s\n",
                 Hash::getHash(ast->getFilename()).hexString().c_str(),

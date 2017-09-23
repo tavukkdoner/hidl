@@ -126,8 +126,8 @@ cc_library_host_shared {
         "libbase",
         "liblog",
         "libhidl-gen",
-        "libhidl-gen-hash",
         "libhidl-gen-utils",
+        "libhidl-gen-hash",
     ],
     export_shared_lib_headers: [
         "libbase",

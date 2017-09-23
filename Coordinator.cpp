@@ -76,8 +76,8 @@ void Coordinator::addDefaultPackagePath(const std::string& root, const std::stri
     addPackagePath(root, path, nullptr /* error */);
 }
 
-AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
-                        Enforce enforcement) const {
+Result<AST*> Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
+                                Enforce enforcement) const {
     CHECK(fqName.isFullyQualified());
 
     auto it = mCache.find(fqName);
@@ -100,7 +100,13 @@ AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
         // Any interface file implicitly imports its package's types.hal.
         FQName typesName = fqName.getTypesForPackage();
         // Do not enforce on imports.
-        typesAST = parse(typesName, parsedASTs, Enforce::NONE);
+        Result<AST*> typesResult = parse(typesName, parsedASTs, Enforce::NONE);
+
+        if (!typesResult.isOk()) {
+            return typesResult;
+        }
+
+        typesAST = typesResult.value();
 
         // fall through.
     }
@@ -118,11 +124,19 @@ AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
         ast->addImportedAST(typesAST);
     }
 
-    if (parseFile(ast) != OK || ast->postParse() != OK) {
+    if (parseFile(ast) != OK) {
         delete ast;
         ast = nullptr;
 
-        return nullptr;
+        // return Result<AST*>::error("Failed to parse AST.");
+        return static_cast<AST*>(nullptr); // FIXME
+    }
+
+    if (ast->postParse() != OK) {
+        delete ast;
+        ast = nullptr;
+
+        return Result<AST*>::error("Post parsing failed on AST.");
     }
 
     status_t err = OK;
@@ -175,7 +189,7 @@ AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
         delete ast;
         ast = nullptr;
 
-        return nullptr;
+        return Result<AST*>::error("FIXME: move previous error here");
     }
 
     if (parsedASTs != nullptr) { parsedASTs->insert(ast); }
@@ -190,7 +204,9 @@ AST* Coordinator::parse(const FQName& fqName, std::set<AST*>* parsedASTs,
         mCache[fqName] = nullptr;
         delete ast;
         ast = nullptr;
-        return nullptr;
+
+        return Result<AST*>::error("Error enforcing restrictions on package: " +
+            std::to_string(err));
     }
 
     return ast;
@@ -455,7 +471,7 @@ status_t Coordinator::enforceMinorVersionUprevs(const FQName &currentPackage) co
         }
 
         const Interface *iface = nullptr;
-        AST *currentAST = parse(currentFQName);
+        AST *currentAST = parse(currentFQName).value();
         if (currentAST != nullptr) {
             iface = currentAST->getInterface();
         }
@@ -480,11 +496,11 @@ status_t Coordinator::enforceMinorVersionUprevs(const FQName &currentPackage) co
         // Assume that currentFQName == android.hardware.foo@2.2::IFoo.
         FQName lastFQName(prevPackage.package(), prevPackage.version(),
                 currentFQName.name());
-        AST *lastAST = parse(lastFQName);
+        AST *lastAST = parse(lastFQName).value(); // :( )
 
         for (; lastFQName.getPackageMinorVersion() > 0 &&
                (lastAST == nullptr || lastAST->getInterface() == nullptr)
-             ; lastFQName = lastFQName.downRev(), lastAST = parse(lastFQName)) {
+             ; lastFQName = lastFQName.downRev(), lastAST = parse(lastFQName).value()) {
             // nothing
         }
 
@@ -529,7 +545,7 @@ status_t Coordinator::enforceHashes(const FQName &currentPackage) const {
     }
 
     for (const FQName &currentFQName : packageInterfaces) {
-        AST *ast = parse(currentFQName);
+        AST *ast = parse(currentFQName).value(); // FIXME
 
         if (ast == nullptr) {
             err = UNKNOWN_ERROR;

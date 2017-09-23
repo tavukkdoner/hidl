@@ -300,10 +300,15 @@ bool AST::addImport(const char *import) {
 
         for (const auto &subFQName : packageInterfaces) {
             // Do not enforce restrictions on imports.
-            AST* ast = mCoordinator->parse(subFQName, &mImportedASTs, Coordinator::Enforce::NONE);
-            if (ast == nullptr) {
+            Result<AST*> astRes = mCoordinator->parse(subFQName, &mImportedASTs, Coordinator::Enforce::NONE);
+
+            if (!astRes.isOk()) {
+                astRes.emitError();
                 return false;
             }
+
+            AST* ast = astRes.value();
+
             // all previous single type imports are ignored.
             mImportedTypes.erase(ast);
         }
@@ -311,15 +316,21 @@ bool AST::addImport(const char *import) {
         return true;
     }
 
-    AST *importAST;
-
     // cases like android.hardware.foo@1.0::IFoo.Internal
     //            android.hardware.foo@1.0::Abc.Internal
 
     // assume it is an interface, and try to import it.
     const FQName interfaceName = fqName.getTopLevelType();
+
     // Do not enforce restrictions on imports.
-    importAST = mCoordinator->parse(interfaceName, &mImportedASTs, Coordinator::Enforce::NONE);
+    Result<AST*> importASTRes = mCoordinator->parse(interfaceName, &mImportedASTs, Coordinator::Enforce::NONE);
+
+    if (!importASTRes.isOk()) {
+        importASTRes.emitError();
+        return false;
+    }
+
+    AST* importAST = importASTRes.value();
 
     if (importAST != nullptr) {
         // cases like android.hardware.foo@1.0::IFoo.Internal
@@ -349,17 +360,24 @@ bool AST::addImport(const char *import) {
     FQName typesFQName = fqName.getTypesForPackage();
 
     // Do not enforce restrictions on imports.
-    importAST = mCoordinator->parse(typesFQName, &mImportedASTs, Coordinator::Enforce::NONE);
+    Result<AST*> typesASTRes = mCoordinator->parse(typesFQName, &mImportedASTs, Coordinator::Enforce::NONE);
 
-    if (importAST != nullptr) {
+    if (!typesASTRes.isOk()) {
+        typesASTRes.emitError();
+        return false;
+    }
+
+    AST* typesAST = typesASTRes.value();
+
+    if (typesAST != nullptr) {
         // Attempt to find Abc.Internal in types.
         FQName matchingName;
-        Type *match = importAST->findDefinedType(fqName, &matchingName);
+        Type *match = typesAST->findDefinedType(fqName, &matchingName);
         if (match == nullptr) {
             return false;
         }
         // will automatically create a set if not exist
-        mImportedTypes[importAST].insert(match);
+        mImportedTypes[typesAST].insert(match);
         return true;
     }
 
@@ -680,7 +698,11 @@ void AST::getImportedPackagesHierarchy(std::set<FQName> *importSet) const {
 void AST::getAllImportedNames(std::set<FQName> *allImportNames) const {
     for (const auto& name : mImportedNames) {
         allImportNames->insert(name);
-        AST* ast = mCoordinator->parse(name, nullptr /* imported */, Coordinator::Enforce::NONE);
+
+        Result<AST*> astRes = mCoordinator->parse(name, nullptr /* imported */, Coordinator::Enforce::NONE);
+
+        AST* ast = astRes.value(); // FIXME
+
         ast->getAllImportedNames(allImportNames);
     }
 }

@@ -20,6 +20,7 @@ cc_library {
     srcs: [
         "FQName.cpp",
         "Formatter.cpp",
+        "Result.cpp",
         "StringHelper.cpp",
     ],
     shared_libs: [
