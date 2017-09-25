@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bd4931b_cf7ee191",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-25T18:27:11Z",
+      "side": 1,
+      "message": "nit remove empty line",
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024df59c_6338daec",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-25T18:27:11Z",
+      "side": 1,
+      "message": "nit remove",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 12
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf75cb6e_74dab43a",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-25T18:27:11Z",
+      "side": 1,
+      "message": "nit use block()",
+      "range": {
+        "startLine": 840,
+        "startChar": 44,
+        "endLine": 840,
+        "endChar": 47
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45a5aef_2367bc2c",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-25T18:27:11Z",
+      "side": 1,
+      "message": "\u0026interface !\u003d \u0026packageInterfaces.back()",
+      "range": {
+        "startLine": 850,
+        "startChar": 12,
+        "endLine": 850,
+        "endChar": 49
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
