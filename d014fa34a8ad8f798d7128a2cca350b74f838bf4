@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b1109f9c_c4855d62",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:40:09Z",
+      "side": 1,
+      "message": "This was clang format",
+      "parentUuid": "1bd4931b_cf7ee191",
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "024df59c_6338daec",
         "filename": "main.cpp",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "021ea45c_ccdc5fe1",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:40:09Z",
+      "side": 1,
+      "message": "Eh, I kept it there intentionally to emphasize that another option would make sense.",
+      "parentUuid": "024df59c_6338daec",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 12
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf75cb6e_74dab43a",
         "filename": "main.cpp",
         "patchSetId": 7
@@ -53,6 +95,30 @@
       "writtenOn": "2017-09-25T18:27:11Z",
       "side": 1,
       "message": "nit use block()",
+      "range": {
+        "startLine": 840,
+        "startChar": 44,
+        "endLine": 840,
+        "endChar": 47
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c9bd92_6fc04592",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:40:09Z",
+      "side": 1,
+      "message": "I didn\u0027t want to nest it so deeply. Meh.",
+      "parentUuid": "cf75cb6e_74dab43a",
       "range": {
         "startLine": 840,
         "startChar": 44,

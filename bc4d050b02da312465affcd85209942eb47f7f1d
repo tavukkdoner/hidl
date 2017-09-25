@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcede702_3a014745",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:40:09Z",
+      "side": 1,
+      "message": "Yeah, there aren\u0027t any cases of it now, but I\u0027ll file a bug.",
+      "parentUuid": "d52ba365_0f043b18",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 15
+      },
+      "revId": "bc4d050b02da312465affcd85209942eb47f7f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df77e2ff_7886cf16",
         "filename": "generateCppAdapter.cpp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-25T05:09:09Z",
       "side": 1,
       "message": "can you reword this to indicate this is referring the function signature, not the actual instance you are passing/returning? This confused me reading this first time around.",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 38
+      },
+      "revId": "bc4d050b02da312465affcd85209942eb47f7f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07d35c5e_ba06545a",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:40:09Z",
+      "side": 1,
+      "message": "Can do.",
+      "parentUuid": "df77e2ff_7886cf16",
       "range": {
         "startLine": 180,
         "startChar": 11,
