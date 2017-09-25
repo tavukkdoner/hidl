@@ -151,6 +151,30 @@
       "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a050c0_ac52889a",
+        "filename": "main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-25T18:44:51Z",
+      "side": 1,
+      "message": "And good catch of course.",
+      "parentUuid": "b45a5aef_2367bc2c",
+      "range": {
+        "startLine": 850,
+        "startChar": 12,
+        "endLine": 850,
+        "endChar": 49
+      },
+      "revId": "d014fa34a8ad8f798d7128a2cca350b74f838bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
