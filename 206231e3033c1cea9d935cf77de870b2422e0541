@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f6f7ff1_e60dcd07",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1058489
+      },
+      "writtenOn": "2017-09-25T01:22:45Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s probably a better idea. I\u0027ll ask around if its allowed (just out of curiosity) but since we can avoid editing it should just do that.",
+      "parentUuid": "c05ad37e_006febc3",
+      "range": {
+        "startLine": 309,
+        "startChar": 16,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "206231e3033c1cea9d935cf77de870b2422e0541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24df6ee8_28a81ed4",
         "filename": "Coordinator.cpp",
         "patchSetId": 2
