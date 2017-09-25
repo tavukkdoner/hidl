@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6d6477e6_207a0922",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2017-09-25T15:32:32Z",
+      "side": 1,
+      "message": "better still\n\n  auto d_type \u003d ent-\u003ed_type;\n  if (d_type \u003d\u003d DT_UNKNOWN) d_type \u003d GetType(ent-\u003ed_name);\n\nand then just the existing code.\n\nnote that what you\u0027ve written only works if you\u0027re actually in the directory with the file, so i don\u0027t think this is what you intended to write.\n\nnote further that pretty much no code in the codebase actually checks DT_UNKNOWN. you might want to just not use a shit filesystem...",
+      "parentUuid": "4f6f7ff1_e60dcd07",
+      "range": {
+        "startLine": 309,
+        "startChar": 16,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "206231e3033c1cea9d935cf77de870b2422e0541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24df6ee8_28a81ed4",
         "filename": "Coordinator.cpp",
         "patchSetId": 2
