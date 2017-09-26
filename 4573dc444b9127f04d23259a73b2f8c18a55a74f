@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fdbdae_a0b3f277",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-09-26T17:33:08Z",
+      "side": 1,
+      "message": "So the \"invalid\" formatter object is only used so you can tell whether this function was successful? Why not return a bool here, and have an out param for the formatter, so you don\u0027t have to clog that object with that logic?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
