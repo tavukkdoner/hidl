@@ -22,6 +22,30 @@
       "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39551767_8328c173",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-26T17:40:33Z",
+      "side": 1,
+      "message": "An extra boolean adds cruft IMO.\n\nAlso, all the code everywhere requires Formatter to be on the stack. Otherwise, you would need to say *out \u003c\u003c .... everywhere.\n\nIf we have a boolean here, then we still need to construct some kind of Formatter object as a default value for the Formatter:\n\nFormatter out; // default constructor\nbool res \u003d coordinator-\u003egetFormatter(..., \u0026out);\n\nBefore, this would just create a formatter that would go to stdout. Not super clean. It really should be \u0027invalid\u0027 here as well (and then we\u0027d have invalid + bool).\n\nAlso, I don\u0027t like out params at all.",
+      "parentUuid": "16fdbdae_a0b3f277",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
