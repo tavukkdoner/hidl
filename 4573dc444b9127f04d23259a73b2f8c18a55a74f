@@ -46,6 +46,30 @@
       "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93fe2a3d_3838d402",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-09-26T17:46:56Z",
+      "side": 1,
+      "message": "You can also split this in two - eg one function to create the file (that returns nullptr if failed), then Formatter(file) will always succeed. I really don\u0027t like having a special Formatter state just because the file open failed, because that file open is done outside of the scope of the Formatter object anyway.",
+      "parentUuid": "39551767_8328c173",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
