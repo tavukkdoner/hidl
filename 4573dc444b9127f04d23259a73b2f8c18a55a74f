@@ -94,6 +94,76 @@
       "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc037430_533a2f79",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-26T19:48:34Z",
+      "side": 1,
+      "message": "1. Maybe return std::unique_ptr\u003cFormatter\u003e, and null means invalid?\nRequires more change though.\n\n2. Maybe \nstd::unique_ptr\u003cFormatter\u003e Formatter::GetFormatter(const std::string\u0026 filename) ?\n(to move the \"open file\" logic into Formatter)",
+      "parentUuid": "c0aa1322_0f8109b0",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb8654e7_0b47210e",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-26T19:48:34Z",
+      "side": 1,
+      "message": "nit: LOG(FATAL)",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4606a196_3c45eee9",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-26T19:48:34Z",
+      "side": 1,
+      "message": "nit: c++ includes should be before other library includes",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
