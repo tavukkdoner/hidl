@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "6b903ac3_4fe74533",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-26T20:04:57Z",
+      "side": 1,
+      "message": "Can\u0027t do this because we\u0027d have to update the output to be *out everywhere.\n\nI talked to Martijn offline, he\u0027s alright with me changing formatter so that it takes a path directly. This way it is closer to ifstream (which also needs to be checked to be valid).\n\nI\u0027ll just followup this change later with this though as there will be several more changes required for the build consistency that Dan wants.",
+      "parentUuid": "fc037430_533a2f79",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb8654e7_0b47210e",
         "filename": "Coordinator.cpp",
         "patchSetId": 1
