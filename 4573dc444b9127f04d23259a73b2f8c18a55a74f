@@ -70,6 +70,30 @@
       "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0aa1322_0f8109b0",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-09-26T17:54:21Z",
+      "side": 1,
+      "message": "This state is also required to be able to move a Formatter object. Yifan?",
+      "parentUuid": "93fe2a3d_3838d402",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "4573dc444b9127f04d23259a73b2f8c18a55a74f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
