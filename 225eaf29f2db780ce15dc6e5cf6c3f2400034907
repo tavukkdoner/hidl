@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6e73df0_a763ad93",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-09-28T23:46:09Z",
+      "side": 1,
+      "message": "or you should just change this line, not have two CLs...",
+      "range": {
+        "startLine": 1357,
+        "startChar": 0,
+        "endLine": 1357,
+        "endChar": 18
+      },
+      "revId": "225eaf29f2db780ce15dc6e5cf6c3f2400034907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
