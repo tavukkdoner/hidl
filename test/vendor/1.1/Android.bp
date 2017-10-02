@@ -133,6 +133,7 @@ genrule {
 
 cc_test {
     name: "tests.vendor@1.1-adapter",
+    cflags: ["-Wall", "-Werror"],
     shared_libs: [
         "libhidladapter",
         "libhidlbase",
