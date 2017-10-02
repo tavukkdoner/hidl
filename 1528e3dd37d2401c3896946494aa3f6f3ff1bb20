@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ae2ea2_31ea9825",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-02T22:58:44Z",
+      "side": 0,
+      "message": "this test is removed since it is handled in the above test",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 645,
+        "endChar": 1
+      },
+      "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
