@@ -22,6 +22,30 @@
       "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53d4ce4_661cc222",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-03T01:03:55Z",
+      "side": 0,
+      "message": "This should be the slow one since it allocates chuncks of 1kb in a loop. I really think we should remove both since there is no real reason why these should fail. Ideally they would work with these big numbers. It\u0027s just a hardware limitation (or an implementation detail since the memory could be allocated lazily).",
+      "parentUuid": "79645b1d_409ca800",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 887,
+        "endChar": 8
+      },
+      "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
