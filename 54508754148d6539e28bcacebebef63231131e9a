@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84fe9882_9a57482a",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-03T22:59:56Z",
+      "side": 1,
+      "message": "I suppose we could also do:\nfqName.package() \u003d\u003d \"android.hardware.graphics.mapper\"",
+      "range": {
+        "startLine": 653,
+        "startChar": 11,
+        "endLine": 654,
+        "endChar": 68
+      },
+      "revId": "54508754148d6539e28bcacebebef63231131e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
