@@ -46,6 +46,30 @@
       "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983d4b6a_b18cd1b5",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-10-03T13:54:58Z",
+      "side": 0,
+      "message": "I\u0027m fine with removing both, we\u0027re not in the business of verifying that crazy memory allocations don\u0027t work :)",
+      "parentUuid": "d53d4ce4_661cc222",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 887,
+        "endChar": 8
+      },
+      "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
