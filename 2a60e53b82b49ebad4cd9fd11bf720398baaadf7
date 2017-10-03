@@ -116,6 +116,30 @@
       "revId": "2a60e53b82b49ebad4cd9fd11bf720398baaadf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f396098c_ff84ea70",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-03T19:54:44Z",
+      "side": 1,
+      "message": "I think it\u0027s fine either way.",
+      "parentUuid": "1db05221_d3563856",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 5
+      },
+      "revId": "2a60e53b82b49ebad4cd9fd11bf720398baaadf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
