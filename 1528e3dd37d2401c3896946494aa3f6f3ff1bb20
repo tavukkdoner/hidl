@@ -70,6 +70,30 @@
       "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77fe0631_805fd49b",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-03T17:57:07Z",
+      "side": 0,
+      "message": "This should be quick because UINT64_MAX \u003e UINT32_MAX which is the max of our vectors. See allocator code for details (\u003e UINT32_MAX is the first check)",
+      "parentUuid": "983d4b6a_b18cd1b5",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 887,
+        "endChar": 8
+      },
+      "revId": "1528e3dd37d2401c3896946494aa3f6f3ff1bb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
