@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d813242_0e84bcd5",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-10-03T13:53:17Z",
+      "side": 1,
+      "message": "passthroughservicemanager",
+      "range": {
+        "startLine": 589,
+        "startChar": 11,
+        "endLine": 589,
+        "endChar": 27
+      },
+      "revId": "1af5048c0d2cda1e36d15038e3d803930d8d0530",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
