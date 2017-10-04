@@ -1509,7 +1509,28 @@ extern "C" const char *__asan_default_options() {
     return "detect_leaks=0";
 }
 
+using RETURNS_VOID = std::function<void(int anything)>;
+void anyfunction(int anyOtherArgs, RETURNS_VOID f) {
+    f(anyOtherArgs);
+}
+void anywhere() {
+    // if we use '-> void' here, we get:
+    // system/tools/hidl/main.cpp:1520:9: error: void block should not return a value
+
+    anyfunction(3, [&](int anything) /* void */ {
+        fprintf(stderr, "%d\n", anything);
+        return false;  // <-- Why does this compile!?!?!?!?!?!??!?
+    });
+
+    anyfunction(4, [&](int anything) -> bool {  // also compiles
+        fprintf(stderr, "%d\n", anything);
+        return false;
+    });
+}
+
 int main(int argc, char **argv) {
+    anywhere();
+
     const char *me = argv[0];
     if (argc == 1) {
         usage(me);
