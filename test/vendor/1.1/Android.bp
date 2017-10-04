@@ -134,15 +134,18 @@ genrule {
 cc_test {
     name: "tests.vendor@1.1-adapter",
     defaults: ["hidl-module-defaults"],
-    shared_libs: [
-        "libhidladapter",
-        "libhidlbase",
-        "libhidltransport",
-        "libutils",
+    static_libs: [
         "android.hardware.tests.baz@1.0",
         "tests.vendor@1.0",
         "tests.vendor@1.1",
         "tests.vendor@1.1-adapter-helper",
+    ],
+    shared_libs: [
+        "libhidladapter",
+        "libhidlbase",
+        "libhidltransport",
+        "libhwbinder",
+        "libutils",
     ],
     generated_sources: ["tests.vendor@1.1-adapter_genc++"],
 }
