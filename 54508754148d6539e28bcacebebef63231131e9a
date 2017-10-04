@@ -22,6 +22,30 @@
       "revId": "54508754148d6539e28bcacebebef63231131e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e91a9307_685c39a6",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2017-10-04T18:06:53Z",
+      "side": 1,
+      "message": "I will leave it to you.  But looking through this list now, it is not immediately clear to me why graphics.allocator and graphics.common are on this list.",
+      "parentUuid": "84fe9882_9a57482a",
+      "range": {
+        "startLine": 653,
+        "startChar": 11,
+        "endLine": 654,
+        "endChar": 68
+      },
+      "revId": "54508754148d6539e28bcacebebef63231131e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
