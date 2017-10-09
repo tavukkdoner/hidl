@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6824dbbc_f4bd4a15",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-09T17:55:04Z",
+      "side": 1,
+      "message": "Can you make sure this script fails if hidl_test_helper fails to source? I haven\u0027t seen \u003cline\u003e \u0026\u0026 \u003cfunction declaration\u003e",
+      "range": {
+        "startLine": 1,
+        "startChar": 43,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "4702386f47b4235e9adf36e209d9c0150d7378a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c9063f_9131d2a0",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-09T17:55:04Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "4702386f47b4235e9adf36e209d9c0150d7378a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
