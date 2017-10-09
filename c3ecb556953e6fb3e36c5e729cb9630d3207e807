@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee84c96a_9ff72413",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-10-09T17:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02ccc1f_2d970f13",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "c3ecb556953e6fb3e36c5e729cb9630d3207e807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2297fbe_5f343f84",
         "filename": "test/hidl_test/hidl_test",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "3437166e_0e312b0d",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-10-09T17:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2297fbe_5f343f84",
+      "revId": "c3ecb556953e6fb3e36c5e729cb9630d3207e807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92acac65_e617b33c",
         "filename": "test/hidl_test/hidl_test",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-10-09T17:32:57Z",
       "side": 1,
       "message": "\"$@\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "c3ecb556953e6fb3e36c5e729cb9630d3207e807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2258fdf_e4775fbe",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-10-09T17:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92acac65_e617b33c",
       "range": {
         "startLine": 28,
         "startChar": 14,
