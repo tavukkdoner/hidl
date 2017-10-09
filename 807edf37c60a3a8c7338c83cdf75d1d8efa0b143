@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11138664_102d129e",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-09T18:05:58Z",
+      "side": 1,
+      "message": "pass \"$@\" here as well?",
+      "revId": "807edf37c60a3a8c7338c83cdf75d1d8efa0b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
