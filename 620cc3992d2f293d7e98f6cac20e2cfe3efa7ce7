@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e50c913_b559e592",
+        "filename": "test/hidl_test/AndroidTest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-09T17:32:57Z",
+      "side": 0,
+      "message": "you still need this script?",
+      "range": {
+        "startLine": 25,
+        "startChar": 83,
+        "endLine": 25,
+        "endChar": 92
+      },
+      "revId": "620cc3992d2f293d7e98f6cac20e2cfe3efa7ce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
