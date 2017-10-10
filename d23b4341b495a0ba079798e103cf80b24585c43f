@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "555b6a04_9da3d19d",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-10T20:31:55Z",
+      "side": 1,
+      "message": "(Since you have module-defaults)",
+      "parentUuid": "a7542068_25d46345",
+      "range": {
+        "startLine": 675,
+        "startChar": 11,
+        "endLine": 675,
+        "endChar": 40
+      },
+      "revId": "d23b4341b495a0ba079798e103cf80b24585c43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a01daec5_185ace23",
         "filename": "main.cpp",
         "patchSetId": 3
