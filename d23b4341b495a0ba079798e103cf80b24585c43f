@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "66561bf7_97aebba1",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-10T22:02:58Z",
+      "side": 1,
+      "message": "I want to be explicit in the makefiles about this.",
+      "parentUuid": "555b6a04_9da3d19d",
+      "range": {
+        "startLine": 675,
+        "startChar": 11,
+        "endLine": 675,
+        "endChar": 40
+      },
+      "revId": "d23b4341b495a0ba079798e103cf80b24585c43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a01daec5_185ace23",
         "filename": "main.cpp",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2017-10-10T20:31:27Z",
       "side": 1,
       "message": "nit out.indent([\u0026]{...})",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 19
+      },
+      "revId": "d23b4341b495a0ba079798e103cf80b24585c43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7562efb5_a0d78eb9",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-10T22:02:58Z",
+      "side": 1,
+      "message": "All of this code will get deleted (hopefully in my next hidl-gen CL) because of b/35570956. Submitting this first just to test out soong java.",
+      "parentUuid": "a01daec5_185ace23",
       "range": {
         "startLine": 679,
         "startChar": 0,
@@ -92,6 +140,30 @@
       "revId": "d23b4341b495a0ba079798e103cf80b24585c43f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834c44ec_1d5b4858",
+        "filename": "main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-10T22:02:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0948124_c0894adf",
+      "range": {
+        "startLine": 1292,
+        "startChar": 46,
+        "endLine": 1292,
+        "endChar": 77
+      },
+      "revId": "d23b4341b495a0ba079798e103cf80b24585c43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
