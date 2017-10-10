@@ -22,6 +22,30 @@
       "revId": "10c1b6f99bebf81bd09dde6d2638b9c0eed13ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1744578_60c02971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-10-10T17:47:38Z",
+      "side": 1,
+      "message": "LOL",
+      "parentUuid": "ac5dd39b_ef5fb35f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "10c1b6f99bebf81bd09dde6d2638b9c0eed13ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
