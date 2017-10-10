@@ -189,6 +189,7 @@ static std::string makeJavaLibraryName(const FQName &packageFQName) {
     out = packageFQName.package();
     out += "-V";
     out += packageFQName.version();
+    out += "-java";
     return out;
 }
 
@@ -534,6 +535,11 @@ static status_t generateMakefileForPackage(
     Formatter out = coordinator->getFormatter(outputPath, packageFQName,
                                               Coordinator::Location::PACKAGE_ROOT, "Android.mk");
 
+    if (out.isValid()) {
+        out << "$(error DELETE ME!)\n";
+        return OK;
+    }
+
     if (!out.isValid()) {
         return UNKNOWN_ERROR;
     }
@@ -551,7 +557,6 @@ static status_t generateMakefileForPackage(
         out << "include $(CLEAR_VARS)\n"
             << "LOCAL_MODULE := "
             << libraryName
-            << "-java"
             << "\nLOCAL_MODULE_CLASS := JAVA_LIBRARIES\n\n"
             << "intermediates := $(call local-generated-sources-dir, COMMON)"
             << "\n\n"
@@ -566,7 +571,6 @@ static status_t generateMakefileForPackage(
             for (const auto &importedPackage : importedPackages) {
                 out << "\n"
                     << makeJavaLibraryName(importedPackage)
-                    << "-java"
                     << " \\";
             }
 
@@ -595,7 +599,7 @@ static status_t generateMakefileForPackage(
         out << "include $(CLEAR_VARS)\n"
             << "LOCAL_MODULE := "
             << libraryName
-            << "-java-constants"
+            << "-constants"
             << "\nLOCAL_MODULE_CLASS := JAVA_LIBRARIES\n\n"
             << "intermediates := $(call local-generated-sources-dir, COMMON)"
             << "\n\n"
@@ -724,7 +728,7 @@ enum class LibraryLocation {
     VNDK,
 };
 
-static void generateAndroidBpLibSection(
+static void generateAndroidBpCppLibSection(
         Formatter &out,
         LibraryLocation libraryLocation,
         const FQName &packageFQName,
@@ -924,7 +928,7 @@ static void generateAndroidBpDefinitionLibsForPackage(
     } else {
         bool isVndk = !generateForTest && isSystemPackage(packageFQName);
 
-        generateAndroidBpLibSection(
+        generateAndroidBpCppLibSection(
             out,
             (isVndk ? LibraryLocation::VNDK : LibraryLocation::VENDOR_AVAILABLE),
             packageFQName,
@@ -935,6 +939,114 @@ static void generateAndroidBpDefinitionLibsForPackage(
                 generateAndroidBpDependencyList(out, importedPackagesHierarchy);
             });
     }
+
+    out.endl();
+}
+
+static void generateAndroidBpJavaLibsForPackage(
+    Formatter& out, const FQName& packageFQName, const char* hidl_gen, Coordinator* coordinator,
+    const std::vector<FQName>& packageInterfaces,
+    const std::set<FQName>& importedPackagesHierarchy, AST *typesAST) {
+
+    const std::string libraryName = makeJavaLibraryName(packageFQName);
+    const std::string halFilegroupName = makeHalFilegroupName(packageFQName);
+    const std::string genJavaName = libraryName + "_gen_java";
+
+    const std::string pathPrefix = coordinator->getFilepath("" /* outputPath */, packageFQName,
+                                                            Coordinator::Location::GEN_SANITIZED);
+
+    generateAndroidBpGenSection(
+            out,
+            packageFQName,
+            hidl_gen,
+            coordinator,
+            halFilegroupName,
+            genJavaName,
+            "java",
+            packageInterfaces,
+            importedPackagesHierarchy,
+            [&pathPrefix, &typesAST](Formatter &out, const FQName &fqName) {
+                if (fqName.name() != "types") {
+                    out << "\"" << pathPrefix << fqName.name() << ".java\",\n";
+                    return;
+                }
+
+                CHECK(typesAST != nullptr);
+
+                std::vector<NamedType *> subTypes = typesAST->getRootScope()->getSubTypes();
+                std::sort(subTypes.begin(), subTypes.end());
+
+                for (const auto &type : subTypes) {
+                    if (type->isTypeDef()) {
+                        continue;
+                    }
+
+                    out << "\"" << pathPrefix << type->localName() << ".java\",\n";
+                }
+            });
+
+    out << "java_library {\n";
+    out.indent();
+    out << "name: \"" << libraryName << "\",\n";
+    out << "no_framework_libs: true,\n";
+    out << "defaults: [\"hidl-java-module-defaults\"],\n";
+    out << "srcs: [\":" << genJavaName << "\"],\n";
+    out << "libs: [\n";
+    out.indent();
+    out << "\"hwbinder\",\n";
+    for (const auto &importedPackage : importedPackagesHierarchy) {
+        out << "\"" << makeJavaLibraryName(importedPackage) << "\",\n";
+    }
+    out.unindent();
+    out << "]\n";
+    out.unindent();
+    out << "}\n\n";
+}
+
+static void generateAndroidBpJavaExportsForPackage(
+    Formatter& out, const FQName& packageFQName, const char* hidl_gen, Coordinator* coordinator,
+    const std::vector<FQName>& packageInterfaces,
+    const std::set<FQName>& importedPackagesHierarchy,
+    const std::vector<const Type *>& exportedTypes) {
+
+    const std::string libraryName = makeJavaLibraryName(packageFQName);
+    const std::string halFilegroupName = makeHalFilegroupName(packageFQName);
+    const std::string genJavaName = libraryName + "_gen_java";
+
+    CHECK(!exportedTypes.empty());
+
+    const std::string pathPrefix = coordinator->getFilepath("" /* outputPath */, packageFQName,
+                                                            Coordinator::Location::GEN_SANITIZED);
+
+    const std::string constantsLibraryName = libraryName + "-constants";
+    const std::string genConstantsName = constantsLibraryName + "_gen_java";
+
+    generateAndroidBpGenSection(
+            out,
+            packageFQName,
+            hidl_gen,
+            coordinator,
+            halFilegroupName,
+            genConstantsName,
+            "java-constants",
+            packageInterfaces,
+            importedPackagesHierarchy,
+            [&pathPrefix](Formatter &out, const FQName &/* fqName */) {
+                static bool once = false;
+                if (!once) {
+                    out << "\"" << pathPrefix << "Constants.java\",\n";
+                    once = true;
+                }
+            });
+
+    out << "java_library {\n";
+    out.indent();
+    out << "name: \"" << constantsLibraryName << "\",\n";
+    out << "no_framework_libs: true,\n";
+    out << "defaults: [\"hidl-java-module-defaults\"],\n";
+    out << "srcs: [\":" << genConstantsName << "\"],\n";
+    out.unindent();
+    out << "}\n";
 }
 
 static status_t generateAndroidBpAdapterLibsForPackage(
@@ -985,10 +1097,8 @@ static status_t generateAndroidBpAdapterLibsForPackage(
                 }
             });
 
-    out.endl();
-
     status_t err = OK;
-    generateAndroidBpLibSection(
+    generateAndroidBpCppLibSection(
         out,
         LibraryLocation::VENDOR_AVAILABLE,
         packageFQName,
@@ -1069,6 +1179,7 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName, const c
     }
 
     std::set<FQName> importedPackagesHierarchy;
+    std::vector<const Type *> exportedTypes;
     AST* typesAST = nullptr;
 
     for (const auto& fqName : packageInterfaces) {
@@ -1085,7 +1196,16 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName, const c
         }
 
         ast->getImportedPackagesHierarchy(&importedPackagesHierarchy);
+        ast->appendToExportedTypesVector(&exportedTypes);
     }
+
+    bool isTypesOnly;
+    err = isTypesOnlyPackage(packageFQName, coordinator, &isTypesOnly);
+    if (err != OK) return err;
+
+    bool isJavaCompatible;
+    err = isPackageJavaCompatible(packageFQName, coordinator, &isJavaCompatible);
+    if (err != OK) return err;
 
     Formatter out = coordinator->getFormatter(outputPath, packageFQName,
                                               Coordinator::Location::PACKAGE_ROOT, "Android.bp");
@@ -1111,9 +1231,14 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName, const c
     generateAndroidBpDefinitionLibsForPackage(out, packageFQName, hidl_gen, coordinator,
                                               packageInterfaces, importedPackagesHierarchy);
 
-    bool isTypesOnly;
-    err = isTypesOnlyPackage(packageFQName, coordinator, &isTypesOnly);
-    if (err != OK) return err;
+    if (isJavaCompatible) {
+        generateAndroidBpJavaLibsForPackage(out, packageFQName, hidl_gen, coordinator,
+                                        packageInterfaces, importedPackagesHierarchy, typesAST);
+    }
+
+    if (!exportedTypes.empty()) {
+        generateAndroidBpJavaExportsForPackage(out, packageFQName, hidl_gen, coordinator, packageInterfaces, importedPackagesHierarchy, exportedTypes);
+    }
 
     if (!isTypesOnly) {
         err = generateAndroidBpAdapterLibsForPackage(out, packageFQName, hidl_gen, coordinator,
