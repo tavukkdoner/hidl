@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "171b81c8_b2f0ff08",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-11T18:28:00Z",
+      "side": 1,
+      "message": "Yeah, got mixed up",
+      "parentUuid": "0a7896e9_936a00f8",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "fba6a8d7d77232cd822db24661c7e71dae6dab5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff35c361_4a07fd3d",
         "filename": "Coordinator.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-11T18:22:17Z",
       "side": 1,
       "message": "*result \u003d std::all_of\n\nEDIT: oh it is copied. Then fix if you care :)",
+      "range": {
+        "startLine": 440,
+        "startChar": 29,
+        "endLine": 440,
+        "endChar": 35
+      },
+      "revId": "fba6a8d7d77232cd822db24661c7e71dae6dab5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b06bc5_c4e7c6c9",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-11T18:28:00Z",
+      "side": 1,
+      "message": "I really should just do:\n\npackageInterfaces.size() \u003d\u003d 1 \u0026\u0026 fqName.. \u003d\u003d types\n\nI\u0027ll update this. This also considers an empty package a types only package which isn\u0027t technically true (and is also invalid). I\u0027ll check to see what hidl-gen does with an empty package and fix that in a followup if there are problems.",
+      "parentUuid": "ff35c361_4a07fd3d",
       "range": {
         "startLine": 440,
         "startChar": 29,
