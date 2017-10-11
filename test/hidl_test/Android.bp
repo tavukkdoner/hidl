@@ -14,6 +14,12 @@ cc_test {
         "libhwbinder",
         "libpointertest",
         "libutils",
+        "android.hidl.allocator@1.0",
+        "android.hidl.memory@1.0",
+        "android.hidl.token@1.0",
+    ],
+
+    static_libs: [
         "android.hardware.tests.expression@1.0",
         "android.hardware.tests.foo@1.0",
         "android.hardware.tests.bar@1.0",
@@ -24,10 +30,9 @@ cc_test {
         "android.hardware.tests.memory@1.0",
         "android.hardware.tests.multithread@1.0",
         "android.hardware.tests.trie@1.0",
-        "android.hidl.allocator@1.0",
-        "android.hidl.memory@1.0",
-        "android.hidl.token@1.0",
     ],
+
+    group_static_libs: true,
 
     required: [
         // Warning, these should never be specified explicitly for anything else
@@ -56,11 +61,18 @@ cc_test {
 
     shared_libs: [
         "libbase",
+        "libcutils",
         "libhidlbase",
+        "libhidlmemory",
         "libhidltransport",
         "libhwbinder",
         "liblog",
         "libutils",
+        "android.hidl.memory@1.0",
+        "android.hidl.token@1.0",
+    ],
+
+    static_libs: [
         "android.hardware.tests.foo@1.0",
         "android.hardware.tests.bar@1.0",
         "android.hardware.tests.baz@1.0",
@@ -70,7 +82,7 @@ cc_test {
         "android.hardware.tests.memory@1.0",
         "android.hardware.tests.multithread@1.0",
         "android.hardware.tests.trie@1.0",
-        "android.hidl.memory@1.0",
-        "android.hidl.token@1.0",
     ],
+
+    group_static_libs: true,
 }
