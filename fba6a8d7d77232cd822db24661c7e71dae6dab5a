@@ -93,6 +93,30 @@
       "revId": "fba6a8d7d77232cd822db24661c7e71dae6dab5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4135c5_a9c2219d",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-11T19:17:13Z",
+      "side": 1,
+      "message": "But you should be allowed to extend an empty package as well. Please update the check below.",
+      "parentUuid": "b3b06bc5_c4e7c6c9",
+      "range": {
+        "startLine": 440,
+        "startChar": 29,
+        "endLine": 440,
+        "endChar": 35
+      },
+      "revId": "fba6a8d7d77232cd822db24661c7e71dae6dab5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
