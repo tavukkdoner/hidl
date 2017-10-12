@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d3c9fc_263b9b3e",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2017-10-12T12:08:16Z",
+      "side": 1,
+      "message": "Conscious change to ERROR here?",
+      "range": {
+        "startLine": 403,
+        "startChar": 26,
+        "endLine": 403,
+        "endChar": 31
+      },
+      "revId": "760fb6276f3841b60fc26711d2e23ee7fe922097",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
