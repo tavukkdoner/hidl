@@ -46,6 +46,30 @@
       "revId": "b4a1a593461a0fca3003404e867e6e08cb6e00a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9aee987_9ae21ece",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-10-13T21:50:35Z",
+      "side": 1,
+      "message": "It is not.. e.g: https://cs.corp.google.com/android/hardware/interfaces/audio/2.0/Android.bp?rcl\u003d63900e6c1a2a3cb8588d39bcaef193c291a3a767\u0026l\u003d101",
+      "parentUuid": "3356367f_d120fd87",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "b4a1a593461a0fca3003404e867e6e08cb6e00a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
