@@ -66,6 +66,7 @@
 
 #include <hidl/ServiceManagement.h>
 #include <hidl/Status.h>
+#include <hidlmemory/HidlMemoryTokenizer.h>
 #include <hidlmemory/mapping.h>
 
 #include <utils/Condition.h>
@@ -89,48 +90,50 @@ enum TestMode {
 
 static HidlEnvironment *gHidlEnvironment = nullptr;
 
-using ::android::hardware::tests::foo::V1_0::Abc;
-using ::android::hardware::tests::foo::V1_0::IFoo;
-using ::android::hardware::tests::foo::V1_0::IFooCallback;
-using ::android::hardware::tests::foo::V1_0::ISimple;
-using ::android::hardware::tests::foo::V1_0::implementation::FooCallback;
-using ::android::hardware::tests::bar::V1_0::IBar;
-using ::android::hardware::tests::bar::V1_0::IComplicated;
-using ::android::hardware::tests::baz::V1_0::IBaz;
-using ::android::hardware::tests::hash::V1_0::IHash;
-using ::android::hardware::tests::inheritance::V1_0::IFetcher;
-using ::android::hardware::tests::inheritance::V1_0::IGrandparent;
-using ::android::hardware::tests::inheritance::V1_0::IParent;
-using ::android::hardware::tests::inheritance::V1_0::IChild;
-using ::android::hardware::tests::pointer::V1_0::IGraph;
-using ::android::hardware::tests::pointer::V1_0::IPointer;
-using ::android::hardware::tests::memory::V1_0::IMemoryTest;
-using ::android::hardware::tests::multithread::V1_0::IMultithread;
-using ::android::hardware::tests::trie::V1_0::ITrie;
-using ::android::hardware::tests::trie::V1_0::TrieNode;
-using ::android::hardware::Return;
-using ::android::hardware::Void;
+using ::android::Condition;
+using ::android::DELAY_NS;
+using ::android::DELAY_S;
 using ::android::hardware::hidl_array;
 using ::android::hardware::hidl_death_recipient;
 using ::android::hardware::hidl_memory;
+using ::android::hardware::hidl_memory_block;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
+using ::android::hardware::Return;
+using ::android::hardware::tests::bar::V1_0::IBar;
+using ::android::hardware::tests::bar::V1_0::IComplicated;
+using ::android::hardware::tests::baz::V1_0::IBaz;
+using ::android::hardware::tests::foo::V1_0::Abc;
+using ::android::hardware::tests::foo::V1_0::IFoo;
+using ::android::hardware::tests::foo::V1_0::IFooCallback;
+using ::android::hardware::tests::foo::V1_0::implementation::FooCallback;
+using ::android::hardware::tests::foo::V1_0::ISimple;
+using ::android::hardware::tests::hash::V1_0::IHash;
+using ::android::hardware::tests::inheritance::V1_0::IChild;
+using ::android::hardware::tests::inheritance::V1_0::IFetcher;
+using ::android::hardware::tests::inheritance::V1_0::IGrandparent;
+using ::android::hardware::tests::inheritance::V1_0::IParent;
+using ::android::hardware::tests::memory::V1_0::IMemoryTest;
+using ::android::hardware::tests::multithread::V1_0::IMultithread;
+using ::android::hardware::tests::pointer::V1_0::IGraph;
+using ::android::hardware::tests::pointer::V1_0::IPointer;
+using ::android::hardware::tests::trie::V1_0::ITrie;
+using ::android::hardware::tests::trie::V1_0::TrieNode;
+using ::android::hardware::Void;
 using ::android::hidl::allocator::V1_0::IAllocator;
 using ::android::hidl::base::V1_0::IBase;
-using ::android::hidl::manager::V1_1::IServiceManager;
 using ::android::hidl::manager::V1_0::IServiceNotification;
+using ::android::hidl::manager::V1_1::IServiceManager;
 using ::android::hidl::memory::V1_0::IMemory;
+using ::android::hidl::memory::V1_0::IMemoryToken;
 using ::android::hidl::token::V1_0::ITokenManager;
-using ::android::sp;
-using ::android::wp;
-using ::android::to_string;
-using ::android::Mutex;
 using ::android::MultiDimensionalToString;
-using ::android::Condition;
-using ::android::DELAY_S;
-using ::android::DELAY_NS;
-using ::android::TOLERANCE_NS;
+using ::android::Mutex;
 using ::android::ONEWAY_TOLERANCE_NS;
+using ::android::sp;
+using ::android::to_string;
+using ::android::TOLERANCE_NS;
+using ::android::wp;
 using std::to_string;
 
 bool isLibraryOpen(const std::string &lib) {
@@ -876,6 +879,32 @@ TEST_F(HidlTest, BatchSharedMemory) {
         }
         memory->commit();
     }
+}
+
+TEST_F(HidlTest, MemoryBlock) {
+    using ::android::hardware::HidlMemory;
+    using ::android::hardware::HidlMemoryTokenizer;
+    using ::android::hardware::IBinder;
+    using ::android::hardware::toBinder;
+
+    sp<HidlMemory> mem = nullptr;
+    EXPECT_OK(ashmemAllocator->allocate(1024, [&](bool success, const hidl_memory& _mem) {
+        EXPECT_EQ(success, true);
+        mem = HidlMemory::getInstance(_mem);
+    }));
+    memoryTest->set(*mem);
+    Return<sp<IMemoryToken>> tokenRet = memoryTest->get();
+    EXPECT_EQ(tokenRet.isOk(), true);
+    sp<IMemoryToken> token = tokenRet;
+    sp<IBinder> binder = toBinder<IMemoryToken>(token);
+    hidl_memory_block blk(token, 0x5678, 0xabcd);
+    memoryTest->haveSomeMemoryBlock(blk, [&](const hidl_memory_block& blkBack) {
+        sp<IMemoryToken> tokenBack = blkBack.mToken;
+        sp<IBinder> binderBack = toBinder<IMemoryToken>(tokenBack);
+        EXPECT_EQ(binderBack, binder);
+        EXPECT_EQ(blkBack.mSize, 0x5678ULL);
+        EXPECT_EQ(blkBack.mOffset, 0xabcdULL);
+    });
 }
 
 TEST_F(HidlTest, NullSharedMemory) {

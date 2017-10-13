@@ -88,6 +88,7 @@ cc_library_host_shared {
         "Interface.cpp",
         "Location.cpp",
         "MemoryType.cpp",
+        "MemoryBlockType.cpp",
         "Method.cpp",
         "NamedType.cpp",
         "PointerType.cpp",

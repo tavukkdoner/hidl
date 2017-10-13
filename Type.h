@@ -152,7 +152,7 @@ struct Type {
 
     std::string getCppStackType(bool specifyNamespaces = true) const;
 
-    std::string getCppResultType(bool specifyNamespaces = true) const;
+    virtual std::string getCppResultType(bool specifyNamespaces = true) const;
 
     std::string getCppArgumentType(bool specifyNamespaces = true) const;
 
