@@ -1,0 +1,24 @@
+cc_test {
+    name: "some_hidl_test",
+    defaults: ["hidl-gen-defaults"],
+    srcs: ["main.cpp"],
+
+    static_libs: [
+        // static so it doesn't need to be on the device
+        "asdf@1.0",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libhidlbase",
+        "libhidltransport",
+        "libhidlmemory",
+        "libhwbinder",
+        "libutils",
+        "android.hidl.allocator@1.0",
+        "android.hidl.memory@1.0",
+        "android.hidl.token@1.0",
+    ],
+}

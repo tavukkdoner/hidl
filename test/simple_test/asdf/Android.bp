@@ -1,0 +1,4 @@
+// hack for test
+hidl_package_root {
+   name: "asdf",
+}

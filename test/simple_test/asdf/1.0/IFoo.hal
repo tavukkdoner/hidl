@@ -1,0 +1,8 @@
+package asdf@1.0;
+
+import IToken;
+
+interface IFoo {
+    set(IToken token);
+    unset(IToken token);
+};
