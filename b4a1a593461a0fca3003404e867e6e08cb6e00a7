@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfeac2b1_5a5912a4",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2017-10-13T00:02:08Z",
+      "side": 1,
+      "message": "nit: why we change the order here? seems the convention is to list shim libs at the end?",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "b4a1a593461a0fca3003404e867e6e08cb6e00a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
