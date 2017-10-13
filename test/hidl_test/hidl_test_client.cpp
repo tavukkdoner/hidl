@@ -113,6 +113,7 @@ using ::android::hardware::Void;
 using ::android::hardware::hidl_array;
 using ::android::hardware::hidl_death_recipient;
 using ::android::hardware::hidl_memory;
+using ::android::hardware::hidl_memory_block;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hidl::allocator::V1_0::IAllocator;
@@ -876,6 +877,18 @@ TEST_F(HidlTest, BatchSharedMemory) {
         }
         memory->commit();
     }
+}
+
+TEST_F(HidlTest, MemoryBlock) {
+    hidl_vec<uint8_t> token(40);
+    for (int i = 0; i < 40; i++) token[i] = i;
+    hidl_memory_block blk(token, 0x5678, 0xabcd), blk2;
+    memoryTest->haveSomeMemoryBlock(blk, [&blk2](const hidl_memory_block& _blk) { blk2 = _blk; });
+    for (int i = 0; i < 40; i++) {
+        EXPECT_EQ(token[i], i);
+    }
+    EXPECT_EQ(blk2.mSize, 0x5678ULL);
+    EXPECT_EQ(blk2.mOffset, 0xabcdULL);
 }
 
 TEST_F(HidlTest, NullSharedMemory) {
