@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c83e29a6_35c3e9dd",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1238654
+      },
+      "writtenOn": "2017-10-13T04:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0cab7d_92993c16",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "81c7e2f2b70d07827b1af469215e8123c28f1993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f3b0670_1e48de92",
         "filename": "test/hidl_test/Android.bp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-11T21:56:15Z",
       "side": 1,
       "message": "This is required because the static libs depend on libhidl?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "81c7e2f2b70d07827b1af469215e8123c28f1993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2605611_89de57d1",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1238654
+      },
+      "writtenOn": "2017-10-13T04:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3b0670_1e48de92",
       "range": {
         "startLine": 35,
         "startChar": 4,
