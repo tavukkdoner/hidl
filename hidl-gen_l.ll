@@ -38,6 +38,7 @@ FQNAME              ({COMPONENT}|{VERSION})(({DOT}|":"+){COMPONENT}|{VERSION})*
 #include "EnumType.h"
 #include "HandleType.h"
 #include "MemoryType.h"
+#include "MemBlkType.h"
 #include "Method.h"
 #include "PointerType.h"
 #include "ScalarType.h"
@@ -119,6 +120,7 @@ using token = yy::parser::token;
 "death_recipient"   { yylval->type = new DeathRecipientType(*scope); return token::TYPE; }
 "handle"            { yylval->type = new HandleType(*scope); return token::TYPE; }
 "memory"            { yylval->type = new MemoryType(*scope); return token::TYPE; }
+"memblk"            { yylval->type = new MemBlkType(*scope); return token::TYPE; }
 "pointer"           { yylval->type = new PointerType(*scope); return token::TYPE; }
 "string"            { yylval->type = new StringType(*scope); return token::TYPE; }
 
