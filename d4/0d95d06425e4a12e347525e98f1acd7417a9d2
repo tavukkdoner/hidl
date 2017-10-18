@@ -1,0 +1,9 @@
+Verified+1: Steven Moreland <smoreland@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Steven Moreland <smoreland@google.com>
+Presubmit-Ready+1: Steven Moreland <smoreland@google.com>
+Submitted-by: Steven Moreland <smoreland@google.com>
+Submitted-at: Wed, 18 Oct 2017 06:19:16 +0000
+Reviewed-on: https://android-review.googlesource.com/514133
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
