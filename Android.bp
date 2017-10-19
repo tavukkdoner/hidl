@@ -105,6 +105,12 @@ cc_library_host_shared {
         "libhidl-gen-utils",
     ],
     export_include_dirs: ["."], // for tests
+
+    product_variables: {
+        my_build_is_broken_outdated_prebuilts_hidl_to_string_and_equality: {
+            cflags: ["-DMY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY"],
+        },
+    },
 }
 
 //

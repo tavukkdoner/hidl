@@ -459,16 +459,61 @@ void CompoundType::emitTypeForwardDeclaration(Formatter& out) const {
 status_t CompoundType::emitGlobalTypeDeclarations(Formatter &out) const {
     Scope::emitGlobalTypeDeclarations(out);
 
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     out << "std::string toString("
         << getCppArgumentType()
         << ");\n\n";
+#else
+    out << "static inline std::string toString("
+        << getCppArgumentType()
+        << (mFields->empty() ? "" : " o")
+        << ") ";
+
+    out.block([&] {
+        // include toString for scalar types
+        out << "using ::android::hardware::toString;\n"
+            << "std::string os;\n";
+        out << "os += \"{\";\n";
+
+        for (const NamedReference<Type>* field : *mFields) {
+            out << "os += \"";
+            if (field != *(mFields->begin())) {
+                out << ", ";
+            }
+            out << "." << field->name() << " = \";\n";
+            field->type().emitDump(out, "os", "o." + field->name());
+        }
+
+        out << "os += \"}\"; return os;\n";
+    }).endl().endl();
+#endif
 
     if (canCheckEquality()) {
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
         out << "bool operator==("
             << getCppArgumentType() << ", " << getCppArgumentType() << ");\n\n";
 
         out << "bool operator!=("
             << getCppArgumentType() << ", " << getCppArgumentType() << ");\n\n";
+#else
+        out << "static inline bool operator==("
+            << getCppArgumentType() << " " << (mFields->empty() ? "/* lhs */" : "lhs") << ", "
+            << getCppArgumentType() << " " << (mFields->empty() ? "/* rhs */" : "rhs") << ") ";
+        out.block([&] {
+            for (const auto &field : *mFields) {
+                out.sIf("lhs." + field->name() + " != rhs." + field->name(), [&] {
+                    out << "return false;\n";
+                }).endl();
+            }
+            out << "return true;\n";
+        }).endl().endl();
+
+        out << "static inline bool operator!=("
+            << getCppArgumentType() << " lhs," << getCppArgumentType() << " rhs)";
+        out.block([&] {
+            out << "return !(lhs == rhs);\n";
+        }).endl().endl();
+#endif
     } else {
         out << "// operator== and operator!= are not generated for " << localName() << "\n\n";
     }
@@ -537,6 +582,7 @@ status_t CompoundType::emitTypeDefinitions(Formatter& out, const std::string& pr
         emitResolveReferenceDef(out, prefix, false /* isReader */);
     }
 
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     out << "std::string toString("
         << getCppArgumentType()
         << (mFields->empty() ? "" : " o")
@@ -581,6 +627,7 @@ status_t CompoundType::emitTypeDefinitions(Formatter& out, const std::string& pr
     } else {
         out << "// operator== and operator!= are not generated for " << localName() << "\n";
     }
+#endif
 
     return OK;
 }
