@@ -359,6 +359,7 @@ status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
     emitBitFieldBitwiseAssignmentOperator(out, "|");
     emitBitFieldBitwiseAssignmentOperator(out, "&");
 
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     // toString for bitfields, equivalent to dumpBitfield in Java
     out << "template<typename>\n"
         << "std::string toString("
@@ -373,10 +374,65 @@ status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
     out << "std::string toString("
         << getCppArgumentType()
         << " o);\n\n";
+#else
+    const ScalarType *scalarType = mStorageType->resolveToScalarType();
+    CHECK(scalarType != NULL);
+
+    out << "template<typename>\n"
+        << "static inline std::string toString(" << resolveToScalarType()->getCppArgumentType()
+        << " o);\n";
+    out << "template<>\n"
+        << "inline std::string toString<" << getCppStackType() << ">("
+        << scalarType->getCppArgumentType() << " o) ";
+    out.block([&] {
+        // include toHexString for scalar types
+        out << "using ::android::hardware::details::toHexString;\n"
+            << "std::string os;\n"
+            << getBitfieldCppType(StorageMode_Stack) << " flipped = 0;\n"
+            << "bool first = true;\n";
+        for (EnumValue *value : values()) {
+            std::string valueName = fullName() + "::" + value->name();
+            out.sIf("(o & " + valueName + ")" +
+                    " == static_cast<" + scalarType->getCppStackType() +
+                    ">(" + valueName + ")", [&] {
+                out << "os += (first ? \"\" : \" | \");\n"
+                    << "os += \"" << value->name() << "\";\n"
+                    << "first = false;\n"
+                    << "flipped |= " << valueName << ";\n";
+            }).endl();
+        }
+        // put remaining bits
+        out.sIf("o != flipped", [&] {
+            out << "os += (first ? \"\" : \" | \");\n";
+            scalarType->emitHexDump(out, "os", "o & (~flipped)");
+        });
+        out << "os += \" (\";\n";
+        scalarType->emitHexDump(out, "os", "o");
+        out << "os += \")\";\n";
+
+        out << "return os;\n";
+    }).endl().endl();
+
+    out << "static inline std::string toString(" << getCppArgumentType() << " o) ";
+
+    out.block([&] {
+        out << "using ::android::hardware::details::toHexString;\n";
+        for (EnumValue *value : values()) {
+            out.sIf("o == " + fullName() + "::" + value->name(), [&] {
+                out << "return \"" << value->name() << "\";\n";
+            }).endl();
+        }
+        out << "std::string os;\n";
+        scalarType->emitHexDump(out, "os",
+            "static_cast<" + scalarType->getCppStackType() + ">(o)");
+        out << "return os;\n";
+    }).endl().endl();
+#endif
 
     return OK;
 }
 
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
 status_t EnumType::emitTypeDefinitions(Formatter& out, const std::string& /* prefix */) const {
     const ScalarType *scalarType = mStorageType->resolveToScalarType();
     CHECK(scalarType != NULL);
@@ -436,6 +492,7 @@ status_t EnumType::emitTypeDefinitions(Formatter& out, const std::string& /* pre
 
     return OK;
 }
+#endif
 
 status_t EnumType::emitJavaTypeDeclarations(Formatter &out, bool atTopLevel) const {
     const ScalarType *scalarType = mStorageType->resolveToScalarType();

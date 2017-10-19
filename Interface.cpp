@@ -822,9 +822,22 @@ status_t Interface::emitGlobalTypeDeclarations(Formatter &out) const {
     if (status != OK) {
         return status;
     }
+
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     out << "std::string toString("
         << getCppArgumentType()
         << ");\n";
+#else
+    out << "static inline std::string toString(" << getCppArgumentType() << " o) ";
+
+    out.block([&] {
+        out << "std::string os = \"[class or subclass of \";\n"
+            << "os += " << fullName() << "::descriptor;\n"
+            << "os += \"]\";\n"
+            << "os += o->isRemote() ? \"@remote\" : \"@local\";\n"
+            << "return os;\n";
+    }).endl().endl();
+#endif
     return OK;
 }
 
@@ -835,6 +848,7 @@ status_t Interface::emitTypeDefinitions(Formatter& out, const std::string& prefi
         return err;
     }
 
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     out << "std::string toString("
         << getCppArgumentType()
         << " o) ";
@@ -846,6 +860,7 @@ status_t Interface::emitTypeDefinitions(Formatter& out, const std::string& prefi
             << "os += o->isRemote() ? \"@remote\" : \"@local\";\n"
             << "return os;\n";
     }).endl().endl();
+#endif
 
     return OK;
 }

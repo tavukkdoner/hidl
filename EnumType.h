@@ -93,7 +93,9 @@ struct EnumType : public Scope {
     status_t emitTypeDeclarations(Formatter &out) const override;
     void emitTypeForwardDeclaration(Formatter& out) const override;
     status_t emitGlobalTypeDeclarations(Formatter &out) const override;
+#ifdef MY_BUILD_IS_BROKEN_OUTDATED_PREBUILTS_HIDL_TO_STRING_AND_EQUALITY
     status_t emitTypeDefinitions(Formatter& out, const std::string& prefix) const override;
+#endif
 
     status_t emitJavaTypeDeclarations(
             Formatter &out, bool atTopLevel) const override;
