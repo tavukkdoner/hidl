@@ -46,6 +46,30 @@
       "revId": "28f7d17407b9e0067a24fe1a894b098693a58641",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f222d3_24c139af",
+        "filename": "generateJava.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2017-10-23T08:28:46Z",
+      "side": 1,
+      "message": "since no vendor code in a non-system partition is using HwBinder.getService method, I think it is okay for us to modify its signature at least for now.",
+      "parentUuid": "6721bc13_a9332b0c",
+      "range": {
+        "startLine": 104,
+        "startChar": 33,
+        "endLine": 104,
+        "endChar": 38
+      },
+      "revId": "28f7d17407b9e0067a24fe1a894b098693a58641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
