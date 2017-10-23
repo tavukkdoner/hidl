@@ -22,6 +22,30 @@
       "revId": "28f7d17407b9e0067a24fe1a894b098693a58641",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6721bc13_a9332b0c",
+        "filename": "generateJava.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-23T08:16:28Z",
+      "side": 1,
+      "message": "Sorry, yeah, of course.\n\nYou think the frameworks.jar change is okay btw, from a vendor compatibility standpoint?",
+      "parentUuid": "bd8425fd_d8751e88",
+      "range": {
+        "startLine": 104,
+        "startChar": 33,
+        "endLine": 104,
+        "endChar": 38
+      },
+      "revId": "28f7d17407b9e0067a24fe1a894b098693a58641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
