@@ -81,6 +81,7 @@ cc_library_host_shared {
         "HidlTypeAssertion.cpp",
         "Interface.cpp",
         "Location.cpp",
+        "MemoryBlockType.cpp",
         "MemoryType.cpp",
         "Method.cpp",
         "NamedType.cpp",
