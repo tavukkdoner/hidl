@@ -66,6 +66,7 @@
 
 #include <hidl/ServiceManagement.h>
 #include <hidl/Status.h>
+#include <hidlmemory/HidlMemoryTokenizer.h>
 #include <hidlmemory/mapping.h>
 
 #include <utils/Condition.h>
@@ -115,11 +116,13 @@ using ::android::hardware::hidl_death_recipient;
 using ::android::hardware::hidl_memory;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
+using ::android::hardware::HidlMemoryTokenizer;
 using ::android::hidl::allocator::V1_0::IAllocator;
 using ::android::hidl::base::V1_0::IBase;
 using ::android::hidl::manager::V1_1::IServiceManager;
 using ::android::hidl::manager::V1_0::IServiceNotification;
 using ::android::hidl::memory::V1_0::IMemory;
+using ::android::hidl::memory::V1_0::IMemoryToken;
 using ::android::hidl::token::V1_0::ITokenManager;
 using ::android::sp;
 using ::android::wp;
@@ -831,6 +834,44 @@ TEST_F(HidlTest, TestSharedMemory) {
         EXPECT_EQ(kValue, data[i]);
     }
     memory->commit();
+
+    sp<HidlMemoryTokenizer> tokenizer = nullptr;
+    EXPECT_OK(ashmemAllocator->allocate(1024, [&](bool success, const hidl_memory& mem) {
+        EXPECT_EQ(success, true);
+        tokenizer = HidlMemoryTokenizer::getInstance(mem);
+        EXPECT_NE(tokenizer, nullptr);
+        sp<IMemory> memory = mapMemory(mem);
+
+        EXPECT_NE(memory, nullptr);
+
+        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+        EXPECT_NE(data, nullptr);
+
+        EXPECT_EQ(memory->getSize(), mem.size());
+
+        memory->update();
+        memset(data, 0, memory->getSize());
+        memory->commit();
+
+        mem_copy = mem;
+        memoryTest->fillMemory(mem, kValue);
+        memory->commit();
+    }));
+    hidl_vec<uint8_t> token = tokenizer->getToken();
+    tokenManager = ITokenManager::getService();
+    ASSERT_NE(tokenManager, nullptr);
+    Return<sp<IBase>> imemoryTokenRet = tokenManager->get(token);
+    EXPECT_EQ(imemoryTokenRet.isOk(), true);
+    sp<IMemoryToken> imemoryToken = IMemoryToken::castFrom(imemoryTokenRet);
+    EXPECT_EQ(imemoryToken, tokenizer);
+    imemoryToken->get([&](const hidl_memory& mem) {
+        sp<IMemory> memory = mapMemory(mem);
+        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+        EXPECT_NE(data, nullptr);
+        for (size_t i = 0; i < mem.size(); i++) {
+            EXPECT_EQ(kValue, data[i]);
+        }
+    });
 }
 
 TEST_F(HidlTest, BatchSharedMemory) {
