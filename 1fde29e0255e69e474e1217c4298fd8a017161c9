@@ -46,6 +46,30 @@
       "revId": "1fde29e0255e69e474e1217c4298fd8a017161c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eaae00f_e957982d",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-27T23:23:31Z",
+      "side": 1,
+      "message": "Can you upload a patch to make that change to mctx.CreateModule?\n\nUnfortunately I need the genrules available for other modules:\nhttp://cs/android/system/libhidl/transport/Android.bp?l\u003d57\u0026rcl\u003d4efc70b6f60d648578c8516a36859a7a994201fa",
+      "parentUuid": "7c03520e_2622db9e",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "1fde29e0255e69e474e1217c4298fd8a017161c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
