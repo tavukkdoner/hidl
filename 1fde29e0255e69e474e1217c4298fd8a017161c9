@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "c72633ff_6c26f9ec",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-10-27T23:39:34Z",
+      "side": 1,
+      "message": "This will need to be a very early mutator, probably earlier than we have any category for, because it needs all the other mutators to run on the created modules.  PreArchMutators might work, but ideally it would be before loadHookMutator too.\n\nActually, maybe it should just go in loadHookMutator by calling AddLoadHook(h, hidlInterfaceLoadHook).  You would also need to add CreateModule to LoadHookContext.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "1fde29e0255e69e474e1217c4298fd8a017161c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ddefc9_86c12732",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-10-27T23:39:34Z",
+      "side": 1,
+      "message": "This is because you created the module after the deps mutator has already run, so the created genrule never got its DepsMutator method called.",
+      "revId": "1fde29e0255e69e474e1217c4298fd8a017161c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f720a1a_bfa13e69",
         "filename": "build/hidl-hal.go",
         "patchSetId": 8
