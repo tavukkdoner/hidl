@@ -385,11 +385,40 @@ bool ArrayType::resultNeedsDeref() const {
     return true;
 }
 
+void ArrayType::emitSimpleArrayJavaReaderWriter(
+        Formatter &out,
+        const std::string &parcelObj,
+        const std::string &argName,
+        bool isReader) const {
+    if (isReader) {
+        out << parcelObj
+            << ".read"
+            << mElementType->getJavaSuffix()
+            << "Array("
+            << mSizes[0]->value()
+            << ");\n";
+    } else {
+        out << parcelObj
+            << ".write"
+            << mElementType->getJavaSuffix()
+            << "Array("
+            << mSizes[0]->value()
+            << ", "
+            << argName
+            << ");\n";
+    }
+}
+
 void ArrayType::emitJavaReaderWriter(
         Formatter &out,
         const std::string &parcelObj,
         const std::string &argName,
         bool isReader) const {
+    if (mSizes.size() == 1 && mElementType->isScalar()) {
+        return emitSimpleArrayJavaReaderWriter(
+                out, parcelObj, argName, isReader);
+    }
+
     size_t align, size;
     getAlignmentAndSize(&align, &size);
 

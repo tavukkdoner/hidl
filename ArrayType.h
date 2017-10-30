@@ -143,6 +143,12 @@ struct ArrayType : public Type {
 
     size_t dimension() const;
 
+    void emitSimpleArrayJavaReaderWriter(
+            Formatter &out,
+            const std::string &parcelObj,
+            const std::string &argName,
+            bool isReader) const;
+
     DISALLOW_COPY_AND_ASSIGN(ArrayType);
 };
 
