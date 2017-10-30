@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47872860_cdc36c6d",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-30T19:53:53Z",
+      "side": 1,
+      "message": "unfortunately, we need to also make HIDL libs independent of each other because vendors are checking in prebuilts of HIDL libs as well. Because of the way HIDL is architectured, individual libraries know nothing of the AST (they don\u0027t even depend on the library that \u0027AST\u0027 is in).",
+      "range": {
+        "startLine": 1483,
+        "startChar": 8,
+        "endLine": 1483,
+        "endChar": 27
+      },
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
