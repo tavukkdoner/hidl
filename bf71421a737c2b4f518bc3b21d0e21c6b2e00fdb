@@ -63,6 +63,30 @@
       "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b1b389_de8e90cb",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-30T20:48:27Z",
+      "side": 1,
+      "message": "EDIT: I mean\n\n    hidl-gen a.h.nfc@1.0 a.h.nfc@1.1",
+      "parentUuid": "af09837b_b1ae7ac9",
+      "range": {
+        "startLine": 1483,
+        "startChar": 8,
+        "endLine": 1483,
+        "endChar": 27
+      },
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
