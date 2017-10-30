@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "517556f8_88d52c54",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-30T20:47:37Z",
+      "side": 1,
+      "message": "nit gCurrentCompileName",
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47872860_cdc36c6d",
         "filename": "main.cpp",
         "patchSetId": 2
@@ -13,6 +30,30 @@
       "writtenOn": "2017-10-30T19:53:53Z",
       "side": 1,
       "message": "unfortunately, we need to also make HIDL libs independent of each other because vendors are checking in prebuilts of HIDL libs as well. Because of the way HIDL is architectured, individual libraries know nothing of the AST (they don\u0027t even depend on the library that \u0027AST\u0027 is in).",
+      "range": {
+        "startLine": 1483,
+        "startChar": 8,
+        "endLine": 1483,
+        "endChar": 27
+      },
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af09837b_b1ae7ac9",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-10-30T20:47:37Z",
+      "side": 1,
+      "message": "\u003e unfortunately, we need to also make HIDL libs independent of each other because vendors are checking in prebuilts of HIDL libs as well.\n\nI still don\u0027t get why do we need to put fqName here. If you have\n\n    hidl-gen a.h.nfc@1.0 hidl-gen a.h.nfc@1.1\n\nDoes that mean you will generate two different 1.0/INfc.h, one has the guard REALLY_IS_HIDL_INTERNAL_LIBS_A_H_NFC_V1_0, the other REALLY_IS_HIDL_INTERNAL_LIBS_A_H_NFC_V1_1 ? This inconsistency bothers me.\n\nIf you need a guard to detect whether you are in 1.0/NfcAll.cpp, you should you this guard based on the interface name, not on hidl-gen input argument:\n\n    REALLY_IS_HIDL_INTERNAL_LIBS_A_H_NFC_V1_0_INFC",
+      "parentUuid": "47872860_cdc36c6d",
       "range": {
         "startLine": 1483,
         "startChar": 8,
