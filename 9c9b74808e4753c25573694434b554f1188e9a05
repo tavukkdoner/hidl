@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6acbb7a7_991b2855",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T21:37:04Z",
+      "side": 1,
+      "message": "\"What is this else, oh it\u0027s like not !A, which is A! Ah!\"\n\nIt adds an extra step while reading code.",
+      "parentUuid": "dfe43053_84b120b8",
+      "range": {
+        "startLine": 502,
+        "startChar": 8,
+        "endLine": 502,
+        "endChar": 9
+      },
+      "revId": "9c9b74808e4753c25573694434b554f1188e9a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c7a1723_a3f685ff",
         "filename": "ArrayType.cpp",
         "patchSetId": 1
