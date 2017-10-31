@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b3e4924_520de75f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T19:58:08Z",
+      "side": 1,
+      "message": "I thought about this when writing this. It\u0027s a bit much, this is just as clear",
+      "parentUuid": "517556f8_88d52c54",
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47872860_cdc36c6d",
         "filename": "main.cpp",
         "patchSetId": 2
@@ -78,6 +96,30 @@
       "side": 1,
       "message": "EDIT: I mean\n\n    hidl-gen a.h.nfc@1.0 a.h.nfc@1.1",
       "parentUuid": "af09837b_b1ae7ac9",
+      "range": {
+        "startLine": 1483,
+        "startChar": 8,
+        "endLine": 1483,
+        "endChar": 27
+      },
+      "revId": "bf71421a737c2b4f518bc3b21d0e21c6b2e00fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15840125_3f053398",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T19:58:08Z",
+      "side": 1,
+      "message": "No --\n\nIf you do `hidl-gen a.h.nfc@1.0 a.h.nfc@1.1`, 1.0/INfc.h will have 1.0 in the token, and 1.1/INfc.h will have 1.1 in the token. The generation is done inside this loop. All the files that are generated here are consistent.\n\nI want a separate flag per compilation here.\n\nWhy we need to put fqName here is because some of the toString/operator\u003d\u003d methods in vendor.foo.nfc@1.0 depend on those same methods in android.hardware.foo@1.0 and since vendor.foo.nfc@1.0 is being checked in as a prebuilt, we want it to be rebuilt with the functions in the library itself.",
+      "parentUuid": "b7b1b389_de8e90cb",
       "range": {
         "startLine": 1483,
         "startChar": 8,
