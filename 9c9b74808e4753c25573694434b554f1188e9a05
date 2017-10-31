@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4bd3b59_a19e39a7",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T21:14:41Z",
+      "side": 1,
+      "message": "nit: if (!A) {C} else {B} -\u003e if (A) {B} else {C}",
+      "range": {
+        "startLine": 502,
+        "startChar": 8,
+        "endLine": 502,
+        "endChar": 9
+      },
+      "revId": "9c9b74808e4753c25573694434b554f1188e9a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c7a1723_a3f685ff",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T21:14:41Z",
+      "side": 1,
+      "message": "javaValue",
+      "range": {
+        "startLine": 546,
+        "startChar": 30,
+        "endLine": 546,
+        "endChar": 35
+      },
+      "revId": "9c9b74808e4753c25573694434b554f1188e9a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8217be07_6bb75efc",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T21:14:41Z",
+      "side": 1,
+      "message": "nit: to_string call isn\u0027t necessary because of things like \"Formatter \u0026operator\u003c\u003c(unsigned int c);\"",
+      "range": {
+        "startLine": 548,
+        "startChar": 15,
+        "endLine": 548,
+        "endChar": 42
+      },
+      "revId": "9c9b74808e4753c25573694434b554f1188e9a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
