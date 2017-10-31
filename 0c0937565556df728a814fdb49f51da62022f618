@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "99f225df_d9a36e12",
+        "filename": "Type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-31T23:34:05Z",
+      "side": 1,
+      "message": "Also, don\u0027t do this. Just implement getCppType",
+      "revId": "0c0937565556df728a814fdb49f51da62022f618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0ec70f6_4187f4f9",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
