@@ -16,6 +16,7 @@
 
 package com.android.commands.hidl_test_java;
 
+import android.hidl.manager.V1_0.IServiceManager;
 import android.hardware.tests.baz.V1_0.IBase;
 import android.hardware.tests.baz.V1_0.IBaz;
 import android.hardware.tests.baz.V1_0.IQuux;
@@ -724,6 +725,32 @@ public final class HidlTestJava {
 
             ArrayList<double[]> out = proxy.testDoubleVecs(in);
             ExpectTrue(in.equals(out));
+        }
+
+        {
+            // testProxyEquals
+
+            IBase proxy1 = IBase.getService("baz");
+            IBaz proxy2 = IBaz.getService("baz");
+            IBazCallback callback = new BazCallback();
+            IServiceManager manager = IServiceManager.getService();
+
+            ExpectTrue(proxy1.equals(proxy2));
+            ExpectTrue(proxy2.equals(proxy1));
+            // test hash
+            java.util.HashSet<IBase> set = new java.util.HashSet<>();
+            set.add(proxy1);
+            ExpectTrue(set.contains(proxy2));
+
+            ExpectFalse(proxy1.equals(null));
+            ExpectFalse(proxy1.equals(callback));
+            ExpectFalse(callback.equals(proxy1));
+            ExpectFalse(proxy1.equals(manager));
+            ExpectFalse(manager.equals(proxy1));
+
+            // Stubs can only be compared to themselves.
+            ExpectTrue(callback.equals(callback));
+            ExpectFalse(callback.equals(new BazCallback()));
         }
 
         // --- DEATH RECIPIENT TESTING ---
