@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "95847660_8c1748c9",
+        "filename": "generateJava.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-11-01T20:48:55Z",
+      "side": 1,
+      "message": "\u003e this.IHwInterface.equals(other)\n\nI can\u0027t according to an SO answer, but I\u0027ll try.\n\nAnd of course, I can do a static method in IHwInterface as well, if you think that\u0027s better.\n\nhttps://stackoverflow.com/q/28019242",
+      "parentUuid": "5a994bb9_162064ec",
+      "range": {
+        "startLine": 338,
+        "startChar": 38,
+        "endLine": 338,
+        "endChar": 44
+      },
+      "revId": "4b781b9dc829ffb0ba5df1ee1e5c707bb18679c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5538512a_baba2596",
         "filename": "generateJava.cpp",
         "patchSetId": 3
