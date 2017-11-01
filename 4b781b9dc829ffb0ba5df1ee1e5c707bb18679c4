@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "04f72617_7d738ad8",
+        "filename": "generateJava.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-01T20:32:27Z",
+      "side": 1,
+      "message": "Hmmm -- I didn\u0027t realize you couldn\u0027t do this, but it makes sense. Can we implement them there anyway and then just say \"this.IHwInterface.equals(other)\"?\n\nCan we change the class hierarchy of Java in an ABI preserving way? If so, add this to a new superclass.\n\nOtherwise, can you add static methods to IHwInterface which we can call directly here?\n\nI want to minimize the code that we autogenerate. It gets duplicated too many times, it\u0027s hard to reason about, etc, etc, etc..",
+      "parentUuid": "bee62441_c614761e",
+      "range": {
+        "startLine": 338,
+        "startChar": 38,
+        "endLine": 338,
+        "endChar": 44
+      },
+      "revId": "4b781b9dc829ffb0ba5df1ee1e5c707bb18679c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5538512a_baba2596",
         "filename": "generateJava.cpp",
         "patchSetId": 3
