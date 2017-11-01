@@ -639,6 +639,7 @@ public final class HidlTestJava {
         }
 
         {
+<<<<<<< HEAD
             // TestArrays
             IBase.LotsOfPrimitiveArrays in = new IBase.LotsOfPrimitiveArrays();
 
@@ -724,6 +725,18 @@ public final class HidlTestJava {
 
             ArrayList<double[]> out = proxy.testDoubleVecs(in);
             ExpectTrue(in.equals(out));
+        }
+
+        {
+            IBase proxy1 = IBase.getService("baz");
+            IBase proxy2 = IBase.getService("baz");
+
+            ExpectTrue(proxy1.equals(proxy2));
+            ExpectTrue(proxy2.equals(proxy1));
+            // test hash
+            java.util.HashSet<IBase> set = new java.util.HashSet<>();
+            set.add(proxy1);
+            ExpectTrue(set.contains(proxy2));
         }
 
         // --- DEATH RECIPIENT TESTING ---

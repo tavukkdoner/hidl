@@ -333,6 +333,28 @@ status_t AST::generateJava(
             << ifaceName << ".kInterfaceName + \"]@Proxy\";\n";
     }).endl().endl();
 
+    // Equals when internal binder object is equal (even if the interface Proxy object
+    // itself is different). This is similar to interfacesEqual in C++.
+    out << "@Override\npublic boolean equals(java.lang.Object other) ";
+    out.block([&] {
+        out.sIf("this == other", [&] {
+            out << "return true;\n";
+        }).endl();
+        out.sIf("other == null", [&] {
+            out << "return false;\n";
+        }).endl();
+        out.sIf("!(other instanceof android.os.IHwInterface)", [&] {
+            out << "return false;\n";
+        }).endl();
+        out << "android.os.IHwInterface otherInterface = (android.os.IHwInterface)other;\n"
+            << "return this.asBinder().equals(otherInterface.asBinder());\n";
+    }).endl().endl();
+
+    out << "@Override\npublic int hashCode() ";
+    out.block([&] {
+        out << "return this.asBinder().hashCode();\n";
+    }).endl().endl();
+
     const Interface *prevInterface = nullptr;
     for (const auto &tuple : iface->allMethodsFromRoot()) {
         const Method *method = tuple.method();
