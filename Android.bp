@@ -18,6 +18,13 @@ subdirs = [
     "utils",
 ]
 
+genrule {
+    name: "genrule-test",
+    tools: ["hidl-gen"], // required, bug? -- nbd
+    cmd: "echo foo > $(genDir)/foo.txt",
+    out: ["foo.txt"],
+}
+
 cc_defaults {
     name: "hidl-gen-defaults",
     cflags: [
