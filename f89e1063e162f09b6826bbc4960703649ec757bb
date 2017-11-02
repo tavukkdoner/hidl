@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36b7f7e2_3573196d",
+        "filename": "generateJava.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-02T01:51:16Z",
+      "side": 1,
+      "message": "nit: avoid hypotheticals like this in comments. They will get out of date and a test should ensure this.",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 53
+      },
+      "revId": "f89e1063e162f09b6826bbc4960703649ec757bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
