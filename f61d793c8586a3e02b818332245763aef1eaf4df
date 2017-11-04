@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b321b6d8_3a7a3cb1",
+        "filename": "docs/src/lexer/DocLexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-04T01:44:38Z",
+      "side": 1,
+      "message": "to fix: no import *",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6bcb21_3848cabc",
+        "filename": "docs/src/lexer/DocLexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-04T01:44:38Z",
+      "side": 1,
+      "message": "billy, can you explain this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 89
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa46cd9b_4ff8b946",
+        "filename": "docs/src/lexer/HidlLexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-04T01:44:38Z",
+      "side": 1,
+      "message": "to fix: maybe break some of these into more manageable functions",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1ad363_0c4e15a2",
+        "filename": "docs/src/lexer/ILexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-04T01:44:38Z",
+      "side": 1,
+      "message": "hey Billy, where are you hitting this case? I can\u0027t think of why it is happening.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef3f6d_ae222240",
+        "filename": "docs/src/lexer/ILexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-04T01:44:38Z",
+      "side": 1,
+      "message": "Explain this real quick. What if we have something like \"foo.\" in the text?",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
