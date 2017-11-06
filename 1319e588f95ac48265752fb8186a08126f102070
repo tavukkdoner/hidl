@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b78897c4_3a5d3ef9",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T22:57:45Z",
+      "side": 1,
+      "message": "this order is messed up, but meh",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "1319e588f95ac48265752fb8186a08126f102070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17072b96_eae00b33",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T22:57:45Z",
+      "side": 1,
+      "message": "nit: dumpUnreferencedTypes",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 52
+      },
+      "revId": "1319e588f95ac48265752fb8186a08126f102070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4568e6a4_a7afa92e",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T22:57:45Z",
+      "side": 1,
+      "message": "Prepend with \"VERBOSE:\" for consistency and to distinguish this from an error?",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 42
+      },
+      "revId": "1319e588f95ac48265752fb8186a08126f102070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
