@@ -153,16 +153,22 @@ status_t AST::lookupTypes() {
             Scope* scope = type->isScope() ? static_cast<Scope*>(type) : type->parent();
 
             for (auto* nextRef : type->getReferences()) {
-                if (nextRef->isResolved()) continue;
-
-                Type* nextType = lookupType(nextRef->getLookupFqName(), scope);
-                if (nextType == nullptr) {
-                    std::cerr << "ERROR: Failed to lookup type '"
-                              << nextRef->getLookupFqName().string() << "' at "
-                              << nextRef->location() << "\n";
-                    return UNKNOWN_ERROR;
+                if (!nextRef->isResolved()) {
+                    Type* nextType = lookupType(nextRef->getLookupFqName(), scope);
+                    if (nextType == nullptr) {
+                        std::cerr << "ERROR: Failed to lookup type '"
+                                  << nextRef->getLookupFqName().string() << "' at "
+                                  << nextRef->location() << "\n";
+                        return UNKNOWN_ERROR;
+                    }
+                    nextRef->set(nextType);
                 }
-                nextRef->set(nextType);
+
+                const Type *targetType = nextRef->get();
+                if (targetType->isNamedType()) {
+                    mReferencedTypeNames.insert(
+                            static_cast<const NamedType *>(targetType)->fqName());
+                }
             }
 
             return OK;
@@ -697,6 +703,26 @@ std::string AST::getBaseName() const {
     const Interface* iface = mRootScope.getInterface();
 
     return iface ? iface->getBaseName() : "types";
+}
+
+void AST::addDefinedTypes(std::set<FQName> *definedTypes) const {
+    std::for_each(
+            mDefinedTypesByFullName.begin(),
+            mDefinedTypesByFullName.end(),
+            [definedTypes](const auto &elem) {
+                if (!elem.second->isTypeDef()) {
+                    definedTypes->insert(elem.first);
+                }
+            });
+}
+
+void AST::addReferencedTypes(std::set<FQName> *referencedTypes) const {
+    std::for_each(
+            mReferencedTypeNames.begin(),
+            mReferencedTypeNames.end(),
+            [referencedTypes](const auto &fqName) {
+                referencedTypes->insert(fqName);
+            });
 }
 
 }  // namespace android;
