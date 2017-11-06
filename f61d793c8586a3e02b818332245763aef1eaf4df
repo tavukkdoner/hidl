@@ -212,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "c53c6f32_ace89ed6",
+        "filename": "docs/src/parser/elements/DocAnnotationParser.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:50:20Z",
+      "side": 1,
+      "message": "Maybe? If joinToString converts an empty list to an empty string and doesn\u0027t apply padding.",
+      "parentUuid": "a6ff1b7d_c8bc8107",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f062f6ab_7bf5a800",
         "filename": "docs/src/parser/elements/DocAnnotationParser.kt",
         "patchSetId": 7
@@ -281,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "73958a4c_7acd61f3",
+        "filename": "docs/src/parser/utils.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:50:20Z",
+      "side": 1,
+      "message": "You could, but need to call iter.previous() to reset the iteration after grabbing the token.",
+      "parentUuid": "09f0a639_de462da4",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07255012_1f89a6ba",
         "filename": "docs/src/writer/elements/AbstractElement.kt",
         "patchSetId": 7
@@ -304,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "fd81f9d0_2f8c34d2",
+        "filename": "docs/src/writer/elements/AbstractElement.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:50:20Z",
+      "side": 1,
+      "message": "Yeah, the templating here is homegrown so pretty bare bones. Could probably break it out of this file if you\u0027d prefer.",
+      "parentUuid": "07255012_1f89a6ba",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e237f293_ca01cde5",
         "filename": "docs/src/writer/files/AbstractFileWriter.kt",
         "patchSetId": 7
@@ -315,6 +387,30 @@
       "writtenOn": "2017-11-06T18:23:52Z",
       "side": 1,
       "message": "is this empty function needed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8b6ad7d_f91e8e46",
+        "filename": "docs/src/writer/files/AbstractFileWriter.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:50:20Z",
+      "side": 1,
+      "message": "I believe the intent was: if you inherit from this abstract class you *can* implement this, but you don\u0027t have to and it\u0027ll just be a noop.",
+      "parentUuid": "e237f293_ca01cde5",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -361,6 +457,30 @@
       "writtenOn": "2017-11-06T18:23:52Z",
       "side": 1,
       "message": ":D You wouldn\u0027t believe this, but we don\u0027t have the equivalent function in hidl-gen. I wish we did...\n\nThat being said, we should make everything an error. At Android scale, a warning is just missed. We need to either fail, or it won\u0027t get noticed :( This will need to be fixed before we run hidl-doc at build time",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afbf219b_590c3acf",
+        "filename": "docs/src/writer/formatutils.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:50:20Z",
+      "side": 1,
+      "message": "Ha, interesting and I can see where you\u0027re coming from at the build stage. From the doc stage whence this came, hidl-doc can be run in warning mode or error mode. Agree that error mode is most helpful if you can do something about it. Not quite a luxury I had in doc-land, so required this.",
+      "parentUuid": "dc98189b_66e6941d",
       "range": {
         "startLine": 25,
         "startChar": 0,
