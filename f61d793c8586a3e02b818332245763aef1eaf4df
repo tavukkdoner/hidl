@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d85a4fa0_dcde455b",
+        "filename": "docs/src/lexer/DocLexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:00:34Z",
+      "side": 1,
+      "message": "I was fighting against IntelliJ here. I\u0027d be explicit and  it would get cute. Just something to be aware of.",
+      "parentUuid": "b321b6d8_3a7a3cb1",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc6bcb21_3848cabc",
         "filename": "docs/src/lexer/DocLexer.kt",
         "patchSetId": 7
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "3c9d55ba_3ccff260",
+        "filename": "docs/src/lexer/ILexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:00:34Z",
+      "side": 1,
+      "message": "Welp, I give you credit for immediately finding the worst part of the design :P\nThe entire file is tokenized, this includes the source code (easy) and the english doc comment blocks (not so easy). Later the doc comment block text tokens are parsed for annotations and stuff like that.\n\nThe gist of the problem is: I have a block of english text which I break apart, then later attempt to put it back together for display on the page. Sometimes this didn\u0027t go according to plan and I\u0027d hit edge cases, mostly around periods since they\u0027re also used in package names.\n\nSo I tokenize text \"foo. Bar\" to [\u0027foo\u0027, \u0027.\u0027, \u0027Bar\u0027]\nBut if there\u0027s a package name in that text (which happens quite a bit, especially for references), say \"foo.Bar\" it\u0027s tokenized to the same [\u0027foo\u0027, \u0027.\u0027, \u0027Bar\u0027].\n\nSo deciding how to put it back together in the end can be tricky. I\u0027ve already got some regex rules. You could image checking if \u0027foo\u0027 is a listed package name or something, but that\u0027s not a path I went down.",
+      "parentUuid": "ff1ad363_0c4e15a2",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ef3f6d_ae222240",
         "filename": "docs/src/lexer/ILexer.kt",
         "patchSetId": 7
@@ -105,6 +153,30 @@
       "writtenOn": "2017-11-04T01:44:38Z",
       "side": 1,
       "message": "Explain this real quick. What if we have something like \"foo.\" in the text?",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac1df22d_645606bb",
+        "filename": "docs/src/lexer/ILexer.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1125758
+      },
+      "writtenOn": "2017-11-06T19:00:34Z",
+      "side": 1,
+      "message": "Part of the problem mentioned above. Breaking apart text for tokenization, then putting it back together. The special case regexes at the end here are an attempt to make the formatting look right.",
+      "parentUuid": "53ef3f6d_ae222240",
       "range": {
         "startLine": 82,
         "startChar": 41,
