@@ -114,6 +114,213 @@
       "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6ff1b7d_c8bc8107",
+        "filename": "docs/src/parser/elements/DocAnnotationParser.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "shouldn\u0027t this work even if tokens.isEmpty()?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f062f6ab_7bf5a800",
+        "filename": "docs/src/parser/elements/DocAnnotationParser.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2664f8db_98748b43",
+        "filename": "docs/src/parser/elements/declarations/EnumDeclarationParser.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "to fix: this block is c/p\u0027d in a couple of places, it seems",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09f0a639_de462da4",
+        "filename": "docs/src/parser/utils.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "style nit:\n\nwhy not either:\n\nreturn if (iter.hasNext()) {\n    ...\n} else {\n    null\n}\n\nor just:\n\nif (!iter.hasNext()) {\n    return null;\n}\n...\nreturn token;",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07255012_1f89a6ba",
+        "filename": "docs/src/writer/elements/AbstractElement.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "to fix: why is this in code and not in the resources templates? (same with all html)\n\nUnfortunately, it looks like kotlin doesn\u0027t have a built in HTML DSL like, say, ruby, so maybe this is okay",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e237f293_ca01cde5",
+        "filename": "docs/src/writer/files/AbstractFileWriter.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "is this empty function needed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e0c4345_174789cb",
+        "filename": "docs/src/writer/files/resources.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "nit: no else when above block returns. Is this a kotlin style thing? I personally prefer less indentation",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc98189b_66e6941d",
+        "filename": "docs/src/writer/formatutils.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": ":D You wouldn\u0027t believe this, but we don\u0027t have the equivalent function in hidl-gen. I wish we did...\n\nThat being said, we should make everything an error. At Android scale, a warning is just missed. We need to either fail, or it won\u0027t get noticed :( This will need to be fixed before we run hidl-doc at build time",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68988b_2be4d648",
+        "filename": "docs/src/writer/formatutils.kt",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-06T18:23:52Z",
+      "side": 1,
+      "message": "to fix: formatText*A*sH*tml* to be consistent with hidl-gen",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "f61d793c8586a3e02b818332245763aef1eaf4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
