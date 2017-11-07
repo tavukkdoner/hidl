@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da8f9f21_40913e9b",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-11-07T18:27:15Z",
+      "side": 1,
+      "message": "nit: else { out \u003c\u003c \"// Intentionally left blank...\"; }",
+      "revId": "ebf14773934ea42f81009f5dec77a8adb57de807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342053c8_d6d87528",
+        "filename": "generateCppAdapter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-11-07T18:27:15Z",
+      "side": 1,
+      "message": "nit: same",
+      "revId": "ebf14773934ea42f81009f5dec77a8adb57de807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
