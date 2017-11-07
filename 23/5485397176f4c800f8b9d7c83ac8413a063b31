@@ -1,0 +1,8 @@
+Verified+1: Dan Willemsen <dwillemsen@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Dan Willemsen <dwillemsen@google.com>
+Submitted-at: Tue, 07 Nov 2017 18:06:24 +0000
+Reviewed-on: https://android-review.googlesource.com/530397
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
