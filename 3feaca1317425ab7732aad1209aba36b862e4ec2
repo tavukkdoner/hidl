@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b95ed76_4c4ba026",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-07T21:24:56Z",
+      "side": 1,
+      "message": "Dan, you said you\u0027d tell me how to \"setup dependencies\"?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "3feaca1317425ab7732aad1209aba36b862e4ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f801bc43_bce86ebf",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-07T21:24:56Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "3feaca1317425ab7732aad1209aba36b862e4ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c547e5d_a8fe17ba",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-07T21:24:56Z",
+      "side": 1,
+      "message": "Dan, would \".interface\" or \"-interface\" be preferred?",
+      "range": {
+        "startLine": 327,
+        "startChar": 31,
+        "endLine": 327,
+        "endChar": 41
+      },
+      "revId": "3feaca1317425ab7732aad1209aba36b862e4ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
