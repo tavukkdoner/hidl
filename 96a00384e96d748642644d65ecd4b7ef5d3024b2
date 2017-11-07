@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dce0d8a_b6afd61d",
+        "filename": "build/hidl-hal.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-11-07T00:56:28Z",
+      "side": 1,
+      "message": "You can add a Name() function to *hidlInterface to change the name, so that users don\u0027t need to specify _interface:\n\nhttps://android.googlesource.com/platform/build/soong/+/master/cc/llndk_library.go#91",
+      "revId": "96a00384e96d748642644d65ecd4b7ef5d3024b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
