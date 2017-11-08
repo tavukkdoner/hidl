@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91748613_04606c8b",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "alphabetical order, should go one up",
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b3c4ec_89984aa5",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "if (!A) { C } else { B }\n--\u003e\nif (A) { B } else { C }",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b1abc8_0dae98cb",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "clang format really doesn\u0027t like these. Can you format them like things are usually formatted in hidl-gen? I\u0027m sorry.",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53ca05_39cc6aae",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "this method will make an IPC call. I think we should just construct the object directly. What do you think?",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab87d7f_0627d30d",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "We should use whatever the Formatter\u0027s spacesPerIndent is set to. Just use \"out.indent([\u0026] {...});\"",
+      "range": {
+        "startLine": 90,
+        "startChar": 26,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82dc8ea1_26bdf521",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "I guess this is why you have setters. How about a single one called \"setTo\" instead like we have for other objects. This way you can say \"name.setTo(token, size, offset)\". This way, if you ever change the object, it will always be consistent (someone else can\u0027t forget to change offset).",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20dd0ee4_8c730c3c",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "same, alphabetical",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47b4f5c_a6fd6246",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "alphabetical order",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1fbc51_6925b0fd",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "expected, actual\n\nshould be: nullptr, token.get()",
+      "range": {
+        "startLine": 900,
+        "startChar": 14,
+        "endLine": 900,
+        "endChar": 27
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137d858f_46c56e7e",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "nit: this memory block isn\u0027t usable because its size and offset are too big.",
+      "range": {
+        "startLine": 901,
+        "startChar": 33,
+        "endLine": 901,
+        "endChar": 39
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1e8e7e_5c6539e9",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-08T17:12:19Z",
+      "side": 1,
+      "message": "can we also test using the hidl_memory_block?",
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
