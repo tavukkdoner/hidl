@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f7b2f14c_588df5c6",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "91748613_04606c8b",
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00b3c4ec_89984aa5",
         "filename": "MemoryBlockType.cpp",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-11-08T17:12:19Z",
       "side": 1,
       "message": "if (!A) { C } else { B }\n--\u003e\nif (A) { B } else { C }",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa558c4_1d0fd13b",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "00b3c4ec_89984aa5",
       "range": {
         "startLine": 60,
         "startChar": 8,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "86305469_78108070",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "No worries. :)",
+      "parentUuid": "26b1abc8_0dae98cb",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f53ca05_39cc6aae",
         "filename": "MemoryBlockType.cpp",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2017-11-08T17:12:19Z",
       "side": 1,
       "message": "this method will make an IPC call. I think we should just construct the object directly. What do you think?",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c158494_10a60c91",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "In the case when localBinder() \u003d\u003d nullptr, it constructs the object directly. \n\nsp\u003cIType\u003e fromBinder(const sp\u003cIBinder\u003e\u0026 binderIface) {\n    ...\n    if (binderIface-\u003elocalBinder() \u003d\u003d nullptr) {\n        return new ProxyType(binderIface);\n    }\nOtherwise, it\u0027s a local binder and thus no IPCs. Please let me know if I\u0027m missing anything.",
+      "parentUuid": "6f53ca05_39cc6aae",
       "range": {
         "startLine": 89,
         "startChar": 36,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9b8f95de_9718e192",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "0ab87d7f_0627d30d",
+      "range": {
+        "startLine": 90,
+        "startChar": 26,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82dc8ea1_26bdf521",
         "filename": "MemoryBlockType.cpp",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2017-11-08T17:12:19Z",
       "side": 1,
       "message": "I guess this is why you have setters. How about a single one called \"setTo\" instead like we have for other objects. This way you can say \"name.setTo(token, size, offset)\". This way, if you ever change the object, it will always be consistent (someone else can\u0027t forget to change offset).",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07f6bc4_b4c7368b",
+        "filename": "MemoryBlockType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "82dc8ea1_26bdf521",
       "range": {
         "startLine": 95,
         "startChar": 32,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "1c70cec5_804596c6",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "20dd0ee4_8c730c3c",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c47b4f5c_a6fd6246",
         "filename": "test/hidl_test/Android.bp",
         "patchSetId": 2
@@ -168,6 +330,30 @@
       "writtenOn": "2017-11-08T17:12:19Z",
       "side": 1,
       "message": "alphabetical order",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8eaec1_105b4efe",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "c47b4f5c_a6fd6246",
       "range": {
         "startLine": 7,
         "startChar": 8,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "5fbf1bc7_42d888c2",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "dc1fbc51_6925b0fd",
+      "range": {
+        "startLine": 900,
+        "startChar": 14,
+        "endLine": 900,
+        "endChar": 27
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "137d858f_46c56e7e",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 2
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "8313489d_3b558737",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "137d858f_46c56e7e",
+      "range": {
+        "startLine": 901,
+        "startChar": 33,
+        "endLine": 901,
+        "endChar": 39
+      },
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d1e8e7e_5c6539e9",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 2
@@ -237,6 +471,24 @@
       "writtenOn": "2017-11-08T17:12:19Z",
       "side": 1,
       "message": "can we also test using the hidl_memory_block?",
+      "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47b13c4_58884219",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-09T10:23:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "4d1e8e7e_5c6539e9",
       "revId": "8c3942d9ddab9f6f1e4b5525166bd496e0748019",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
