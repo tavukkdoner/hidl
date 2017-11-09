@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3bc740_58c12152",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-09T22:23:10Z",
+      "side": 0,
+      "message": "main thing about this CL is this so that the hardware/interfaces, etc.. subdirs can go away. No more merge conflicts..",
+      "revId": "ba93480f44bee7601dbbcea0753c94af8468e9a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
