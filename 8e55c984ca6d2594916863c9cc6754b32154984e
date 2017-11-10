@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "1bcc6369_78e86c92",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T23:32:59Z",
+      "side": 1,
+      "message": "I don\u0027t care to make defaults in a lot of these cases, and I don\u0027t know what you mean by arch-specific.\n\nBeyond this, do I really need to change them? If I need to add a default, I can just change it then. Right?",
+      "parentUuid": "01a632ee_f50f295d",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5ba9ba9_46a43373",
         "filename": "build/hidl_interface.go",
         "patchSetId": 38
@@ -64,6 +82,24 @@
       "writtenOn": "2017-11-10T22:11:59Z",
       "side": 1,
       "message": "You can use mctx.Failed() to check if an error has been reported.  In many cases you won\u0027t need to check and can just continue and let blueprint stop later.",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b642d25e_1f6b635f",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T23:32:59Z",
+      "side": 1,
+      "message": "Thank you for the tip!",
+      "parentUuid": "c5ba9ba9_46a43373",
       "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -93,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "83d814b2_1281bac1",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T23:32:59Z",
+      "side": 1,
+      "message": "The default for proptools.Bool is false. I want the default value to be true here.",
+      "parentUuid": "7a9568db_14a60802",
+      "range": {
+        "startLine": 211,
+        "startChar": 23,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24032405_27619c0b",
         "filename": "build/hidl_interface.go",
         "patchSetId": 38
@@ -110,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "780b04b6_815874b3",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T23:32:59Z",
+      "side": 1,
+      "message": "I want to make these types of changes as well, but I can\u0027t do it until I have this layer of abstraction so I don\u0027t have to keep on maintaining all the different versions of makefiles.",
+      "parentUuid": "24032405_27619c0b",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cc97704_2e239d14",
         "filename": "build/hidl_package_root.go",
         "patchSetId": 38
@@ -121,6 +199,24 @@
       "writtenOn": "2017-11-10T22:11:59Z",
       "side": 1,
       "message": "This global is going to make testing hard, but you need it in a factory so the ctx.AConfig().Once() trick won\u0027t work.",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d3f99d_cc7cee15",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T23:32:59Z",
+      "side": 1,
+      "message": "That\u0027s fine. Is there some document you can point me to for testing? Right now, of course, I\u0027m only doing integration tests.",
+      "parentUuid": "7cc97704_2e239d14",
       "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
