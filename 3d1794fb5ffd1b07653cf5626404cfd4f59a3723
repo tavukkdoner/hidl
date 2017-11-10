@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63e05348_e254ae1d",
+        "filename": "build/hidl_gen_rule.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T00:48:13Z",
+      "side": 1,
+      "message": "For example, if I were compiling vendor.foo.nfc@1.1.\n// in vendor/foo/interfaces/foo/1.1/Android.bp\nhidl_interface {\n    name: \"vendor.foo.nfc@1.1\",\n    root: \"vendor.foo\",\n    interfaces: [\"android.hardware.nfc@1.0\", ...\"], ...\n}\n// in hardware/interfaces/nfc/1.1/Android.bp\nhidl_interface {\n    name: \"android.hardware.nfc@1.0\",\n    root: \"android.hardware\",\n}\n// in hardware/interfaces/Android.bp\nhidl_package_root {\n    name: \"android.hardware\",\n}\n\nI have: g.properties.Interfaces \u003d \"android.hardware.nfc@1.0\"\nI need to get that the root of this is \"android.hardware\" (and not \"android\" or \"android.hardware.nfc\") by looking up \"android.hardware.nfc@1.0\" and seeing that its root field is \"android.hardware\". Then I need to look up hidl_package_root and get the directory of it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "3d1794fb5ffd1b07653cf5626404cfd4f59a3723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21a9954_ed8c2449",
+        "filename": "build/hidl_gen_rule.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T00:48:13Z",
+      "side": 1,
+      "message": "not sure where to get these",
+      "range": {
+        "startLine": 95,
+        "startChar": 27,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "3d1794fb5ffd1b07653cf5626404cfd4f59a3723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da765fcb_d3ac5ba2",
+        "filename": "build/hidl_gen_rule.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T00:48:13Z",
+      "side": 1,
+      "message": "this appears to be relative to the root of the tree, not the module",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 64
+      },
+      "revId": "3d1794fb5ffd1b07653cf5626404cfd4f59a3723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d5c94c_b5fb3159",
+        "filename": "build/hidl_gen_rule.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-10T00:48:13Z",
+      "side": 1,
+      "message": "do I never output things here? Or do I still output headers here?",
+      "range": {
+        "startLine": 105,
+        "startChar": 24,
+        "endLine": 105,
+        "endChar": 43
+      },
+      "revId": "3d1794fb5ffd1b07653cf5626404cfd4f59a3723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
