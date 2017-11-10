@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "944a61f6_b2f8787b",
+        "filename": "build/fqName.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "Use filepath.Join for files",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7747f8ea_e067acd0",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "go/Android.bp works better if this is a separate named type",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a632ee_f50f295d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "Use *string and *bool for all properties to make defaults or arch-specific appending work",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ba9ba9_46a43373",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "You can use mctx.Failed() to check if an error has been reported.  In many cases you won\u0027t need to check and can just continue and let blueprint stop later.",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9568db_14a60802",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "proptools.Bool(i.properties.Gen_java)",
+      "range": {
+        "startLine": 211,
+        "startChar": 23,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24032405_27619c0b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "Not part of this CL, but I really think once these command lines and hidl-gen are tightly coupled you should pass the list of inputs and outputs to hidl-gen instead of assuming hidl-gen is going to guess the same names.",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc97704_2e239d14",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2017-11-10T22:11:59Z",
+      "side": 1,
+      "message": "This global is going to make testing hard, but you need it in a factory so the ctx.AConfig().Once() trick won\u0027t work.",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
