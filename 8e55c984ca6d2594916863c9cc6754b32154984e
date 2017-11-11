@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2903d998_1c0e2ea8",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-11T00:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7747f8ea_e067acd0",
+      "revId": "8e55c984ca6d2594916863c9cc6754b32154984e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a632ee_f50f295d",
         "filename": "build/hidl_interface.go",
         "patchSetId": 38
