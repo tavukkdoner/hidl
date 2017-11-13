@@ -38,7 +38,9 @@ type ccProperties struct {
 	Generated_sources         []string
 	Generated_headers         []string
 	Shared_libs               []string
+	Static_libs               []string
 	Export_shared_lib_headers []string
+	Export_static_lib_headers []string
 	Export_generated_headers  []string
 }
 
