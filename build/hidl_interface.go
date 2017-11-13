@@ -313,15 +313,19 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 		Defaults:          []string{"hidl-module-defaults"},
 		Generated_sources: []string{name.adapterHelperSourcesName()},
 		Generated_headers: []string{name.adapterHelperHeadersName()},
-		Shared_libs: concat([]string{
+		Shared_libs: []string {
 			"libhidlbase",
 			"libhidltransport",
 			"libutils",
+		},
+		Static_libs: concat([]string{
 			"libhidladapter",
 		}, wrap("", dependencies, "-adapter-helper"), cppDependencies, libraryIfExists),
-		Export_shared_lib_headers: concat([]string{
+		Export_shared_lib_headers: []string{
 			"libhidlbase",
 			"libhidltransport",
+		},
+		Export_static_lib_headers: concat([]string{
 			"libhidladapter",
 		}, wrap("", dependencies, "-adapter-helper"), cppDependencies, libraryIfExists),
 		Export_generated_headers: []string{name.adapterHelperHeadersName()},
@@ -336,7 +340,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	mctx.CreateModule(android.ModuleFactoryAdaptor(cc.TestFactory), &ccProperties{
 		Name:              proptools.StringPtr(name.adapterName()),
 		Generated_sources: []string{name.adapterSourcesName()},
-		Shared_libs: concat([]string{
+		Static_libs: concat([]string{
 			"libhidladapter",
 			"libhidlbase",
 			"libhidltransport",
