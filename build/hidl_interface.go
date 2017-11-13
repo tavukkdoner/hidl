@@ -234,28 +234,54 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	})
 
 	if shouldGenerateLibrary {
-		mctx.CreateModule(android.ModuleFactoryAdaptor(cc.LibraryFactory), &ccProperties{
-			Name:              proptools.StringPtr(name.string()),
-			Vendor_available:  proptools.BoolPtr(true),
-			Defaults:          []string{"hidl-module-defaults"},
-			Generated_sources: []string{name.sourcesName()},
-			Generated_headers: []string{name.headersName()},
-			Shared_libs: concat(cppDependencies, []string{
-				"libhidlbase",
-				"libhidltransport",
-				"libhwbinder",
-				"liblog",
-				"libutils",
-				"libcutils",
-			}),
-			Export_shared_lib_headers: concat(cppDependencies, []string{
-				"libhidlbase",
-				"libhidltransport",
-				"libhwbinder",
-				"libutils",
-			}),
-			Export_generated_headers: []string{name.headersName()},
-		}, &i.properties.VndkProperties)
+                if ( name.string() == "android.hidl.memory@1.0") || (name.string() == "android.hidl.memory.token@1.0") {
+                    mctx.CreateModule(android.ModuleFactoryAdaptor(cc.LibraryFactory), &ccProperties{
+                            Name:              proptools.StringPtr(name.string()),
+                            Vendor_available:  proptools.BoolPtr(true),
+                            Defaults:          []string{"hidl-module-defaults"},
+                            Generated_sources: []string{name.sourcesName()},
+                            Generated_headers: []string{name.headersName()},
+                            Shared_libs: concat(cppDependencies, []string{
+                                    "libhidlbase",
+                                    "libhidltransport",
+                                    "libhwbinder",
+                                    "liblog",
+                                    "libutils",
+                                    "libcutils",
+                            }),
+                            Export_shared_lib_headers: concat(cppDependencies, []string{
+                                    "libhidlbase",
+                                    "libhidltransport",
+                                    "libhwbinder",
+                                    "libutils",
+                            }),
+                            Export_generated_headers: []string{name.headersName()},
+                    }, &i.properties.VndkProperties)
+		} else {
+                    mctx.CreateModule(android.ModuleFactoryAdaptor(cc.LibraryFactory), &ccProperties{
+                            Name:              proptools.StringPtr(name.string()),
+                            Vendor_available:  proptools.BoolPtr(true),
+                            Defaults:          []string{"hidl-module-defaults"},
+                            Generated_sources: []string{name.sourcesName()},
+                            Generated_headers: []string{name.headersName()},
+                            Shared_libs: concat(cppDependencies, []string{
+                                    "libhidlbase",
+                                    "libhidltransport",
+                                    "libhidlmemory",
+                                    "libhwbinder",
+                                    "liblog",
+                                    "libutils",
+                                    "libcutils",
+                            }),
+                            Export_shared_lib_headers: concat(cppDependencies, []string{
+                                    "libhidlbase",
+                                    "libhidltransport",
+                                    "libhwbinder",
+                                    "libutils",
+                            }),
+                            Export_generated_headers: []string{name.headersName()},
+                    }, &i.properties.VndkProperties)
+		}
 	}
 
 	if shouldGenerateJava {
