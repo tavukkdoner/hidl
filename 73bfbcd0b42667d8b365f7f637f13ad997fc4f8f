@@ -22,6 +22,30 @@
       "revId": "73bfbcd0b42667d8b365f7f637f13ad997fc4f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7844e14_31eb1e3e",
+        "filename": "MemoryBlockType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-15T03:16:21Z",
+      "side": 1,
+      "message": "Nice catch. NP!",
+      "parentUuid": "7d776378_9f334b6e",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "73bfbcd0b42667d8b365f7f637f13ad997fc4f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
