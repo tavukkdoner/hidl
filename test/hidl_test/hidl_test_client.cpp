@@ -908,6 +908,37 @@ TEST_F(HidlTest, MemoryBlock) {
             EXPECT_EQ(kValue, data[i]);
         }
     });
+    using android::hardware::HidlMemoryCache;
+
+    sp<HidlMemoryCache> cache = HidlMemoryCache::getInstance();
+    EXPECT_FALSE(cache->cached(token));
+    hidl_memory_block blk2(token, 0x200 /* size */, 0x300 /* offset */);
+    EXPECT_FALSE(cache->cached(token));
+    {
+        sp<IMemory> mem1 = cache->mapHeap(blk);
+        sp<IMemory> mem2 = cache->mapHeap(blk2);
+        EXPECT_EQ(mem1, mem2);
+        EXPECT_TRUE(cache->validCached(token));
+    }
+    EXPECT_FALSE(cache->cached(token));
+    {
+        sp<IMemory> mem1 = cache->map(blk);
+        EXPECT_TRUE(cache->validCached(token));
+        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(mem1->getPointer()));
+        EXPECT_NE(data, nullptr);
+        for (size_t i = 0; i < mem1->getSize(); i++) {
+            EXPECT_EQ(kValue, data[i]);
+        }
+    }
+    {
+        sp<IMemory> mem2 = cache->map(blk);
+        EXPECT_TRUE(cache->validCached(token));
+    }
+    EXPECT_FALSE(cache->cached(token));
+    EXPECT_TRUE(cache->lock(token));
+    EXPECT_TRUE(cache->validCached(token));
+    EXPECT_TRUE(cache->unlock(token));
+    EXPECT_FALSE(cache->cached(token));
 }
 
 TEST_F(HidlTest, NullSharedMemory) {
