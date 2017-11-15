@@ -897,6 +897,9 @@ TEST_F(HidlTest, MemoryBlock) {
     using ::android::hardware::IBinder;
     using ::android::hardware::interfacesEqual;
     using ::android::hardware::toBinder;
+    using ::android::hidl::memory::block::V1_0::MemoryBlock;
+    using ::android::hardware::HidlMemoryCache;
+    using ::android::hardware::mapMemory;
 
     sp<HidlMemory> mem;
     EXPECT_OK(ashmemAllocator->allocate(1024, [&](bool success, const hidl_memory& _mem) {
@@ -943,6 +946,39 @@ TEST_F(HidlTest, MemoryBlock) {
             EXPECT_EQ(kValue, data[i]);
         }
     });
+
+    sp<HidlMemoryCache> cache = HidlMemoryCache::getInstance();
+    EXPECT_FALSE(cache->cached(token));
+
+    MemoryBlock blk2 = {token, 0x200 /* size */, 0x300 /* offset */};
+
+    EXPECT_FALSE(cache->cached(token));
+
+    {
+        sp<IMemory> mem1 = cache->fetch(token);
+        EXPECT_TRUE(cache->validCached(token));
+        sp<IMemory> mem2 = cache->fetch(token);
+        EXPECT_TRUE(cache->validCached(token));
+    }
+    EXPECT_FALSE(cache->cached(token));
+    {
+        sp<IMemory> mem1 = mapMemory(blk);
+        EXPECT_TRUE(cache->validCached(token));
+        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(mem1->getPointer()));
+        EXPECT_NE(data, nullptr);
+        for (size_t i = 0; i < mem1->getSize(); i++) {
+            EXPECT_EQ(kValue, data[i]);
+        }
+    }
+    {
+        sp<IMemory> mem2 = mapMemory(blk);
+        EXPECT_TRUE(cache->validCached(token));
+    }
+    EXPECT_FALSE(cache->cached(token));
+    EXPECT_TRUE(cache->lock(token));
+    EXPECT_TRUE(cache->validCached(token));
+    EXPECT_TRUE(cache->unlock(token));
+    EXPECT_FALSE(cache->cached(token));
 }
 
 TEST_F(HidlTest, NullSharedMemory) {
