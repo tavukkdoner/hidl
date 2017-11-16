@@ -919,6 +919,8 @@ status_t AST::generateCppSources(const std::string &outputPath) const {
         generateCppPackageInclude(out, mPackage, "hwtypes");
     }
 
+    generateCppSourcesBuiltinTypes(out);
+
     out << "\n";
 
     enterLeaveNamespace(out, true /* enter */);

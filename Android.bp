@@ -119,6 +119,7 @@ cc_library_host_shared {
         "generateCpp.cpp",
         "generateCppAdapter.cpp",
         "generateCppImpl.cpp",
+        "generateCppSourcesBuiltinTypes.cpp",
         "generateJava.cpp",
         "generateVts.cpp",
         "hidl-gen_y.yy",

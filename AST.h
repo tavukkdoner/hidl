@@ -120,6 +120,7 @@ struct AST {
     status_t generateCpp(const std::string &outputPath) const;
     status_t generateCppHeaders(const std::string &outputPath) const;
     status_t generateCppSources(const std::string &outputPath) const;
+    status_t generateCppSourcesBuiltinTypes(Formatter& format) const;
 
     status_t generateCppImpl(const std::string &outputPath) const;
     status_t generateCppImplHeader(const std::string& outputPath) const;
