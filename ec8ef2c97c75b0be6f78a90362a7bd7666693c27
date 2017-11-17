@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb99c006_a3ef53c9",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-17T23:21:53Z",
+      "side": 1,
+      "message": "note, not sharing the data structure for toString. That would be nice, but I don\u0027t really want code using the iterator also requiring all of the strings for toString",
+      "range": {
+        "startLine": 295,
+        "startChar": 69,
+        "endLine": 295,
+        "endChar": 74
+      },
+      "revId": "ec8ef2c97c75b0be6f78a90362a7bd7666693c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93ae0973_da07f8ef",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-17T23:21:53Z",
+      "side": 1,
+      "message": "Can\u0027t make this static const or the array needs to live in the hidl library. Can\u0027t make the array live in the hidl library because that\u0027s a lot of extra code that has to live on the device.",
+      "range": {
+        "startLine": 299,
+        "startChar": 16,
+        "endLine": 299,
+        "endChar": 21
+      },
+      "revId": "ec8ef2c97c75b0be6f78a90362a7bd7666693c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
