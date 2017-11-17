@@ -283,6 +283,30 @@ void EnumType::emitTypeForwardDeclaration(Formatter& out) const {
     out << "enum class " << localName() << " : " << storageType << ";\n";
 }
 
+void EnumType::emitIteratorDeclaration(Formatter& out) const {
+    size_t elementCount = 0;
+    for (const auto* type : superTypeChain()) {
+        elementCount += type->mValues.size();
+    }
+
+    out << "template<typename> struct hidl_enum_iterator;\n";
+    out << "template<> struct hidl_enum_iterator<" << getCppStackType() << ">\n";
+    out.block([&] {
+        out << "const " << getCppStackType() << "* begin() { return &kVals[0]; };";
+        out << "const " << getCppStackType()
+            << "* end() { return begin() + sizeof(kVals)/sizeof(kVals[0]); };";
+        out << "private:\n";
+        out << "const " << getCppStackType() << " kVals[" << elementCount << "] {\n";
+        for (const auto* type : superTypeChain()) {
+            for (const auto* enumValue : type->mValues) {
+                out << fullName() << "::" << enumValue->name() << ",\n";
+            }
+        }
+        out << "};\n";
+    }) << ";";
+    out.endl().endl();
+}
+
 void EnumType::emitEnumBitwiseOperator(
         Formatter &out,
         bool lhsIsEnum,
@@ -349,6 +373,8 @@ void EnumType::emitBitFieldBitwiseAssignmentOperator(
 }
 
 status_t EnumType::emitGlobalTypeDeclarations(Formatter &out) const {
+    emitIteratorDeclaration(out);
+
     emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, true  /* rhsIsEnum */, "|");
     emitEnumBitwiseOperator(out, false /* lhsIsEnum */, true  /* rhsIsEnum */, "|");
     emitEnumBitwiseOperator(out, true  /* lhsIsEnum */, false /* rhsIsEnum */, "|");
