@@ -119,6 +119,9 @@ struct EnumType : public Scope {
 
     const Annotation *findExportAnnotation() const;
 
+    void emitIteratorDeclaration(Formatter& out) const;
+    void emitIteratorDefinitions(Formatter& out) const;
+
     void emitEnumBitwiseOperator(
             Formatter &out,
             bool lhsIsEnum,
