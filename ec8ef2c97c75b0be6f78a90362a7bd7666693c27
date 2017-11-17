@@ -45,6 +45,29 @@
       "revId": "ec8ef2c97c75b0be6f78a90362a7bd7666693c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff276c81_f63f4603",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-17T23:23:33Z",
+      "side": 1,
+      "message": "I could also consider fixing this so that there is only one hidl_enum_iterator declared in one namespace in libhidl which can be used with any enum, but I can fix that after the other problem.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 88
+      },
+      "revId": "ec8ef2c97c75b0be6f78a90362a7bd7666693c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
