@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c21e4f47_92ce35b4",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2017-11-20T19:00:19Z",
+      "side": 1,
+      "message": "nit does it belong to this change?",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 33
+      },
+      "revId": "677418ebc7042d1b9267fb62a82bef280e10ef5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
