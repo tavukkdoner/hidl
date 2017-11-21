@@ -534,6 +534,11 @@ status_t Interface::validate() const {
     return Scope::validate();
 }
 
+void Interface::getAlignmentAndSize(size_t* align, size_t* size) const {
+    *align = 8;
+    *size = 8;
+}
+
 status_t Interface::validateUniqueNames() const {
     std::unordered_map<std::string, const Interface*> registeredMethodNames;
     for (auto const& tuple : allSuperMethodsFromRoot()) {
@@ -753,8 +758,7 @@ void Interface::emitReaderWriter(
         out << "{\n";
         out.indent();
 
-        const std::string binderName = "_hidl_" + name + "_binder";
-
+        std::string binderName = "tmp";
         out << "::android::sp<::android::hardware::IBinder> "
             << binderName << ";\n";
 
@@ -789,7 +793,7 @@ void Interface::emitReaderWriter(
         out.unindent();
         out << "} else {\n";
         out.indent();
-        out << "::android::sp<::android::hardware::IBinder> _hidl_binder = "
+        out << "sp<::android::hardware::IBinder> tmp = "
             << "::android::hardware::toBinder<\n";
         out.indent(2, [&] {
             out << fqName().cppName()
@@ -797,11 +801,11 @@ void Interface::emitReaderWriter(
                 << name
                 << ");\n";
         });
-        out << "if (_hidl_binder.get() != nullptr) {\n";
+        out << "if (tmp.get() != nullptr) {\n";
         out.indent([&] {
             out << "_hidl_err = "
                 << parcelObjDeref
-                << "writeStrongBinder(_hidl_binder);\n";
+                << "writeStrongBinder(tmp);\n";
         });
         out << "} else {\n";
         out.indent([&] {
