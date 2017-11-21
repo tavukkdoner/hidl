@@ -536,6 +536,10 @@ status_t Interface::validate() const {
     return Scope::validate();
 }
 
+void Interface::getAlignmentAndSize(size_t* align, size_t* size) const {
+    *align = 8;  // hidl_handle
+    *size = 8;
+}
 status_t Interface::validateUniqueNames() const {
     std::unordered_map<std::string, const Interface*> registeredMethodNames;
     for (auto const& tuple : allSuperMethodsFromRoot()) {
@@ -755,8 +759,10 @@ void Interface::emitReaderWriter(
         out << "{\n";
         out.indent();
 
-        const std::string binderName = "_hidl_" + name + "_binder";
-
+        std::string binderName = "_hidl_" + name + "_binder";
+        std::replace(binderName.begin(), binderName.end(), '.', '_');
+        std::replace(binderName.begin(), binderName.end(), '>', '_');
+        std::replace(binderName.begin(), binderName.end(), '-', '_');
         out << "::android::sp<::android::hardware::IBinder> "
             << binderName << ";\n";
 

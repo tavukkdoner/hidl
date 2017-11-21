@@ -48,10 +48,7 @@ status_t CompoundType::validate() const {
     for (const auto* field : *mFields) {
         const Type& type = field->type();
 
-        if (type.isBinder()
-                || (type.isVector()
-                    && static_cast<const VectorType *>(
-                        &type)->isVectorOfBinders())) {
+        if ((type.isVector() && static_cast<const VectorType*>(&type)->isVectorOfBinders())) {
             std::cerr << "ERROR: Struct/Union must not contain references to interfaces at "
                       << field->location() << "\n";
             return UNKNOWN_ERROR;
@@ -128,7 +125,7 @@ std::string CompoundType::getCppType(
             return "const " + base + "&";
 
         case StorageMode_Result:
-            return "const " + base + "*";
+            return base + "*";
     }
 }
 
@@ -165,17 +162,10 @@ void CompoundType::emitReaderWriter(
         parcelObj + (parcelObjIsPointer ? "->" : ".");
 
     if (isReader) {
-        out << "_hidl_err = "
-            << parcelObjDeref
-            << "readBuffer("
-            << "sizeof(*"
-            << name
-            << "), &"
-            << parentName
-            << ", "
-            << " reinterpret_cast<const void **>("
-            << "&" << name
-            << "));\n";
+        out << "_hidl_err = " << parcelObjDeref << "readBuffer("
+            << "sizeof(*" << name << "), &" << parentName << ", "
+            << " const_cast<const void**>(reinterpret_cast<void **>("
+            << "&" << name << ")));\n";
 
         handleError(out, mode);
     } else {
@@ -192,22 +182,21 @@ void CompoundType::emitReaderWriter(
         handleError(out, mode);
     }
 
-    if (mStyle != STYLE_STRUCT || !needsEmbeddedReadWrite()) {
+    if (mStyle != STYLE_STRUCT) {
         return;
     }
 
-    emitReaderWriterEmbedded(
-            out,
-            0 /* depth */,
-            name,
-            name, /* sanitizedName */
-            isReader /* nameIsPointer */,
-            parcelObj,
-            parcelObjIsPointer,
-            isReader,
-            mode,
-            parentName,
-            "0 /* parentOffset */");
+    if (needsEmbeddedReadWrite()) {
+        emitReaderWriterEmbedded(out, 0 /* depth */, name, name, /* sanitizedName */
+                                 isReader /* nameIsPointer */, parcelObj, parcelObjIsPointer,
+                                 isReader, mode, parentName, "0 /* parentOffset */");
+    }
+    for (const auto& field : *mFields) {
+        if (field->type().isInterface()) {
+            field->type().emitReaderWriter(out, name + (isReader ? "->" : ".") + field->name(),
+                                           parcelObj, parcelObjIsPointer, isReader, mode);
+        }
+    }
 }
 
 void CompoundType::emitReaderWriterEmbedded(
