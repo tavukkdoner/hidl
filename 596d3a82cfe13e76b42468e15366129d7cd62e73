@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "69d8914c_d83a4059",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-27T19:27:00Z",
+      "side": 1,
+      "message": "with a composed interface?",
+      "revId": "596d3a82cfe13e76b42468e15366129d7cd62e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5db83cab_50a25e6c",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
