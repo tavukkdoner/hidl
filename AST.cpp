@@ -453,6 +453,9 @@ EnumValue* AST::lookupEnumValue(const FQName& fqName, std::string* errorMsg, Sco
         *errorMsg = "Enum type " + enumTypeName.string() + " does not have " + enumValueName;
         return nullptr;
     }
+
+    mReferencedTypeNames.insert(enumType->fqName());
+
     return v;
 }
 
@@ -636,6 +639,8 @@ Type *AST::lookupTypeFromImports(const FQName &fqName) {
             FQName typesName = resolvedName.getTypesForPackage();
 
             mImportedNames.insert(typesName);
+
+            addToImportedNamesGranular(resolvedName);
         } else {
             // Do _not_ use fqName, i.e. the name we used to look up the type,
             // but instead use the name of the interface we found.
@@ -643,12 +648,25 @@ Type *AST::lookupTypeFromImports(const FQName &fqName) {
             // in turn referenced the found interface we'd mistakenly use the
             // name of the typedef instead of the proper name of the interface.
 
-            mImportedNames.insert(
-                    static_cast<Interface *>(resolvedType)->fqName());
+            const FQName &typeName =
+                static_cast<Interface *>(resolvedType)->fqName();
+
+            mImportedNames.insert(typeName);
+            addToImportedNamesGranular(typeName);
         }
     }
 
     return returnedType;
+}
+
+void AST::addToImportedNamesGranular(const FQName &fqName) {
+    if (fqName.package() == package().package()
+            && fqName.version() == package().version()) {
+        // Our own names are _defined_ here, not imported.
+        return;
+    }
+
+    mImportedNamesGranular.insert(fqName);
 }
 
 Type *AST::findDefinedType(const FQName &fqName, FQName *matchingName) const {
@@ -694,6 +712,21 @@ void AST::getAllImportedNames(std::set<FQName> *allImportNames) const {
         allImportNames->insert(name);
         AST* ast = mCoordinator->parse(name, nullptr /* imported */, Coordinator::Enforce::NONE);
         ast->getAllImportedNames(allImportNames);
+    }
+}
+
+void AST::getAllImportedNamesGranular(std::set<FQName> *allImportNames) const {
+    for (const auto& fqName : mImportedNamesGranular) {
+        if (fqName.name() == "types") {
+            // A package will export everything _defined_ but will not
+            // re-export anything it itself imported.
+            AST* ast = mCoordinator->parse(
+                    fqName, nullptr /* imported */, Coordinator::Enforce::NONE);
+
+            ast->addDefinedTypes(allImportNames);
+        } else {
+            allImportNames->insert(fqName);
+        }
     }
 }
 
