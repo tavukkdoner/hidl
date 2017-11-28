@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "454994df_56f07709",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-28T06:31:26Z",
+      "side": 1,
+      "message": "It needs a storage to keep the un-marshal struct that is read from the Parcel before passing the struct to the call-back function.",
+      "parentUuid": "5db83cab_50a25e6c",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 41
+      },
+      "revId": "596d3a82cfe13e76b42468e15366129d7cd62e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8286f1c_339f426f",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2017-11-27T19:23:46Z",
       "side": 1,
       "message": "this isn\u0027t accurate because it could also contain a struct which itself contains an interface, etc..",
+      "range": {
+        "startLine": 153,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 9
+      },
+      "revId": "596d3a82cfe13e76b42468e15366129d7cd62e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fa4745_1f016dc8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-28T06:31:26Z",
+      "side": 1,
+      "message": "Nice catch, fixed.",
+      "parentUuid": "d8286f1c_339f426f",
       "range": {
         "startLine": 153,
         "startChar": 8,
