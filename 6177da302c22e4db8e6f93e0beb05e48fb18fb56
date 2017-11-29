@@ -39,6 +39,24 @@
       "revId": "6177da302c22e4db8e6f93e0beb05e48fb18fb56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ce9727_475ac773",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-11-29T16:46:07Z",
+      "side": 1,
+      "message": "Can you provide an example that fails to detect this in the current implementation?",
+      "parentUuid": "713c5b4c_78bbf801",
+      "revId": "6177da302c22e4db8e6f93e0beb05e48fb18fb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
