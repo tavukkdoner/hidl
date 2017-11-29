@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d82f4670_abe5edbd",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T23:28:12Z",
+      "side": 1,
+      "message": "Just double checking here, probably fine\ndo these values ever actually get called? I\u0027m not sure how this works in 32-bit. If the values don\u0027t matter though, can we just set them to -1?",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 1
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a1688f_cee19b15",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T23:28:12Z",
+      "side": 1,
+      "message": "sorry, missed this before:\n_hidl_ something (so that it doesn\u0027t conflict with variables declared in HIDL named tmp)",
+      "range": {
+        "startLine": 761,
+        "startChar": 34,
+        "endLine": 761,
+        "endChar": 37
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef56b679_95ab704f",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T23:28:12Z",
+      "side": 1,
+      "message": "same, why rename?",
+      "range": {
+        "startLine": 796,
+        "startChar": 60,
+        "endLine": 796,
+        "endChar": 63
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
