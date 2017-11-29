@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a944b510_9b39df1d",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T00:26:05Z",
+      "side": 1,
+      "message": "I think this might be the right object to test against.",
+      "range": {
+        "startLine": 381,
+        "startChar": 8,
+        "endLine": 381,
+        "endChar": 22
+      },
+      "revId": "6177da302c22e4db8e6f93e0beb05e48fb18fb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "713c5b4c_78bbf801",
         "filename": "AST.cpp",
         "patchSetId": 1
