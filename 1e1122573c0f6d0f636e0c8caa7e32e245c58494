@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fedca2d_e6aac234",
+        "filename": "sample_interface/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-11-29T18:06:15Z",
+      "side": 1,
+      "message": "ok, i\u0027ll do some more digging...",
+      "revId": "1e1122573c0f6d0f636e0c8caa7e32e245c58494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
