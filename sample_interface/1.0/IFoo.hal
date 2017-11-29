@@ -1,0 +1,8 @@
+package example.sample_interface@1.0;
+
+import android.hidl.base@1.0::IBase; // would be implicitly imported, might warn?
+import android.hardware.nfc@1.0::INfc; // not used, not warned
+
+interface IFoo {
+    doSomething() generates (uint32_t something);
+};
