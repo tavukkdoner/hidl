@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "8cbe331d_4863a7b8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T03:07:52Z",
+      "side": 1,
+      "message": "Yifan/Martijn, do you understand this? Why can\u0027t we just pass *foo whenever we have a pointer and then take \u0026referenceToFoo in order to keep things consistent?",
+      "parentUuid": "454994df_56f07709",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 41
+      },
+      "revId": "596d3a82cfe13e76b42468e15366129d7cd62e73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8286f1c_339f426f",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
