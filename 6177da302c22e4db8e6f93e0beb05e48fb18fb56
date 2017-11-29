@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "713c5b4c_78bbf801",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-29T00:22:49Z",
+      "side": 1,
+      "message": "actually, if we\u0027re only adding types to imported types when they are referenced, how do we ever detect types that are imported but not referenced?",
+      "revId": "6177da302c22e4db8e6f93e0beb05e48fb18fb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
