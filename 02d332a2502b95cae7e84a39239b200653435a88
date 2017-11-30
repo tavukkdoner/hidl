@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f6492b91_a6f452d9",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-30T18:06:35Z",
+      "side": 1,
+      "message": "Discuss with Steven on the hangout, use the struct attribute to force the alignment.",
+      "parentUuid": "df61f0fa_e587feaa",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 1
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12a1688f_cee19b15",
         "filename": "Interface.cpp",
         "patchSetId": 4
