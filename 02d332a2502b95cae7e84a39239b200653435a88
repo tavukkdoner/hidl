@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b41f7848_2d74774c",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-30T03:38:28Z",
+      "side": 1,
+      "message": "It\u0027s required by the CompoundType::emitTypeDeclarations().\nOtherwise, it will use the Type::getAlignmentAndSize and exit with a failed assert.",
+      "parentUuid": "d82f4670_abe5edbd",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 1
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12a1688f_cee19b15",
         "filename": "Interface.cpp",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b159f82_7022b54d",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-30T03:38:28Z",
+      "side": 1,
+      "message": "Ack, rename it to \"_hidl_tmp\"",
+      "parentUuid": "12a1688f_cee19b15",
+      "range": {
+        "startLine": 761,
+        "startChar": 34,
+        "endLine": 761,
+        "endChar": 37
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef56b679_95ab704f",
         "filename": "Interface.cpp",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-29T23:28:12Z",
       "side": 1,
       "message": "same, why rename?",
+      "range": {
+        "startLine": 796,
+        "startChar": 60,
+        "endLine": 796,
+        "endChar": 63
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc388a6a_25d199ef",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-30T03:38:28Z",
+      "side": 1,
+      "message": "The argument \u0027name\u0027 could be a member of a struct like foo.bar. In that case, making local variable by concatenation will make an illegal name like _hidl_foo.bar.",
+      "parentUuid": "ef56b679_95ab704f",
       "range": {
         "startLine": 796,
         "startChar": 60,
