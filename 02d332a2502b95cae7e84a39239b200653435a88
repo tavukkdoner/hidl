@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6d1e917f_b1644a96",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2017-11-30T05:09:02Z",
+      "side": 1,
+      "message": "Use _hidl_binder in #7",
+      "parentUuid": "4b159f82_7022b54d",
+      "range": {
+        "startLine": 761,
+        "startChar": 34,
+        "endLine": 761,
+        "endChar": 37
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef56b679_95ab704f",
         "filename": "Interface.cpp",
         "patchSetId": 4
