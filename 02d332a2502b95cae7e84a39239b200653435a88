@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "df61f0fa_e587feaa",
+        "filename": "Interface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-11-30T17:07:31Z",
+      "side": 1,
+      "message": "Yeah, but I don\u0027t understand how the static asserts written by CompoundType::emitTypeDeclarations works. In 64-bit, sizeof(sp\u003cIFoo\u003e) is 8, but in 32-bits, it is 4.\n\nI think you should not implement this method (because the size isn\u0027t consistent) and instead change emitTypeDeclarations to say \"if(containsPointer() || hasInterface()) {...}\"\n\nnit: Also, maybe s/hasInterface/containsInterface/g for consistency.",
+      "parentUuid": "b41f7848_2d74774c",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 1
+      },
+      "revId": "02d332a2502b95cae7e84a39239b200653435a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12a1688f_cee19b15",
         "filename": "Interface.cpp",
         "patchSetId": 4
