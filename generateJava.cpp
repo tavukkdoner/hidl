@@ -609,10 +609,21 @@ status_t AST::generateJava(
         if (!needsCallback && returnsValue) {
             const NamedReference<Type>* returnArg = method->results()[0];
 
-            out << returnArg->type().getJavaType()
+            // FIXME BUG Actual type for efficient parcelling by HwParcel
+            out << returnArg->type().getJavaType(false /* forInitializer */)
                 << " _hidl_out_"
                 << returnArg->name()
                 << " = ";
+
+            // FIXME BUG
+            // Cast the return type to the implementation type. By making this assumption
+            // the implementation must be returning the implementaton type.
+            // Otherwise we need to parcel things like List<Foo> which is more efficient.
+            // if (returnArg->type().isVector()) {
+            //     out << "("
+            //         << returnArg->type().getJavaType(true /* forInitializer */)
+            //         << ")";
+            // }
         }
 
         out << method->name()

@@ -326,7 +326,7 @@ bool Interface::fillHashChainMethod(Method *method) const {
         { { IMPL_INTERFACE, [this, digestType, chainType](auto &out) {
             std::vector<const Interface *> chain = typeChain();
             out << "return new "
-                << chainType->getJavaType(false /* forInitializer */)
+                << chainType->getJavaType(true /* forInitializer */)
                 << "(java.util.Arrays.asList(\n";
             out.indent(2, [&] {
                 // No need for dimensions when elements are explicitly provided.
