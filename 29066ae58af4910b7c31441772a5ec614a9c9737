@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e9b5951_69cf8500",
+        "filename": "VectorType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-12-04T19:33:57Z",
+      "side": 1,
+      "message": "this is trivial to fix",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 473,
+        "endChar": 94
+      },
+      "revId": "29066ae58af4910b7c31441772a5ec614a9c9737",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
