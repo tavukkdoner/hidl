@@ -29,6 +29,7 @@ import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
@@ -393,8 +394,7 @@ public final class HidlTestJava {
             expectedOutputVec.add(inputVec.get(1));
             expectedOutputVec.add(inputVec.get(0));
 
-            ArrayList<IBase.Foo> outputVec =
-                proxy.someMethodWithFooVectors(inputVec);
+            List<IBase.Foo> outputVec = proxy.someMethodWithFooVectors(inputVec);
 
             ExpectTrue(java.util.Objects.deepEquals(outputVec, expectedOutputVec));
         }
@@ -443,7 +443,7 @@ public final class HidlTestJava {
                 expectedOut.add(in.get(n - 1 - i));
             }
 
-            ArrayList<byte[]> out = proxy.someMethodTakingAVectorOfArray(in);
+            List<byte[]> out = proxy.someMethodTakingAVectorOfArray(in);
 
             ExpectTrue(out.size() == expectedOut.size());
             for  (int i = 0; i < n; ++i) {
@@ -504,7 +504,7 @@ public final class HidlTestJava {
             someBoolVec.add(false);
             someBoolVec.add(true);
 
-            ArrayList<Boolean> resultVec = proxy.someBoolVectorMethod(someBoolVec);
+            List<Boolean> resultVec = proxy.someBoolVectorMethod(someBoolVec);
             ExpectTrue(resultVec.get(0) == false);
             ExpectTrue(resultVec.get(1) == true);
             ExpectTrue(resultVec.get(2) == false);
@@ -538,7 +538,7 @@ public final class HidlTestJava {
             int[] outArray = proxy.doSomethingElse(paramArray);
             ExpectTrue(java.util.Objects.deepEquals(outArray, expectedOutArray));
 
-            ArrayList<Integer> outVec = proxy.mapThisVector(paramVec);
+            List<Integer> outVec = proxy.mapThisVector(paramVec);
             java.util.Objects.equals(outVec, expectedOutVec);
 
         }
@@ -607,7 +607,7 @@ public final class HidlTestJava {
             ExpectTrue(!t1.equals(t2));
         }
 
-        ArrayList<NestedStruct> structs = proxy.getNestedStructs();
+        List<NestedStruct> structs = proxy.getNestedStructs();
         ExpectTrue(structs.size() == 5);
         ExpectTrue(structs.get(1).matrices.size() == 6);
 
@@ -708,7 +708,7 @@ public final class HidlTestJava {
                 in.add(elem);
             }
 
-            ArrayList<byte[]> out = proxy.testByteVecs(in);
+            List<byte[]> out = proxy.testByteVecs(in);
             ExpectTrue(in.equals(out));
         }
 
@@ -726,7 +726,7 @@ public final class HidlTestJava {
                 in.add(elem);
             }
 
-            ArrayList<boolean[]> out = proxy.testBooleanVecs(in);
+            List<boolean[]> out = proxy.testBooleanVecs(in);
             ExpectTrue(in.equals(out));
         }
 
@@ -744,7 +744,7 @@ public final class HidlTestJava {
                 in.add(elem);
             }
 
-            ArrayList<double[]> out = proxy.testDoubleVecs(in);
+            List<double[]> out = proxy.testDoubleVecs(in);
             ExpectTrue(in.equals(out));
         }
 
@@ -827,8 +827,7 @@ public final class HidlTestJava {
             return fooOutput;
         }
 
-        public ArrayList<IBase.Foo> someMethodWithFooVectors(
-                ArrayList<IBase.Foo> fooInput) {
+        public List<IBase.Foo> someMethodWithFooVectors(List<IBase.Foo> fooInput) {
             Log.d(TAG, "Baz someMethodWithFooVectors " + fooInput.toString());
 
             ArrayList<IBase.Foo> fooOutput = new ArrayList<IBase.Foo>();
@@ -851,8 +850,7 @@ public final class HidlTestJava {
             return out;
         }
 
-        public ArrayList<byte[/* 6 */]> someMethodTakingAVectorOfArray(
-                ArrayList<byte[/* 6 */]> in) {
+        public List<byte[/* 6 */]> someMethodTakingAVectorOfArray(List<byte[/* 6 */]> in) {
             Log.d(TAG, "Baz someMethodTakingAVectorOfArray");
 
             int n = in.size();
@@ -909,7 +907,7 @@ public final class HidlTestJava {
             return out;
         }
 
-        public ArrayList<Boolean> someBoolVectorMethod(ArrayList<Boolean> x) {
+        public List<Boolean> someBoolVectorMethod(List<Boolean> x) {
             Log.d(TAG, "Baz someBoolVectorMethod(" + x.toString() + ")");
 
             ArrayList<Boolean> out = new ArrayList<Boolean>();
@@ -953,7 +951,7 @@ public final class HidlTestJava {
             return "Hello, world!";
         }
 
-        public ArrayList<Integer> mapThisVector(ArrayList<Integer> param) {
+        public List<Integer> mapThisVector(List<Integer> param) {
             Log.d(TAG, "mapThisVector " + param.toString());
 
             ArrayList<Integer> out = new ArrayList<Integer>();
@@ -975,17 +973,11 @@ public final class HidlTestJava {
             return in;
         }
 
-        public ArrayList<byte[]> testByteVecs(ArrayList<byte[]> in) {
-            return in;
-        }
+        public List<byte[]> testByteVecs(List<byte[]> in) { return in; }
 
-        public ArrayList<boolean[]> testBooleanVecs(ArrayList<boolean[]> in) {
-            return in;
-        }
+        public List<boolean[]> testBooleanVecs(List<boolean[]> in) { return in; }
 
-        public ArrayList<double[]> testDoubleVecs(ArrayList<double[]> in) {
-            return in;
-        }
+        public List<double[]> testDoubleVecs(List<double[]> in) { return in; }
 
         public byte returnABitField() {
             return 0;
@@ -996,7 +988,7 @@ public final class HidlTestJava {
         }
 
         @Override
-        public ArrayList<NestedStruct> getNestedStructs() throws RemoteException {
+        public List<NestedStruct> getNestedStructs() throws RemoteException {
             return new ArrayList<>();
         }
 
@@ -1048,7 +1040,7 @@ public final class HidlTestJava {
             return result;
         }
 
-        public ArrayList<String> haveAStringVec(ArrayList<String> vector) {
+        public List<String> haveAStringVec(List<String> vector) {
             Log.d(TAG, "haveAStringVec ["
                         + "\"" + vector.get(0) + "\", "
                         + "\"" + vector.get(1) + "\", "

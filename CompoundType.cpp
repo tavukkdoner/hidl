@@ -738,8 +738,7 @@ status_t CompoundType::emitJavaTypeDeclarations(
     size_t vecAlign, vecSize;
     VectorType::getAlignmentAndSizeStatic(&vecAlign, &vecSize);
 
-    out << "public static final java.util.ArrayList<"
-        << localName()
+    out << "public static final java.util.List<" << localName()
         << "> readVectorFromParcel(android.os.HwParcel parcel) {\n";
     out.indent();
 
@@ -816,9 +815,7 @@ status_t CompoundType::emitJavaTypeDeclarations(
 
     out << "public static final void writeVectorToParcel(\n";
     out.indent(2);
-    out << "android.os.HwParcel parcel, java.util.ArrayList<"
-        << localName()
-        << "> _hidl_vec) {\n";
+    out << "android.os.HwParcel parcel, java.util.List<" << localName() << "> _hidl_vec) {\n";
     out.unindent();
 
     out << "android.os.HwBlob _hidl_blob = new android.os.HwBlob("
