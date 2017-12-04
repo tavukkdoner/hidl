@@ -22,6 +22,30 @@
       "revId": "968cf3f6a05bb45f6bd088e7c545f646a1c4a000",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0135b867_141c33bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-12-04T18:49:56Z",
+      "side": 1,
+      "message": "Yeah, just muscle memory I guess.",
+      "parentUuid": "446b6a49_5da4aebf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "968cf3f6a05bb45f6bd088e7c545f646a1c4a000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
