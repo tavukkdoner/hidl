@@ -609,10 +609,8 @@ status_t AST::generateJava(
         if (!needsCallback && returnsValue) {
             const NamedReference<Type>* returnArg = method->results()[0];
 
-            out << returnArg->type().getJavaType()
-                << " _hidl_out_"
-                << returnArg->name()
-                << " = ";
+            out << returnArg->type().getJavaType(false /* forInitializer */) << " _hidl_out_"
+                << returnArg->name() << " = ";
         }
 
         out << method->name()
