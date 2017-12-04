@@ -110,8 +110,7 @@ std::string VectorType::getCppType(StorageMode mode,
     }
 }
 
-std::string VectorType::getJavaType(bool /* forInitializer */) const {
-
+std::string VectorType::getJavaType(bool forInitializer) const {
     std::string elementJavaType;
     if (mElementType->isArray()) {
         elementJavaType = mElementType->getJavaType();
@@ -119,9 +118,9 @@ std::string VectorType::getJavaType(bool /* forInitializer */) const {
         elementJavaType = mElementType->getJavaWrapperType();
     }
 
-    return "java.util.ArrayList<"
-        + elementJavaType
-        + ">";
+    const std::string type = forInitializer ? "java.util.ArrayList" : "java.util.List";
+
+    return type + "<" + elementJavaType + ">";
 }
 
 std::string VectorType::getVtsType() const {
@@ -470,6 +469,9 @@ void VectorType::emitJavaReaderWriter(
         const std::string &parcelObj,
         const std::string &argName,
         bool isReader) const {
+    // FIXME: need to add HwParcel parcel List<*> methods
+    const std::string hackName = "(" + getJavaType(true /* forInitializer */) + ")" + argName;
+
     if (mElementType->isCompoundType()) {
 
         if (isReader) {
@@ -478,12 +480,8 @@ void VectorType::emitJavaReaderWriter(
                 << parcelObj
                 << ");\n";
         } else {
-            out << mElementType->getJavaType()
-                << ".writeVectorToParcel("
-                << parcelObj
-                << ", "
-                << argName
-                << ");\n";
+            out << mElementType->getJavaType() << ".writeVectorToParcel(" << parcelObj << ", ";
+            out << hackName << ");\n";
         }
 
         return;
@@ -493,9 +491,7 @@ void VectorType::emitJavaReaderWriter(
         size_t align, size;
         getAlignmentAndSize(&align, &size);
         if (isReader) {
-            out << " new "
-                << getJavaType(false /* forInitializer */)
-                << "();\n";
+            out << " new " << getJavaType(true /* forInitializer */) << "();\n";
         }
 
         out << "{\n";
@@ -534,26 +530,14 @@ void VectorType::emitJavaReaderWriter(
         return;
     }
 
-    emitJavaReaderWriterWithSuffix(
-            out,
-            parcelObj,
-            argName,
-            isReader,
-            mElementType->getJavaSuffix() + "Vector",
-            "" /* extra */);
+    emitJavaReaderWriterWithSuffix(out, parcelObj, hackName, isReader,
+                                   mElementType->getJavaSuffix() + "Vector", "" /* extra */);
 }
 
 void VectorType::emitJavaFieldInitializer(
         Formatter &out, const std::string &fieldName) const {
-    std::string javaType = getJavaType(false /* forInitializer */);
-
-    out << "final "
-        << javaType
-        << " "
-        << fieldName
-        << " = new "
-        << javaType
-        << "();\n";
+    out << "final " << getJavaType(false /* forInitializer */) << " " << fieldName << " = new "
+        << getJavaType(true /* forInitializer */) << "();\n";
 }
 
 void VectorType::emitJavaFieldReaderWriter(
