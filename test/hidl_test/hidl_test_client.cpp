@@ -67,6 +67,7 @@
 #include <hidl/ServiceManagement.h>
 #include <hidl/Status.h>
 #include <hidlmemory/HidlMemoryToken.h>
+#include <hidlmemory/MemoryDealer.h>
 #include <hidlmemory/mapping.h>
 
 #include <utils/Condition.h>
@@ -115,6 +116,7 @@ using ::android::hardware::hidl_array;
 using ::android::hardware::hidl_death_recipient;
 using ::android::hardware::hidl_memory;
 using ::android::hardware::HidlMemory;
+using ::android::hardware::HidlMemoryDealer;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hidl::allocator::V1_0::IAllocator;
@@ -979,6 +981,41 @@ TEST_F(HidlTest, MemoryBlock) {
     EXPECT_TRUE(cache->validCached(token));
     EXPECT_TRUE(cache->unlock(token));
     EXPECT_FALSE(cache->cached(token));
+}
+
+TEST_F(HidlTest, MemoryDealer) {
+    hidl_memory m1, m2;
+    // test MemoryDealer
+    ashmemAllocator->allocate(2048, [&m1](bool success, const hidl_memory& mem) {
+        ASSERT_TRUE(success);
+        m1 = mem;
+    });
+
+    ashmemAllocator->allocate(4096, [&m2](bool success, const hidl_memory& mem) {
+        ASSERT_TRUE(success);
+        m2 = mem;
+    });
+
+    sp<HidlMemoryDealer> dealer;
+
+    // m1 does not statisfy the alignment requirement and should fail.
+    dealer = HidlMemoryDealer::getInstance(m1);
+    EXPECT_EQ(dealer, nullptr);
+
+    dealer = HidlMemoryDealer::getInstance(m2);
+    EXPECT_NE(dealer, nullptr);
+
+    EXPECT_EQ(dealer->heap()->getSize(), 4096ULL);
+    MemoryBlock blk = dealer->allocate(1024);
+    EXPECT_TRUE(HidlMemoryDealer::isOk(blk));
+    MemoryBlock blk2 = dealer->allocate(2048);
+    EXPECT_TRUE(HidlMemoryDealer::isOk(blk2));
+
+    MemoryBlock blk3 = dealer->allocate(2048);
+    EXPECT_FALSE(HidlMemoryDealer::isOk(blk3));
+    dealer->deallocate(blk2.offset);
+    blk3 = dealer->allocate(2048);
+    EXPECT_TRUE(HidlMemoryDealer::isOk(blk3));
 }
 
 TEST_F(HidlTest, NullSharedMemory) {
