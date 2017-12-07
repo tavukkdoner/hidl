@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34137a34_6aaf5ea1",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-12-07T18:53:33Z",
+      "side": 1,
+      "message": "alphabetical (one up) please",
+      "revId": "b8e08b3f1f1ae85c969f1c8db79e8fc75c4a43e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0e41f5_8f9fca48",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-12-07T18:53:33Z",
+      "side": 1,
+      "message": "maybe talk. We might also want RAII semantics for htis",
+      "range": {
+        "startLine": 980,
+        "startChar": 16,
+        "endLine": 980,
+        "endChar": 36
+      },
+      "revId": "b8e08b3f1f1ae85c969f1c8db79e8fc75c4a43e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
