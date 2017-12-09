@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5b2858_a774d5f5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-12-09T00:54:25Z",
+      "side": 1,
+      "message": "andih, do you know or care why these were final?",
+      "range": {
+        "startLine": 262,
+        "startChar": 12,
+        "endLine": 262,
+        "endChar": 17
+      },
+      "revId": "d56d53fb883acb2b32027db2ef30e52c7fda8a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
