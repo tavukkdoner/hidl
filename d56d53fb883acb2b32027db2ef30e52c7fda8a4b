@@ -22,6 +22,30 @@
       "revId": "d56d53fb883acb2b32027db2ef30e52c7fda8a4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc81bb7c_352e3e12",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2017-12-11T17:29:05Z",
+      "side": 1,
+      "message": "IIRC the object holding the data was only created once and then just mutated afterwards, the final enforces this. As a side effect I know that it\u0027ll never be null.",
+      "parentUuid": "aa5b2858_a774d5f5",
+      "range": {
+        "startLine": 262,
+        "startChar": 12,
+        "endLine": 262,
+        "endChar": 17
+      },
+      "revId": "d56d53fb883acb2b32027db2ef30e52c7fda8a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
