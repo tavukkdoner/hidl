@@ -73,6 +73,12 @@ struct EnumType : public Scope {
     status_t validate() const override;
     status_t validateUniqueNames() const;
 
+    void emitValidator(
+        Formatter &out,
+        const std::string &name,
+        const std::string &dataTag,
+        bool isReader) const;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,

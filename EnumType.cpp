@@ -201,6 +201,42 @@ LocalIdentifier *EnumType::lookupIdentifier(const std::string &name) const {
     return nullptr;
 }
 
+void EnumType::emitValidator(
+        Formatter &out,
+        const std::string &name,
+        const std::string &dataTag,
+        bool isReader) const {
+
+    // Doing both in and out because Java HIDL<->HIDL is not in standard Android.
+    // Further in case the values are constructed in some other means.
+    // Must do this after in order to actually get the enum value.
+    out.block([&] {
+        out << "bool isOkay = false;\n";
+        out << "for (const auto& value : ::android::hardware::hidl_enum_iterator<"
+            << fullName()
+            << ">()) ";
+        out.block([&] {
+            out.sIf("value == " + name, [&] {
+                out << "isOkay = true; break;\n";
+            }).endl();
+        }).endl();
+        // :( would have been nice to have kept this LOG_ALWAYS_FATAL from the beginning
+        // even at the computational cost.
+        out << "if (!isOkay) ALOGE(\"Framework-only OTA breaker. Bad enum value "
+            << (isReader ? "recieved" : "sent")
+            << " in method %s Expecting type "
+            << fullName()
+            << " but got value %s\", "
+            << dataTag
+            << ", "
+            << "std::to_string(static_cast<typename std::underlying_type<"
+            << fullName()
+            << ">::type>("
+            << name
+            << ")).c_str());";
+    }).endl().endl();
+}
+
 void EnumType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -219,6 +255,8 @@ void EnumType::emitReaderWriter(
             isReader,
             mode,
             true /* needsCast */);
+
+    emitValidator(out, name, "_hidl_FUNCTION_NAME.c_str()", isReader);
 }
 
 void EnumType::emitJavaFieldReaderWriter(
