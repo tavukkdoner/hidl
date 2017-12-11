@@ -1022,6 +1022,8 @@ void AST::generateStaticProxyMethodSource(Formatter& out, const std::string& kla
 
     out.indent();
 
+    out << "const std::string _hidl_FUNCTION_NAME = \"" << method->name() << "\";\n";
+
     out << "#ifdef __ANDROID_DEBUGGABLE__\n";
     out << "bool mEnableInstrumentation = _hidl_this_instrumentor->isInstrumentationEnabled();\n";
     out << "const auto &mInstrumentationCallbacks = _hidl_this_instrumentor->getInstrumentationCallbacks();\n";
@@ -1407,6 +1409,8 @@ void AST::generateStaticStubMethodSource(Formatter& out, const FQName& fqName,
         << "TransactCallback _hidl_cb) {\n";
 
     out.unindent();
+
+    out << "const std::string _hidl_FUNCTION_NAME = \"" << method->name() << "\";\n";
 
     out << "#ifdef __ANDROID_DEBUGGABLE__\n";
     out << "bool mEnableInstrumentation = _hidl_this->isInstrumentationEnabled();\n";
