@@ -56,6 +56,12 @@ struct CompoundType : public Scope {
 
     std::string getVtsType() const override;
 
+    void emitValidator(
+        Formatter &out,
+        const std::string& name,
+        bool nameIsPointer,
+        bool isReader) const;
+
     void emitReaderWriter(
             Formatter &out,
             const std::string &name,

@@ -17,6 +17,7 @@
 #include "CompoundType.h"
 
 #include "ArrayType.h"
+#include "EnumType.h"
 #include "VectorType.h"
 
 #include <android-base/logging.h>
@@ -211,6 +212,33 @@ void CompoundType::emitReaderWriter(
                                      isReader, mode, parentName, "0 /* parentOffset */");
         }
     }
+
+    emitValidator(out, name, isReader, isReader);
+}
+
+void CompoundType::emitValidator(
+    Formatter &out,
+    const std::string& name,
+    bool nameIsPointer,
+    bool isReader) const {
+    if (mStyle != STYLE_STRUCT) return;
+
+    for (const auto& field : *mFields) {
+        const auto fieldName = name + (nameIsPointer ? "->" : ".") + field->name();
+
+        if (field->type().isCompoundType()) {
+            CompoundType* compoundType = (CompoundType*) &field->type();
+            compoundType->emitValidator(out, fieldName, false /* nameIsPointer */, isReader);
+            continue;
+        }
+
+        if (!field->type().isEnum()) continue;
+
+        EnumType* type = (EnumType*) &field->type();
+        type->emitValidator(out, fieldName,
+            "\"field in " + name + "\"", isReader);
+    }
+
 }
 
 void CompoundType::emitReaderWriterEmbedded(
