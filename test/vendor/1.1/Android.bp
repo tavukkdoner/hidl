@@ -5,12 +5,16 @@ hidl_interface {
     owner: "some-owner-name",
     root: "hidl.tests",
     srcs: [
+        "types.hal",
         "IVendor.hal",
     ],
     interfaces: [
         "android.hardware.tests.baz@1.0",
         "android.hidl.base@1.0",
         "hidl.tests.vendor@1.0",
+    ],
+    types: [
+        "A",
     ],
     gen_java: true,
 }
