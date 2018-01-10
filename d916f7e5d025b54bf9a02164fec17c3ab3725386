@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3505063e_815e7a82",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-01-10T02:14:12Z",
+      "side": 1,
+      "message": "nit: we usually do one per line",
+      "range": {
+        "startLine": 987,
+        "startChar": 3,
+        "endLine": 987,
+        "endChar": 23
+      },
+      "revId": "d916f7e5d025b54bf9a02164fec17c3ab3725386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01cc35fd_2eb51972",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-01-10T02:14:12Z",
+      "side": 1,
+      "message": "EXPECT_OK",
+      "range": {
+        "startLine": 989,
+        "startChar": 21,
+        "endLine": 989,
+        "endChar": 29
+      },
+      "revId": "d916f7e5d025b54bf9a02164fec17c3ab3725386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec4a0f0_65276aab",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-01-10T02:14:12Z",
+      "side": 1,
+      "message": "expected, actual\nEXPECT_EQ(nullptr, dealer.get())\n\nsame below",
+      "range": {
+        "startLine": 1003,
+        "startChar": 4,
+        "endLine": 1003,
+        "endChar": 13
+      },
+      "revId": "d916f7e5d025b54bf9a02164fec17c3ab3725386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e312185d_87f75ec6",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-01-10T02:14:12Z",
+      "side": 1,
+      "message": "move into contexpr? same for the other memory values used above \u0027kMemorySize1\u0027 for example",
+      "range": {
+        "startLine": 1008,
+        "startChar": 41,
+        "endLine": 1008,
+        "endChar": 48
+      },
+      "revId": "d916f7e5d025b54bf9a02164fec17c3ab3725386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
