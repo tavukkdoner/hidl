@@ -113,6 +113,7 @@ using ::android::hardware::Return;
 using ::android::hardware::Void;
 using ::android::hardware::hidl_array;
 using ::android::hardware::hidl_death_recipient;
+using ::android::hardware::hidl_identifier;
 using ::android::hardware::hidl_memory;
 using ::android::hardware::HidlMemory;
 using ::android::hardware::hidl_string;
@@ -978,6 +979,10 @@ TEST_F(HidlTest, FooConvertToBoolIfSmallTest) {
         EXPECT_EQ(IFoo::Discriminator::INT, res[3].discriminator);
         EXPECT_EQ(u[3].intValue, res[3].value.intValue);
     }));
+}
+
+TEST_F(HidlTest, IdentifierTest) {
+    
 }
 
 TEST_F(HidlTest, FooDoThisTest) {
