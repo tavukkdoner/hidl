@@ -80,6 +80,7 @@ cc_library_host_shared {
         "EnumType.cpp",
         "HandleType.cpp",
         "HidlTypeAssertion.cpp",
+        "IdentifierType.cpp",
         "Interface.cpp",
         "Location.cpp",
         "MemoryType.cpp",

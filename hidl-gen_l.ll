@@ -37,6 +37,7 @@ FQNAME              ({COMPONENT}|{VERSION})(({DOT}|":"+){COMPONENT}|{VERSION})*
 #include "DeathRecipientType.h"
 #include "EnumType.h"
 #include "HandleType.h"
+#include "IdentifierType.h"
 #include "MemoryType.h"
 #include "Method.h"
 #include "PointerType.h"
@@ -100,8 +101,9 @@ using token = yy::parser::token;
 "typedef"           { return token::TYPEDEF; }
 "union"             { return token::UNION; }
 "bitfield"          { yylval->templatedType = new BitFieldType(*scope); return token::TEMPLATED; }
-"vec"               { yylval->templatedType = new VectorType(*scope); return token::TEMPLATED; }
+"identifier"        { yylval->type = new IdentifierType(*scope); return token::TEMPLATED; }
 "ref"               { yylval->templatedType = new RefType(*scope); return token::TEMPLATED; }
+"vec"               { yylval->templatedType = new VectorType(*scope); return token::TEMPLATED; }
 "oneway"            { return token::ONEWAY; }
 
 "bool"              { SCALAR_TYPE(KIND_BOOL); }
