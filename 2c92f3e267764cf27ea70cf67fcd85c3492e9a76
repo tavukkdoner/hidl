@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ce06198_e3abc90f",
+        "filename": "IdentifierType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-01-31T18:24:20Z",
+      "side": 1,
+      "message": "this is why this is still marked as \u0027WIP\u0027 will fix after design is approved",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "2c92f3e267764cf27ea70cf67fcd85c3492e9a76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
