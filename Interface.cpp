@@ -67,6 +67,9 @@ enum {
     HIDL_DEBUG_TRANSACTION                    = B_PACK_CHARS(0x0f, 'D', 'B', 'G'),
     HIDL_HASH_CHAIN_TRANSACTION               = B_PACK_CHARS(0x0f, 'H', 'S', 'H'),
     LAST_HIDL_TRANSACTION   = 0x0fffffff,
+
+    /////////////////// Flag(s) - DO NOT CHANGE
+    FLAG_ONEWAY = 0x00000001,
 };
 
 Interface::Interface(const char* localName, const FQName& fullName, const Location& location,
