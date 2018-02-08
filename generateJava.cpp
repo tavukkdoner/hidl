@@ -43,17 +43,13 @@ void AST::emitJavaReaderWriter(Formatter& out, const std::string& parcelObj,
             isReader);
 }
 
-status_t AST::generateJavaTypes(const std::string& limitToType) const {
+status_t AST::generateJavaTypes() const {
     // Splits types.hal up into one java file per declared type.
 
     for (const auto& type : mRootScope.getSubTypes()) {
         std::string typeName = type->localName();
 
         if (type->isTypeDef()) {
-            continue;
-        }
-
-        if (!limitToType.empty() && typeName != limitToType) {
             continue;
         }
 
@@ -123,7 +119,7 @@ void emitGetService(
     }).endl().endl();
 }
 
-status_t AST::generateJava(const std::string& limitToType) const {
+status_t AST::generateJava() const {
     if (!isJavaCompatible()) {
         fprintf(stderr,
                 "ERROR: This interface is not Java compatible. The Java backend"
@@ -136,7 +132,7 @@ status_t AST::generateJava(const std::string& limitToType) const {
     }
 
     if (!AST::isInterface()) {
-        return generateJavaTypes(limitToType);
+        return generateJavaTypes();
     }
 
     const Interface* iface = mRootScope.getInterface();

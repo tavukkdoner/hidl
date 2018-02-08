@@ -131,8 +131,8 @@ struct AST {
     status_t generateCppAdapterHeader() const;
     status_t generateCppAdapterSource() const;
 
-    status_t generateJava(const std::string& limitToType) const;
-    status_t generateJavaTypes(const std::string& limitToType) const;
+    status_t generateJava() const;
+    status_t generateJavaTypes() const;
 
     void getImportedPackages(std::set<FQName> *importSet) const;
 

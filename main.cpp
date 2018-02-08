@@ -61,19 +61,7 @@ static status_t generateSourcesForFile(
         const std::string &lang) {
     CHECK(fqName.isFullyQualified());
 
-    AST *ast;
-    std::string limitToType;
-
-    if (fqName.name().find("types.") == 0) {
-        CHECK(lang == "java");  // Already verified in validate().
-
-        limitToType = fqName.name().substr(strlen("types."));
-
-        FQName typesName = fqName.getTypesForPackage();
-        ast = coordinator->parse(typesName);
-    } else {
-        ast = coordinator->parse(fqName);
-    }
+    AST* ast = coordinator->parse(fqName);
 
     if (ast == NULL) {
         fprintf(stderr,
@@ -114,7 +102,7 @@ static status_t generateSourcesForFile(
         return ast->generateCppAdapterSource();
     }
     if (lang == "java") {
-        return ast->generateJava(limitToType);
+        return ast->generateJava();
     }
     if (lang == "vts") {
         return ast->generateVts();
@@ -610,35 +598,25 @@ static status_t generateAndroidBpImplForPackage(const FQName& packageFQName, con
     return OK;
 }
 
-bool validateForSource(
-        const FQName &fqName, const std::string &language) {
+bool validateForSource(const FQName& fqName, const std::string& /* language */) {
     if (fqName.package().empty()) {
-        fprintf(stderr, "ERROR: Expecting package name\n");
+        fprintf(stderr, "ERROR: Expecting package name: %s\n", fqName.string().c_str());
         return false;
     }
 
     if (fqName.version().empty()) {
-        fprintf(stderr, "ERROR: Expecting package version\n");
+        fprintf(stderr, "ERROR: Expecting package version: %s\n", fqName.string().c_str());
         return false;
     }
 
-    const std::string &name = fqName.name();
-    if (!name.empty()) {
-        if (name.find('.') == std::string::npos) {
-            return true;
-        }
+    if (!fqName.valueName().empty()) {
+        fprintf(stderr, "ERROR: Expecting no value name: %s\n", fqName.string().c_str());
+        return false;
+    }
 
-        if (language != "java" || name.find("types.") != 0) {
-            // When generating java sources for "types.hal", output can be
-            // constrained to just one of the top-level types declared
-            // by using the extended syntax
-            // android.hardware.Foo@1.0::types.TopLevelTypeName.
-            // In all other cases (different language, not 'types') the dot
-            // notation in the name is illegal in this context.
-            return false;
-        }
-
-        return true;
+    if (fqName.names().size() > 1) {
+        fprintf(stderr, "ERROR: Not expecting a sub-type: %s\n", fqName.string().c_str());
+        return false;
     }
 
     return true;
