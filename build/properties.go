@@ -31,6 +31,7 @@ type genruleProperties struct {
 	Cmd   *string
 	Srcs  []string
 	Out   []string
+	Depfile *bool
 }
 
 type ccProperties struct {

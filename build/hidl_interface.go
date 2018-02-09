@@ -177,7 +177,7 @@ func removeCoreDependencies(mctx android.LoadHookContext, dependencies []string)
 }
 
 func hidlGenCommand(lang string, roots []string, name *fqName) *string {
-	cmd := "$(location hidl-gen) -o $(genDir)"
+	cmd := "$(location hidl-gen) -d $(depfile) -o $(genDir)"
 	cmd += " -L" + lang
 	cmd += " " + strings.Join(wrap("-r", roots, ""), " ")
 	cmd += " " + name.string()
@@ -227,6 +227,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 
 	mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 		Name:  proptools.StringPtr(name.sourcesName()),
+		Depfile: proptools.BoolPtr(true),
 		Owner: i.properties.Owner,
 		Tools: []string{"hidl-gen"},
 		Cmd:   hidlGenCommand("c++-sources", roots, name),
@@ -236,6 +237,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	})
 	mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 		Name:  proptools.StringPtr(name.headersName()),
+		Depfile: proptools.BoolPtr(true),
 		Owner: i.properties.Owner,
 		Tools: []string{"hidl-gen"},
 		Cmd:   hidlGenCommand("c++-headers", roots, name),
@@ -278,6 +280,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	if shouldGenerateJava {
 		mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 			Name:  proptools.StringPtr(name.javaSourcesName()),
+		Depfile: proptools.BoolPtr(true),
 			Owner: i.properties.Owner,
 			Tools: []string{"hidl-gen"},
 			Cmd:   hidlGenCommand("java", roots, name),
@@ -298,6 +301,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	if shouldGenerateJavaConstants {
 		mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 			Name:  proptools.StringPtr(name.javaConstantsSourcesName()),
+		Depfile: proptools.BoolPtr(true),
 			Owner: i.properties.Owner,
 			Tools: []string{"hidl-gen"},
 			Cmd:   hidlGenCommand("java-constants", roots, name),
@@ -315,6 +319,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 
 	mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 		Name:  proptools.StringPtr(name.adapterHelperSourcesName()),
+		Depfile: proptools.BoolPtr(true),
 		Owner: i.properties.Owner,
 		Tools: []string{"hidl-gen"},
 		Cmd:   hidlGenCommand("c++-adapter-sources", roots, name),
@@ -323,6 +328,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	})
 	mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 		Name:  proptools.StringPtr(name.adapterHelperHeadersName()),
+		Depfile: proptools.BoolPtr(true),
 		Owner: i.properties.Owner,
 		Tools: []string{"hidl-gen"},
 		Cmd:   hidlGenCommand("c++-adapter-headers", roots, name),
@@ -361,6 +367,7 @@ func hidlInterfaceMutator(mctx android.LoadHookContext, i *hidlInterface) {
 	})
 	mctx.CreateModule(android.ModuleFactoryAdaptor(genrule.GenRuleFactory), &genruleProperties{
 		Name:  proptools.StringPtr(name.adapterSourcesName()),
+		Depfile: proptools.BoolPtr(true),
 		Owner: i.properties.Owner,
 		Tools: []string{"hidl-gen"},
 		Cmd:   hidlGenCommand("c++-adapter-main", roots, name),
