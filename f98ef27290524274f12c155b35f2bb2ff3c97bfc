@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97e0b0c1_2709e621",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-09T02:53:26Z",
+      "side": 1,
+      "message": "I may change this format to be more readable. The point is that you can enumerate the files that hidl-gen will output and therefore add a couple more things (like a dry run or, what I\u0027m doing this for, writing proper depfiles)",
+      "range": {
+        "startLine": 891,
+        "startChar": 7,
+        "endLine": 897,
+        "endChar": 10
+      },
+      "revId": "f98ef27290524274f12c155b35f2bb2ff3c97bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
