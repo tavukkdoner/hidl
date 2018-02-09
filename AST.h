@@ -119,13 +119,18 @@ struct AST {
 
     status_t gatherReferencedTypes();
 
-    status_t generateCpp() const;
-    status_t generateCppHeaders() const;
-    status_t generateCppSources() const;
+    // status_t generateCpp() const;
+    // status_t generateCppHeaders() const;
+    status_t generateCppSource(Formatter& out) const;
 
-    status_t generateCppImpl() const;
-    status_t generateCppImplHeader() const;
-    status_t generateCppImplSource() const;
+    status_t generateInterfaceHeader(Formatter& out) const;
+    status_t generateHwBinderHeader(Formatter& out) const;
+    status_t generateStubHeader(Formatter& out) const;
+    status_t generateProxyHeader(Formatter& out) const;
+    status_t generatePassthroughHeader(Formatter& out) const;
+
+    status_t generateCppImplHeader(Formatter& out) const;
+    status_t generateCppImplSource(Formatter& out) const;
 
     status_t generateCppAdapter() const;
     status_t generateCppAdapterHeader() const;
@@ -249,12 +254,6 @@ struct AST {
     void enterLeaveNamespace(Formatter &out, bool enter) const;
 
     static void generateCheckNonNull(Formatter &out, const std::string &nonNull);
-
-    status_t generateInterfaceHeader() const;
-    status_t generateHwBinderHeader() const;
-    status_t generateStubHeader() const;
-    status_t generateProxyHeader() const;
-    status_t generatePassthroughHeader() const;
 
     status_t generateTypeSource(
             Formatter &out, const std::string &ifaceName) const;
