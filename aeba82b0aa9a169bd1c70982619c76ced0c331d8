@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4841c1c3_01b235b8",
+        "filename": "main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-12T18:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd05eab_6b877716",
+      "range": {
+        "startLine": 159,
+        "startChar": 16,
+        "endLine": 159,
+        "endChar": 24
+      },
+      "revId": "aeba82b0aa9a169bd1c70982619c76ced0c331d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af9dc90f_1ab364a5",
         "filename": "main.cpp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-12T15:49:20Z",
       "side": 1,
       "message": "rhs",
+      "range": {
+        "startLine": 776,
+        "startChar": 26,
+        "endLine": 776,
+        "endChar": 29
+      },
+      "revId": "aeba82b0aa9a169bd1c70982619c76ced0c331d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28fc29ba_9d55455c",
+        "filename": "main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-12T18:03:44Z",
+      "side": 1,
+      "message": "Good catch, these are only used for legacy targets, so I didn\u0027t notice.",
+      "parentUuid": "af9dc90f_1ab364a5",
       "range": {
         "startLine": 776,
         "startChar": 26,
