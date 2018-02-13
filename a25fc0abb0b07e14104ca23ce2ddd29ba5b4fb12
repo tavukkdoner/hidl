@@ -16,6 +16,24 @@
       "revId": "a25fc0abb0b07e14104ca23ce2ddd29ba5b4fb12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69fdb39_d3b6a1fc",
+        "filename": "test/hidl_test/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-13T23:54:52Z",
+      "side": 1,
+      "message": "There are only 4-5 cases of this in all of Android. Might be best to just merge this mess for now.",
+      "parentUuid": "72e30519_4d1cb854",
+      "revId": "a25fc0abb0b07e14104ca23ce2ddd29ba5b4fb12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
