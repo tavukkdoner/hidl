@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72e30519_4d1cb854",
+        "filename": "test/hidl_test/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2018-02-13T23:52:12Z",
+      "side": 1,
+      "message": "We\u0027ve got a few options here:\n\n1) have this mess. Though the 32_modules could move into LOCAL_REQUIRED_MODULES, which would simplify this.\n2) Implement LOCAL_REQUIRED_MODULES_32 / LOCAL_REQUIRED_MODULES_64. Shouldn\u0027t be too difficult, just hadn\u0027t been necessary. That would remove another couple lines.\n3) Implement the :64/:32-type suffixes in a way that makes them optional if that architecture isn\u0027t configured. Could even add one like \u0027:all\u0027 if this is common.",
+      "revId": "a25fc0abb0b07e14104ca23ce2ddd29ba5b4fb12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
