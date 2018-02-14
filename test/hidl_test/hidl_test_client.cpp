@@ -304,7 +304,7 @@ class HidlEnvironment : public ::testing::Environment {
 public:
     sp<IServiceManager> manager;
     sp<ITokenManager> tokenManager;
-    sp<IAllocator> ashmemAllocator;
+    std::vector<sp<IAllocator>> allocators;
     sp<IMemoryTest> memoryTest;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
@@ -333,9 +333,15 @@ public:
         ASSERT_NE(tokenManager, nullptr);
         ASSERT_TRUE(tokenManager->isRemote()); // tokenManager is always remote
 
-        ashmemAllocator = IAllocator::getService("ashmem");
+        sp<IAllocator> ashmemAllocator = IAllocator::getService("ashmem");
         ASSERT_NE(ashmemAllocator, nullptr);
         ASSERT_TRUE(ashmemAllocator->isRemote()); // allocator is always remote
+
+        sp<IAllocator> ionAllocator = IAllocator::getService("ion");
+        ASSERT_NE(ionAllocator, nullptr);
+        ASSERT_TRUE(ionAllocator->isRemote());  // allocator is always remote
+
+        allocators = {ashmemAllocator, ionAllocator};
 
         // getStub is true if we are in passthrough mode to skip checking
         // binderized server, false for binderized mode.
@@ -393,7 +399,7 @@ class HidlTest : public ::testing::Test {
 public:
     sp<IServiceManager> manager;
     sp<ITokenManager> tokenManager;
-    sp<IAllocator> ashmemAllocator;
+    std::vector<sp<IAllocator>> allocators;
     sp<IMemoryTest> memoryTest;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
@@ -409,7 +415,7 @@ public:
         ALOGI("Test setup beginning...");
         manager = gHidlEnvironment->manager;
         tokenManager = gHidlEnvironment->tokenManager;
-        ashmemAllocator = gHidlEnvironment->ashmemAllocator;
+        allocators = gHidlEnvironment->allocators;
         memoryTest = gHidlEnvironment->memoryTest;
         fetcher = gHidlEnvironment->fetcher;
         foo = gHidlEnvironment->foo;
@@ -786,109 +792,115 @@ TEST_F(HidlTest, TestToken) {
 
 TEST_F(HidlTest, TestSharedMemory) {
     const uint8_t kValue = 0xCA;
-    hidl_memory mem_copy;
-    EXPECT_OK(ashmemAllocator->allocate(1024, [&](bool success, const hidl_memory& mem) {
-        EXPECT_EQ(success, true);
 
-        sp<IMemory> memory = mapMemory(mem);
+    for (const sp<IAllocator>& allocator : allocators) {
+        hidl_memory mem_copy;
+        EXPECT_OK(allocator->allocate(1024, [&](bool success, const hidl_memory& mem) {
+            EXPECT_EQ(success, true);
+
+            sp<IMemory> memory = mapMemory(mem);
+
+            EXPECT_NE(memory, nullptr);
+            if (memory == nullptr) return;
+
+            uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+            EXPECT_NE(data, nullptr);
+
+            EXPECT_EQ(memory->getSize(), mem.size());
+
+            memory->update();
+            memset(data, 0, memory->getSize());
+            memory->commit();
+
+            mem_copy = mem;
+            memoryTest->fillMemory(mem, kValue);
+
+            memory->read();
+            for (size_t i = 0; i < mem.size(); i++) {
+                EXPECT_EQ(kValue, data[i]);
+            }
+            memory->commit();
+        }));
+
+        // Test the memory persists after the call
+        sp<IMemory> memory = mapMemory(mem_copy);
 
         EXPECT_NE(memory, nullptr);
 
         uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
         EXPECT_NE(data, nullptr);
 
-        EXPECT_EQ(memory->getSize(), mem.size());
-
-        memory->update();
-        memset(data, 0, memory->getSize());
-        memory->commit();
-
-        mem_copy = mem;
-        memoryTest->fillMemory(mem, kValue);
-
         memory->read();
-        for (size_t i = 0; i < mem.size(); i++) {
+        for (size_t i = 0; i < mem_copy.size(); i++) {
             EXPECT_EQ(kValue, data[i]);
         }
         memory->commit();
-    }));
 
-    // Test the memory persists after the call
-    sp<IMemory> memory = mapMemory(mem_copy);
+        hidl_memory mem_move(std::move(mem_copy));
+        ASSERT_EQ(nullptr, mem_copy.handle());
+        ASSERT_EQ(0UL, mem_copy.size());
+        ASSERT_EQ("", mem_copy.name());
 
-    EXPECT_NE(memory, nullptr);
+        memory.clear();
+        memory = mapMemory(mem_move);
 
-    uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-    EXPECT_NE(data, nullptr);
+        EXPECT_NE(memory, nullptr);
 
-    memory->read();
-    for (size_t i = 0; i < mem_copy.size(); i++) {
-        EXPECT_EQ(kValue, data[i]);
+        data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+        EXPECT_NE(data, nullptr);
+
+        memory->read();
+        for (size_t i = 0; i < mem_move.size(); i++) {
+            EXPECT_EQ(kValue, data[i]);
+        }
+        memory->commit();
     }
-    memory->commit();
-
-    hidl_memory mem_move(std::move(mem_copy));
-    ASSERT_EQ(nullptr, mem_copy.handle());
-    ASSERT_EQ(0UL, mem_copy.size());
-    ASSERT_EQ("", mem_copy.name());
-
-    memory.clear();
-    memory = mapMemory(mem_move);
-
-    EXPECT_NE(memory, nullptr);
-
-    data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-    EXPECT_NE(data, nullptr);
-
-    memory->read();
-    for (size_t i = 0; i < mem_move.size(); i++) {
-        EXPECT_EQ(kValue, data[i]);
-    }
-    memory->commit();
 }
 
 TEST_F(HidlTest, BatchSharedMemory) {
     const uint8_t kValue = 0xCA;
     const uint64_t kBatchSize = 2;
-    hidl_vec<hidl_memory> batchCopy;
+    for (const sp<IAllocator>& allocator : allocators) {
+        hidl_vec<hidl_memory> batchCopy;
 
-    EXPECT_OK(ashmemAllocator->batchAllocate(1024, kBatchSize,
-        [&](bool success, const hidl_vec<hidl_memory>& batch) {
-            ASSERT_TRUE(success);
-            EXPECT_EQ(kBatchSize, batch.size());
+        EXPECT_OK(allocator->batchAllocate(
+            1024, kBatchSize, [&](bool success, const hidl_vec<hidl_memory>& batch) {
+                ASSERT_TRUE(success);
+                EXPECT_EQ(kBatchSize, batch.size());
 
-            for (uint64_t i = 0; i < batch.size(); i++) {
-                sp<IMemory> memory = mapMemory(batch[i]);
+                for (uint64_t i = 0; i < batch.size(); i++) {
+                    sp<IMemory> memory = mapMemory(batch[i]);
 
-                EXPECT_NE(nullptr, memory.get());
+                    EXPECT_NE(nullptr, memory.get());
 
-                uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-                EXPECT_NE(nullptr, data);
+                    uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+                    EXPECT_NE(nullptr, data);
 
-                EXPECT_EQ(memory->getSize(), batch[i].size());
+                    EXPECT_EQ(memory->getSize(), batch[i].size());
 
-                memory->update();
-                memset(data, kValue, memory->getSize());
-                memory->commit();
+                    memory->update();
+                    memset(data, kValue, memory->getSize());
+                    memory->commit();
+                }
+
+                batchCopy = batch;
+            }));
+
+        for (uint64_t i = 0; i < batchCopy.size(); i++) {
+            // Test the memory persists after the call
+            sp<IMemory> memory = mapMemory(batchCopy[i]);
+
+            EXPECT_NE(memory, nullptr);
+
+            uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+            EXPECT_NE(data, nullptr);
+
+            memory->read();
+            for (size_t i = 0; i < batchCopy[i].size(); i++) {
+                EXPECT_EQ(kValue, data[i]);
             }
-
-            batchCopy = batch;
-        }));
-
-    for (uint64_t i = 0; i < batchCopy.size(); i++) {
-        // Test the memory persists after the call
-        sp<IMemory> memory = mapMemory(batchCopy[i]);
-
-        EXPECT_NE(memory, nullptr);
-
-        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-        EXPECT_NE(data, nullptr);
-
-        memory->read();
-        for (size_t i = 0; i < batchCopy[i].size(); i++) {
-            EXPECT_EQ(kValue, data[i]);
+            memory->commit();
         }
-        memory->commit();
     }
 }
 
@@ -898,51 +910,53 @@ TEST_F(HidlTest, MemoryBlock) {
     using ::android::hardware::interfacesEqual;
     using ::android::hardware::toBinder;
 
-    sp<HidlMemory> mem;
-    EXPECT_OK(ashmemAllocator->allocate(1024, [&](bool success, const hidl_memory& _mem) {
-        ASSERT_TRUE(success);
-        mem = HidlMemory::getInstance(_mem);
-    }));
-    memoryTest->set(*mem);
-    Return<sp<IMemoryToken>> tokenRet = memoryTest->get();
-    EXPECT_OK(tokenRet);
-    sp<IMemoryToken> token = tokenRet;
-    EXPECT_NE(nullptr, token.get());
-    EXPECT_OK(token->get([&](const hidl_memory& mem) {
-        sp<IMemory> memory = mapMemory(mem);
+    for (const sp<IAllocator>& allocator : allocators) {
+        sp<HidlMemory> mem;
+        EXPECT_OK(allocator->allocate(1024, [&](bool success, const hidl_memory& _mem) {
+            ASSERT_TRUE(success);
+            mem = HidlMemory::getInstance(_mem);
+        }));
+        memoryTest->set(*mem);
+        Return<sp<IMemoryToken>> tokenRet = memoryTest->get();
+        EXPECT_OK(tokenRet);
+        sp<IMemoryToken> token = tokenRet;
+        EXPECT_NE(nullptr, token.get());
+        EXPECT_OK(token->get([&](const hidl_memory& mem) {
+            sp<IMemory> memory = mapMemory(mem);
 
-        EXPECT_NE(nullptr, memory.get());
+            EXPECT_NE(nullptr, memory.get());
 
-        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-        EXPECT_NE(data, nullptr);
+            uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+            EXPECT_NE(data, nullptr);
 
-        EXPECT_EQ(memory->getSize(), mem.size());
+            EXPECT_EQ(memory->getSize(), mem.size());
 
-        memory->update();
-        memset(data, 0, memory->getSize());
-        memory->commit();
+            memory->update();
+            memset(data, 0, memory->getSize());
+            memory->commit();
 
-        memoryTest->fillMemory(mem, kValue);
-        memory->commit();
-    }));
-    MemoryBlock blk = {token, 0x200 /* size */, 0x100 /* offset */};
-    EXPECT_OK(memoryTest->haveSomeMemoryBlock(blk, [&](const MemoryBlock& blkBack) {
-        sp<IMemoryToken> tokenBack = blkBack.token;
-        EXPECT_TRUE(interfacesEqual(token, tokenBack));
-        EXPECT_EQ(blkBack.size, 0x200ULL);
-        EXPECT_EQ(blkBack.offset, 0x100ULL);
-        blk = blkBack;
-    }));
+            memoryTest->fillMemory(mem, kValue);
+            memory->commit();
+        }));
+        MemoryBlock blk = {token, 0x200 /* size */, 0x100 /* offset */};
+        EXPECT_OK(memoryTest->haveSomeMemoryBlock(blk, [&](const MemoryBlock& blkBack) {
+            sp<IMemoryToken> tokenBack = blkBack.token;
+            EXPECT_TRUE(interfacesEqual(token, tokenBack));
+            EXPECT_EQ(blkBack.size, 0x200ULL);
+            EXPECT_EQ(blkBack.offset, 0x100ULL);
+            blk = blkBack;
+        }));
 
-    sp<IMemoryToken> mtoken = blk.token;
-    mtoken->get([&](const hidl_memory& mem) {
-        sp<IMemory> memory = mapMemory(mem);
-        uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
-        EXPECT_NE(data, nullptr);
-        for (size_t i = 0; i < mem.size(); i++) {
-            EXPECT_EQ(kValue, data[i]);
-        }
-    });
+        sp<IMemoryToken> mtoken = blk.token;
+        mtoken->get([&](const hidl_memory& mem) {
+            sp<IMemory> memory = mapMemory(mem);
+            uint8_t* data = static_cast<uint8_t*>(static_cast<void*>(memory->getPointer()));
+            EXPECT_NE(data, nullptr);
+            for (size_t i = 0; i < mem.size(); i++) {
+                EXPECT_EQ(kValue, data[i]);
+            }
+        });
+    }
 }
 
 TEST_F(HidlTest, NullSharedMemory) {
