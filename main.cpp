@@ -1350,8 +1350,9 @@ int main(int argc, char **argv) {
         status_t err = outputFormat->generate(fqName, &coordinator);
         if (err != OK) exit(1);
 
-        err = outputFormat->writeDepFile(fqName, &coordinator);
-        if (err != OK) exit(1);
+        // TODO(b/73359909): re-enable
+        // err = outputFormat->writeDepFile(fqName, &coordinator);
+        // if (err != OK) exit(1);
     }
 
     return 0;
