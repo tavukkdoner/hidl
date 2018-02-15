@@ -182,11 +182,12 @@ status_t Coordinator::writeDepFile(const std::string& forFile) const {
 
     Formatter out(file, 2 /* spacesPerIndent */);
     out << StringHelper::LTrim(forFile, mOutputPath) << ": \\\n";
-    out.indent([&] {
-        for (const std::string& file : mReadFiles) {
-            out << StringHelper::LTrim(file, mRootPath) << " \\\n";
-        }
-    });
+    // TODO(b/73359909): re-enable
+    // out.indent([&] {
+    //     for (const std::string& file : mReadFiles) {
+    //         out << StringHelper::LTrim(file, mRootPath) << " \\\n";
+    //     }
+    // });
     return OK;
 }
 
