@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2be872b4_dd23a9a1",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-15T22:13:04Z",
+      "side": 1,
+      "message": "error message for this is always given above",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "adaaf700ade9d86b35d01ce000591c211803e01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
