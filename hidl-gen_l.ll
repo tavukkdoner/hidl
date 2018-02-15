@@ -50,6 +50,7 @@ FQNAME              ({COMPONENT}|{VERSION})(({DOT}|":"+){COMPONENT}|{VERSION})*
 #include "hidl-gen_y.h"
 
 #include <assert.h>
+#include <iostream>
 
 using namespace android;
 using token = yy::parser::token;
@@ -184,6 +185,7 @@ status_t parseFile(AST *ast) {
     FILE *file = fopen(ast->getFilename().c_str(), "rb");
 
     if (file == nullptr) {
+        std::cerr << "ERROR: Could not open " << ast->getFilename() << "." << std::endl;
         return -errno;
     }
 
