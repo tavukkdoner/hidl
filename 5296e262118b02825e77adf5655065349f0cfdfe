@@ -22,6 +22,30 @@
       "revId": "5296e262118b02825e77adf5655065349f0cfdfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484f2f53_d9042988",
+        "filename": "build/properties.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-16T17:49:46Z",
+      "side": 1,
+      "message": "No, but these have already been checked by the build system. I\u0027ve been leaving them around just in case",
+      "parentUuid": "b3f92c0d_0d6596b1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "5296e262118b02825e77adf5655065349f0cfdfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
