@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a28ed1e1_f5c723fe",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2018-02-20T21:52:07Z",
+      "side": 1,
+      "message": "CHECK(err \u003d\u003d OK || ret \u003d\u003d nullptr); ?",
+      "revId": "9ce2c14fb1ea1d7524470c15adf23235e262ae6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "164e3414_21d9bc6c",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2018-02-20T21:52:07Z",
+      "side": 1,
+      "message": "std::unique_ptr\u003cFILE *, void(*)(FILE *)\u003e file(fopen..., fclose)?",
+      "revId": "9ce2c14fb1ea1d7524470c15adf23235e262ae6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6de731e3_86db730e",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2018-02-20T21:52:07Z",
+      "side": 1,
+      "message": "std::move(file), this may be overkill, but I\u0027m suprised to see you use a plain FILE *",
+      "revId": "9ce2c14fb1ea1d7524470c15adf23235e262ae6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
