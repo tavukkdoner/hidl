@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a5a0753_57830a39",
+        "filename": "test/error_test/references_broken_package/bad_package/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-20T20:37:05Z",
+      "side": 1,
+      "message": "previously this would allow the compilation to succeed because it defined the type that hidl-gen was looking for, and the parsing error in IFoo.hal would silently fail",
+      "revId": "5f5263b4e2458ca5d1013cdd5f553118be7904b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
