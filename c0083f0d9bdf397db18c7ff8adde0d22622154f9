@@ -16,6 +16,24 @@
       "revId": "c0083f0d9bdf397db18c7ff8adde0d22622154f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e7d7c9_072c95f6",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-20T22:29:38Z",
+      "side": 1,
+      "message": "Not used anywhere in hidl-gen right now. Appears to be defined in ADebug.h",
+      "parentUuid": "1b376a1e_6ea37acc",
+      "revId": "c0083f0d9bdf397db18c7ff8adde0d22622154f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
