@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75046614_652625b4",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-02-20T18:26:43Z",
+      "side": 0,
+      "message": "these are already randomized",
+      "range": {
+        "startLine": 1780,
+        "startChar": 38,
+        "endLine": 1780,
+        "endChar": 53
+      },
+      "revId": "3d846994f9b1b455276dce569d3161a9cb7b0bd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
