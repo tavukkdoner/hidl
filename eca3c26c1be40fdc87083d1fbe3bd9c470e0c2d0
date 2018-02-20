@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "324bafe6_c35a62f9",
+        "filename": "hidl-gen_l.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2018-02-20T21:45:45Z",
+      "side": 1,
+      "message": "I guest it builds now, but #include \u003cstdio.h\u003e for FILE?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "eca3c26c1be40fdc87083d1fbe3bd9c470e0c2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
