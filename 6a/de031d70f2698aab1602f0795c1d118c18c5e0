@@ -1,0 +1,9 @@
+Code-Review+2: Colin Cross <ccross@android.com>
+Code-Review+1: Andreas Huber <andih@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Dan Willemsen <dwillemsen@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 22 Feb 2018 22:18:54 +0000
+Reviewed-on: https://android-review.googlesource.com/623775
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
