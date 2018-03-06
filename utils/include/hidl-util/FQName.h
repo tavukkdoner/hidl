@@ -240,6 +240,7 @@ struct FQName {
     __attribute__((warn_unused_result)) bool parseVersion(const std::string& majorStr,
                                                           const std::string& minorStr);
     void clearVersion();
+    friend class FqInstance;
 };
 
 extern const FQName gIBaseFqName;
