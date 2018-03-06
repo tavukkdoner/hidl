@@ -93,7 +93,7 @@ bool FQName::isValidValueName() const {
 }
 
 bool FQName::isInterfaceName() const {
-    return !name().empty() && name()[0] == 'I';
+    return !mName.empty() && mName[0] == 'I' && mName.find('.') == std::string::npos;
 }
 
 bool FQName::setTo(const std::string &s) {
@@ -311,7 +311,6 @@ bool FQName::operator!=(const FQName &other) const {
 }
 
 std::string FQName::getInterfaceName() const {
-    CHECK(names().size() == 1) << "Must be a top level type";
     CHECK(isInterfaceName()) << mName;
 
     return mName;
