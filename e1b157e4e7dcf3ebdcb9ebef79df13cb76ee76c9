@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d7e161b_df52bfe2",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-06T23:17:50Z",
+      "side": 1,
+      "message": "It\u0027ll be a check (because of the other \u003d\u003d this-\u003estring()) case. I\u0027ll consider following this up if we move this function to parsing as well",
+      "parentUuid": "b273c0e0_671d645a",
+      "range": {
+        "startLine": 509,
+        "startChar": 8,
+        "endLine": 509,
+        "endChar": 73
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb78d76c_94aa614a",
         "filename": "utils/FQName.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9663b70d_4d2c3843",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-06T23:17:50Z",
+      "side": 1,
+      "message": "Using invalid allows me to use \u0027|\u003d\u0027 (there is no convenient \u0027X \u003d X unless Y\u0027 operator), also makes the patch on top of this work",
+      "parentUuid": "fb78d76c_94aa614a",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f99249d_aa7c205e",
         "filename": "utils/FQName.cpp",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-06T23:13:13Z",
       "side": 1,
       "message": "can we just return an empty string when it is invalid?\n\nfor example, the following code shouldn\u0027t crash:\n\nFQName fqName;\n// forget to use setTo somewhere\nLOG(WARNING) \u003c\u003c fqName.string();",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 53
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c72d860_c8f47021",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-06T23:17:50Z",
+      "side": 1,
+      "message": "This is fixed in the CL on top of this",
+      "parentUuid": "2f99249d_aa7c205e",
       "range": {
         "startLine": 281,
         "startChar": 0,
