@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b273c0e0_671d645a",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-06T23:13:13Z",
+      "side": 1,
+      "message": "nit: this assumes isValid, but fileName can be random strings (not \\w+)",
+      "range": {
+        "startLine": 509,
+        "startChar": 8,
+        "endLine": 509,
+        "endChar": 73
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb78d76c_94aa614a",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-06T23:13:13Z",
+      "side": 1,
+      "message": "mValid \u003d true \u003d\u003e invalid \u003d false\nfine :)",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f99249d_aa7c205e",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-06T23:13:13Z",
+      "side": 1,
+      "message": "can we just return an empty string when it is invalid?\n\nfor example, the following code shouldn\u0027t crash:\n\nFQName fqName;\n// forget to use setTo somewhere\nLOG(WARNING) \u003c\u003c fqName.string();",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 53
+      },
+      "revId": "e1b157e4e7dcf3ebdcb9ebef79df13cb76ee76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
