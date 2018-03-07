@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "449fd51e_d0bc766b",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T21:33:48Z",
+      "side": 1,
+      "message": "why extern? why not just not static.",
+      "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
