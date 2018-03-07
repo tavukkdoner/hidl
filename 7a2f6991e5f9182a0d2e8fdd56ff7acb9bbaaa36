@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b9b2b3_72d62516",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "Nice! This was intentional to hit the isValid check. Now that that doesn\u0027t exist (soon), we should move it everywhere.",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efff5cd_5d2d7a63",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "good catch. I think this might be duplicated somewhere in hidl-gen as well",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 84
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bece36_fdfdb35e",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "it doesn\u0027t cost much. Why not do it anyway? Even if it took 3us, I would want it for correctness. This shouldn\u0027t be executing on a critical boot path (it should be executing on its own, right?). In other circumstances, I don\u0027t think anyone cares about the performance",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5919ae5b_f1f89d2a",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "why not use FQName constructor for package + version + interface ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05138d7_81c3402c",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "at least macro define this?",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d7e2800_46c37f0a",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "consider inlining these. Also, since you\u0027re implementing three, implement them all. Right?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc76887_e5c02e84",
+        "filename": "utils/include/hidl-util/FqInstance.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:33:40Z",
+      "side": 1,
+      "message": "make it die or provide an error. Shouldn\u0027t it just return empty string?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
