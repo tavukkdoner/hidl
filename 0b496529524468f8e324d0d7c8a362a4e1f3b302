@@ -52,6 +52,24 @@
       "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45373087_874a6c88",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:38:22Z",
+      "side": 1,
+      "message": "No, they are not using FQName directly, but just happen to include the header indirectly.\n\nSee my use case above; with this it allows a client of libvintf to omit the libhidl-gen-utils dependency directly.",
+      "parentUuid": "146782c6_fcbcb8f4",
+      "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
