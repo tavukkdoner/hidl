@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "2bf1f6aa_baa4f3bb",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:48:53Z",
+      "side": 1,
+      "message": "I don\u0027t want to add CHECK(hasInterface()) here. But if you insist, I\u0027ll use mFqName.getInterfaceName()",
+      "parentUuid": "69bece36_fdfdb35e",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5919ae5b_f1f89d2a",
         "filename": "utils/FqInstance.cpp",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2018-03-07T22:33:40Z",
       "side": 1,
       "message": "why not use FQName constructor for package + version + interface ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd94b09_29a4677e",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:48:53Z",
+      "side": 1,
+      "message": "I wanted to go through the same checks from line 69-87... will fix.",
+      "parentUuid": "5919ae5b_f1f89d2a",
       "range": {
         "startLine": 96,
         "startChar": 10,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "0778a272_b39b53a8",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:48:53Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "e05138d7_81c3402c",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d7e2800_46c37f0a",
         "filename": "utils/FqInstance.cpp",
         "patchSetId": 1
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "728f9593_609cac9f",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:48:53Z",
+      "side": 1,
+      "message": "Implementing these three because FQName only implements these three\n\nAlso, operator\u003c isn\u0027t really used anywhere yet. I may just remove it...",
+      "parentUuid": "0d7e2800_46c37f0a",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bc76887_e5c02e84",
         "filename": "utils/include/hidl-util/FqInstance.h",
         "patchSetId": 1
@@ -151,6 +247,30 @@
       "writtenOn": "2018-03-07T22:33:40Z",
       "side": 1,
       "message": "make it die or provide an error. Shouldn\u0027t it just return empty string?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2673c3_5273b5a3",
+        "filename": "utils/include/hidl-util/FqInstance.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:48:53Z",
+      "side": 1,
+      "message": "It was UB because I write this code before you made the changes to FQName::string() (which used to die for the invalid case but just return empty string now). Will fix.",
+      "parentUuid": "0bc76887_e5c02e84",
       "range": {
         "startLine": 81,
         "startChar": 7,
