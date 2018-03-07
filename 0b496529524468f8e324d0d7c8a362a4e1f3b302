@@ -34,6 +34,24 @@
       "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146782c6_fcbcb8f4",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-07T22:34:57Z",
+      "side": 1,
+      "message": "But, if someone wants to use FQName, they need to link directly anyway? Otherwise, it\u0027s useless?",
+      "parentUuid": "a8de203e_9fa677f0",
+      "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
