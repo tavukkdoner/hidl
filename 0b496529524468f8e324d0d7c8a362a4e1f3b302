@@ -16,6 +16,24 @@
       "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8de203e_9fa677f0",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-07T22:06:42Z",
+      "side": 1,
+      "message": "Because other sources can include FQName.h but NOT have gIBaseFqName defined.\n\nThe idea of this CL is to allow sources to include FQName.h without a direct linkage to FQName() nor FQName(string) constructor. For example, if \nassemble_vintf links to libvintf\nlibvintf links to libhidl-gen-utils\n\nand\n\nAssembleVintf.cpp somehow includes MatrixInstance.h which includes FqInstance.h which includes FQName.h\n\nthen AssembleVintf.cpp links to FQName() or FQName(string) or some constructor, which means assemble_vintf needs to link to libhidl-gen-utils directly. Also, it means that the object file AssembleVintf.cpp generates has its own version of gIBaseFqName, not the one in FQName.cpp",
+      "parentUuid": "449fd51e_d0bc766b",
+      "revId": "0b496529524468f8e324d0d7c8a362a4e1f3b302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
