@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "55f8e393_b784436a",
+        "filename": "utils/FqInstance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-08T02:51:05Z",
+      "side": 1,
+      "message": "The FQName constructor for package + version + interface has CHECKs when it is not valid. Do you want me to add a setTo function with package + version + interface instead?",
+      "parentUuid": "5dd94b09_29a4677e",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "7a2f6991e5f9182a0d2e8fdd56ff7acb9bbaaa36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e05138d7_81c3402c",
         "filename": "utils/FqInstance.cpp",
         "patchSetId": 1
