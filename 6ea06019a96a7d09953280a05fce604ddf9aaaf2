@@ -22,6 +22,30 @@
       "revId": "6ea06019a96a7d09953280a05fce604ddf9aaaf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2287432_ec52c79c",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-14T19:44:36Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t really mind. I can followup with some other changes to make this more sane.",
+      "parentUuid": "73b8077f_3ed8aa29",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "6ea06019a96a7d09953280a05fce604ddf9aaaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
