@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73b8077f_3ed8aa29",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-03-14T19:43:45Z",
+      "side": 1,
+      "message": "doesn\u0027t this make hasVersion() returns false when major \u003d\u003d 0?",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "6ea06019a96a7d09953280a05fce604ddf9aaaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
