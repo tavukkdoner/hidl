@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0bbfdc7_1f8718e4",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-17T01:26:33Z",
+      "side": 1,
+      "message": "nit: do we really need this?",
+      "revId": "d40a57635e7292fc9ad60fd86c1ec86fb08f8f8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
