@@ -460,8 +460,16 @@ status_t Coordinator::getPackageInterfaceFiles(
 
     struct dirent *ent;
     while ((ent = readdir(dir)) != NULL) {
-        if (ent->d_type != DT_REG) {
-            continue;
+        switch (ent->d_type) {
+            case DT_DIR:
+            case Dt_FIFO:
+            case DT_SOCK:
+            case DT_CHR:
+            case DT_BLK:
+            case DT_LNK:
+                continue;
+            default:
+                break;
         }
 
         const auto suffix = ".hal";
