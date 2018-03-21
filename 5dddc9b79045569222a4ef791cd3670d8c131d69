@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41b2001_06518ccc",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1226402
+      },
+      "writtenOn": "2018-03-21T09:28:42Z",
+      "side": 1,
+      "message": "1. stat(ent-\u003ed_name, \u0026statbug)) causes syntax error\n2. ent-\u003ed_name is only filename, not full path, the problem cannot be solved",
+      "revId": "5dddc9b79045569222a4ef791cd3670d8c131d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
