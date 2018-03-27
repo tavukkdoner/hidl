@@ -16,6 +16,24 @@
       "revId": "5dddc9b79045569222a4ef791cd3670d8c131d69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "527b63b0_59489b27",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-27T15:59:54Z",
+      "side": 1,
+      "message": "and also, it should be an error if stat is failing, looks like there is a competing solution here:\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/650080\n\nWe can submit one of them.",
+      "parentUuid": "c41b2001_06518ccc",
+      "revId": "5dddc9b79045569222a4ef791cd3670d8c131d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
