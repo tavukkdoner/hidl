@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb17f24_4ee903e0",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1120915
+      },
+      "writtenOn": "2018-03-27T15:19:49Z",
+      "side": 1,
+      "message": "just \"packagePath\"?",
+      "range": {
+        "startLine": 466,
+        "startChar": 34,
+        "endLine": 466,
+        "endChar": 77
+      },
+      "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
