@@ -22,6 +22,76 @@
       "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521e6837_a1160f5b",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-27T15:54:56Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8cb17f24_4ee903e0",
+      "range": {
+        "startLine": 466,
+        "startChar": 34,
+        "endLine": 466,
+        "endChar": 77
+      },
+      "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0300db_67a9bfe3",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-27T15:54:56Z",
+      "side": 1,
+      "message": "Should be a failure (not a warning)",
+      "range": {
+        "startLine": 469,
+        "startChar": 16,
+        "endLine": 469,
+        "endChar": 24
+      },
+      "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3742cf5c_8757c803",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-27T15:54:56Z",
+      "side": 1,
+      "message": "this breaks for symlinks, right? I\u0027d rather avoid if we can.",
+      "range": {
+        "startLine": 471,
+        "startChar": 41,
+        "endLine": 471,
+        "endChar": 48
+      },
+      "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
