@@ -140,6 +140,30 @@
       "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4cb64bf_1f949eb9",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-03-28T20:05:21Z",
+      "side": 1,
+      "message": "good point, we can leave it as is then",
+      "parentUuid": "a3e80016_e297906b",
+      "range": {
+        "startLine": 471,
+        "startChar": 41,
+        "endLine": 471,
+        "endChar": 48
+      },
+      "revId": "15bdf5be9f6489dff6c3ecc9bec3bea36145e6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
