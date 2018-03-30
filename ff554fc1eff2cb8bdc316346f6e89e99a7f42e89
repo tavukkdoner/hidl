@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e69e5775_25ac1e5a",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2018-03-30T00:16:52Z",
+      "side": 1,
+      "message": "Sdk_version: proptools.StringPtr(\"core_current\"),\nLibs: append(javaDependencies, \"hwbinder.stubs\"),\n?",
+      "range": {
+        "startLine": 300,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "ff554fc1eff2cb8bdc316346f6e89e99a7f42e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
