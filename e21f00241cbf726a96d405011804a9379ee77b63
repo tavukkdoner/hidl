@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e236c751_1fdcb996",
+        "filename": "EnumType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-04-16T21:32:08Z",
+      "side": 1,
+      "message": "I see, good call. I\u0027ll do this when I add bitfield support for this.",
+      "parentUuid": "dfd4039f_30665a07",
+      "range": {
+        "startLine": 233,
+        "startChar": 21,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "e21f00241cbf726a96d405011804a9379ee77b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "099a0f3b_66bef627",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
