@@ -46,6 +46,23 @@
       "revId": "e21f00241cbf726a96d405011804a9379ee77b63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099a0f3b_66bef627",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-04-16T17:15:49Z",
+      "side": 1,
+      "message": "also, btw, the reason I haven\u0027t submitted this (validators) as an option to hidl-gen is because of this. To get rid of it, I would have to pass this value through a lot of functions in hidl-gen. I\u0027ll get around to that eventually...",
+      "revId": "e21f00241cbf726a96d405011804a9379ee77b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
