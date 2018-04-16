@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dfd4039f_30665a07",
+        "filename": "EnumType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-04-16T21:15:19Z",
+      "side": 1,
+      "message": "I know, but if it should have been bitfield\u003cE\u003e instead of E, then using toString will be helpful (because it tells you what the value is composed of). toString also works on \"non-supported\" bits; so if you have\nA \u003d 1, B \u003d 2, C \u003d 4\nand toString(11) will be \"A | B | 0x8\" and this means it shouldn\u0027t even be bitfield\u003cE\u003e.",
+      "parentUuid": "cd8c2af7_70067c0d",
+      "range": {
+        "startLine": 233,
+        "startChar": 21,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "e21f00241cbf726a96d405011804a9379ee77b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "099a0f3b_66bef627",
         "filename": "generateCpp.cpp",
         "patchSetId": 6
