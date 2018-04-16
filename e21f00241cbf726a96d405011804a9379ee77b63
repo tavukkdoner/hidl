@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee49e5b7_1b18df80",
+        "filename": "EnumType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-04-16T13:26:36Z",
+      "side": 1,
+      "message": "I know this is a DO NOT SUBMIT cl, but you can always use toString() instead (which is clearer)",
+      "range": {
+        "startLine": 233,
+        "startChar": 21,
+        "endLine": 233,
+        "endChar": 30
+      },
+      "revId": "e21f00241cbf726a96d405011804a9379ee77b63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
