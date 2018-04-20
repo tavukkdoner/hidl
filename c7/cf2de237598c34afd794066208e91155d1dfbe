@@ -1,0 +1,9 @@
+Verified+1: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Colin Cross <ccross@android.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 20 Apr 2018 04:56:10 +0000
+Reviewed-on: https://android-review.googlesource.com/668305
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
