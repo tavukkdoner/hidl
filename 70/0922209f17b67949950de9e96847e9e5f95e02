@@ -1,0 +1,9 @@
+Verified+1: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: android-build-prod (mdb) <android-build-team-robot@google.com>
+Code-Review+2: Yifan Hong <elsk@google.com>
+Submitted-by: android-build-prod (mdb) <android-build-team-robot@google.com>
+Submitted-at: Wed, 09 May 2018 19:49:32 +0000
+Reviewed-on: https://android-review.googlesource.com/680939
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
