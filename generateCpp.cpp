@@ -1101,8 +1101,11 @@ void AST::generateStaticProxyMethodSource(Formatter& out, const std::string& kla
     if (!method->isOneway()) {
         out << "_hidl_err = ::android::hardware::readFromParcel(&_hidl_status, _hidl_reply);\n";
         out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
-        out << "if (!_hidl_status.isOk()) { return _hidl_status; }\n\n";
 
+        out.sIf("!_hidl_status.isOk()", [&] {
+            generateCppAtraceCall(out, InstrumentationEvent::CLIENT_API_EXIT, method);
+            out << "return _hidl_status;\n";
+        });
 
         // First DFS: write all buffers and resolve pointers for parent
         for (const auto &arg : method->results()) {
@@ -1160,6 +1163,9 @@ void AST::generateStaticProxyMethodSource(Formatter& out, const std::string& kla
     out.unindent();
     out << "_hidl_error:\n";
     out.indent();
+
+    generateCppAtraceCall(out, InstrumentationEvent::CLIENT_API_EXIT, method);
+
     out << "_hidl_status.setFromStatusT(_hidl_err);\n";
     out << "return ::android::hardware::Return<";
     if (elidedReturn != nullptr) {
