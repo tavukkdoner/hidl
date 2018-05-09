@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e0c29dc_8ba6b668",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-09T18:00:30Z",
+      "side": 1,
+      "message": "unless someone disagrees here",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "245dd4c87e3a11ef4018ee3336590c0c3dc1a038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec37c94_a0000409",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-09T18:00:30Z",
+      "side": 1,
+      "message": "note, this can\u0027t be an instrumentation event because that depends on the data being initialized. Zhuoyao, do you have a preference?",
+      "range": {
+        "startLine": 1164,
+        "startChar": 4,
+        "endLine": 1164,
+        "endChar": 25
+      },
+      "revId": "245dd4c87e3a11ef4018ee3336590c0c3dc1a038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
