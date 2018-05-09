@@ -1160,6 +1160,9 @@ void AST::generateStaticProxyMethodSource(Formatter& out, const std::string& kla
     out.unindent();
     out << "_hidl_error:\n";
     out.indent();
+
+    generateCppAtraceCall(out, InstrumentationEvent::CLIENT_API_EXIT, method);
+
     out << "_hidl_status.setFromStatusT(_hidl_err);\n";
     out << "return ::android::hardware::Return<";
     if (elidedReturn != nullptr) {
