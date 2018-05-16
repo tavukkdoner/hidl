@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ba7977b_ed3301c9",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-16T23:55:48Z",
+      "side": 1,
+      "message": "yeah, actually, I might even just re-write this to use scoped traces..",
+      "range": {
+        "startLine": 1102,
+        "startChar": 65,
+        "endLine": 1102,
+        "endChar": 77
+      },
+      "revId": "23480e1d6076f5b9b1ad7a17a0ccb8ce7ac03ace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "801f11c6_11b9f6ef",
         "filename": "generateCpp.cpp",
         "patchSetId": 3
