@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808d1222_4ef8f7db",
+        "filename": "utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-05-18T00:36:24Z",
+      "side": 1,
+      "message": "nit: I did it the way before because \n\n//         foo\n//             bar\n\nlooks\n\n         //foo\n             //bar\n\nI am fine with the way it is now.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 58
+      },
+      "revId": "ce235fd06724b86228408d779a406fe25ba3dce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
