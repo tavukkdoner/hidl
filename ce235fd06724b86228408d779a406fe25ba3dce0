@@ -22,6 +22,30 @@
       "revId": "ce235fd06724b86228408d779a406fe25ba3dce0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b801e9_a724de30",
+        "filename": "utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-18T19:46:33Z",
+      "side": 1,
+      "message": "Intentional because rather than this:\n\n...\n    foo\n    bar\n//    some comment\n    baz\n\nwe get:\n\n...\n    foo\n    bar\n    //some comment\n    baz\n\nwhich is more desirable",
+      "parentUuid": "808d1222_4ef8f7db",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 58
+      },
+      "revId": "ce235fd06724b86228408d779a406fe25ba3dce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
