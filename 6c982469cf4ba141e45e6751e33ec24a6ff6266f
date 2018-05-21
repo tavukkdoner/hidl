@@ -94,6 +94,30 @@
       "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d8f3e83_661bc5e1",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-05-21T21:23:36Z",
+      "side": 1,
+      "message": "I always like to hear new arguments to use in one of the holy wars ;)",
+      "parentUuid": "6e2e7a07_15d89526",
+      "range": {
+        "startLine": 323,
+        "startChar": 23,
+        "endLine": 323,
+        "endChar": 27
+      },
+      "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
