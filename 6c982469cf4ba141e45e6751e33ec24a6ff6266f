@@ -70,6 +70,30 @@
       "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2e7a07_15d89526",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-21T20:23:34Z",
+      "side": 1,
+      "message": "I care so little. Sorry :)",
+      "parentUuid": "ce08c84d_a4abc05f",
+      "range": {
+        "startLine": 323,
+        "startChar": 23,
+        "endLine": 323,
+        "endChar": 27
+      },
+      "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
