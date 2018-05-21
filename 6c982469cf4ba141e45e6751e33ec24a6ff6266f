@@ -22,6 +22,30 @@
       "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92a2aea_ef74685a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-05-21T16:31:14Z",
+      "side": 1,
+      "message": "It\u0027s actually mixed here, but this (* on the left of the space) is the style clang-format is moving towards incrementally.",
+      "parentUuid": "f090299f_01c4752b",
+      "range": {
+        "startLine": 323,
+        "startChar": 23,
+        "endLine": 323,
+        "endChar": 27
+      },
+      "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
