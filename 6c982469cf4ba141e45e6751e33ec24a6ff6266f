@@ -142,6 +142,30 @@
       "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51805a56_f22d5199",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-05-22T07:05:43Z",
+      "side": 1,
+      "message": "Thanks for your letter :-) Yes, agree other languages do this much better (golang also comes to mind).\n\nI kinda like to put it with the variable name because that\u0027s how it\u0027s parsed (even though it\u0027s ugly), but meh. Sorry to waste your time, I missed the mixed declarations here.",
+      "parentUuid": "bd65d99a_fd288d62",
+      "range": {
+        "startLine": 323,
+        "startChar": 23,
+        "endLine": 323,
+        "endChar": 27
+      },
+      "revId": "6c982469cf4ba141e45e6751e33ec24a6ff6266f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
