@@ -108,6 +108,9 @@ std::string CompoundType::typeName() const {
         case STYLE_UNION: {
             return "union " + localName();
         }
+        case STYLE_SAFE_UNION: {
+            return "safe_union " + localName();
+        }
     }
     CHECK(!"Should not be here");
 }
@@ -142,6 +145,10 @@ std::string CompoundType::getVtsType() const {
         case STYLE_UNION:
         {
             return "TYPE_UNION";
+        }
+        case STYLE_SAFE_UNION:
+        {
+            return "TYPE_SAFE_UNION";
         }
     }
     CHECK(!"Should not be here");
@@ -201,9 +208,6 @@ void CompoundType::emitReaderWriter(
                 << parentName
                 << ");\n";
             handleError(out, mode);
-        }
-        if (mStyle != STYLE_STRUCT) {
-            return;
         }
         if (needsEmbeddedReadWrite()) {
             emitReaderWriterEmbedded(out, 0 /* depth */, name, name, /* sanitizedName */
@@ -374,7 +378,139 @@ void CompoundType::emitResolveReferencesEmbedded(
     handleError(out, mode);
 }
 
+// TODO(natre): Merge with CompoundType::emitTypeDeclarations if feasible
+void CompoundType::emitSafeUnionTypeDeclarations(Formatter& out) const {
+    out << "struct"
+        << " "
+        << localName()
+        << " final {\n";
+
+    out << "public:\n";
+    out.indent();
+
+    Scope::emitTypeDeclarations(out);
+
+    out << "enum class _hidl_Tag : uint"
+        << getUnionDiscriminatorWidth()
+        << "_t {\n";
+
+    out.indent();
+    for (const auto& field : *mFields) {
+        out << field->name() << ",\n";
+    }
+
+    out << "_hidl_no_init\n";
+    out.unindent();
+    out << "};\n\n";
+
+    for (const auto& field : *mFields) {
+        out << "const "
+            << field->type().getCppStackType()
+            << " &get_"
+            << field->name()
+            << "() const;\n";
+
+        out << "void set_"
+            << field->name()
+            << "(const "
+            << field->type().getCppStackType()
+            << " &o);\n\n";
+    }
+
+    out << "// Utility methods\n";
+    out << "_hidl_Tag getTag() const;\n\n";
+
+    out << "constexpr size_t getUnionOffset() const {\n";
+    out.indent();
+
+    out << "return offsetof(" << fullName() << ", u);\n";
+    out.unindent();
+    out << "}\n\n";
+
+    out.unindent();
+    out << "private:\n";
+    out.indent();
+
+    out << "union _hidl_Union final {\n";
+    out.indent();
+
+    bool isContainsPointer = containsPointer();
+    for (int pass = 0; pass < 2; ++pass) {
+        size_t offset = 0;
+
+        for (const auto& field : *mFields) {
+            size_t fieldAlign, fieldSize;
+            field->type().getAlignmentAndSize(&fieldAlign, &fieldSize);
+
+            size_t pad = offset % fieldAlign;
+            if (pad > 0) {
+                offset += fieldAlign - pad;
+            }
+
+            if (pass == 0) {
+                out << field->type().getCppStackType()
+                    << " "
+                    << field->name();
+
+                if (!isContainsPointer) {
+                    out << " __attribute__ ((aligned("
+                        << fieldAlign
+                        << ")))";
+                }
+                out << ";\n";
+
+            } else if (!isContainsPointer) {
+                out << "static_assert(offsetof("
+                    << fullName()
+                    << "::_hidl_Union, "
+                    << field->name()
+                    << ") == "
+                    << offset
+                    << ", \"wrong offset\");\n";
+            }
+        }
+
+        size_t discriminatorSize = (getUnionDiscriminatorWidth() >> 3);
+
+        if (pass == 0) {
+            out.unindent();
+            out << "} u;\n\n"
+                << "_hidl_Tag d";
+
+            if (!isContainsPointer) {
+                out << " __attribute__ ((aligned("
+                    << discriminatorSize << "))) ";
+            }
+            out << "{ _hidl_Tag::_hidl_no_init };\n\n";
+        } else {
+            out.unindent();
+            out << "};\n\n";
+        }
+    }
+
+    size_t structAlign, structSize;
+    getAlignmentAndSize(&structAlign, &structSize);
+
+    if (!isContainsPointer) {
+        out << "static_assert(sizeof("
+            << fullName()
+            << ") == "
+            << structSize
+            << ", \"wrong size\");\n";
+
+        out << "static_assert(__alignof("
+            << fullName()
+            << ") == "
+            << structAlign
+            << ", \"wrong alignment\");\n\n";
+    }
+}
+
 void CompoundType::emitTypeDeclarations(Formatter& out) const {
+    if (mStyle == STYLE_SAFE_UNION) {
+        return emitSafeUnionTypeDeclarations(out);
+    }
+
     out << ((mStyle == STYLE_STRUCT) ? "struct" : "union")
         << " "
         << localName()
@@ -455,7 +591,18 @@ void CompoundType::emitTypeDeclarations(Formatter& out) const {
 }
 
 void CompoundType::emitTypeForwardDeclaration(Formatter& out) const {
-    out << ((mStyle == STYLE_STRUCT) ? "struct" : "union") << " " << localName() << ";\n";
+    switch (mStyle) {
+        case STYLE_UNION: {
+            out << "union";
+            break;
+        }
+        case STYLE_STRUCT:
+        case STYLE_SAFE_UNION: {
+            out << "struct";
+            break;
+        }
+    }
+    out << " " << localName() << ";\n";
 }
 
 void CompoundType::emitPackageTypeDeclarations(Formatter& out) const {
@@ -485,15 +632,48 @@ void CompoundType::emitPackageTypeDeclarations(Formatter& out) const {
             << "std::string os;\n";
         out << "os += \"{\";\n";
 
-        for (const NamedReference<Type>* field : *mFields) {
-            out << "os += \"";
-            if (field != *(mFields->begin())) {
-                out << ", ";
-            }
-            out << "." << field->name() << " = \";\n";
-            field->type().emitDump(out, "os", "o." + field->name());
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "\nswitch (o.getTag()) {\n";
+            out.indent();
         }
 
+        for (const NamedReference<Type>* field : *mFields) {
+            if (mStyle == STYLE_SAFE_UNION) {
+                out << "case "
+                    << fullName()
+                    << "::_hidl_Tag::"
+                    << field->name()
+                    << ": {\n";
+
+                out.indent();
+                out << "os += \"."
+                    << field->name()
+                    << " = \";\n"
+                    << "os += toString(o.get_"
+                    << field->name()
+                    << "());\n"
+                    << "break;\n";
+
+                out.unindent();
+                out << "}\n";
+            } else {
+                out << "os += \"";
+                if (field != *(mFields->begin())) {
+                    out << ", ";
+                }
+                out << "." << field->name() << " = \";\n";
+                field->type().emitDump(out, "os", "o." + field->name());
+            }
+        }
+
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "case " << fullName() << "::_hidl_Tag::"
+                << "_hidl_no_init"
+                << ": { return \"\"; }\n";
+
+            out.unindent();
+            out << "}\n";
+        }
         out << "os += \"}\"; return os;\n";
     }).endl().endl();
 
@@ -502,10 +682,46 @@ void CompoundType::emitPackageTypeDeclarations(Formatter& out) const {
             << getCppArgumentType() << " " << (mFields->empty() ? "/* lhs */" : "lhs") << ", "
             << getCppArgumentType() << " " << (mFields->empty() ? "/* rhs */" : "rhs") << ") ";
         out.block([&] {
-            for (const auto &field : *mFields) {
-                out.sIf("lhs." + field->name() + " != rhs." + field->name(), [&] {
+            if (mStyle == STYLE_SAFE_UNION) {
+                out.sIf("lhs.getTag() != rhs.getTag()", [&] {
                     out << "return false;\n";
                 }).endl();
+
+                out << "switch (lhs.getTag()) {\n";
+                out.indent();
+            }
+
+            for (const auto& field : *mFields) {
+                if (mStyle == STYLE_SAFE_UNION) {
+                    out << "case "
+                        << fullName()
+                        << "::_hidl_Tag::"
+                        << field->name()
+                        << ": {\n";
+
+                    out.indent();
+                    out << "return (lhs.get_"
+                        << field->name()
+                        << "() == rhs.get_"
+                        << field->name()
+                        << "());\n";
+
+                    out.unindent();
+                    out << "};\n";
+                } else {
+                    out.sIf("lhs." + field->name() + " != rhs." + field->name(), [&] {
+                        out << "return false;\n";
+                    }).endl();
+                }
+            }
+
+            if (mStyle == STYLE_SAFE_UNION) {
+                out << "case " << fullName() << "::_hidl_Tag::"
+                    << "_hidl_no_init"
+                    << ": { return false; };\n";
+
+                out.unindent();
+                out << "}\n";
             }
             out << "return true;\n";
         }).endl().endl();
@@ -562,6 +778,59 @@ void CompoundType::emitPackageHwDeclarations(Formatter& out) const {
     }
 }
 
+void CompoundType::emitSafeUnionTypeDefinitions(Formatter& out) const {
+    for (const NamedReference<Type>* field : *mFields) {
+        // Getter
+        out << "const "
+            << field->type().getCppStackType()
+            << "& "
+            << fullName()
+            << "::get_"
+            << field->name()
+            << "() const {\n";
+
+        out.indent();
+        out << "assert(d == _hidl_Tag::"
+            << field->name()
+            << ");\n";
+
+        out << "return u."
+            << field->name()
+            << ";\n";
+
+        out.unindent();
+        out << "}\n\n";
+
+        // Setter
+        out << "void "
+            << fullName()
+            << "::set_"
+            << field->name()
+            << "(const "
+            << field->type().getCppStackType()
+            << " &o) {\n";
+
+        out.indent();
+        out << "d = _hidl_Tag::"
+            << field->name()
+            << ";\n";
+
+        out << "u."
+            << field->name()
+            << " = o;\n";
+
+        out.unindent();
+        out << "}\n\n";
+    }
+
+    // Utility method
+    out << fullName() << "::_hidl_Tag " << localName() << "::getTag() const {\n";
+    out.indent();
+    out << "return d;\n";
+    out.unindent();
+    out << "}\n\n";
+}
+
 void CompoundType::emitTypeDefinitions(Formatter& out, const std::string& prefix) const {
     std::string space = prefix.empty() ? "" : (prefix + "::");
     Scope::emitTypeDefinitions(out, space + localName());
@@ -577,6 +846,10 @@ void CompoundType::emitTypeDefinitions(Formatter& out, const std::string& prefix
     }
 
     // TODO(b/65200821): remove toString + operator== from .cpp once all prebuilts are rebuilt
+    // For safe unions (which have no legacy users), skip emitting these definitions to .cpp.
+    if (mStyle == STYLE_SAFE_UNION) {
+        return emitSafeUnionTypeDefinitions(out);
+    }
 
     out << "std::string toString("
         << getCppArgumentType()
@@ -624,6 +897,7 @@ void CompoundType::emitTypeDefinitions(Formatter& out, const std::string& prefix
     }
 }
 
+// TODO(natre): Update
 void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
     out << "public final ";
 
@@ -905,15 +1179,33 @@ void CompoundType::emitStructReaderWriter(
 
     out << "::android::status_t _hidl_err = ::android::OK;\n\n";
 
+    if (mStyle == STYLE_SAFE_UNION) {
+        out << "switch (" << name << ".getTag()) {\n";
+        out.indent();
+    }
+
     for (const auto &field : *mFields) {
         if (!field->type().needsEmbeddedReadWrite()) {
             continue;
         }
 
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "case " << fullName() << "::_hidl_Tag::" << field->name() << ": {\n";
+            out.indent();
+        }
+
+        std::string fieldName = (mStyle == STYLE_SAFE_UNION)
+                                    ? (name + ".get_" + field->name() + "()" + error)
+                                    : (name + "." + field->name() + error);
+
+        std::string fieldOffset = (mStyle == STYLE_SAFE_UNION)
+                                      ? (name + ".getUnionOffset()")
+                                      : ("offsetof(" + fullName() + ", " + field->name() + ")");
+
         field->type().emitReaderWriterEmbedded(
                 out,
                 0 /* depth */,
-                name + "." + field->name() + error,
+                fieldName,
                 field->name() /* sanitizedName */,
                 false /* nameIsPointer */,
                 "parcel",
@@ -921,11 +1213,19 @@ void CompoundType::emitStructReaderWriter(
                 isReader,
                 ErrorMode_Return,
                 "parentHandle",
-                "parentOffset + offsetof("
-                    + fullName()
-                    + ", "
-                    + field->name()
-                    + ")");
+                "parentOffset + " + fieldOffset);
+
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "break;\n";
+            out.unindent();
+            out << "}\n";
+        }
+    }
+
+    if (mStyle == STYLE_SAFE_UNION) {
+        out << "default: { _hidl_err = ::android::BAD_VALUE; break; }\n";
+        out.unindent();
+        out << "}\n";
     }
 
     out << "return _hidl_err;\n";
@@ -979,15 +1279,33 @@ void CompoundType::emitResolveReferenceDef(Formatter& out, const std::string& pr
     // should not be used at all, then the #error should not be emitted.
     std::string error = useParent ? "" : "\n#error\n";
 
+    if (mStyle == STYLE_SAFE_UNION) {
+        out << "switch (" << nameDeref << "getTag()) {\n";
+        out.indent();
+    }
+
     for (const auto &field : *mFields) {
         if (!field->type().needsResolveReferences()) {
             continue;
         }
 
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "case " << fullName() << "::_hidl_Tag::" << field->name() << ": {\n";
+            out.indent();
+        }
+
+        std::string fieldName = (mStyle == STYLE_SAFE_UNION)
+                                    ? (nameDeref + "get_" + field->name() + "()")
+                                    : (nameDeref + field->name());
+
+        std::string fieldOffset = (mStyle == STYLE_SAFE_UNION)
+                                      ? (nameDeref + "getUnionOffset()")
+                                      : ("offsetof(" + fullName() + ", " + field->name() + ")");
+
         field->type().emitResolveReferencesEmbedded(
             out,
             0 /* depth */,
-            nameDeref + field->name(),
+            fieldName,
             field->name() /* sanitizedName */,
             false,    // nameIsPointer
             "parcel", // const std::string &parcelObj,
@@ -996,12 +1314,21 @@ void CompoundType::emitResolveReferenceDef(Formatter& out, const std::string& pr
             ErrorMode_Return,
             parentHandleName + error,
             parentOffsetName
-                + " + offsetof("
-                + fullName()
-                + ", "
-                + field->name()
-                + ")"
+                + " + "
+                + fieldOffset
                 + error);
+
+        if (mStyle == STYLE_SAFE_UNION) {
+            out << "break;\n";
+            out.unindent();
+            out << "}\n";
+        }
+    }
+
+    if (mStyle == STYLE_SAFE_UNION) {
+        out << "default: { _hidl_err = ::android::BAD_VALUE; break; }\n";
+        out.unindent();
+        out << "}\n";
     }
 
     out << "return _hidl_err;\n";
@@ -1011,7 +1338,7 @@ void CompoundType::emitResolveReferenceDef(Formatter& out, const std::string& pr
 }
 
 bool CompoundType::needsEmbeddedReadWrite() const {
-    if (mStyle != STYLE_STRUCT) {
+    if (mStyle != STYLE_STRUCT && mStyle != STYLE_SAFE_UNION) {
         return false;
     }
 
@@ -1025,7 +1352,7 @@ bool CompoundType::needsEmbeddedReadWrite() const {
 }
 
 bool CompoundType::deepNeedsResolveReferences(std::unordered_set<const Type*>* visited) const {
-    if (mStyle != STYLE_STRUCT) {
+    if (mStyle != STYLE_STRUCT && mStyle != STYLE_SAFE_UNION) {
         return false;
     }
 
@@ -1059,6 +1386,12 @@ void CompoundType::emitVtsTypeDeclarations(Formatter& out) const {
                 out << "sub_union: {\n";
                 break;
             }
+            // TODO(natre): Update.
+            case STYLE_SAFE_UNION:
+            {
+                CHECK(!"Should not be here");
+                break;
+            }
         }
         out.indent();
         type->emitVtsTypeDeclarations(out);
@@ -1079,6 +1412,12 @@ void CompoundType::emitVtsTypeDeclarations(Formatter& out) const {
                 out << "union_value: {\n";
                 break;
             }
+            // TODO(natre): Update.
+            case STYLE_SAFE_UNION:
+            {
+                CHECK(!"Should not be here");
+                break;
+            }
         }
         out.indent();
         out << "name: \"" << field->name() << "\"\n";
@@ -1094,7 +1433,7 @@ void CompoundType::emitVtsAttributeType(Formatter& out) const {
 }
 
 bool CompoundType::deepIsJavaCompatible(std::unordered_set<const Type*>* visited) const {
-    if (mStyle != STYLE_STRUCT) {
+    if (mStyle != STYLE_STRUCT) {  // TODO(natre): Update
         return false;
     }
 
@@ -1148,6 +1487,17 @@ void CompoundType::getAlignmentAndSize(size_t *align, size_t *size) const {
 
     if (mStyle == STYLE_STRUCT) {
         *size = offset;
+    } else if (mStyle == STYLE_SAFE_UNION) {
+        size_t discriminatorSize = (getUnionDiscriminatorWidth() >> 3);
+        size_t discriminatorAlign = discriminatorSize;
+        size_t pad = (*size) % discriminatorAlign;
+
+        if (pad > 0) {
+            *size += (discriminatorAlign - pad);
+        }
+
+        *size += discriminatorSize;
+        *align = std::max(*align, discriminatorAlign);
     }
 
     // Final padding to account for the structure's alignment.
@@ -1160,6 +1510,20 @@ void CompoundType::getAlignmentAndSize(size_t *align, size_t *size) const {
         // An empty struct still occupies a byte of space in C++.
         *size = 1;
     }
+}
+
+// Returns the optimal width (in bits) of the union discriminator
+size_t CompoundType::getUnionDiscriminatorWidth() const {
+    static const size_t validWidths[] = {8, 16, 32};
+    size_t numFields = (mFields->size() + 1);
+
+    for (const auto& validWidth : validWidths) {
+        if (numFields <= (1ULL << validWidth)) {
+            return validWidth;
+        }
+    }
+
+    return 64;
 }
 
 }  // namespace android
