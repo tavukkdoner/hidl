@@ -1,0 +1,486 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c9e84d8_ebea25fc",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "there\u0027s a compiler warning that requires all of these cases to be handled, right?",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f5dbbf_a7197b68",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: you are depending on this always being false for unions?\n\nYou might do something like (maybe pull into a bool as well):\nCHECK(style !\u003d STYLE_UNION || !needsEmbeddedReadWrite());\n\nJust for sanity",
+      "range": {
+        "startLine": 212,
+        "startChar": 12,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0100d1_1989a413",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: lower \u0027t\u0027 maybe? To at least match with hidl_string, etc... and hidl_tag here. Of course, then it would conflict with all of the:\nout \u003c\u003c \"typedef \" \u003c\u003c tag \u003c\u003c \" _hidl_tag;\\n\\n\";\n\nSo consider maybe _hidl_discriminator or similar?",
+      "range": {
+        "startLine": 393,
+        "startChar": 29,
+        "endLine": 393,
+        "endChar": 30
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb24033_fcaf59fb",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit; btw, you can do:\n\nout.indent([\u0026] {\n    out \u003c\u003c ...\n});\n\nWhich we usually do now because the indentation of the generated code matches the indentation of this. I kind of regret out.sIf, etc.. but out.indent is pretty good.",
+      "range": {
+        "startLine": 397,
+        "startChar": 8,
+        "endLine": 397,
+        "endChar": 14
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2f8887_ee412cbd",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "this may end up being like \u0027const uint8_t\u0026\u0027 which we don\u0027t want (should be a value). I think maybe you want getCppResultType. However, it looks like getCppResultType is broken for some of our types :(\n\nIt looks like it is never actually called for ArrayType for instance. ArrayType Result type should be \u0027const hidl_array\u0026\u0027, but it is \u0027const hidl_array*\u0027! :( Others may not compile, and we can change them if they are unused.\n\nYou might look into this and fix it real quick (in fact, we probably need to). Probably best is to make another CL, create a safe_union that uses each type, and then check all of the result types in the output. We could even get that merged before this if you wanted.",
+      "range": {
+        "startLine": 408,
+        "startChar": 15,
+        "endLine": 408,
+        "endChar": 46
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f49244_d5323807",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: consider \u0027\u0026 \u0027 to match the clang-format of hidl-gen itself.\n\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/689439/3/hidl-gen_y.yy#323",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 409,
+        "endChar": 18
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f6f219_aa6b0af1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "Probably _hidl_getUnionOffset, but I\u0027d like to look at why making this private didn\u0027t work. Whatever API we don\u0027t have to export is a burden off our backs!\n\n(especially when this can be static_asserted against 0 and we can just use 0)",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2964d8d9_8ae14086",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: same, little \u0027u\u0027. Maybe Martijn/Yifan disagree",
+      "range": {
+        "startLine": 434,
+        "startChar": 24,
+        "endLine": 434,
+        "endChar": 25
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000db671_a72102e1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: containsPointer or isPointerContained",
+      "range": {
+        "startLine": 437,
+        "startChar": 9,
+        "endLine": 437,
+        "endChar": 26
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bff84d_8382b2e8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "this shouldn\u0027t affect this case since it will always be at the beginning in the union. It should only affect the discriminator\u0027s location",
+      "range": {
+        "startLine": 462,
+        "startChar": 24,
+        "endLine": 462,
+        "endChar": 41
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ff5270_a7c271b4",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: extra parens, but changing this to a scalar type will solve the problem for you here and below",
+      "range": {
+        "startLine": 473,
+        "startChar": 35,
+        "endLine": 473,
+        "endChar": 36
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5aa664_9681c51e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "can we also check the discriminators location at some point (sense we are going to be memcpy\u0027ing this structure from 32 \u003c-\u003e 64 bit processes).",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4110ef25_21847275",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "this looks weird. return void? does it work?",
+      "range": {
+        "startLine": 511,
+        "startChar": 8,
+        "endLine": 511,
+        "endChar": 15
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8100e4f_fc329b49",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "default CHECK false/LOG_ALWAYS_FATAL",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f21541c_710db698",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "default: log error (maybe?) and return false",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3634a2c1_5e426b12",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "this will definitely cause you a merge conflict, btw :( I\u0027m sorry",
+      "range": {
+        "startLine": 849,
+        "startChar": 4,
+        "endLine": 852,
+        "endChar": 5
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0662a592_72ad03a3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "TODO(b/...), we do if you want to submit it like this",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 13
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6f55914_7c13fe40",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: const (same below)",
+      "range": {
+        "startLine": 1197,
+        "startChar": 8,
+        "endLine": 1197,
+        "endChar": 11
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04393ff_b37d528f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: simpler as \u0027if (mStyle \u003d\u003d STYLE_UNION) return false;\u0027, same below",
+      "range": {
+        "startLine": 1341,
+        "startChar": 8,
+        "endLine": 1341,
+        "endChar": 59
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ff00b0_c323afa4",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: extra parens.",
+      "range": {
+        "startLine": 1518,
+        "startChar": 23,
+        "endLine": 1518,
+        "endChar": 24
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1298a0c4_55192f92",
+        "filename": "CompoundType.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "nit: it would be nice to return a ScalarType here\n\n(to be consistent with EnumType:\nconst ScalarType *resolveToScalarType() const override;)",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213784bf_dd1e7e24",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-01T20:49:45Z",
+      "side": 1,
+      "message": "honestly, do we know why this doesn\u0027t apply to unions?",
+      "range": {
+        "startLine": 932,
+        "startChar": 15,
+        "endLine": 932,
+        "endChar": 33
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
