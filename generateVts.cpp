@@ -52,8 +52,15 @@ void AST::generateVts(Formatter& out) const {
     std::string baseName = AST::getBaseName();
     const Interface *iface = AST::getInterface();
 
+    std::string version = mPackage.version();
+    std::string version_major = version.substr(0, version.find("."));
+    std::string version_minor = version.substr(version.find(".") + 1);
     out << "component_class: HAL_HIDL\n";
     out << "component_type_version: " << mPackage.version()
+        << "\n";
+    out << "component_type_version_major: " << version_major
+        << "\n";
+    out << "component_type_version_minor: " << version_minor
         << "\n";
     out << "component_name: \""
         << (iface ? iface->localName() : "types")
