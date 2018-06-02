@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8dc32b0_d0308097",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Yes, I can confirm that we\u0027re compiling with -Wswitch (in fact, they show up as errors). Thanks!",
+      "parentUuid": "9c9e84d8_ebea25fc",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4f5dbbf_a7197b68",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f15728_8d33e977",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f5dbbf_a7197b68",
+      "range": {
+        "startLine": 212,
+        "startChar": 12,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f98fbefd_c22dfb9f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done. Switched to _hidl_discriminator, instead!",
+      "parentUuid": "bd0100d1_1989a413",
+      "range": {
+        "startLine": 393,
+        "startChar": 29,
+        "endLine": 393,
+        "endChar": 30
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb24033_fcaf59fb",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d5f6d3_af5bcf47",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done. This is beautiful, thanks (ended up using out.block())! Changed it in all the places I touched :)",
+      "parentUuid": "0eb24033_fcaf59fb",
+      "range": {
+        "startLine": 397,
+        "startChar": 8,
+        "endLine": 397,
+        "endChar": 14
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9fe74aa1_5d16a75d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. Sure, I\u0027ll file a bug to myself and fix this in a following CL. Thanks!",
+      "parentUuid": "1c2f8887_ee412cbd",
+      "range": {
+        "startLine": 408,
+        "startChar": 15,
+        "endLine": 408,
+        "endChar": 46
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22f49244_d5323807",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "31e39a56_5a2748c3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done. Fixed in all the places I touched!\n\n(I prefer this style too, but it seemed like \u0027 \u0026\u0027 was more common :()",
+      "parentUuid": "22f49244_d5323807",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 409,
+        "endChar": 18
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4f6f219_aa6b0af1",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -145,6 +283,24 @@
       "writtenOn": "2018-06-01T20:49:45Z",
       "side": 1,
       "message": "Probably _hidl_getUnionOffset, but I\u0027d like to look at why making this private didn\u0027t work. Whatever API we don\u0027t have to export is a burden off our backs!\n\n(especially when this can be static_asserted against 0 and we can just use 0)",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd08aed_04989a70",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. Currently, the auto-generated {read,write}Embedded{From,To}Parcel routines are not part of the classes they\u0027re meant to serialize/deserialize. This wasn\u0027t a problem earlier (since all the union/struct members were public), but since SafeUnion::u is private, offsetof(SafeUnion, u) no longer works outside the struct scope.\n\nThe other most reasonable option (declaring them as friends) resulted in several ::android::hardware::Parcel-related build issues. The errors were so numerous and/or obscure that I gave up exploring this :) I did consider using a static field offset, but I was concerned that it\u0027s brittle (in the unlikely event that someone interchanges the union/discriminator position, it\u0027d be a difficult bug to trace). I\u0027ll try to think of another way to do this!",
+      "parentUuid": "a4f6f219_aa6b0af1",
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "b19e3905_4bee4edf",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2964d8d9_8ae14086",
+      "range": {
+        "startLine": 434,
+        "startChar": 24,
+        "endLine": 434,
+        "endChar": 25
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "000db671_a72102e1",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "f9a678d0_090627c2",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000db671_a72102e1",
+      "range": {
+        "startLine": 437,
+        "startChar": 9,
+        "endLine": 437,
+        "endChar": 26
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17bff84d_8382b2e8",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -208,6 +412,30 @@
       "writtenOn": "2018-06-01T20:49:45Z",
       "side": 1,
       "message": "this shouldn\u0027t affect this case since it will always be at the beginning in the union. It should only affect the discriminator\u0027s location",
+      "range": {
+        "startLine": 462,
+        "startChar": 24,
+        "endLine": 462,
+        "endChar": 41
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c00f5fe_2c583af1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. Yes, you\u0027re right; I just wanted to reduce the amount of development effort required to switch the union/discriminator position (if ever necessary). I don\u0027t feel strongly, though, so I\u0027d be glad to emit this unconditionally.",
+      "parentUuid": "17bff84d_8382b2e8",
       "range": {
         "startLine": 462,
         "startChar": 24,
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "66c3e682_72e40685",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ff5270_a7c271b4",
+      "range": {
+        "startLine": 473,
+        "startChar": 35,
+        "endLine": 473,
+        "endChar": 36
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5aa664_9681c51e",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -263,6 +515,30 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c780430_520935bf",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. Yes, this is a good point; unfortunately, I didn\u0027t find a clean way to do this with the existing infrastructure (since getAlignmentAndSize() doesn\u0027t return any \"intermediate\" data, I\u0027d have to duplicate the size computation code). I\u0027ll be sure to revisit this problem. Thanks!",
+      "parentUuid": "9b5aa664_9681c51e",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "3da9a54b_bb11f971",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done\n\nLol. Yes, I use this pattern often. It does look weird, though, so I split this into two separate statements :)",
+      "parentUuid": "4110ef25_21847275",
+      "range": {
+        "startLine": 511,
+        "startChar": 8,
+        "endLine": 511,
+        "endChar": 15
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8100e4f_fc329b49",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -306,6 +606,24 @@
     },
     {
       "key": {
+        "uuid": "e8e521aa_4456aee2",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done (fixed everywhere)",
+      "parentUuid": "b8100e4f_fc329b49",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f21541c_710db698",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -320,6 +638,24 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b50a63_8a527dc9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done (fixed everywhere)",
+      "parentUuid": "8f21541c_710db698",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "9c25eb1e_50d3fa0a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3634a2c1_5e426b12",
+      "range": {
+        "startLine": 849,
+        "startChar": 4,
+        "endLine": 852,
+        "endChar": 5
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0662a592_72ad03a3",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -357,6 +717,30 @@
       "writtenOn": "2018-06-01T20:49:45Z",
       "side": 1,
       "message": "TODO(b/...), we do if you want to submit it like this",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 13
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff82d9a_05848911",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. Will do once I file a bug :) Thanks!",
+      "parentUuid": "0662a592_72ad03a3",
       "range": {
         "startLine": 900,
         "startChar": 8,
@@ -392,6 +776,30 @@
     },
     {
       "key": {
+        "uuid": "d5364d09_b2243502",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f55914_7c13fe40",
+      "range": {
+        "startLine": 1197,
+        "startChar": 8,
+        "endLine": 1197,
+        "endChar": 11
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b04393ff_b37d528f",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -412,6 +820,30 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26062c6b_18fe26b0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04393ff_b37d528f",
+      "range": {
+        "startLine": 1341,
+        "startChar": 8,
+        "endLine": 1341,
+        "endChar": 59
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -438,6 +870,30 @@
     },
     {
       "key": {
+        "uuid": "7bcd8e61_49b88b51",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ff00b0_c323afa4",
+      "range": {
+        "startLine": 1518,
+        "startChar": 23,
+        "endLine": 1518,
+        "endChar": 24
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1298a0c4_55192f92",
         "filename": "CompoundType.h",
         "patchSetId": 3
@@ -461,6 +917,30 @@
     },
     {
       "key": {
+        "uuid": "4f1e09a1_06e2a7c1",
+        "filename": "CompoundType.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Ack. This is a great idea! Unfortunately, the ScalarType class neither has a default constructor nor copy/assignment functionality. As such, this method would have to return either a heap-allocated object or a const reference, which seemed painful to maintain. The related output is straightforward to synthesize, though, so I thought it\u0027d be easier to keep this as-is :)",
+      "parentUuid": "1298a0c4_55192f92",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213784bf_dd1e7e24",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -481,6 +961,30 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba5e513_9821809a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-02T05:14:50Z",
+      "side": 1,
+      "message": "Looks like isValidStructField() is checking for name collisions with {readEmbeddedFromParcel, writeEmbeddedToParcel, ...}. I\u0027m not entirely sure why this would be a problem even with structs (since those functions are declared outside the struct scope AND struct members are accessed everywhere as s.member). I can try removing this later and see if anything breaks (i.e. the best kind of testing) :)",
+      "parentUuid": "213784bf_dd1e7e24",
+      "range": {
+        "startLine": 932,
+        "startChar": 15,
+        "endLine": 932,
+        "endChar": 33
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
