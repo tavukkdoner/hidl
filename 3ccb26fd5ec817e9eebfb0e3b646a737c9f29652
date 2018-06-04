@@ -1055,6 +1055,30 @@
     },
     {
       "key": {
+        "uuid": "c5047c58_d97cbceb",
+        "filename": "CompoundType.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-04T18:13:08Z",
+      "side": 1,
+      "message": "+1, hidl-gen is a host-tool and we don\u0027t care about leaks. b/31633795",
+      "parentUuid": "a2343022_736a8557",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213784bf_dd1e7e24",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
