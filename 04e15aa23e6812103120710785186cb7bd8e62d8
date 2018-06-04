@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "289a55b9_3ae7b931",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T21:49:28Z",
+      "side": 1,
+      "message": "gofmt is causing merge conflicts, so we\u0027ve stopped doing this. Up to you though",
+      "range": {
+        "startLine": 258,
+        "startChar": 21,
+        "endLine": 258,
+        "endChar": 23
+      },
+      "revId": "04e15aa23e6812103120710785186cb7bd8e62d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5486a0f5_d2abee03",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T21:49:28Z",
+      "side": 1,
+      "message": "Same as the libhidl CL. These are just test libs, so we don\u0027t really want/need them in recovery.",
+      "range": {
+        "startLine": 349,
+        "startChar": 2,
+        "endLine": 349,
+        "endChar": 20
+      },
+      "revId": "04e15aa23e6812103120710785186cb7bd8e62d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
