@@ -877,7 +877,7 @@ typed_var
 struct_or_union_keyword
     : STRUCT { $$ = CompoundType::STYLE_STRUCT; }
     | UNION { $$ = CompoundType::STYLE_UNION; }
-    | SAFE_UNION { CHECK(!"Unimplemented feature."); }
+    | SAFE_UNION { $$ = CompoundType::STYLE_SAFE_UNION; }
     ;
 
 named_struct_or_union_declaration
@@ -931,7 +931,9 @@ field_declaration
           CHECK((*scope)->isCompoundType());
 
           std::string errorMsg;
-          if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
+          auto style = static_cast<CompoundType *>(*scope)->style();
+
+          if ((style == CompoundType::STYLE_STRUCT || style == CompoundType::STYLE_SAFE_UNION) &&
               !isValidStructField($2, &errorMsg)) {
               std::cerr << "ERROR: " << errorMsg << " at "
                         << @2 << "\n";
@@ -944,7 +946,9 @@ field_declaration
           CHECK((*scope)->isCompoundType());
 
           std::string errorMsg;
-          if (static_cast<CompoundType *>(*scope)->style() == CompoundType::STYLE_STRUCT &&
+          auto style = static_cast<CompoundType *>(*scope)->style();
+
+          if ((style == CompoundType::STYLE_STRUCT || style == CompoundType::STYLE_SAFE_UNION) &&
               $1 != nullptr && $1->isNamedType() &&
               !isValidStructField(static_cast<NamedType*>($1)->localName().c_str(), &errorMsg)) {
               std::cerr << "ERROR: " << errorMsg << " at "

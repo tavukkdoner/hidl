@@ -29,6 +29,7 @@ struct CompoundType : public Scope {
     enum Style {
         STYLE_STRUCT,
         STYLE_UNION,
+        STYLE_SAFE_UNION,
     };
 
     CompoundType(Style style, const char* localName, const FQName& fullName,
@@ -140,8 +141,26 @@ struct CompoundType : public Scope {
 
     bool containsInterface() const;
 private:
+
+    struct CompoundLayout {
+        size_t offset;
+        size_t align;
+        size_t size;
+
+        CompoundLayout() : offset(0), align(1), size(0) {}
+        static size_t getPad(size_t offset, size_t align);
+    };
+
     Style mStyle;
     std::vector<NamedReference<Type>*>* mFields;
+
+    void emitSafeUnionTypeDefinitions(Formatter& out) const;
+    void emitSafeUnionTypeDeclarations(Formatter& out) const;
+    std::unique_ptr<ScalarType> getUnionDiscriminatorType() const;
+
+    void getCompoundAlignmentAndSize(size_t *overallAlign, size_t *overallSize,
+                                     CompoundLayout* discriminatorLayout,
+                                     CompoundLayout* innerStructLayout) const;
 
     void emitStructReaderWriter(
             Formatter &out, const std::string &prefix, bool isReader) const;
