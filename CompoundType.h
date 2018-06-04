@@ -29,6 +29,7 @@ struct CompoundType : public Scope {
     enum Style {
         STYLE_STRUCT,
         STYLE_UNION,
+        STYLE_SAFE_UNION,
     };
 
     CompoundType(Style style, const char* localName, const FQName& fullName,
@@ -142,6 +143,10 @@ struct CompoundType : public Scope {
 private:
     Style mStyle;
     std::vector<NamedReference<Type>*>* mFields;
+
+    size_t getUnionDiscriminatorWidth() const;
+    void emitSafeUnionTypeDefinitions(Formatter& out) const;
+    void emitSafeUnionTypeDeclarations(Formatter& out) const;
 
     void emitStructReaderWriter(
             Formatter &out, const std::string &prefix, bool isReader) const;
