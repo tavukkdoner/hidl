@@ -307,6 +307,24 @@
     },
     {
       "key": {
+        "uuid": "c7b635aa_b38b5a31",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "We can talk about it if you want. A static field offset is a good solution since it is being static asserted below (rather than risk client code deciding to use this API, and then we have to keep it forever)",
+      "parentUuid": "5fd08aed_04989a70",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2964d8d9_8ae14086",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -448,6 +466,30 @@
     },
     {
       "key": {
+        "uuid": "bec0da09_949e75b2",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "Well, we either put it at the beginning now, or we can never move it. Best to have this always asserting if it can be, especially if we are relying on it.",
+      "parentUuid": "7c00f5fe_2c583af1",
+      "range": {
+        "startLine": 462,
+        "startChar": 24,
+        "endLine": 462,
+        "endChar": 41
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89ff5270_a7c271b4",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -542,6 +584,30 @@
     },
     {
       "key": {
+        "uuid": "7c641488_dfb323f0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "Yes, that\u0027s an excellent example of a sub-problem. Thanks!",
+      "parentUuid": "9c780430_520935bf",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4110ef25_21847275",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -577,6 +643,30 @@
       "side": 1,
       "message": "Done\n\nLol. Yes, I use this pattern often. It does look weird, though, so I split this into two separate statements :)",
       "parentUuid": "4110ef25_21847275",
+      "range": {
+        "startLine": 511,
+        "startChar": 8,
+        "endLine": 511,
+        "endChar": 15
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ea77300_4e6b5175",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "TIL!",
+      "parentUuid": "3da9a54b_bb11f971",
       "range": {
         "startLine": 511,
         "startChar": 8,
@@ -941,6 +1031,30 @@
     },
     {
       "key": {
+        "uuid": "a2343022_736a8557",
+        "filename": "CompoundType.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "Probably return a std::unique_ptr of one that you just create for now. hidl-gen doesn\u0027t actually care about its memory because it is short-running and lets the kernel clean it up. I\u0027ve considered changing this.\n\nAlso, you\u0027ll be happy you made this change when you try to switch to using Java as the correct mapping to types in the corresponding languages is already given.",
+      "parentUuid": "4f1e09a1_06e2a7c1",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213784bf_dd1e7e24",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 3
@@ -976,6 +1090,30 @@
       "side": 1,
       "message": "Looks like isValidStructField() is checking for name collisions with {readEmbeddedFromParcel, writeEmbeddedToParcel, ...}. I\u0027m not entirely sure why this would be a problem even with structs (since those functions are declared outside the struct scope AND struct members are accessed everywhere as s.member). I can try removing this later and see if anything breaks (i.e. the best kind of testing) :)",
       "parentUuid": "213784bf_dd1e7e24",
+      "range": {
+        "startLine": 932,
+        "startChar": 15,
+        "endLine": 932,
+        "endChar": 33
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bf72498_b846ecf7",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "Yeah, and honestly at some point, we should remove these checks out of this file and into the validation phase of the compiler for consistency, de-dupe here, and also so that YYERROR doesn\u0027t abort so early.\n\nAlas..",
+      "parentUuid": "1ba5e513_9821809a",
       "range": {
         "startLine": 932,
         "startChar": 15,

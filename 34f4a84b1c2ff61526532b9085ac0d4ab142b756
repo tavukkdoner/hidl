@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6defddc2_1e86b11e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "fix in CL or just remove comment",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8176ae3b_e8965c88",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "\"struct \"",
+      "range": {
+        "startLine": 388,
+        "startChar": 18,
+        "endLine": 389,
+        "endChar": 12
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db1e4c0_54cbcd95",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "Come to think of it why not just:\nstatic_assert(offsetof(u,0))\nbelow?\n\nDoesn\u0027t the C++ standard guarantee everything is stored at the beginning of a union?\nAlign also shouldn\u0027t matter in this case because the padding will be determined by the alignment of the largest item only?",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 21
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef547795_38a532b8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "case STYLE_SAFE_UNION:\ndefault:\n    CHECK(!\"Should not be here\");\n\nif we\u0027re going to submit like this\n\nAlthough, you can just print \u0027sub_safe_union\u0027 here..",
+      "range": {
+        "startLine": 1408,
+        "startChar": 12,
+        "endLine": 1416,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c46521e_1edef692",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-04T16:59:57Z",
+      "side": 1,
+      "message": "same, something like \u0027safe_union_value\u0027 would be fine here",
+      "range": {
+        "startLine": 1437,
+        "startChar": 11,
+        "endLine": 1446,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
