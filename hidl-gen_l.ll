@@ -115,6 +115,7 @@ static std::string gCurrentComment;
 "struct"            { return token::STRUCT; }
 "typedef"           { return token::TYPEDEF; }
 "union"             { return token::UNION; }
+"safe_union"        { return token::SAFE_UNION; }
 "bitfield"          { yylval->templatedType = new BitFieldType(*scope); return token::TEMPLATED; }
 "vec"               { yylval->templatedType = new VectorType(*scope); return token::TEMPLATED; }
 "ref"               { yylval->templatedType = new RefType(*scope); return token::TEMPLATED; }
