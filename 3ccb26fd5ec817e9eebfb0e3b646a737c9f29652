@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "f60d8744_6014b81a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done, updated the getter/setter methods to use getCppResultType() and getCppArgumentType(), respectively.\n\nLooks like getCppResultType() is broken for several types (including CompoundType!). Filed a bug to myself here: b/109761090. I\u0027ll get on this soon :)",
+      "parentUuid": "9fe74aa1_5d16a75d",
+      "range": {
+        "startLine": 408,
+        "startChar": 15,
+        "endLine": 408,
+        "endChar": 46
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22f49244_d5323807",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -322,6 +346,24 @@
       "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69adcfa_85d5c71f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done. Good point, thanks!",
+      "parentUuid": "c7b635aa_b38b5a31",
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -490,6 +532,30 @@
     },
     {
       "key": {
+        "uuid": "26d488a8_0621bb0e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec0da09_949e75b2",
+      "range": {
+        "startLine": 462,
+        "startChar": 24,
+        "endLine": 462,
+        "endChar": 41
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89ff5270_a7c271b4",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -596,6 +662,30 @@
       "side": 1,
       "message": "Yes, that\u0027s an excellent example of a sub-problem. Thanks!",
       "parentUuid": "9c780430_520935bf",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4cce13_9931ea95",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done. Added a helper function, getCompoundAlignmentAndSize(), to compute and return the (intermediate) union and discriminator layouts.\n\nUnfortunately I didn\u0027t find a good place to static_assert their positions (since the members are private, AND offsetof() can only be used outside the class declaration). Instead, I implemented a default constructor containing these particular assertions. Bit hacky, so please feel free to suggest a better alternative :)",
+      "parentUuid": "7c641488_dfb323f0",
       "range": {
         "startLine": 482,
         "startChar": 23,
@@ -843,6 +933,30 @@
     },
     {
       "key": {
+        "uuid": "612f56ff_11b0debf",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff82d9a_05848911",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 13
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6f55914_7c13fe40",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
@@ -1067,6 +1181,30 @@
       "side": 1,
       "message": "+1, hidl-gen is a host-tool and we don\u0027t care about leaks. b/31633795",
       "parentUuid": "a2343022_736a8557",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 10
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d82c2277_a069255d",
+        "filename": "CompoundType.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "c5047c58_d97cbceb",
       "range": {
         "startLine": 147,
         "startChar": 4,

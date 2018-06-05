@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa463ed2_991ebe66",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done. Removed the comment, but I\u0027ll be sure to refactor this prior to committing :)",
+      "parentUuid": "6defddc2_1e86b11e",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8176ae3b_e8965c88",
         "filename": "CompoundType.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1454ac5a_68fb4cbc",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8176ae3b_e8965c88",
+      "range": {
+        "startLine": 388,
+        "startChar": 18,
+        "endLine": 389,
+        "endChar": 12
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eb8a96ad_a1a0f420",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done\n\nHere I\u0027m returning the offset of a union member (u.X) relative to the parent structure (outer struct). I was originally accounting for the possibility of interchanging the union/discriminator positions; however, based on your suggestion, I think it makes sense to simply fix these statically. Thanks!",
+      "parentUuid": "4db1e4c0_54cbcd95",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 21
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef547795_38a532b8",
         "filename": "CompoundType.cpp",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "3cc22b31_a49706b4",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef547795_38a532b8",
+      "range": {
+        "startLine": 1408,
+        "startChar": 12,
+        "endLine": 1416,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c46521e_1edef692",
         "filename": "CompoundType.cpp",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63e00c0_5454daf3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-05T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c46521e_1edef692",
+      "range": {
+        "startLine": 1437,
+        "startChar": 11,
+        "endLine": 1446,
+        "endChar": 13
+      },
+      "revId": "34f4a84b1c2ff61526532b9085ac0d4ab142b756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
