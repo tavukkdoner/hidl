@@ -698,6 +698,30 @@
     },
     {
       "key": {
+        "uuid": "a7c31d32_4f2f2fe9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-06T19:44:56Z",
+      "side": 1,
+      "message": "As long as it\u0027s not exposed, I\u0027m happy.",
+      "parentUuid": "1a4cce13_9931ea95",
+      "range": {
+        "startLine": 482,
+        "startChar": 23,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "3ccb26fd5ec817e9eebfb0e3b646a737c9f29652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4110ef25_21847275",
         "filename": "CompoundType.cpp",
         "patchSetId": 3
