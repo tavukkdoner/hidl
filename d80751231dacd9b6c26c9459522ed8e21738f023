@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "1832257f_5fc5c4d0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "nit: use out.indent(function)\n\nout.indent() is older code",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec470f21_c6f16f9d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "hidl_discriminator\n\nb/35669244",
+      "range": {
+        "startLine": 397,
+        "startChar": 23,
+        "endLine": 397,
+        "endChar": 42
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323e15c2_1376faca",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "same, hidl_no_init",
+      "range": {
+        "startLine": 405,
+        "startChar": 16,
+        "endLine": 405,
+        "endChar": 29
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce52fb9_b08633fc",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "fyi, you could technically out.block([\u0026]{...}) \u003c\u003c \";\\n\\n\" , but is better style (not to mix \u003c\u003c and method calls)",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 19
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0577c2f9_224476ce",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "getFoo? In general we discourage the use of _ in HIDL, so I imagine the field names are:\n\nsafe_union U {\n   Type fooBar;\n   Type bazQuux;\n}\n\nIt is better to generate getFooBar, getBazQuux than get_fooBar, get_bazQuux.\n\nSteven?",
+      "range": {
+        "startLine": 412,
+        "startChar": 17,
+        "endLine": 412,
+        "endChar": 21
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23e189f_a129816b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the variable name in the header. Also, \"o\" might conflict with something. So better to not put it.",
+      "range": {
+        "startLine": 420,
+        "startChar": 16,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b3e1b0_58aa3c5a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "same, hidl_union",
+      "range": {
+        "startLine": 430,
+        "startChar": 18,
+        "endLine": 430,
+        "endChar": 29
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72138d26_0ae5ee74",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -64,6 +225,75 @@
         "startChar": 39,
         "endLine": 1539,
         "endChar": 45
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ea4a759_12dc7247",
+        "filename": "CompoundType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "Just create a struct for the return values:\n\nstruct ??? { size_t; size_t; CompoundLayout; CompoundLayout; }\n\n(I know there are other getAlignmentAndSize with two size_t pointers, but since you are creating a new one, it is better to just return the struct of these values)",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268c0575_48925aae",
+        "filename": "CompoundType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "nit: style (location of *)",
+      "range": {
+        "startLine": 161,
+        "startChar": 37,
+        "endLine": 161,
+        "endChar": 78
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28e091d_43088af2",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-07T20:21:28Z",
+      "side": 1,
+      "message": "Make this a function:\n\nisValidCompoundTypeField(CompoundType::Style, string, string*)\n\nYou can use it below as well",
+      "range": {
+        "startLine": 936,
+        "startChar": 14,
+        "endLine": 937,
+        "endChar": 48
       },
       "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
