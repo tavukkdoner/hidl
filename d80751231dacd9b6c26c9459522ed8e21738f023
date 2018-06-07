@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72138d26_0ae5ee74",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-06-07T10:32:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the second pass does; it looks like all generated code is only written if pass \u003d\u003d 0?",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 42
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b84c451_91a63dd5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-06-07T10:32:05Z",
+      "side": 1,
+      "message": "for readability, I would just put this in a function and call it two times.",
+      "range": {
+        "startLine": 477,
+        "startChar": 7,
+        "endLine": 477,
+        "endChar": 46
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1876c6e6_1ff9dcb1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-06-07T10:32:05Z",
+      "side": 1,
+      "message": "is this true? It looks like we will always generate a discriminator with a single _hidl_no_init value (uint8_t), even for an empty safe union.",
+      "range": {
+        "startLine": 1539,
+        "startChar": 39,
+        "endLine": 1539,
+        "endChar": 45
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
