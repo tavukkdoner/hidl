@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b6f339d_474e74b6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Ack. Unfortunately some of the code below is deeply nested already; can I keep this as-is for readability? I\u0027ll keep it in mind, though, thanks!",
+      "parentUuid": "1832257f_5fc5c4d0",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec470f21_c6f16f9d",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f11fce_e2a892d1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "ec470f21_c6f16f9d",
+      "range": {
+        "startLine": 397,
+        "startChar": 23,
+        "endLine": 397,
+        "endChar": 42
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9014730b_60352deb",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323e15c2_1376faca",
+      "range": {
+        "startLine": 405,
+        "startChar": 16,
+        "endLine": 405,
+        "endChar": 29
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cce52fb9_b08633fc",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0770b8c7_560d69c1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cce52fb9_b08633fc",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 19
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0577c2f9_224476ce",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2018-06-07T20:21:28Z",
       "side": 1,
       "message": "getFoo? In general we discourage the use of _ in HIDL, so I imagine the field names are:\n\nsafe_union U {\n   Type fooBar;\n   Type bazQuux;\n}\n\nIt is better to generate getFooBar, getBazQuux than get_fooBar, get_bazQuux.\n\nSteven?",
+      "range": {
+        "startLine": 412,
+        "startChar": 17,
+        "endLine": 412,
+        "endChar": 21
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae38908c_3659efbe",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "I considered doing this initially, but I ran into a problem with capitalization: fooBar vs FooBar (breaks naming convention, but still possible). The other options were either getfooBar or getFooBar_{1,2}; the \u0027_\u0027 solution seemed like the cleanest one to me, but I\u0027d be glad to switch (if you have some better in mind) :) Thanks!",
+      "parentUuid": "0577c2f9_224476ce",
       "range": {
         "startLine": 412,
         "startChar": 17,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "64da3647_ac123ab0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done. Good point, thanks!",
+      "parentUuid": "d23e189f_a129816b",
+      "range": {
+        "startLine": 420,
+        "startChar": 16,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b3e1b0_58aa3c5a",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -160,6 +304,30 @@
       "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13eabd7b_2c2ec52d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b3e1b0_58aa3c5a",
+      "range": {
+        "startLine": 430,
+        "startChar": 18,
+        "endLine": 430,
+        "endChar": 29
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d05353a7_536302f7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done. Well, that\u0027s embarrassing...\n\n(Sorry, I was previously emitting union-related assertions on the second pass; it didn\u0027t occur to me to refactor this block when I got rid of them. Great catch, thanks!)",
+      "parentUuid": "72138d26_0ae5ee74",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 42
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b84c451_91a63dd5",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "4258be6d_68d3c741",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done (commonized for all such sizeof+alignof blocks). Thanks!",
+      "parentUuid": "3b84c451_91a63dd5",
+      "range": {
+        "startLine": 477,
+        "startChar": 7,
+        "endLine": 477,
+        "endChar": 46
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1876c6e6_1ff9dcb1",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -229,6 +445,30 @@
       "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff57607_0044a8b9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "I was previously generating the union and discriminator even for empty safe_unions, but I\u0027ve now updated codegen to skip emitting any of them (including the empty union, since clang complains about unused constructs). Sorry, I meant to address this corner-case eventually (https://memegen.googleplex.com/5474281420488704) :) Thanks for catching this!",
+      "parentUuid": "1876c6e6_1ff9dcb1",
+      "range": {
+        "startLine": 1539,
+        "startChar": 39,
+        "endLine": 1539,
+        "endChar": 45
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,54 @@
     },
     {
       "key": {
+        "uuid": "303db787_0fdb7aed",
+        "filename": "CompoundType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done. Good idea, thanks!",
+      "parentUuid": "3ea4a759_12dc7247",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "609ee49c_dc7aa3e8",
+        "filename": "CompoundType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268c0575_48925aae",
+      "range": {
+        "startLine": 161,
+        "startChar": 37,
+        "endLine": 161,
+        "endChar": 78
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b28e091d_43088af2",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 8
@@ -298,6 +586,30 @@
       "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8d93a8_308886d1",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 8
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T02:11:26Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "b28e091d_43088af2",
+      "range": {
+        "startLine": 936,
+        "startChar": 14,
+        "endLine": 937,
+        "endChar": 48
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
