@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6e1f935_094fc7c1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T22:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33acda5f_3f14f58b",
+      "range": {
+        "startLine": 486,
+        "startChar": 13,
+        "endLine": 486,
+        "endChar": 47
+      },
+      "revId": "9819c6f6a2c02ae406c613b99a8b2eb5d3b8c6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e430960_98908e63",
         "filename": "CompoundType.cpp",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-08T18:12:05Z",
       "side": 1,
       "message": "We should clean this up as what Martijn suggests in a follow up CL...",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 42
+      },
+      "revId": "9819c6f6a2c02ae406c613b99a8b2eb5d3b8c6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0708795a_901a2d85",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-08T22:29:18Z",
+      "side": 1,
+      "message": "Sure, sounds good! I made the relevant changes in my code, but I didn\u0027t want to refactor something I hadn\u0027t touched. I\u0027ll be sure to do this is later pass (no pun intended).",
+      "parentUuid": "3e430960_98908e63",
       "range": {
         "startLine": 533,
         "startChar": 0,
