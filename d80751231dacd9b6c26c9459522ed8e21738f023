@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2739d89b_88900184",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-08T18:12:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b6f339d_474e74b6",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec470f21_c6f16f9d",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "I considered doing this initially, but I ran into a problem with capitalization: fooBar vs FooBar (breaks naming convention, but still possible). The other options were either getfooBar or getFooBar_{1,2}; the \u0027_\u0027 solution seemed like the cleanest one to me, but I\u0027d be glad to switch (if you have some better in mind) :) Thanks!",
       "parentUuid": "0577c2f9_224476ce",
+      "range": {
+        "startLine": 412,
+        "startChar": 17,
+        "endLine": 412,
+        "endChar": 21
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8dd1d67_894756ee",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-08T18:12:05Z",
+      "side": 1,
+      "message": "I don\u0027t have a better idea in mind, but I would do:\n\nsafe_union U {\n    Type aBc;\n    Type ABc;\n    Type DEf;\n}\n\u003d\u003e\nstruct U {\n    const Type\u0026 getABc() { return aBc }\n    const Type\u0026 getABc(bool) { return ABc }\n    const Type\u0026 getDEf() {  return DEf } // no bool if no conflict\n}\n\n... and emit a warning about \"duplicated union names that only differ in capitalization of first letter\".\n\nThis is an edge case, so another option is error (instead of the \"bool\" hack).\n\nSteven / Martijn? Any suggestions?",
+      "parentUuid": "ae38908c_3659efbe",
       "range": {
         "startLine": 412,
         "startChar": 17,

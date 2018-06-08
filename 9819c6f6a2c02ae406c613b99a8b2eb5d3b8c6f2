@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33acda5f_3f14f58b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-08T18:12:05Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think spaces are needed around it per the style guideline.",
+      "range": {
+        "startLine": 486,
+        "startChar": 13,
+        "endLine": 486,
+        "endChar": 47
+      },
+      "revId": "9819c6f6a2c02ae406c613b99a8b2eb5d3b8c6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e430960_98908e63",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-08T18:12:05Z",
+      "side": 1,
+      "message": "We should clean this up as what Martijn suggests in a follow up CL...",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 42
+      },
+      "revId": "9819c6f6a2c02ae406c613b99a8b2eb5d3b8c6f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
