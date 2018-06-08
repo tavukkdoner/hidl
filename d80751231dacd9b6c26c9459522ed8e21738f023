@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "9c0c5052_b6ada4ed",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-08T21:36:35Z",
+      "side": 1,
+      "message": "\u003e emit a warning about\nerror!\n\nNo, I like not having the compiler alter strings from input to output. It\u0027s much cleaner and easier to understand for users. c2hal was different because it was enforcing a new style guide. Really, I know this isn\u0027t \u0027what you see is what you get\u0027, but as close as we can get, I\u0027m happy.\n\nI\u0027d even be okay with just \u0027Type\u0026 a()\u0027/\u0027const Type\u0026 a() const\u0027 as the getters, but meh",
+      "parentUuid": "d950c05e_bd97db58",
+      "range": {
+        "startLine": 412,
+        "startChar": 17,
+        "endLine": 412,
+        "endChar": 21
+      },
+      "revId": "d80751231dacd9b6c26c9459522ed8e21738f023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d23e189f_a129816b",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
