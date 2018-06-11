@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb8c461_027114af",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-11T20:32:32Z",
+      "side": 1,
+      "message": "I thought these were getting ignored.",
+      "range": {
+        "startLine": 717,
+        "startChar": 28,
+        "endLine": 717,
+        "endChar": 34
+      },
+      "revId": "932fa7ed235f1d2b340e04edaa4b5d27557c2cd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
