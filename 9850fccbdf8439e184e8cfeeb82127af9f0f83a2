@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0985209_41850038",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-11T18:22:14Z",
+      "side": 1,
+      "message": "nice!",
+      "range": {
+        "startLine": 364,
+        "startChar": 18,
+        "endLine": 364,
+        "endChar": 26
+      },
+      "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8aedad_f470e392",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-11T18:22:14Z",
+      "side": 1,
+      "message": "Can you wrap EXPECT_OK around these? It will mean an error instead of the program crashing if there\u0027s ever a problem here.",
+      "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2781458_f3e4b254",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-11T18:22:14Z",
+      "side": 1,
+      "message": "nit: it\u0027s kind of confusing to have the same name again.\n\nCan you maybe use things like \u0027noInit1\u0027 and \u0027a1\u0027 \u0027b1\u0027 etc..",
+      "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
