@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa277b7_2965df9a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-13T23:31:56Z",
+      "side": 1,
+      "message": "::std::memset\n\n(can be in a follow-up)",
+      "range": {
+        "startLine": 939,
+        "startChar": 24,
+        "endLine": 939,
+        "endChar": 30
+      },
+      "revId": "7d1ad5e5ec3a06dce8da79665b1c1e9347d82db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
