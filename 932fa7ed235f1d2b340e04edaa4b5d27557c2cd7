@@ -22,6 +22,30 @@
       "revId": "932fa7ed235f1d2b340e04edaa4b5d27557c2cd7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbc8ee0_baa68c02",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T20:31:21Z",
+      "side": 1,
+      "message": "Done (replaced with logAlwaysFatal everywhere). Thanks for catching this!",
+      "parentUuid": "feb8c461_027114af",
+      "range": {
+        "startLine": 717,
+        "startChar": 28,
+        "endLine": 717,
+        "endChar": 34
+      },
+      "revId": "932fa7ed235f1d2b340e04edaa4b5d27557c2cd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
