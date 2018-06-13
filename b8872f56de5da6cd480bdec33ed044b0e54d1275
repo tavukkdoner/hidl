@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b768abc_1e707d85",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T23:23:22Z",
+      "side": 1,
+      "message": "Ack. emitTypeDestructorCall currently prints $objName + \".~\" + $structName + \"()\", so the \".\" is printed even if $objName is an empty string :( I can definitely change this everywhere, but it\u0027s a fairly intrusive change; can I defer this until I fix the pure-virtualness of emitTypeDestructorCall like you suggested? Thanks!",
+      "parentUuid": "eb573834_88c865e8",
+      "range": {
+        "startLine": 482,
+        "startChar": 8,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc985dab_e0fc2d78",
         "filename": "CompoundType.cpp",
         "patchSetId": 12
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "bf69cbf3_23ccfe26",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T23:23:22Z",
+      "side": 1,
+      "message": "Unfortunately, object destruction is predicated on the value of the discriminator (which is outside the scope of hidl_union); as such, I was forced to implement this functionality in the outer struct. Thanks!",
+      "parentUuid": "bc985dab_e0fc2d78",
+      "range": {
+        "startLine": 510,
+        "startChar": 17,
+        "endLine": 510,
+        "endChar": 35
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13fbaf68_394ce55a",
         "filename": "CompoundType.cpp",
         "patchSetId": 12
@@ -92,6 +140,30 @@
       "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fc9461_eded4617",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T23:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13fbaf68_394ce55a",
+      "range": {
+        "startLine": 533,
+        "startChar": 25,
+        "endLine": 533,
+        "endChar": 27
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "7308e41c_44ad3c1c",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T23:23:22Z",
+      "side": 1,
+      "message": "Ack (please refer to the comment above)",
+      "parentUuid": "ab0e2c07_a0a6851b",
+      "range": {
+        "startLine": 863,
+        "startChar": 14,
+        "endLine": 864,
+        "endChar": 22
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57c75bbc_79bc2dee",
         "filename": "CompoundType.cpp",
         "patchSetId": 12
@@ -138,6 +234,30 @@
       "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982f0638_6a9d0585",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-13T23:23:22Z",
+      "side": 1,
+      "message": "Done, using type().getCppStackType() instead. Thanks!",
+      "parentUuid": "57c75bbc_79bc2dee",
+      "range": {
+        "startLine": 891,
+        "startChar": 30,
+        "endLine": 891,
+        "endChar": 34
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
