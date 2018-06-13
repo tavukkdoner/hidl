@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb573834_88c865e8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-13T20:33:33Z",
+      "side": 1,
+      "message": "emitTypeDestructorCall\n\n(I know it is not a real call...)",
+      "range": {
+        "startLine": 482,
+        "startChar": 8,
+        "endLine": 482,
+        "endChar": 40
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc985dab_e0fc2d78",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-13T20:33:33Z",
+      "side": 1,
+      "message": "nit: put this code inside ~hidl_union() ?\n\n(reasoning is that the hidl_union type itself should be self-contained and knows how to clean itself up when destroyed. nit because hidl_union is a private type)",
+      "range": {
+        "startLine": 510,
+        "startChar": 17,
+        "endLine": 510,
+        "endChar": 35
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab0e2c07_a0a6851b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-13T20:33:33Z",
+      "side": 1,
+      "message": "same, emitTypeDestructorCall",
+      "range": {
+        "startLine": 863,
+        "startChar": 14,
+        "endLine": 864,
+        "endChar": 22
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c75bbc_79bc2dee",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-13T20:33:33Z",
+      "side": 1,
+      "message": "nit: be explicit about the type",
+      "range": {
+        "startLine": 891,
+        "startChar": 30,
+        "endLine": 891,
+        "endChar": 34
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
