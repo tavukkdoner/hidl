@@ -48,6 +48,53 @@
     },
     {
       "key": {
+        "uuid": "3c5853a9_a7f35478",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-13T21:21:02Z",
+      "side": 1,
+      "message": "as in, it should also be called in the destructor",
+      "parentUuid": "bc985dab_e0fc2d78",
+      "range": {
+        "startLine": 510,
+        "startChar": 17,
+        "endLine": 510,
+        "endChar": 35
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fbaf68_394ce55a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-13T21:21:02Z",
+      "side": 1,
+      "message": "we should move the constructor and destructor to the cpp file",
+      "range": {
+        "startLine": 533,
+        "startChar": 25,
+        "endLine": 533,
+        "endChar": 27
+      },
+      "revId": "b8872f56de5da6cd480bdec33ed044b0e54d1275",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab0e2c07_a0a6851b",
         "filename": "CompoundType.cpp",
         "patchSetId": 12
