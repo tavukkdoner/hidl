@@ -22,6 +22,30 @@
       "revId": "0400327932d9559c1b35ea029a3fa899380f36ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29978248_39e3a48e",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-14T19:55:40Z",
+      "side": 1,
+      "message": "Done. Thank you!",
+      "parentUuid": "b2134b29_e34e157d",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "0400327932d9559c1b35ea029a3fa899380f36ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
