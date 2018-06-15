@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "f7d88bba_3ab0de14",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-15T23:24:46Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "161200d6_dba8287b",
+      "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2781458_f3e4b254",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "Ack. Thanks!",
       "parentUuid": "c2781458_f3e4b254",
+      "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b247c036_c14de6ee",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-15T23:24:46Z",
+      "side": 1,
+      "message": "I started making this change, but, unfortunately, it became difficult to keep track of the names after several levels of nesting. Since the (overloaded) variable in the current scope is the only relevant one, I thought it may be easier to keep this as-is. I don\u0027t feel strongly, though, so if you find that it would be easier to maintain, I\u0027d be glad to change it. Thanks!",
+      "parentUuid": "7ae9b17f_48cf9c1f",
       "revId": "9850fccbdf8439e184e8cfeeb82127af9f0f83a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
