@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d668faaf_8640c626",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-18T22:32:55Z",
+      "side": 1,
+      "message": "nit: Can you just use std::array or std::vector for instance so that you automatically get access to the size?",
+      "range": {
+        "startLine": 1862,
+        "startChar": 39,
+        "endLine": 1862,
+        "endChar": 79
+      },
+      "revId": "edff4bc73014d126b5cdfb44be23774c3d0c1a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ed217d_fd046d63",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-18T22:32:55Z",
+      "side": 1,
+      "message": "same for all of these",
+      "range": {
+        "startLine": 1909,
+        "startChar": 19,
+        "endLine": 1909,
+        "endChar": 28
+      },
+      "revId": "edff4bc73014d126b5cdfb44be23774c3d0c1a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
