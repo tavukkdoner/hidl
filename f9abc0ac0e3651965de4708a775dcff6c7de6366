@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49745509_6f8ac027",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-26T22:13:55Z",
+      "side": 1,
+      "message": "I thought I\u0027d leave the SetX() methods in the interface so it would be convenient to add related tests. (With regards to the actual union, I just wanted to make sure the size- and alignment-related static_asserts are triggered and pass at compile time). I can remove them if you prefer :)",
+      "parentUuid": "4eda03b7_594b5790",
+      "revId": "f9abc0ac0e3651965de4708a775dcff6c7de6366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84677f5c_2425cf11",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2018-06-25T20:26:37Z",
       "side": 1,
       "message": "nit: there is operator\u003d\u003d for hidl_vec.",
+      "range": {
+        "startLine": 1901,
+        "startChar": 16,
+        "endLine": 1903,
+        "endChar": 17
+      },
+      "revId": "f9abc0ac0e3651965de4708a775dcff6c7de6366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e92d4a77_a428f193",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-26T22:13:55Z",
+      "side": 1,
+      "message": "Done (changed everywhere). Thanks!",
+      "parentUuid": "84677f5c_2425cf11",
       "range": {
         "startLine": 1901,
         "startChar": 16,
