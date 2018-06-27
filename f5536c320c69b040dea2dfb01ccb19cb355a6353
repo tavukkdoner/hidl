@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7457422_605d513d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-06-27T21:28:34Z",
+      "side": 1,
+      "message": "this library shouldn\u0027t be installed anywhere because everything here should be in-lined (it\u0027s just constants).\n\nWere you enabling it because of a specific user? And if so, I\u0027d like to pursue removing them. Otherwise, can we take this off?",
+      "revId": "f5536c320c69b040dea2dfb01ccb19cb355a6353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
