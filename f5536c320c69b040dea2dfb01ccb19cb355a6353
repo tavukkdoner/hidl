@@ -16,6 +16,24 @@
       "revId": "f5536c320c69b040dea2dfb01ccb19cb355a6353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa867c7_9717d067",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2018-06-27T21:33:27Z",
+      "side": 1,
+      "message": "I just copied the true from above.  I can try removing it in a followup CL, but there\u0027s a lot of moving parts in this topic so I\u0027d like to keep it simple.",
+      "parentUuid": "b7457422_605d513d",
+      "revId": "f5536c320c69b040dea2dfb01ccb19cb355a6353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
