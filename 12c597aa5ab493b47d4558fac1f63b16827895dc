@@ -94,6 +94,29 @@
       "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fa12c6_592c5a48",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-06-28T20:59:08Z",
+      "side": 1,
+      "message": "nit: Why do you move static_asserts into the constructor? It doesn\u0027t change anything.\nIf you want to move it into headers, I suggest to move it directly under the class definition.",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 21
+      },
+      "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
