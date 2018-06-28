@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "d350e093_a7a23d6a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-28T21:37:42Z",
+      "side": 1,
+      "message": "Done, changed to a static constexpr member variable. Thanks!\n\nUpdate: Sorry, that doesn\u0027t seem to work :( The class definition of SafeUnion isn\u0027t complete, so offsetof(SafeUnion, hidl_u) names an incomplete type. I reverted back to the original scheme, but I can always switch to a regular const and initialize it in the class constructor later, if required :)",
+      "parentUuid": "fbe9f736_fef82e5a",
+      "range": {
+        "startLine": 490,
+        "startChar": 29,
+        "endLine": 490,
+        "endChar": 48
+      },
+      "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6fa12c6_592c5a48",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "writtenOn": "2018-06-28T20:59:08Z",
       "side": 1,
       "message": "nit: Why do you move static_asserts into the constructor? It doesn\u0027t change anything.\nIf you want to move it into headers, I suggest to move it directly under the class definition.",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 21
+      },
+      "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d55738a_537de937",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-28T21:37:42Z",
+      "side": 1,
+      "message": "Ack\n\nYou\u0027re right, of course; I just thought it would make more sense to have these asserts in the class constructor than a random method (previously, it was in getDiscriminator). The problem with moving them to the header is that offsetof(SafeUnion, hidl_u) is not available outside the class definition (since hidl_u is private); instead, I would have to check against hidl_kOffsetOfUnion (the publicly-visible constexpr I\u0027m now adding), which is just another layer of indirection. I don\u0027t feel strongly, though, so please let me know if you\u0027d like me to switch :)",
+      "parentUuid": "b6fa12c6_592c5a48",
       "range": {
         "startLine": 848,
         "startChar": 0,
