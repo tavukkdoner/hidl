@@ -22,6 +22,30 @@
       "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288b0c88_49632b0c",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-06-28T18:36:57Z",
+      "side": 1,
+      "message": "Unfortunately the functions that do need this ({read,write}Embedded{From,To}Parcel) are not methods of the class. The other option (which I\u0027d explored in the original C++ implementation) was making them friends, but that results in a bunch of naming conflicts.\n\nIf it\u0027s any consolation, it looks like we adopted a similar solution for the hidl_vec class (https://cs.corp.google.com/android/system/libhidl/base/include/hidl/HidlSupport.h?dr\u003dCSs\u0026g\u003d0\u0026l\u003d512), except that I left this as a method (instead of a variable) to avoid the size bloat. Thanks!",
+      "parentUuid": "a0ddbb3a_f19d0841",
+      "range": {
+        "startLine": 490,
+        "startChar": 29,
+        "endLine": 490,
+        "endChar": 48
+      },
+      "revId": "12c597aa5ab493b47d4558fac1f63b16827895dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
