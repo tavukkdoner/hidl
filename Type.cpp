@@ -385,6 +385,12 @@ std::string Type::getJavaType(bool /* forInitializer */) const {
     return std::string();
 }
 
+std::string Type::getJavaTypeCast(const std::string& objName,
+                                  bool surroundWithParens) const {
+    const std::string objNameWithCast = "(" + getJavaType() + ") " + objName;
+    return surroundWithParens ? ("(" + objNameWithCast + ")") : objNameWithCast;
+}
+
 std::string Type::getJavaWrapperType() const {
     return getJavaType();
 }
@@ -512,6 +518,8 @@ void Type::emitJavaFieldInitializer(
         << fieldName
         << ";\n";
 }
+
+void Type::emitJavaFieldDefaultInitialValue(Formatter &, const std::string &) const {}
 
 void Type::emitJavaFieldReaderWriter(
         Formatter &,
@@ -685,7 +693,7 @@ void Type::emitJavaReaderWriterWithSuffix(
         out << extra;
     } else {
         out << (extra.empty() ? "" : (extra + ", "));
-        out << argName;
+        out << getJavaTypeCast(argName);
     }
 
     out << ");\n";

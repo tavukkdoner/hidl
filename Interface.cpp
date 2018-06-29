@@ -899,7 +899,7 @@ void Interface::emitJavaReaderWriter(
             << ".writeStrongBinder("
             << argName
             << " == null ? null : "
-            << argName
+            << getJavaTypeCast(argName, true)
             << ".asBinder());\n";
     }
 }
