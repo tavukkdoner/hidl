@@ -273,7 +273,7 @@ void ScalarType::emitJavaFieldReaderWriter(
         << "("
         << offset
         << ", "
-        << fieldName
+        << getJavaTypeCast(fieldName)
         << ");\n";
 }
 
