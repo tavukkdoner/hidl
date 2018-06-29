@@ -1,0 +1,10 @@
+Verified+1: Nirav Atre <natre@google.com>
+Code-Review+1: Steven Moreland <smoreland@google.com>
+Code-Review+2: Yifan Hong <elsk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Autosubmit+1: Nirav Atre <natre@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 29 Jun 2018 21:36:32 +0000
+Reviewed-on: https://android-review.googlesource.com/711064
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
