@@ -481,7 +481,7 @@ void VectorType::emitJavaReaderWriter(
                 << ".writeVectorToParcel("
                 << parcelObj
                 << ", "
-                << argName
+                << getJavaTypeCast(argName)
                 << ");\n";
         }
 
@@ -544,14 +544,17 @@ void VectorType::emitJavaReaderWriter(
 
 void VectorType::emitJavaFieldInitializer(
         Formatter &out, const std::string &fieldName) const {
-    std::string javaType = getJavaType(false /* forInitializer */);
+    std::string typeName = getJavaType(false /* forInitializer */);
+    std::string fieldDeclaration = "final " + typeName + " " + fieldName;
 
-    out << "final "
-        << javaType
-        << " "
-        << fieldName
+    emitJavaFieldDefaultInitialValue(out, fieldDeclaration);
+}
+
+void VectorType::emitJavaFieldDefaultInitialValue(
+        Formatter &out, const std::string &declaredFieldName) const {
+    out << declaredFieldName
         << " = new "
-        << javaType
+        << getJavaType(false /* forInitializer */)
         << "();\n";
 }
 
@@ -569,7 +572,7 @@ void VectorType::emitJavaFieldReaderWriter(
             mElementType.get(),
             parcelName,
             blobName,
-            fieldName,
+            getJavaTypeCast(fieldName, true),
             offset,
             isReader);
 }

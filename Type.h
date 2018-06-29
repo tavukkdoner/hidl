@@ -167,6 +167,9 @@ struct Type : DocCommentable {
     // otherwise (and by default), they are omitted, i.e. [][].
     virtual std::string getJavaType(bool forInitializer = false) const;
 
+    virtual std::string getJavaTypeCast(const std::string& objName,
+                                        bool surroundWithParens = false) const;
+
     virtual std::string getJavaWrapperType() const;
     virtual std::string getJavaSuffix() const;
 
@@ -245,6 +248,10 @@ struct Type : DocCommentable {
     virtual void emitJavaFieldInitializer(
             Formatter &out,
             const std::string &fieldName) const;
+
+    virtual void emitJavaFieldDefaultInitialValue(
+            Formatter &out,
+            const std::string &declaredFieldName) const;
 
     virtual void emitJavaFieldReaderWriter(
             Formatter &out,
