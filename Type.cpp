@@ -385,6 +385,10 @@ std::string Type::getJavaType(bool /* forInitializer */) const {
     return std::string();
 }
 
+std::string Type::getJavaTypeCast(const std::string& objName) const {
+    return "(" + getJavaType() + ") " + objName;
+}
+
 std::string Type::getJavaWrapperType() const {
     return getJavaType();
 }

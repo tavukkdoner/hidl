@@ -167,6 +167,7 @@ struct Type : DocCommentable {
     // otherwise (and by default), they are omitted, i.e. [][].
     virtual std::string getJavaType(bool forInitializer = false) const;
 
+    virtual std::string getJavaTypeCast(const std::string& objName) const;
     virtual std::string getJavaWrapperType() const;
     virtual std::string getJavaSuffix() const;
 
