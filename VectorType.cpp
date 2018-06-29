@@ -123,6 +123,10 @@ std::string VectorType::getJavaType(bool /* forInitializer */) const {
         + ">";
 }
 
+std::string VectorType::getJavaTypeClass() const {
+    return "java.util.ArrayList";
+}
+
 std::string VectorType::getVtsType() const {
     return "TYPE_VECTOR";
 }
@@ -544,14 +548,17 @@ void VectorType::emitJavaReaderWriter(
 
 void VectorType::emitJavaFieldInitializer(
         Formatter &out, const std::string &fieldName) const {
-    std::string javaType = getJavaType(false /* forInitializer */);
+    const std::string typeName = getJavaType(false /* forInitializer */);
+    const std::string fieldDeclaration = "final " + typeName + " " + fieldName;
 
-    out << "final "
-        << javaType
-        << " "
-        << fieldName
+    emitJavaFieldDefaultInitialValue(out, fieldDeclaration);
+}
+
+void VectorType::emitJavaFieldDefaultInitialValue(
+        Formatter &out, const std::string &declaredFieldName) const {
+    out << declaredFieldName
         << " = new "
-        << javaType
+        << getJavaType(false /* forInitializer */)
         << "();\n";
 }
 
@@ -563,13 +570,18 @@ void VectorType::emitJavaFieldReaderWriter(
         const std::string &fieldName,
         const std::string &offset,
         bool isReader) const {
+
+    const std::string fieldNameWithCast = isReader
+        ? "(" + getJavaTypeCast(fieldName) + ")"
+        : fieldName;
+
     VectorType::EmitJavaFieldReaderWriterForElementType(
             out,
             depth,
             mElementType.get(),
             parcelName,
             blobName,
-            fieldName,
+            fieldNameWithCast,
             offset,
             isReader);
 }

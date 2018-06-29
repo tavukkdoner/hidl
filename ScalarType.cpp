@@ -83,6 +83,10 @@ std::string ScalarType::getJavaType(bool /* forInitializer */) const {
     return kName[mKind];
 }
 
+std::string ScalarType::getJavaTypeClass() const {
+    return getJavaWrapperType();
+}
+
 std::string ScalarType::getJavaWrapperType() const {
     static const char *const kName[] = {
         "Boolean",
