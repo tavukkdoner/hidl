@@ -898,9 +898,9 @@ void Interface::emitJavaReaderWriter(
         out << parcelObj
             << ".writeStrongBinder("
             << argName
-            << " == null ? null : "
+            << " == null ? null : ("
             << argName
-            << ".asBinder());\n";
+            << ").asBinder());\n";
     }
 }
 
