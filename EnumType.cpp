@@ -1012,7 +1012,7 @@ void BitFieldType::emitJavaDump(
         const std::string &streamName,
         const std::string &name) const {
     out << streamName << ".append(" << getEnumType()->fqName().javaName() << ".dumpBitfield("
-        << name << "));\n";
+        << getJavaTypeCast(name) << "));\n";
 }
 
 void BitFieldType::emitJavaFieldReaderWriter(
