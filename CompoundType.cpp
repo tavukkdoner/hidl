@@ -210,9 +210,97 @@ void CompoundType::emitReaderWriter(
         parcelObj + (parcelObjIsPointer ? "->" : ".");
 
     if(containsInterface()){
+        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+            out << "{\n";
+            out.indent();
+
+            // Since SafeUnion::hidl_discriminator corresponds to an enum class,
+            // clang cannot implicitly cast it to/from the underlying primitive
+            // type (such as uint8_t). As such, we use two temporaries: hidl_d
+            // (used for switch/case), and hidl_d_primitive (to R/W parcels).
+            const auto discriminatorType = getUnionDiscriminatorType();
+            if (isReader) {
+                out << discriminatorType->getCppStackType()
+                    << " _hidl_d_primitive;\n";
+            } else {
+                out << "const auto _hidl_d = "
+                    << name
+                    << ".getDiscriminator();\n";
+
+                out << "const "
+                    << discriminatorType->getCppStackType()
+                    << " _hidl_d_primitive = "
+                    << discriminatorType->getCppTypeCast("_hidl_d")
+                    << ";\n";
+            }
+
+            getUnionDiscriminatorType()->emitReaderWriter(out, "_hidl_d_primitive", parcelObj,
+                                                          parcelObjIsPointer, isReader, mode);
+            if (isReader) {
+                out << "const auto _hidl_d = ("
+                    << fullName()
+                    << "::hidl_discriminator) _hidl_d_primitive;\n";
+            }
+            out << "switch (_hidl_d) {\n";
+            out.indent();
+        }
+
         for (const auto& field : *mFields) {
-            field->type().emitReaderWriter(out, name + "." + field->name(),
-                                               parcelObj, parcelObjIsPointer, isReader, mode);
+            if (mStyle == STYLE_SAFE_UNION) {
+                out << "case "
+                    << fullName()
+                    << "::hidl_discriminator::"
+                    << field->name()
+                    << ": ";
+
+                out.block([&] {
+                    if (isReader) {
+                        const std::string tempFieldName = "_hidl_temp_" + field->name();
+                        out << field->type().getCppStackType()
+                            << " "
+                            << tempFieldName
+                            << ";\n";
+
+                        field->type().emitReaderWriter(out, tempFieldName, parcelObj,
+                                                       parcelObjIsPointer, isReader, mode);
+                        out << name
+                            << "."
+                            << field->name()
+                            << "("
+                            << tempFieldName
+                            << ");\n";
+                    } else {
+                        const std::string fieldValue = name + "." + field->name() + "()";
+                        field->type().emitReaderWriter(out, fieldValue, parcelObj,
+                                                       parcelObjIsPointer, isReader, mode);
+                    }
+                    out << "break;\n";
+                }).endl();
+            } else {
+                field->type().emitReaderWriter(out, name + "." + field->name(),
+                                               parcelObj, parcelObjIsPointer,
+                                               isReader, mode);
+            }
+        }
+
+        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+            out << "case " << fullName() << "::hidl_discriminator::"
+                << "hidl_no_init: ";
+
+            out.block([&] {
+                out << "break;\n";
+            }).endl();
+
+            out << "default: ";
+            out.block([&] {
+                out << "details::logAlwaysFatal(\"Unknown union discriminator.\");\n";
+            }).endl();
+
+            out.unindent();
+            out << "}\n";
+
+            out.unindent();
+            out << "}\n";
         }
     } else {
         const std::string parentName = "_hidl_" + name + "_parent";
@@ -1008,11 +1096,11 @@ void CompoundType::emitSafeUnionTypeDefinitions(Formatter& out) const {
         << fullName() << "::hidl_union::~hidl_union() {}\n\n";
 
     // Utility method
-    out << fullName() << "::hidl_discriminator "
-        << localName() << "::getDiscriminator() const ";
+    out << fullName() << "::hidl_discriminator ("
+        << fullName() << "::getDiscriminator)() const ";
 
     out.block([&] {
-        out << "\nreturn hidl_d;\n";
+        out << "return hidl_d;\n";
     }).endl().endl();
 }
 
