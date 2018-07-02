@@ -22,6 +22,30 @@
       "revId": "9c7a50722251068c5982c6687a44b0b11187f8f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91cc2835_16ab705f",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-02T21:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b49ed39_5182d223",
+      "range": {
+        "startLine": 2019,
+        "startChar": 0,
+        "endLine": 2020,
+        "endChar": 60
+      },
+      "revId": "9c7a50722251068c5982c6687a44b0b11187f8f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
