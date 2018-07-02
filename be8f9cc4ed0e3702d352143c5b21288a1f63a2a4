@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5117020c_50197471",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-02T19:14:13Z",
+      "side": 1,
+      "message": "nit: why not just always cast it? It is auto-generated code.",
+      "range": {
+        "startLine": 217,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 77
+      },
+      "revId": "be8f9cc4ed0e3702d352143c5b21288a1f63a2a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215c2aa4_dbb78e75",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-02T19:14:13Z",
+      "side": 1,
+      "message": "print the value as well?",
+      "range": {
+        "startLine": 307,
+        "startChar": 64,
+        "endLine": 307,
+        "endChar": 77
+      },
+      "revId": "be8f9cc4ed0e3702d352143c5b21288a1f63a2a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
