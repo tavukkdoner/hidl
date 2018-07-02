@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac9c96e_4e26dd7e",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-02T19:41:05Z",
+      "side": 1,
+      "message": "Just FYI, getStrongCount is for debugging only. This is okay here since this is test code. I hope this doesn\u0027t make the test flaky.",
+      "range": {
+        "startLine": 1973,
+        "startChar": 33,
+        "endLine": 1973,
+        "endChar": 47
+      },
+      "revId": "b5eaf5baf2a3488ca3cef1fa695f1ee30d6e458f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
