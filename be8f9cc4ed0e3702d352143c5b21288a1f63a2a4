@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12168ce8_891c1db1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-02T22:39:13Z",
+      "side": 1,
+      "message": "Done (just stores the primitive now). Thanks!",
+      "parentUuid": "5117020c_50197471",
+      "range": {
+        "startLine": 217,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 77
+      },
+      "revId": "be8f9cc4ed0e3702d352143c5b21288a1f63a2a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "215c2aa4_dbb78e75",
         "filename": "CompoundType.cpp",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-02T19:14:13Z",
       "side": 1,
       "message": "print the value as well?",
+      "range": {
+        "startLine": 307,
+        "startChar": 64,
+        "endLine": 307,
+        "endChar": 77
+      },
+      "revId": "be8f9cc4ed0e3702d352143c5b21288a1f63a2a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06a4294_36e8bfad",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-02T22:39:13Z",
+      "side": 1,
+      "message": "Ack. Good point, thanks!\n\nThese are in a few other places as well, so I\u0027ll be sure to make this change while refactoring.",
+      "parentUuid": "215c2aa4_dbb78e75",
       "range": {
         "startLine": 307,
         "startChar": 64,
