@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7993cefe_7bd7455b",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-02T19:21:06Z",
+      "side": 1,
+      "message": "this would technically make sense to be a separate testcase. It would also allow you to get rid of the comments and instead just name the test to be what you\u0027re testing.",
+      "range": {
+        "startLine": 1985,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 51
+      },
+      "revId": "d0c6a99827100f15ffad9d71b1cdc6f169a07944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
