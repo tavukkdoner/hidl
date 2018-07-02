@@ -22,6 +22,30 @@
       "revId": "87adc2c74c8a0932f8980ab35ba6ea7bd6427e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd815ce_da9da9f4",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-02T23:18:00Z",
+      "side": 1,
+      "message": "Ack. Here, I was also intending to test the nested case (setting hidl_u.b first, followed by hidl_u.c). That\u0027s a good point, though; changed EXPECT_OK to isOk (ASSERT_OK) for the setInterfaceB call. Thanks!",
+      "parentUuid": "aace8370_5590548d",
+      "range": {
+        "startLine": 1967,
+        "startChar": 20,
+        "endLine": 1967,
+        "endChar": 29
+      },
+      "revId": "87adc2c74c8a0932f8980ab35ba6ea7bd6427e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
