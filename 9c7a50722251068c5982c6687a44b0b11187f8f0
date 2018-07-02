@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b49ed39_5182d223",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-02T19:54:09Z",
+      "side": 1,
+      "message": "nit: no comment, test is straightforward.",
+      "range": {
+        "startLine": 2019,
+        "startChar": 0,
+        "endLine": 2020,
+        "endChar": 60
+      },
+      "revId": "9c7a50722251068c5982c6687a44b0b11187f8f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
