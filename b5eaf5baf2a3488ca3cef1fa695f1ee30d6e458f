@@ -22,6 +22,30 @@
       "revId": "b5eaf5baf2a3488ca3cef1fa695f1ee30d6e458f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28a2f20a_734008e9",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-02T19:47:09Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right; I stuck to a regular instance in sequential code (instead of using a callback), but, still, I\u0027m not sure how well this plays with the GTest framework. I can revert (or think of another way to test this) if it ever becomes an issue :) Thanks!",
+      "parentUuid": "4ac9c96e_4e26dd7e",
+      "range": {
+        "startLine": 1973,
+        "startChar": 33,
+        "endLine": 1973,
+        "endChar": 47
+      },
+      "revId": "b5eaf5baf2a3488ca3cef1fa695f1ee30d6e458f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
