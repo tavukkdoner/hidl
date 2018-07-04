@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dd93a48_a8fc6fa3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-04T00:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55edcc93_61714ae9",
+      "range": {
+        "startLine": 1151,
+        "startChar": 38,
+        "endLine": 1151,
+        "endChar": 56
+      },
+      "revId": "1fecc1ee9086e9b93c02f7058d715884a8c1db90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de086ca0_f5b8a6cd",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1fecc1ee9086e9b93c02f7058d715884a8c1db90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ce819c_2de2efa3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-04T00:35:20Z",
+      "side": 1,
+      "message": "Done, changed to System.exit(1) everywhere. Thanks!",
+      "parentUuid": "de086ca0_f5b8a6cd",
+      "range": {
+        "startLine": 1322,
+        "startChar": 41,
+        "endLine": 1322,
+        "endChar": 50
+      },
+      "revId": "1fecc1ee9086e9b93c02f7058d715884a8c1db90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
