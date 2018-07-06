@@ -828,7 +828,7 @@ void AST::generateCppSource(Formatter& out) const {
                 << iface->localName()
                 << "::descriptor,\n";
             out.indent(2, [&] {
-                out << "[](void *iIntf) -> ::android::sp<::android::hardware::IBinder> {\n";
+                out << "[](void *iIntf) -> ::android::sp<::android::hardware::BHwBinder> {\n";
                 out.indent([&] {
                     out << "return new "
                         << iface->getStubName()
@@ -1237,10 +1237,6 @@ void AST::generateStubSource(Formatter& out, const Interface* iface) const {
         << "\") { \n";
     out.indent();
     out << "_hidl_mImpl = _hidl_impl;\n";
-    out << "auto prio = ::android::hardware::details::gServicePrioMap.get("
-        << "_hidl_impl, {SCHED_NORMAL, 0});\n";
-    out << "mSchedPolicy = prio.sched_policy;\n";
-    out << "mSchedPriority = prio.prio;\n";
     out.unindent();
 
     out.unindent();
