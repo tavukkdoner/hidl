@@ -32,3 +32,24 @@ bootstrap_go_package {
     ],
     pluginFor: ["soong_build"],
 }
+
+bootstrap_go_package {
+    name: "other-soong-rules",
+    pkgPath: "android/soong/hidl",
+    deps: [
+        "blueprint",
+        "soong",
+        "soong-android",
+        "soong-cc",
+        "soong-genrule",
+        "soong-java",
+    ],
+    srcs: [
+        "fqName.go",
+        "hidl_interface.go",
+        "hidl_package_root.go",
+        "properties.go",
+        "utils.go",
+    ],
+    pluginFor: ["soong_build"],
+}
