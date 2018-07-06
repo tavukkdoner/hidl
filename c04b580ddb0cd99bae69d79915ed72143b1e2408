@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401c54b0_7b07bbb6",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-06T22:45:26Z",
+      "side": 1,
+      "message": "nit: can you base this on loopDimensions?",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 56
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb33eff0_5e05d8d3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-06T22:45:26Z",
+      "side": 1,
+      "message": "nit: I think it would be more readable to just print the parens here",
+      "range": {
+        "startLine": 416,
+        "startChar": 42,
+        "endLine": 416,
+        "endChar": 46
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049bccdf_738f515e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-06T22:45:26Z",
+      "side": 1,
+      "message": "does this print a stacktrace? can you check?",
+      "range": {
+        "startLine": 1384,
+        "startChar": 31,
+        "endLine": 1384,
+        "endChar": 46
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b02198_960c62c0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-06T22:45:26Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1430,
+        "startChar": 31,
+        "endLine": 1430,
+        "endChar": 37
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7ac0a4_31b98b50",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-06T22:45:26Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1652,
+        "startChar": 31,
+        "endLine": 1652,
+        "endChar": 37
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
