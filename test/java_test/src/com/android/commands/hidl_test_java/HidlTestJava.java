@@ -22,6 +22,9 @@ import android.hardware.tests.baz.V1_0.IBaz;
 import android.hardware.tests.baz.V1_0.IQuux;
 import android.hardware.tests.baz.V1_0.IBaz.NestedStruct;
 import android.hardware.tests.baz.V1_0.IBazCallback;
+import android.hardware.tests.safeunion.V1_0.IOtherInterface;
+import android.hardware.tests.safeunion.V1_0.ISafeUnion;
+import android.hardware.tests.safeunion.V1_0.ISafeUnion.LargeSafeUnion;
 import android.os.HwBinder;
 import android.os.RemoteException;
 import android.os.HidlSupport;
@@ -1087,11 +1090,160 @@ public final class HidlTestJava {
         }
     }
 
+    class SafeUnion extends ISafeUnion.Stub {
+        @Override
+        public LargeSafeUnion newLargeSafeUnion() {
+            Log.d(TAG, "SERVER: newLargeSafeUnion");
+            return new LargeSafeUnion();
+        }
+
+        @Override
+        public LargeSafeUnion setA(LargeSafeUnion safeUnion, byte a) {
+            Log.d(TAG, "SERVER: setA(" + a + ")");
+            safeUnion.a(a);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setB(LargeSafeUnion safeUnion, short b) {
+            Log.d(TAG, "SERVER: setB(" + b + ")");
+            safeUnion.b(b);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setC(LargeSafeUnion safeUnion, int c) {
+            Log.d(TAG, "SERVER: setC(" + c + ")");
+            safeUnion.c(c);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setD(LargeSafeUnion safeUnion, long d) {
+            Log.d(TAG, "SERVER: setD(" + d + ")");
+            safeUnion.d(d);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setE(LargeSafeUnion safeUnion, byte[/* 13 */] e) {
+            Log.d(TAG, "SERVER: setE(" + e + ")");
+            safeUnion.e(e);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setF(LargeSafeUnion safeUnion, long[/* 5 */] f) {
+            Log.d(TAG, "SERVER: setF(" + f + ")");
+            safeUnion.f(f);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setG(LargeSafeUnion safeUnion, String g) {
+            Log.d(TAG, "SERVER: setG(" + g + ")");
+            safeUnion.g(g);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setH(LargeSafeUnion safeUnion, ArrayList<Boolean> h) {
+            Log.d(TAG, "SERVER: setH(" + h + ")");
+            safeUnion.h(h);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setI(LargeSafeUnion safeUnion, ArrayList<Long> i) {
+            Log.d(TAG, "SERVER: setI(" + i + ")");
+            safeUnion.i(i);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setJ(LargeSafeUnion safeUnion, ISafeUnion.J j) {
+            Log.d(TAG, "SERVER: setJ(" + j + ")");
+            safeUnion.j(j);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setK(LargeSafeUnion safeUnion, LargeSafeUnion.K k) {
+            Log.d(TAG, "SERVER: setK(" + k + ")");
+            safeUnion.k(k);
+
+            return safeUnion;
+        }
+
+        @Override
+        public LargeSafeUnion setL(LargeSafeUnion safeUnion, SmallSafeUnion l) {
+            Log.d(TAG, "SERVER: setL(" + l + ")");
+            safeUnion.l(l);
+
+            return safeUnion;
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion newInterfaceTypeSafeUnion() {
+            Log.d(TAG, "SERVER: newInterfaceTypeSafeUnion");
+            return new InterfaceTypeSafeUnion();
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion setInterfaceA(InterfaceTypeSafeUnion safeUnion, int a) {
+            Log.d(TAG, "SERVER: setInterfaceA(" + a + ")");
+            safeUnion.a(a);
+
+            return safeUnion;
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion setInterfaceB(
+            InterfaceTypeSafeUnion safeUnion, byte[/* 7 */] b) {
+            Log.d(TAG, "SERVER: setInterfaceB(" + b + ")");
+            safeUnion.b(b);
+
+            return safeUnion;
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion setInterfaceC(
+            InterfaceTypeSafeUnion safeUnion, IOtherInterface c) {
+            Log.d(TAG, "SERVER: setInterfaceC(" + c + ")");
+            safeUnion.c(c);
+
+            return safeUnion;
+        }
+    }
+
+    class OtherInterface extends IOtherInterface.Stub {
+        @Override
+        public String concatTwoStrings(String a, String b) {
+            return a.concat(b);
+        }
+    }
+
     private void server() throws RemoteException {
         HwBinder.configureRpcThreadpool(1, true);
 
         Baz baz = new Baz();
-        baz.registerAsService("baz");
+        baz.registerAsService("default");
+
+        SafeUnion safeunionInterface = new SafeUnion();
+        safeunionInterface.registerAsService("default");
+
+        OtherInterface otherInterface = new OtherInterface();
+        otherInterface.registerAsService("default");
 
         HwBinder.joinRpcThreadpool();
     }
