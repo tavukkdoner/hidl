@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f6e0bbd8_47bf2108",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:16:37Z",
+      "side": 1,
+      "message": "Please do, or use Log.wtf. I prefer new Error().",
+      "parentUuid": "0f5209a0_26a68174",
+      "range": {
+        "startLine": 1384,
+        "startChar": 31,
+        "endLine": 1384,
+        "endChar": 46
+      },
+      "revId": "c04b580ddb0cd99bae69d79915ed72143b1e2408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9b02198_960c62c0",
         "filename": "CompoundType.cpp",
         "patchSetId": 5
