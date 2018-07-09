@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d518af_7d347ffa",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-09T21:10:49Z",
+      "side": 1,
+      "message": ":( oh",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a4cacc_a4466490",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-09T21:10:49Z",
+      "side": 1,
+      "message": "nit: we really should change all of these to be \u0027default\u0027 since they are namespaced. It sets a bad example.\n\nI think I may clean it up later. :( but \"default\" here and getService() below is simpler. Then you can also just say \u0027registerAsService()\u0027 in the other file",
+      "range": {
+        "startLine": 95,
+        "startChar": 80,
+        "endLine": 95,
+        "endChar": 89
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344fd289_0d1c1acc",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-09T21:10:49Z",
+      "side": 1,
+      "message": "nullptr, same elsewhere, if you can.",
+      "range": {
+        "startLine": 97,
+        "startChar": 36,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d85ce92_10e2dde3",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-09T21:10:49Z",
+      "side": 1,
+      "message": "this bug may not be fixed, so you should probably remove the TODO. The comment itself makes sense. If you want, the other style would be to just:\n\n// Same-process ...\n// ....\n// ............ b/....\n\nso that there is still a reference",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 32
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
