@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9632d7_2b60e9c3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "nit: should also check instanceof before casting\n\nOr, use getters/setters directly and do the instanceof check there",
+      "range": {
+        "startLine": 417,
+        "startChar": 15,
+        "endLine": 417,
+        "endChar": 41
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ab4f13_2261b390",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 430,
+        "startChar": 11,
+        "endLine": 430,
+        "endChar": 26
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14901cfb_7c3a7403",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "nit: append human-readable discriminator as exception message",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2577209c_7f8a8b73",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "nit: Check instanceof before casting it; throw IllegalStateException with discriminator value and hidl_o.getClass().getSimpleName() (be careful of nulls)",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5370105b_279b62ec",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "true?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 35,
+        "endLine": 1308,
+        "endChar": 40
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409966ff_8d737961",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "Throw a fatal error here. I suspect that System.exit() has no stack traces.\n\nYou can use:\nLog.wtf()\nthrow new Error()\nthrow new RuntimeException()\n\nwith proper error messages.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 31,
+        "endLine": 1386,
+        "endChar": 46
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca5358c_96e2d6fc",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-09T22:15:47Z",
+      "side": 1,
+      "message": "same, and below",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
