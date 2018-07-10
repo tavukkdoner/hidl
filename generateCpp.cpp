@@ -258,6 +258,8 @@ void AST::generateInterfaceHeader(Formatter& out) const {
         out.indent();
 
         generateCppTag(out, "android::hardware::details::i_tag");
+
+        out << "virtual ~" << ifaceName << "() override;\n";
     }
 
     emitTypeDeclarations(out);
@@ -1696,8 +1698,13 @@ void AST::generatePassthroughHeader(Formatter& out) const {
 void AST::generateInterfaceSource(Formatter& out) const {
     const Interface* iface = mRootScope.getInterface();
 
-    // generate castFrom functions
-    std::string childTypeResult = iface->getCppResultType();
+    out << iface->localName() << "::~" << iface->localName() << "() ";
+    out.block([&] {
+        // can't be deleted in the BnHw destructor because that object may
+        // be deleted and instantiated many times during the lifetime of
+        // an object
+        out << "::android::hardware::details::gServicePrioMap.erase(this);\n";
+    });
 
     generateMethods(out, [&](const Method* method, const Interface*) {
         bool reserved = method->isHidlReserved();
@@ -1717,6 +1724,8 @@ void AST::generateInterfaceSource(Formatter& out) const {
         return;
     });
 
+    // generate castFrom functions
+    std::string childTypeResult = iface->getCppResultType();
     for (const Interface *superType : iface->typeChain()) {
         out << "::android::hardware::Return<"
             << childTypeResult
