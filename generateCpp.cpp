@@ -332,8 +332,25 @@ void AST::generateInterfaceHeader(Formatter& out) const {
     }
 
     if (iface) {
-        out.unindent();
+        if (isIBase()) {
+            // (legacy) This is at the end of the file in order to maintain the legacy layout of the
+            // vtable. This is in the header so that implementors of HIDL classes don't have to link
+            // directly against the entire inheritance hierarchy (example: foo@1.1 -> foo@1.0 ->
+            // IBase, then an implementor of foo@1.1 doesn't have to link directly against foo@1.0).
+            out << "virtual ~" << ifaceName << "() override ";
+            out.block([&] {
+                   out << "if (hidl_destructorImpl != nullptr) hidl_destructorImpl(this);\n";
+               })
+                .endl();
 
+            // This is weak because IBase is actually in libhidltransport. Some clients load a
+            // library like foo@1.1 and also libhidlbase but don't direclty link against
+            // libhidltransport (which contains this destructor). However, these clients
+            // will end up linking against libhidltransport transitively.
+            out << "__attribute__((weak)) static void hidl_destructorImpl(IBase*);\n";
+        }
+
+        out.unindent();
         out << "};\n\n";
     }
 
@@ -1696,8 +1713,16 @@ void AST::generatePassthroughHeader(Formatter& out) const {
 void AST::generateInterfaceSource(Formatter& out) const {
     const Interface* iface = mRootScope.getInterface();
 
-    // generate castFrom functions
-    std::string childTypeResult = iface->getCppResultType();
+    if (isIBase()) {
+        out << "void " << iface->localName() << "::hidl_destructorImpl(IBase* thiz) ";
+        out.block([&] {
+               // can't be deleted in the BnHw destructor because that object may
+               // be deleted and instantiated many times during the lifetime of
+               // an object
+               out << "::android::hardware::details::gServicePrioMap.erase(thiz);\n";
+           })
+            .endl();
+    }
 
     generateMethods(out, [&](const Method* method, const Interface*) {
         bool reserved = method->isHidlReserved();
@@ -1717,6 +1742,8 @@ void AST::generateInterfaceSource(Formatter& out) const {
         return;
     });
 
+    // generate castFrom functions
+    std::string childTypeResult = iface->getCppResultType();
     for (const Interface *superType : iface->typeChain()) {
         out << "::android::hardware::Return<"
             << childTypeResult
