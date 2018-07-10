@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97383275_b3c733c1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-10T23:17:54Z",
+      "side": 1,
+      "message": "needsEmbeddedReadWrite is false for binders.",
+      "revId": "ecfbfe12833f63c17b5c25a04dae4437bca9ad21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
