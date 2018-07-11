@@ -18,6 +18,8 @@ import (
 	"sync"
 
 	"android/soong/android"
+
+	"github.com/google/blueprint/proptools"
 )
 
 func init() {
@@ -29,7 +31,17 @@ type hidlPackageRoot struct {
 
 	properties struct {
 		// path to this module from root
-		Path string
+		Path *string
+	}
+}
+
+func hidlPackageRootMutator(mctx android.LoadHookContext, i *hidlPackageRoot) {
+	if i.properties.Path == nil {
+		i.properties.Path = proptools.StringPtr(mctx.ModuleDir())
+	}
+
+	if *i.properties.Path != mctx.ModuleDir() {
+		mctx.PropertyErrorf("path", "Path is incorrect, please delete it, and move this module to the right place.")
 	}
 }
 
@@ -44,6 +56,7 @@ var packageRoots []*hidlPackageRoot
 func hidlPackageRootFactory() android.Module {
 	r := &hidlPackageRoot{}
 	r.AddProperties(&r.properties)
+	android.AddLoadHook(r, func(ctx android.LoadHookContext) { hidlPackageRootMutator(ctx, r) })
 	android.InitAndroidModule(r)
 
 	packageRootsMutex.Lock()

@@ -148,7 +148,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			continue
 		}
 
-		roots = append(roots, root+":"+rootObject.properties.Path)
+		roots = append(roots, root+":"+*rootObject.properties.Path) // FIXME
 	}
 
 	return android.FirstUniqueStrings(roots), !hasError
