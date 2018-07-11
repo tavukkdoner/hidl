@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ee0a4e_b8995e38",
+        "filename": "VectorType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T16:10:54Z",
+      "side": 1,
+      "message": "b/111320612 is to fix this, but temporarily throw an error since it breaks",
+      "range": {
+        "startLine": 48,
+        "startChar": 59,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "68eb17feffb98e39046b799cdbac86fd319d6c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
