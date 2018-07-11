@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "38b2e84f_0b844bf8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done\n\nThis is a great point, thanks! I\u0027ve removed all the indiscriminate casts (especially in writer mode, where I now invoke the appropriate getter instead of using hidl_o directly). For the reader mode: I ensured that \"fieldName\" is always initialized right before emitJavaFieldReaderWriter is called, so the cast is guaranteed to succeed; this seems to be the convention across all types in hidl-gen, so I didn\u0027t add an explicit check here. Thanks!",
+      "parentUuid": "8f9632d7_2b60e9c3",
+      "range": {
+        "startLine": 417,
+        "startChar": 15,
+        "endLine": 417,
+        "endChar": 41
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0ab4f13_2261b390",
         "filename": "CompoundType.cpp",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a94b521a_cee6d91e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done, removed this cast. Please refer to the comment above.",
+      "parentUuid": "d0ab4f13_2261b390",
+      "range": {
+        "startLine": 430,
+        "startChar": 11,
+        "endLine": 430,
+        "endChar": 26
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14901cfb_7c3a7403",
         "filename": "CompoundType.cpp",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225c2d06_41ab03a6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14901cfb_7c3a7403",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "a1116937_e04a949e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done, thanks! A failed instanceof here would indicate some fatal error (likely memory corruption, since the discriminator/object are out of sync), so I throw an error instead.",
+      "parentUuid": "2577209c_7f8a8b73",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5370105b_279b62ec",
         "filename": "CompoundType.cpp",
         "patchSetId": 6
@@ -93,6 +177,30 @@
       "writtenOn": "2018-07-09T22:15:47Z",
       "side": 1,
       "message": "true?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 35,
+        "endLine": 1308,
+        "endChar": 40
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6702452_25b8c573",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Sure, I don\u0027t have any preference with regards to these semantics. However, currently, this is consistent with the C++ implementation and some test-cases. As such, can I keep this as-is for the moment? I can make a blanket change later on :)",
+      "parentUuid": "5370105b_279b62ec",
       "range": {
         "startLine": 1308,
         "startChar": 35,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "8c49cd50_5d436dcf",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done, changed to Error() everywhere!",
+      "parentUuid": "409966ff_8d737961",
+      "range": {
+        "startLine": 1386,
+        "startChar": 31,
+        "endLine": 1386,
+        "endChar": 46
+      },
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eca5358c_96e2d6fc",
         "filename": "CompoundType.cpp",
         "patchSetId": 6
@@ -142,6 +274,24 @@
       "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae24a649_c367f727",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca5358c_96e2d6fc",
+      "revId": "89d55cf0eddb108192a6e59b696fde4693199765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
