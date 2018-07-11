@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e835c3bc_66098d54",
+        "filename": "ScalarType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T19:29:50Z",
+      "side": 1,
+      "message": "is there a reason to keep this method? Wouldn\u0027t it make sense to just have getJavaTypeClass?",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc178eae_61b63de2",
+        "filename": "StringType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T19:29:50Z",
+      "side": 1,
+      "message": "nit: One question, why doesn\u0027t this just return \u0027new String()\u0027, that would probably be more useful, and you are only using it once? For primitives, would it hurt to return \u00270\u0027?",
+      "range": {
+        "startLine": 156,
+        "startChar": 17,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c54a80a_43e776e3",
+        "filename": "StringType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T19:29:50Z",
+      "side": 1,
+      "message": "one more question. Is there a reason why you can\u0027t pass in the \u0027getJavaTypeCast\u0027 from the caller? Rather than having the union implementation detail leak everywhere, just call emitJavaFieldReaderWriter(...,getJavaTypeCast(fieldName),...) when it is needed?",
+      "range": {
+        "startLine": 186,
+        "startChar": 38,
+        "endLine": 186,
+        "endChar": 47
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea89b675_8b8e20c3",
+        "filename": "VectorType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T19:29:50Z",
+      "side": 1,
+      "message": "Rather than passing in fieldDeclaration and printing it out, I think it would be cleaner to construct it here. What do you think?",
+      "range": {
+        "startLine": 554,
+        "startChar": 4,
+        "endLine": 554,
+        "endChar": 36
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
