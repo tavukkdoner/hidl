@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3750a21c_1195c741",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-11T23:20:33Z",
+      "side": 1,
+      "message": "Colin, I was misremembering the issue. The problem is that there is a race here.",
+      "revId": "a2ce8b0c47f4881b17cb34ad429c638ee581022e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
