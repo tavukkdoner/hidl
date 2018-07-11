@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aafbeca0_42984334",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:25:19Z",
+      "side": 1,
+      "message": "Done :)",
+      "parentUuid": "21d518af_7d347ffa",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 25
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64a4cacc_a4466490",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916608e7_9a280095",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:25:19Z",
+      "side": 1,
+      "message": "Done, changed everywhere. This is much cleaner, thanks!",
+      "parentUuid": "64a4cacc_a4466490",
+      "range": {
+        "startLine": 95,
+        "startChar": 80,
+        "endLine": 95,
+        "endChar": 89
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fb9458aa_b4e8d971",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344fd289_0d1c1acc",
+      "range": {
+        "startLine": 97,
+        "startChar": 36,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d85ce92_10e2dde3",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ae005c_a54ba73a",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-11T02:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d85ce92_10e2dde3",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 32
+      },
+      "revId": "e87642cfa5b4252e774775cdeb06783c74c33df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
