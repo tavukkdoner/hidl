@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55b3825e_ca6af57b",
+        "filename": "ScalarType.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-12T18:58:55Z",
+      "side": 1,
+      "message": "Done. Awesome, thanks! (ArrayType\u0027s getJavaWrapperType() did something unusual, so I didn\u0027t think of coalescing these methods initially; turns out it wasn\u0027t being used anywhere.)",
+      "parentUuid": "e835c3bc_66098d54",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc178eae_61b63de2",
         "filename": "StringType.cpp",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-11T19:29:50Z",
       "side": 1,
       "message": "nit: One question, why doesn\u0027t this just return \u0027new String()\u0027, that would probably be more useful, and you are only using it once? For primitives, would it hurt to return \u00270\u0027?",
+      "range": {
+        "startLine": 156,
+        "startChar": 17,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f366320c_3a0e8c5b",
+        "filename": "StringType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-12T18:58:55Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! I considered this initially (the caller outputs \"$fieldName \u003d \", and emitJavaFieldDefaultInitialValue() simply emits the value), but it didn\u0027t seem to fit my use-case too well. For context:\n\nIn the case of safe_unions, hidl_o must occasionally be re-initialized while deserializing a parcel. This isn\u0027t necessary for primitives, since the emitted code ends up looking as follows:\n\ncase hidl_discriminator.a: {\n  hidl_o \u003d blob.getInt8(...);\n  break;\n}\n\nHowever, for certain types (such as arrays):\n\ncase hidl_discriminator.b: {\n  hidl_o \u003d new byte[13]; // Re-initialization\n  blob.copyToInt8Array(..., (byte[]) hidl_o, ...);\n}\n\nIf emitJavaFieldDefaultInitialValue() were to unconditionally emit a value, the unmarshalling code for primitives would end up looking like:\n\nhidl_o \u003d 0;\nhidl_o \u003d blob.getInt8(...);\n\nI\u0027m sure this is optimized away by the JVM, but it\u0027s certainly odd to look at (moreover, it\u0027s avoidable). The other option is to always re-initialize array/vector/string fields, but that also seems to leak a characteristic implementation detail of safe_unions. I don\u0027t feel strongly, though, so I\u0027d be glad to switch :)",
+      "parentUuid": "bc178eae_61b63de2",
       "range": {
         "startLine": 156,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eece672e_8b5986f3",
+        "filename": "StringType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-12T18:58:55Z",
+      "side": 1,
+      "message": "Sure! The only issue I encountered with this was readability of the emitted code: in some cases (such as arrays, strings), the surrounding parentheses are necessary to ensure proper operator precedence. To be conservative, all casts would have the form: \"((JavaType) object)\".\n\nIf that\u0027s not a problem for us (I know C++ complains about extraneous parens), it would certainly simplify the relevant hidl-gen code :) Thanks!",
+      "parentUuid": "5c54a80a_43e776e3",
+      "range": {
+        "startLine": 186,
+        "startChar": 38,
+        "endLine": 186,
+        "endChar": 47
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea89b675_8b8e20c3",
         "filename": "VectorType.cpp",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb3ce76_576edddb",
+        "filename": "VectorType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-12T18:58:55Z",
+      "side": 1,
+      "message": "Ack. Sure, I\u0027ll change this based on the outcome of the other comment; thanks!",
+      "parentUuid": "ea89b675_8b8e20c3",
+      "range": {
+        "startLine": 554,
+        "startChar": 4,
+        "endLine": 554,
+        "endChar": 36
+      },
+      "revId": "9b1147a477ece8c9eb6e1ee284eb4af41b4e6257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
