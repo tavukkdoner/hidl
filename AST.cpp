@@ -446,7 +446,7 @@ LocalIdentifier* AST::lookupLocalIdentifier(const Reference<LocalIdentifier>& re
 
 EnumValue* AST::lookupEnumValue(const FQName& fqName, std::string* errorMsg, Scope* scope) {
     FQName enumTypeName = fqName.typeName();
-    std::string enumValueName = fqName.valueName();
+    const std::string& enumValueName = fqName.valueName();
 
     CHECK(!enumValueName.empty());
 
