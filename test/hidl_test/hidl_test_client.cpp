@@ -329,6 +329,7 @@ public:
     sp<IMemoryTest> memoryTest;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
+    sp<IBaz> baz;
     sp<IBaz> dyingBaz;
     sp<IBar> bar;
     sp<IGraph> graphInterface;
@@ -373,6 +374,10 @@ public:
         foo = IFoo::getService("foo", mode == PASSTHROUGH /* getStub */);
         ASSERT_NE(foo, nullptr);
         ASSERT_EQ(foo->isRemote(), mode == BINDERIZED);
+
+        baz = IBaz::getService("baz", mode == PASSTHROUGH /* getStub */);
+        ASSERT_NE(baz, nullptr);
+        ASSERT_EQ(baz->isRemote(), mode == BINDERIZED);
 
         dyingBaz = IBaz::getService("dyingBaz", mode == PASSTHROUGH /* getStub */);
         ASSERT_NE(dyingBaz, nullptr);
@@ -423,6 +428,7 @@ public:
     sp<IMemoryTest> memoryTest;
     sp<IFetcher> fetcher;
     sp<IFoo> foo;
+    sp<IBaz> baz;
     sp<IBaz> dyingBaz;
     sp<IBar> bar;
     sp<IGraph> graphInterface;
@@ -440,6 +446,7 @@ public:
         memoryTest = gHidlEnvironment->memoryTest;
         fetcher = gHidlEnvironment->fetcher;
         foo = gHidlEnvironment->foo;
+        baz = gHidlEnvironment->baz;
         dyingBaz = gHidlEnvironment->dyingBaz;
         bar = gHidlEnvironment->bar;
         graphInterface = gHidlEnvironment->graphInterface;
@@ -1548,6 +1555,27 @@ TEST_F(HidlTest, FooHandleVecTest) {
     }));
 
     EXPECT_OK(foo->closeHandles());
+}
+
+TEST_F(HidlTest, BazStructWithInterfaceTest) {
+    const std::array<int8_t, 7> testArray{-1, -2, -3, 0, 1, 2, 3};
+    const hidl_vec<bool> testVector{false, true, false, true, true, true};
+    const hidl_vec<bool> goldenResult{true, false, true, false, false, false};
+
+    IBaz::StructWithInterface swi;
+    swi.number = 42;
+    swi.array = testArray;
+    swi.dummy = baz;
+
+    EXPECT_OK(baz->haveSomeStructWithInterface(swi, [&](const IBaz::StructWithInterface& swi_back) {
+        EXPECT_EQ(42, swi_back.number);
+        for (size_t i = 0; i < testArray.size(); i++) {
+            EXPECT_EQ(testArray[i], swi_back.array[i]);
+        }
+
+        EXPECT_OK(swi_back.dummy->someBoolVectorMethod(
+            testVector, [&](const hidl_vec<bool>& result) { EXPECT_EQ(goldenResult, result); }));
+    }));
 }
 
 struct HidlDeathRecipient : hidl_death_recipient {
