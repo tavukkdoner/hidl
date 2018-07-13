@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95bc9e34_1e595f7f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-13T16:00:08Z",
+      "side": 1,
+      "message": "nit: this is only necessary if it is a structured union, at least comment",
+      "range": {
+        "startLine": 423,
+        "startChar": 15,
+        "endLine": 423,
+        "endChar": 30
+      },
+      "revId": "f9a2a038168e328dcd3818a3cdaf0a6ab7bfd763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32628ebd_7d6224a0",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-13T16:00:08Z",
+      "side": 1,
+      "message": "we should make sure to make this consistent w/ C++ when we move it to the beginning. Having the default value be \u00270\u0027 has its benefits.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 12,
+        "endLine": 1219,
+        "endChar": 48
+      },
+      "revId": "f9a2a038168e328dcd3818a3cdaf0a6ab7bfd763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7337e68c_e26ec1ac",
+        "filename": "VectorType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-13T16:00:08Z",
+      "side": 1,
+      "message": "I\u0027ve thought about it a bit. I\u0027m pretty sure this is okay to change from isArrayType to isTemplatedType.\n\n- We don\u0027t have vec\u003cvec\u003c..\u003e\u003e\n- We don\u0027t have FmqType or RefType in Java\n- vec\u003cbitfield\u003c...\u003e\u003e would have failed compilation before\n\nand that covers it, those are the only four templated types we have.\n\n\nThat being said, the correct thing here would be for TemplatedType to return from getJavaTypeClass something like \u0027getJavaType()\u003cmElementType-\u003egetJavaTypeClass()\u003e\u0027 This way, you wouldn\u0027t have to check for \u0027isTemplatedType\u0027 in subclasses (just bad encapsulation before)",
+      "range": {
+        "startLine": 116,
+        "startChar": 54,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "f9a2a038168e328dcd3818a3cdaf0a6ab7bfd763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa45669e_ee406e0a",
+        "filename": "VectorType.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-13T16:00:08Z",
+      "side": 1,
+      "message": "like, does it make sense for VectorType to return this from java type class? It seems like it leads to extra cases.\n\nIf you define \u0027getJavaTypeClass\u0027 as \u0027the instantiable object class\u0027 then it should be:\n\u0027java.util.ArrayList\u003cmElementType-\u003egetJavaTypeClass()\u003e\u0027? right?\n\nThat being said, let\u0027s talk in person real quick. This is an implementation detail, and it will probably be easier to just follow up.",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "f9a2a038168e328dcd3818a3cdaf0a6ab7bfd763",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
