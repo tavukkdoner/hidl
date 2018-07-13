@@ -18,9 +18,25 @@
 
 package hidl.tests.vendor@1.0;
 
-import android.hardware.tests.baz@1.0;
+// notice hardware/interfaces/tests/baz/1.0/types.hal has this:
+// typedef uint32_t ulong;
+
+// option A: import the type explicitly
+import android.hardware.tests.baz@1.0::IBaz;
+import android.hardware.tests.baz@1.0::ulong;
+
+// option B: import namespace (unfortunate this exists in the langauge)
+// import android.hardware.tests.baz@1.0;
+
+// option C: import types as a whole
+// import android.hardware.tests.baz@1.0::IBaz;
+// import android.hardware.tests.baz@1.0::types;
 
 interface IVendor extends IBaz {
+
+    struct SuperTest {
+        ulong a; // this is the reference to a typedef being imported above
+    };
 
     struct StructTest {
         vec<uint8_t> b;
