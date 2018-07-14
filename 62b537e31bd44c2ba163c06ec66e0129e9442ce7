@@ -22,6 +22,30 @@
       "revId": "62b537e31bd44c2ba163c06ec66e0129e9442ce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c27e57_660328b2",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-14T06:09:15Z",
+      "side": 1,
+      "message": "Done, switched to std::move. Thanks!",
+      "parentUuid": "605215d0_67fa0a31",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 37
+      },
+      "revId": "62b537e31bd44c2ba163c06ec66e0129e9442ce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
