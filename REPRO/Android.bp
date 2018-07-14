@@ -1,0 +1,32 @@
+cc_defaults {
+	name: "repro_defaults",
+
+    cflags: ["-DINCLUDE_TO_REPRO"]
+}
+
+cc_library {
+    name: "A",
+    defaults: ["repro_defaults"],
+    srcs: ["A.cpp"],
+}
+
+cc_library {
+    name: "B",
+    defaults: ["repro_defaults"],
+    srcs: ["B.cpp"],
+    shared_libs: ["A"],
+}
+
+cc_library {
+    name: "C",
+    defaults: ["repro_defaults"],
+    srcs: ["C.cpp"],
+    shared_libs: ["A", "B"],
+}
+
+cc_binary {
+    name: "bin",
+    defaults: ["repro_defaults"],
+    srcs: ["bin.cpp"],
+    shared_libs: ["A", "C"],
+}
