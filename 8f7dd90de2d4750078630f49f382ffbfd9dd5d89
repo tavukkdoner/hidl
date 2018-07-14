@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5bb08b1_5442dec5",
+        "filename": "REPRO/A.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-14T00:41:49Z",
+      "side": 1,
+      "message": "also, when this is non-virtual, the problem doesn\u0027t happen",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "8f7dd90de2d4750078630f49f382ffbfd9dd5d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2f260e_e6f54c4a",
+        "filename": "REPRO/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-14T00:41:49Z",
+      "side": 1,
+      "message": "commenting out this line will allow bin to compile",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 32
+      },
+      "revId": "8f7dd90de2d4750078630f49f382ffbfd9dd5d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fecfa01_f94824af",
+        "filename": "REPRO/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-14T00:41:49Z",
+      "side": 1,
+      "message": "the key point is that bin doesn\u0027t directly link against \u0027B\u0027",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "8f7dd90de2d4750078630f49f382ffbfd9dd5d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
