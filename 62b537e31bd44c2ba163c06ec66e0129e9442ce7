@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605215d0_67fa0a31",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-14T00:25:38Z",
+      "side": 1,
+      "message": "this will make an extra copy, similarly below. Can you not fix it in the way that the temporary field name is constructed inside of emitReaderWriter?",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 37
+      },
+      "revId": "62b537e31bd44c2ba163c06ec66e0129e9442ce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
