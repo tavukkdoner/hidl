@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6fbc6fd_e3585417",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T20:01:13Z",
+      "side": 1,
+      "message": "static as well (to restrict it to this compilation unit, btw, I made the same comment on the other CL)",
+      "revId": "0392cdb2d7316e208fefac089fa404e76affef91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
