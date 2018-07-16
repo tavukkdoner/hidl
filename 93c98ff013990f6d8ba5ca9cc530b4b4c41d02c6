@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2140c94a_0b336c63",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:51:09Z",
+      "side": 1,
+      "message": "Done. Good idea, thanks!",
+      "parentUuid": "d973b4bd_e9e131f7",
+      "range": {
+        "startLine": 1064,
+        "startChar": 31,
+        "endLine": 1070,
+        "endChar": 37
+      },
+      "revId": "93c98ff013990f6d8ba5ca9cc530b4b4c41d02c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3618a873_e2c55648",
         "filename": "CompoundType.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "93c98ff013990f6d8ba5ca9cc530b4b4c41d02c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9e9de2_88e7b6aa",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:51:09Z",
+      "side": 1,
+      "message": "Sure, done as a blanket change here (for C++ and Java): https://android-review.googlesource.com/c/platform/system/tools/hidl/+/717955",
+      "parentUuid": "3618a873_e2c55648",
+      "range": {
+        "startLine": 1086,
+        "startChar": 36,
+        "endLine": 1086,
+        "endChar": 49
+      },
+      "revId": "93c98ff013990f6d8ba5ca9cc530b4b4c41d02c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
