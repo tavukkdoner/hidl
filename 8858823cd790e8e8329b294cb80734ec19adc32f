@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cdd6283_19fb93e9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T20:00:28Z",
+      "side": 1,
+      "message": "nit: static void\n\nbut really, why not a member of CompoundType for consistency? was this intentional?",
+      "range": {
+        "startLine": 1351,
+        "startChar": 5,
+        "endLine": 1351,
+        "endChar": 47
+      },
+      "revId": "8858823cd790e8e8329b294cb80734ec19adc32f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
