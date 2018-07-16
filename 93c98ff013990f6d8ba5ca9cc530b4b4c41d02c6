@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d973b4bd_e9e131f7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T16:21:40Z",
+      "side": 1,
+      "message": "nit: initialization of a member would be a good thing to break out (especially since it has semantics that you don\u0027t see everyday).",
+      "range": {
+        "startLine": 1064,
+        "startChar": 31,
+        "endLine": 1070,
+        "endChar": 37
+      },
+      "revId": "93c98ff013990f6d8ba5ca9cc530b4b4c41d02c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3618a873_e2c55648",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T16:21:40Z",
+      "side": 1,
+      "message": "can you print the value of it as well?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 36,
+        "endLine": 1086,
+        "endChar": 49
+      },
+      "revId": "93c98ff013990f6d8ba5ca9cc530b4b4c41d02c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
