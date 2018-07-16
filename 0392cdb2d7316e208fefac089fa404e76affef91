@@ -16,6 +16,24 @@
       "revId": "0392cdb2d7316e208fefac089fa404e76affef91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5f9b52_7ff6ad96",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T21:00:37Z",
+      "side": 1,
+      "message": "Done, changed everywhere. Thanks!",
+      "parentUuid": "f6fbc6fd_e3585417",
+      "revId": "0392cdb2d7316e208fefac089fa404e76affef91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
