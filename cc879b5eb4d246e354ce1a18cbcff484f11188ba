@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71344f10_844c69d6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:41:46Z",
+      "side": 1,
+      "message": "I\u0027m using CppArgumentType() here, which resolves to a const reference for all non-primitive types. Thanks!",
+      "parentUuid": "dfb05301_c28f499a",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 37
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab022058_540781e1",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92d6e4f_4e62fadf",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:41:46Z",
+      "side": 1,
+      "message": "Done. Good point, thanks!",
+      "parentUuid": "ab022058_540781e1",
+      "range": {
+        "startLine": 1565,
+        "startChar": 25,
+        "endLine": 1565,
+        "endChar": 37
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa8f44d3_9dc927ca",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63dbf019_9fbf554b",
+      "range": {
+        "startLine": 1583,
+        "startChar": 26,
+        "endLine": 1583,
+        "endChar": 31
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "548f9437_8bebafef",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b79cea_f203dcf6",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-16T19:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "548f9437_8bebafef",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
