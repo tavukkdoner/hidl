@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfb05301_c28f499a",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T17:32:24Z",
+      "side": 1,
+      "message": "this is still a copy?",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 37
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab022058_540781e1",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T17:32:24Z",
+      "side": 1,
+      "message": "it would be better to compute this (element-wise not)",
+      "range": {
+        "startLine": 1565,
+        "startChar": 25,
+        "endLine": 1565,
+        "endChar": 37
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63dbf019_9fbf554b",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T17:32:24Z",
+      "side": 1,
+      "message": "btw, you can actually check the object by calling libhidl\u0027s interfacesEqual method",
+      "range": {
+        "startLine": 1583,
+        "startChar": 26,
+        "endLine": 1583,
+        "endChar": 31
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548f9437_8bebafef",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-16T17:32:24Z",
+      "side": 1,
+      "message": "there is also HidlSupport.interfacesEqual",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "cc879b5eb4d246e354ce1a18cbcff484f11188ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
