@@ -133,6 +133,7 @@ cc_library_host_shared {
         "liblog",
         "libhidl-gen",
         "libhidl-gen-hash",
+        "libhidl-gen-host-utils",
         "libhidl-gen-utils",
     ],
     export_shared_lib_headers: [
@@ -155,6 +156,7 @@ cc_binary_host {
         "libhidl-gen",
         "libhidl-gen-ast",
         "libhidl-gen-hash",
+        "libhidl-gen-host-utils",
         "libhidl-gen-utils",
     ],
 }
