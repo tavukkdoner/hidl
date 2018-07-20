@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73ed0aa6_537f40cf",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-20T22:24:44Z",
+      "side": 1,
+      "message": "and you want this to be is_inherited, right?",
+      "range": {
+        "startLine": 930,
+        "startChar": 16,
+        "endLine": 930,
+        "endChar": 27
+      },
+      "revId": "bb1804425c8faff21dae1d11dab069c2fba3c9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
