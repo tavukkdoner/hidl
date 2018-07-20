@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1228dfb2_67ebb95e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-20T22:35:45Z",
+      "side": 1,
+      "message": "and the important part. Good point :)",
+      "parentUuid": "77c357b5_ca9344d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "3f00a23f6d983645768815aa80abd5a7153c7de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6e17abf_10a5bc76",
         "filename": "Interface.cpp",
         "patchSetId": 2
