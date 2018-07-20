@@ -78,7 +78,7 @@ void AST::generateVts(Formatter& out) const {
         out << "interface: {\n";
         out.indent();
 
-        std::vector<const Interface *> chain = iface->typeChain();
+        std::vector<const Interface*> chain = iface->superTypeChain();
 
         // Generate all the attribute declarations first.
         emitVtsTypeDeclarations(out);
@@ -86,9 +86,10 @@ void AST::generateVts(Formatter& out) const {
         // Generate all the method declarations.
         for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
             const Interface *superInterface = *it;
-            superInterface->emitVtsMethodDeclaration(out);
+            superInterface->emitVtsMethodDeclaration(out, /*is_inhereted=*/true);
         }
 
+        iface->emitVtsMethodDeclaration(out, /*is_inhereted=*/false);
         out.unindent();
         out << "}\n";
     } else {
