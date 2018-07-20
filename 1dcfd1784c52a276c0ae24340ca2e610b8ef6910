@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "280d697b_01b7f324",
+        "filename": "Interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-20T22:03:25Z",
+      "side": 1,
+      "message": "isInherited",
+      "range": {
+        "startLine": 130,
+        "startChar": 55,
+        "endLine": 130,
+        "endChar": 67
+      },
+      "revId": "1dcfd1784c52a276c0ae24340ca2e610b8ef6910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79856755_99ce787b",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-20T22:03:25Z",
+      "side": 1,
+      "message": "Can you change this to be:\n\nfor (const Interface* superInterface : iface-\u003esuperTypeChain()) {\n    ...\n}\n\n?\n\nI\u0027m not sure why it was like this before.",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "1dcfd1784c52a276c0ae24340ca2e610b8ef6910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20999fd8_62a4b451",
+        "filename": "generateVts.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-20T22:03:25Z",
+      "side": 1,
+      "message": "the usual in this project is like \u0027true /*isInherited*/\u0027",
+      "range": {
+        "startLine": 89,
+        "startChar": 58,
+        "endLine": 89,
+        "endChar": 79
+      },
+      "revId": "1dcfd1784c52a276c0ae24340ca2e610b8ef6910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
