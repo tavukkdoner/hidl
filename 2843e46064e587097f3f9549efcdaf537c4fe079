@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0fb2768_4adbe349",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-24T21:36:29Z",
+      "side": 1,
+      "message": "nit: std::next(i).base()\nhttps://stackoverflow.com/a/1830240",
+      "range": {
+        "startLine": 180,
+        "startChar": 69,
+        "endLine": 180,
+        "endChar": 80
+      },
+      "revId": "2843e46064e587097f3f9549efcdaf537c4fe079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c720e995_67ccd267",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-24T21:36:29Z",
+      "side": 1,
+      "message": "The original code looks incorrect as well; it needs to be assigned to the return value of erase. I wonder how this works before at all.\n\nhttps://en.cppreference.com/w/cpp/container/vector/erase",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "2843e46064e587097f3f9549efcdaf537c4fe079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
