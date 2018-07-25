@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e268903_1ed6314f",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-25T23:50:47Z",
+      "side": 0,
+      "message": "specifically, we should be able to get rid of these functions and associated mutexes with\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/721963\nnow",
+      "range": {
+        "startLine": 162,
+        "startChar": 21,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "ba140f476f80660c9fe6b2e0ca9be8524ecad98e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
