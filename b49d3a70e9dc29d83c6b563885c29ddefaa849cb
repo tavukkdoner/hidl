@@ -22,6 +22,30 @@
       "revId": "b49d3a70e9dc29d83c6b563885c29ddefaa849cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8121d5_428e988a",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-25T23:52:39Z",
+      "side": 1,
+      "message": "I\u0027ll update that separately since it would cause merge conflicts in these two CLs, but I\u0027ll add a note on the bug.",
+      "parentUuid": "d999e507_58418170",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 52
+      },
+      "revId": "b49d3a70e9dc29d83c6b563885c29ddefaa849cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
