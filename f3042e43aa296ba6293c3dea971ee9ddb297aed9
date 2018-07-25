@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92bec26d_d7754c5b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-25T23:34:00Z",
+      "side": 1,
+      "message": "Dan/Colin, can you give guidance or suggestions to make this better?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5931e0_1c1c3763",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-25T23:34:00Z",
+      "side": 1,
+      "message": "I would really like to get rid of these functions, but I want the custom error message. Is there a way I can customize or add additional info to the regular dependency error messages?",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
