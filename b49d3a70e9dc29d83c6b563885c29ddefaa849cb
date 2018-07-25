@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d999e507_58418170",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2018-07-25T23:51:40Z",
+      "side": 1,
+      "message": "Unrelated to this patch, but this is customarily String so that the object satisfies the fmt.Stringer interface",
+      "range": {
+        "startLine": 197,
+        "startChar": 46,
+        "endLine": 197,
+        "endChar": 52
+      },
+      "revId": "b49d3a70e9dc29d83c6b563885c29ddefaa849cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
