@@ -45,6 +45,30 @@
       "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0bbf6d_69624653",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-26T17:11:12Z",
+      "side": 1,
+      "message": "I still don\u0027t see a way to customize this. Should I file a request for that and then follow-up this change with one to remove these?",
+      "parentUuid": "dd5931e0_1c1c3763",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
