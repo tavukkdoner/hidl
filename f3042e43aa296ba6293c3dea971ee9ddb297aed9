@@ -93,6 +93,30 @@
       "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee15bb43_6ed5a2aa",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-26T17:37:46Z",
+      "side": 1,
+      "message": "The error you get here without this is just something like:\n\n\"android.hardware.nfc@1.0 depends on undefined module android.hardware\"\n\nIt isn\u0027t clear what type of module that android.hardware is expected to be or why.",
+      "parentUuid": "4e902e5d_ca52f220",
+      "range": {
+        "startLine": 228,
+        "startChar": 16,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "f3042e43aa296ba6293c3dea971ee9ddb297aed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

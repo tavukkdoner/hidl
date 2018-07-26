@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0b664ce_d1645659",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-26T17:37:46Z",
+      "side": 1,
+      "message": "ack, will do, good idea, thanks",
+      "parentUuid": "8a739be4_0b46beeb",
+      "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74aa038a_fe00f755",
         "filename": "build/hidl_interface.go",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2018-07-26T17:23:02Z",
       "side": 1,
       "message": "Does this work properly with namespaces? You may just want to try to cast instead, and error if you see more or less than 1.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 3
+      },
+      "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff37c66_17afb689",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-26T17:37:46Z",
+      "side": 1,
+      "message": "I see, because the other module name would include the namespace? Will do either way.",
+      "parentUuid": "74aa038a_fe00f755",
       "range": {
         "startLine": 486,
         "startChar": 0,
