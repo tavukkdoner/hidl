@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a739be4_0b46beeb",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2018-07-26T17:23:02Z",
+      "side": 1,
+      "message": "rm -rf ${genDir} first?",
+      "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74aa038a_fe00f755",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2018-07-26T17:23:02Z",
+      "side": 1,
+      "message": "Does this work properly with namespaces? You may just want to try to cast instead, and error if you see more or less than 1.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 3
+      },
+      "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
