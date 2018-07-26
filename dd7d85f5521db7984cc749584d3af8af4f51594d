@@ -81,6 +81,30 @@
       "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f19cfae2_c3318b39",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2018-07-26T18:12:42Z",
+      "side": 1,
+      "message": "I don\u0027t remember what OtherModuleName will include, but properties.Root should be able to reference a module either with an explicit namespace, or using the current namespace (and what it imports). AddDependency will resolve the name",
+      "parentUuid": "7ff37c66_17afb689",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 3
+      },
+      "revId": "dd7d85f5521db7984cc749584d3af8af4f51594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
