@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a4ce6da9_ee6ec164",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-27T22:02:13Z",
+      "side": 1,
+      "message": "It can cause a collision but it doesn\u0027t matter. This is just a local variable.",
+      "parentUuid": "7806b42d_a115c4e1",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edea3306_9f29fc16",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 4
