@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41a8daf_c0dff4c7",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-07-27T06:12:28Z",
+      "side": 1,
+      "message": "out of curiosity: is this actually guaranteed to not change the vtable layout? It seems very counter-intuitive - you\u0027d expect adding a virtual function in a base class would change all derived classes, even if added at the end.",
+      "range": {
+        "startLine": 336,
+        "startChar": 10,
+        "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "6809cdc37bfaa4f818fb3d657750b6b98899fae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
