@@ -22,6 +22,30 @@
       "revId": "6809cdc37bfaa4f818fb3d657750b6b98899fae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e78d6f_9ee44593",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:12:11Z",
+      "side": 1,
+      "message": "So, I was talking to rprichard, and he thinks that this only works because in many cases, the compiler inlines the destructor (that is, only works with certain optimizations turned on). He gave an argument from the Itanium C++ ABI definition, and I tend to agree with him.\n\nI haven\u0027t messed with disabling optimization or looking into these binaries that fail yet (causing the presubmit failures here), but I believe this is the cause.\n\nIf that is the case, then we could require modules loading libhidlbase to also load libhidltransport. How this interacts w/ sp-hals would also break though in some cases I believe, so I think even then this solution won\u0027t work.\n\nI\u0027ll add you to another proposed solution for fixing this, and I think we might have to live with that one even though it is quite unfortunate.",
+      "parentUuid": "e41a8daf_c0dff4c7",
+      "range": {
+        "startLine": 336,
+        "startChar": 10,
+        "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "6809cdc37bfaa4f818fb3d657750b6b98899fae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
