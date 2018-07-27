@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "720c90c3_29530584",
+        "filename": "HandleType.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-27T22:01:18Z",
+      "side": 1,
+      "message": "nit: We probably should make libhidlbase host_available and actually get the offset instead of hardcoding them here. Steven?\n(No actions now)",
+      "range": {
+        "startLine": 159,
+        "startChar": 23,
+        "endLine": 159,
+        "endChar": 61
+      },
+      "revId": "55ce5542762c786997ace1e2acc7b2cbbba80ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a027be6_1acf02df",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-27T22:01:18Z",
+      "side": 1,
+      "message": "For testing, you should actually put some fds and make sure they work. You can either write to files under /data/local/tmp or use the PipeRelay class in lshal.",
+      "range": {
+        "startLine": 2085,
+        "startChar": 46,
+        "endLine": 2085,
+        "endChar": 47
+      },
+      "revId": "55ce5542762c786997ace1e2acc7b2cbbba80ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
