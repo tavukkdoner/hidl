@@ -24,10 +24,12 @@ import android.hardware.tests.baz.V1_0.IBaz.NestedStruct;
 import android.hardware.tests.baz.V1_0.IBazCallback;
 import android.hardware.tests.safeunion.V1_0.IOtherInterface;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion;
+import android.hardware.tests.safeunion.V1_0.ISafeUnion.HandleTypeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.InterfaceTypeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.LargeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.SmallSafeUnion;
 import android.os.HwBinder;
+import android.os.NativeHandle;
 import android.os.RemoteException;
 import android.os.HidlSupport;
 import android.util.Log;
@@ -284,6 +286,16 @@ public final class HidlTestJava {
 
             IOtherInterface otherInterface = IOtherInterface.getService();
 
+            int[] testFds = new int[] {};
+            int[] testInts = new int[] {2, -32, 10, -4329454, 11, 24};
+            NativeHandle testHandle = new NativeHandle(testFds.clone(), testInts.clone());
+
+            ArrayList<NativeHandle> testHandlesVector = new ArrayList<>();
+            for (int i = 0; i < 128; i++) {
+                testHandlesVector.add(new NativeHandle(
+                    testFds.clone(), testInts.clone()));
+            }
+
             InterfaceTypeSafeUnion safeUnion = safeunionInterface.newInterfaceTypeSafeUnion();
             safeUnion = safeunionInterface.setInterfaceB(safeUnion, testArray);
             ExpectTrue(safeUnion.getDiscriminator() == InterfaceTypeSafeUnion.hidl_discriminator.b);
@@ -302,6 +314,58 @@ public final class HidlTestJava {
             safeUnion = safeunionInterface.setInterfaceE(safeUnion, testVector);
             ExpectTrue(safeUnion.getDiscriminator() == InterfaceTypeSafeUnion.hidl_discriminator.e);
             ExpectDeepEq(testVector, safeUnion.e());
+
+            safeUnion = safeunionInterface.setInterfaceF(safeUnion, testHandle);
+            ExpectTrue(safeUnion.getDiscriminator() == InterfaceTypeSafeUnion.hidl_discriminator.f);
+            ExpectDeepEq(testFds, safeUnion.f().getFdsAsIntArray());
+            ExpectDeepEq(testInts, safeUnion.f().getInts());
+
+            safeUnion = safeunionInterface.setInterfaceG(safeUnion, testHandlesVector);
+            ExpectTrue(safeUnion.getDiscriminator() == InterfaceTypeSafeUnion.hidl_discriminator.g);
+            ExpectTrue(safeUnion.g().size() == testHandlesVector.size());
+
+            for (int i = 0; i < testHandlesVector.size(); i++) {
+                ExpectDeepEq(testFds, safeUnion.g().get(i).getFdsAsIntArray());
+                ExpectDeepEq(testInts, safeUnion.g().get(i).getInts());
+            }
+        }
+        {
+            // SafeUnionNativeHandleTest
+            int[] testFds = new int[] {};
+            int[] testInts = new int[] {2, -32, 10, -4329454, 11, 24};
+            NativeHandle testHandle = new NativeHandle(testFds.clone(), testInts.clone());
+
+            NativeHandle[] testHandlesArray = new NativeHandle[5];
+            for (int i = 0; i < testHandlesArray.length; i++) {
+                testHandlesArray[i] = new NativeHandle(testFds.clone(), testInts.clone());
+            }
+
+            ArrayList<NativeHandle> testHandlesList = new ArrayList<NativeHandle>(
+                Arrays.asList(testHandlesArray));
+
+            HandleTypeSafeUnion safeUnion = safeunionInterface.newHandleTypeSafeUnion();
+            safeUnion = safeunionInterface.setHandleA(safeUnion, testHandle);
+            ExpectTrue(safeUnion.getDiscriminator() == HandleTypeSafeUnion.hidl_discriminator.a);
+            ExpectDeepEq(testFds, safeUnion.a().getFdsAsIntArray());
+            ExpectDeepEq(testInts, safeUnion.a().getInts());
+
+            safeUnion = safeunionInterface.setHandleB(safeUnion, testHandlesArray);
+            ExpectTrue(safeUnion.getDiscriminator() == HandleTypeSafeUnion.hidl_discriminator.b);
+            ExpectTrue(safeUnion.b().length == testHandlesArray.length);
+
+            for (int i = 0; i < testHandlesArray.length; i++) {
+                ExpectDeepEq(testFds, safeUnion.b()[i].getFdsAsIntArray());
+                ExpectDeepEq(testInts, safeUnion.b()[i].getInts());
+            }
+
+            safeUnion = safeunionInterface.setHandleC(safeUnion, testHandlesList);
+            ExpectTrue(safeUnion.getDiscriminator() == HandleTypeSafeUnion.hidl_discriminator.c);
+            ExpectTrue(safeUnion.c().size() == testHandlesList.size());
+
+            for (int i = 0; i < testHandlesList.size(); i++) {
+                ExpectDeepEq(testFds, safeUnion.c().get(i).getFdsAsIntArray());
+                ExpectDeepEq(testInts, safeUnion.c().get(i).getInts());
+            }
         }
         {
             // SafeUnionEqualityTest
@@ -1376,6 +1440,55 @@ public final class HidlTestJava {
             InterfaceTypeSafeUnion safeUnion, ArrayList<String> e) {
             Log.d(TAG, "SERVER: setInterfaceE(" + e + ")");
             safeUnion.e(e);
+
+            return safeUnion;
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion setInterfaceF(
+            InterfaceTypeSafeUnion safeUnion, NativeHandle f) {
+            Log.d(TAG, "SERVER: setInterfaceF(" + f + ")");
+            safeUnion.f(f);
+
+            return safeUnion;
+        }
+
+        @Override
+        public InterfaceTypeSafeUnion setInterfaceG(
+            InterfaceTypeSafeUnion safeUnion, ArrayList<NativeHandle> g) {
+            Log.d(TAG, "SERVER: setInterfaceG(" + g + ")");
+            safeUnion.g(g);
+
+            return safeUnion;
+        }
+
+        @Override
+        public HandleTypeSafeUnion newHandleTypeSafeUnion() {
+            Log.d(TAG, "SERVER: newHandleTypeSafeUnion");
+            return new HandleTypeSafeUnion();
+        }
+
+        @Override
+        public HandleTypeSafeUnion setHandleA(HandleTypeSafeUnion safeUnion, NativeHandle a) {
+            Log.d(TAG, "SERVER: setHandleA(" + a + ")");
+            safeUnion.a(a);
+
+            return safeUnion;
+        }
+
+        @Override
+        public HandleTypeSafeUnion setHandleB(HandleTypeSafeUnion safeUnion, NativeHandle[] b) {
+            Log.d(TAG, "SERVER: setHandleB(" + b + ")");
+            safeUnion.b(b);
+
+            return safeUnion;
+        }
+
+        @Override
+        public HandleTypeSafeUnion setHandleC(HandleTypeSafeUnion safeUnion,
+                                              ArrayList<NativeHandle> c) {
+            Log.d(TAG, "SERVER: setHandleC(" + c + ")");
+            safeUnion.c(c);
 
             return safeUnion;
         }
