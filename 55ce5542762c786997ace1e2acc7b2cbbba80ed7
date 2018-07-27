@@ -45,6 +45,30 @@
       "revId": "55ce5542762c786997ace1e2acc7b2cbbba80ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2241c50d_6dd8a722",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-27T22:02:50Z",
+      "side": 1,
+      "message": "Ah see the other comment. NVM",
+      "parentUuid": "6a027be6_1acf02df",
+      "range": {
+        "startLine": 2085,
+        "startChar": 46,
+        "endLine": 2085,
+        "endChar": 47
+      },
+      "revId": "55ce5542762c786997ace1e2acc7b2cbbba80ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
