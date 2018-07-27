@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7806b42d_a115c4e1",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Done. This always used to be \"obj\", I just removed the (now extraneous) logic to conditionally emit this parameter :)",
+      "parentUuid": "1b481eff_aed5c91d",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edea3306_9f29fc16",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489126bc_e6ae186d",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Done. Good idea, thanks!",
+      "parentUuid": "edea3306_9f29fc16",
+      "range": {
+        "startLine": 2070,
+        "startChar": 4,
+        "endLine": 2070,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "73ad1577_9868f2fb",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "The issue with using a real FD is that it changes as the hidl_handle is passed around (the copy constructor invokes native_handle_clone() - which duplicates the FDs - and later attempts to close them: https://cs.corp.google.com/android/system/libhidl/base/HidlSupport.cpp?l\u003d47). (In fact, this isn\u0027t even tested in the C++ version). I\u0027ll add proper file opening/closing tests for both, hidl_test and hidl_test_java, in a follow-up CL :)",
+      "parentUuid": "1a49c990_8a3de656",
+      "range": {
+        "startLine": 2082,
+        "startChar": 46,
+        "endLine": 2082,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d348375_7a8399cc",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "392015fe_e8b98501",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "The element-wise comparison allows the two array types to be different. Memcmp does fit my use-case better, but it might be useful to have a templated function around (this is copied verbatim from hidl_test_client.cpp).",
+      "parentUuid": "0d348375_7a8399cc",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f84e7955_d2bacc56",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2018-07-27T17:55:39Z",
       "side": 1,
       "message": "don\u0027t create a new version of this method?\n\nYou might even add \u0027operator\u003d\u003d\u0027 on hidl_handle. :( Although, I\u0027m not sure how useful that would be in other contexts. Most of the time, you would want pointer equality only, but it wouldn\u0027t hurt.",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505fb9c1_93212560",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Should I create a native_handle_equal(const native_handle_t*, const native_t*) in https://cs.corp.google.com/android/system/core/libcutils/include/cutils/native_handle.h instead?",
+      "parentUuid": "f84e7955_d2bacc56",
       "range": {
         "startLine": 719,
         "startChar": 4,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "9cf822b1_f3595920",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Ack, please see the comment in hidl_test_client.cpp. Thanks!",
+      "parentUuid": "22edcd01_73bc2291",
+      "range": {
+        "startLine": 736,
+        "startChar": 46,
+        "endLine": 736,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541271b7_003744ed",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -139,6 +271,30 @@
       "writtenOn": "2018-07-27T17:55:39Z",
       "side": 1,
       "message": "nit: I don\u0027t like seeing this duplicated so many times. Is there no prettier way to create this? :( We should probably introduce a new syntax if not. Is std::fill possible?",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 5
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7041a3_96ccd877",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Ack. std::fill would only call native_handle_clone() once; I\u0027ll think of another way :)",
+      "parentUuid": "541271b7_003744ed",
       "range": {
         "startLine": 814,
         "startChar": 0,
@@ -165,6 +321,24 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5d2fa4_dd815066",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-27T21:28:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70125424_81085908",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
