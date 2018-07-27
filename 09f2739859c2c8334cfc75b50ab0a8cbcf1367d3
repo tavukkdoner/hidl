@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b481eff_aed5c91d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "const\nAlso, maybe s/obj/hidl_obj/g or similar? Can it cause a collision here?",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edea3306_9f29fc16",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "nit: rather than embedding this into the test?\n\nsomething like: \nif (reference \u003d\u003d nullptr || result \u003d\u003d nullptr) {\n    EXPECT_EQ(reference \u003d\u003d nullptr, result \u003d\u003d nullptr);\n    return;\n}",
+      "range": {
+        "startLine": 2070,
+        "startChar": 4,
+        "endLine": 2070,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a49c990_8a3de656",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "use at least one fd since these are pretty special?\n\nIn fact, you might run the test w/ like say (n,0), (n,k), (0,k) for numFds, numInts\n\nyou can just use stdout for ease or create a new one",
+      "range": {
+        "startLine": 2082,
+        "startChar": 46,
+        "endLine": 2082,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d348375_7a8399cc",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "use memcmp or equivalent?",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84e7955_d2bacc56",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "don\u0027t create a new version of this method?\n\nYou might even add \u0027operator\u003d\u003d\u0027 on hidl_handle. :( Although, I\u0027m not sure how useful that would be in other contexts. Most of the time, you would want pointer equality only, but it wouldn\u0027t hurt.",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22edcd01_73bc2291",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "same comment here",
+      "range": {
+        "startLine": 736,
+        "startChar": 46,
+        "endLine": 736,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541271b7_003744ed",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "nit: I don\u0027t like seeing this duplicated so many times. Is there no prettier way to create this? :( We should probably introduce a new syntax if not. Is std::fill possible?",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 5
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70125424_81085908",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-27T17:55:39Z",
+      "side": 1,
+      "message": "and you\u0027ll want to check that you can use the fds (that they were opened/closed properly)",
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
