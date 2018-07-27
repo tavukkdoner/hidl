@@ -325,6 +325,30 @@
     },
     {
       "key": {
+        "uuid": "226c5454_d2a807db",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-07-27T22:05:18Z",
+      "side": 1,
+      "message": "This looks fine to me.",
+      "parentUuid": "8c7041a3_96ccd877",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 5
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70125424_81085908",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
