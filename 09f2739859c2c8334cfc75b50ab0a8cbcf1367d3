@@ -231,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "4dfaa210_637f67a1",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-30T21:22:43Z",
+      "side": 1,
+      "message": "Ack, will address in a follow-up",
+      "parentUuid": "505fb9c1_93212560",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22edcd01_73bc2291",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -346,6 +370,30 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2cc0e7_72198cb3",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-07-30T21:22:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "226c5454_d2a807db",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 5
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
