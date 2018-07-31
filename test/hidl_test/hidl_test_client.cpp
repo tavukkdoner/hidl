@@ -3,6 +3,7 @@
 #include "FooCallback.h"
 #include "hidl_test.h"
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 
 #include <android/hidl/manager/1.0/IServiceNotification.h>
@@ -58,6 +59,7 @@
 #include <random>
 #include <set>
 #include <sstream>
+#include <sys/stat.h>
 #include <thread>
 #include <type_traits>
 #include <unordered_set>
@@ -2072,12 +2074,14 @@ static void checkNativeHandlesEquality(const native_handle_t* reference,
         return;
     }
 
-    EXPECT_EQ(reference->version, result->version);
-    EXPECT_EQ(reference->numInts, result->numInts);
+    ASSERT_NE(reference, result);
+    ASSERT_EQ(reference->version, result->version);
     EXPECT_EQ(reference->numFds, result->numFds);
+    EXPECT_EQ(reference->numInts, result->numInts);
 
-    int numDataElements = reference->numFds + reference->numInts;
-    EXPECT_ARRAYEQ(reference->data, result->data, numDataElements);
+    int offset = reference->numFds;
+    int numInts = reference->numInts;
+    EXPECT_ARRAYEQ(&(reference->data[offset]), &(result->data[offset]), numInts);
 }
 
 TEST_F(HidlTest, SafeUnionNullHandleTest) {
@@ -2092,10 +2096,10 @@ TEST_F(HidlTest, SafeUnionNullHandleTest) {
         }));
 }
 
-TEST_F(HidlTest, SafeUnionHandleTest) {
+TEST_F(HidlTest, SafeUnionSimpleHandleTest) {
     const std::array<int, 6> testData{2, -32, 10, -4329454, 11, 24};
     native_handle_t* h = native_handle_create(0, testData.size());
-    CHECK(sizeof(testData) == testData.size() * sizeof(int));
+    ASSERT_EQ(sizeof(testData), testData.size() * sizeof(int));
     std::memcpy(h->data, testData.data(), sizeof(testData));
 
     std::array<hidl_handle, 5> testArray;
@@ -2140,6 +2144,58 @@ TEST_F(HidlTest, SafeUnionHandleTest) {
         }));
 
     native_handle_delete(h);
+}
+
+TEST_F(HidlTest, SafeUnionHandleWithFdTest) {
+    const std::vector<std::string> testStrings{"This ", "is ", "so ", "much ", "data!\n"};
+    const std::string testFileName = "/data/local/tmp/SafeUnionHandleWithFdTest";
+    const std::array<int, 6> testData{2, -32, 10, -4329454, 11, 24};
+    ASSERT_EQ(sizeof(testData), testData.size() * sizeof(int));
+
+    const std::string goldenResult = std::accumulate(testStrings.begin(),
+                                                     testStrings.end(),
+                                                     std::string());
+
+    int fd = open(testFileName.c_str(), (O_RDWR | O_TRUNC | O_CREAT), (S_IRUSR | S_IWUSR));
+    ASSERT_TRUE(fd >= 0);
+
+    hidl_vec<hidl_handle> testHandles(testStrings.size());
+    for (size_t i = 0; i < testHandles.size(); i++) {
+        native_handle_t* h = native_handle_create(1 /* numFds */,
+                                                  testData.size() /* numInts */);
+        h->data[0] = fd;
+        std::memcpy(&(h->data[1]), testData.data(), sizeof(testData));
+        testHandles[i].setTo(h, false /* shouldOwn */);
+    }
+
+    EXPECT_OK(
+        safeunionInterface->newHandleTypeSafeUnion([&](const HandleTypeSafeUnion& safeUnion) {
+            EXPECT_OK(safeunionInterface->setHandleC(
+                safeUnion, testHandles, [&](const HandleTypeSafeUnion& safeUnion) {
+                    EXPECT_EQ(HandleTypeSafeUnion::hidl_discriminator::c,
+                              safeUnion.getDiscriminator());
+
+                    for (size_t i = 0; i < safeUnion.c().size(); i++) {
+                        const native_handle_t* result = safeUnion.c()[i].getNativeHandle();
+                        checkNativeHandlesEquality(testHandles[i].getNativeHandle(), result);
+
+                        int resultFd = result->data[0];
+                        EXPECT_NE(fd, resultFd);  // Original FD should be dup'd
+                        EXPECT_TRUE(android::base::WriteStringToFd(testStrings[i], resultFd));
+
+                        EXPECT_EQ(0, fsync(resultFd));
+                    }
+                }));
+        }));
+
+    std::string result;
+    lseek(fd, 0, SEEK_SET);
+
+    EXPECT_TRUE(android::base::ReadFdToString(fd, &result));
+    EXPECT_EQ(goldenResult, result);
+
+    EXPECT_EQ(0, close(fd));
+    EXPECT_EQ(0, remove(testFileName.c_str()));
 }
 
 TEST_F(HidlTest, SafeUnionEqualityTest) {
