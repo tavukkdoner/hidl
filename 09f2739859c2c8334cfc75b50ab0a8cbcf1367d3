@@ -500,6 +500,30 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a08f43_06cb05dc",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-31T18:08:15Z",
+      "side": 1,
+      "message": "(ignore, this is fixed in newer patchset)",
+      "parentUuid": "410e72f7_3a2e3c41",
+      "range": {
+        "startLine": 292,
+        "startChar": 55,
+        "endLine": 292,
+        "endChar": 88
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
