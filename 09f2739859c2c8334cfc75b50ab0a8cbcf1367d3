@@ -149,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "9eb6cd8d_19bdb9e6",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-31T18:05:14Z",
+      "side": 1,
+      "message": "I want it in this CL (or in this submission group) since it is the single most important reason to have this API. Without that, it is useless. It will be much easier to review all at once, and since this is pending api review, we should go ahead and add it now (vs waiting for later).\n\nI must also apologize. It was a mistake not to have tests for this in the original hidl_test, but at the time, we had actual users of those APIs (and still to this day). Currently, we have no actual users of the new APIs, so we need to make sure that they work.\n\nYifan had suggested using a pipe relay before, this should only be a couple of lines of code. You should be able to find some recent examples in lshal code or dumpstate.",
+      "parentUuid": "73ad1577_9868f2fb",
+      "range": {
+        "startLine": 2082,
+        "startChar": 46,
+        "endLine": 2082,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d348375_7a8399cc",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Ack, will address in a follow-up",
       "parentUuid": "505fb9c1_93212560",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e7f9ef5_56bf8d6e",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-31T18:05:14Z",
+      "side": 1,
+      "message": "I was thinking on hidl_handle, but I guess native_handle would be easy as well. I suspect enh will complain that it is of limited usefulness, but this is fine for now.",
+      "parentUuid": "4dfaa210_637f67a1",
       "range": {
         "startLine": 719,
         "startChar": 4,
@@ -429,6 +477,29 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "410e72f7_3a2e3c41",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-07-31T18:05:14Z",
+      "side": 1,
+      "message": "how can it use this API? We should probably change this test to be build using system_current.\n\nCan you file a follow-up bug (on me) for that if it is not the case?",
+      "range": {
+        "startLine": 292,
+        "startChar": 55,
+        "endLine": 292,
+        "endChar": 88
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
