@@ -180,6 +180,9 @@ private:
                                               bool isCopyConstructor,
                                               bool usesMoveSemantics) const;
 
+    void getSafeUnionEnumElements(std::vector<std::pair<std::string, std::string>>* elements,
+                                  bool useCppTypeName) const;
+
     CompoundLayout getCompoundAlignmentAndSize() const;
 
     void emitSafeUnionReaderWriterForInterfaces(

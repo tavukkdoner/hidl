@@ -589,10 +589,17 @@ void CompoundType::emitSafeUnionTypeDeclarations(Formatter& out) const {
         << " ";
 
     out.block([&] {
-        for (const auto& field : *mFields) {
-            out << field->name() << ",\n";
+        std::vector<std::pair<std::string, std::string>> elements;
+        getSafeUnionEnumElements(&elements, true /* useCppTypeName */);
+
+        for (size_t i = 0; i < elements.size(); i++) {
+            out << elements[i].first
+                << " = "
+                << i
+                << ",  // "
+                << elements[i].second
+                << "\n";
         }
-        out << "hidl_no_init\n";
     });
     out << ";\n\n";
 
@@ -1036,6 +1043,22 @@ static void emitSafeUnionGetterDefinition(Formatter& out, const std::string& fie
     }).endl().endl();
 }
 
+// Returns an ordered list of enum elements for safe
+// unions. Format: {(fieldName, fieldTypeName), ...}.
+void CompoundType::getSafeUnionEnumElements(
+    std::vector<std::pair<std::string, std::string>>* elements, bool useCppTypeName) const {
+    CHECK(elements->empty());
+
+    elements->push_back(std::make_pair("hidl_no_init", "null"));
+    for (const auto& field : *mFields) {
+        const std::string fieldTypeName = useCppTypeName
+            ? field->type().getCppStackType(true /* specifyNamespaces */)
+            : field->type().getJavaType(true /* forInitializer */);
+
+        elements->push_back(std::make_pair(field->name(), fieldTypeName));
+    }
+}
+
 void CompoundType::emitSafeUnionCopyAndAssignDefinition(Formatter& out,
                                                         const std::string& parameterName,
                                                         bool isCopyConstructor,
@@ -1353,20 +1376,19 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
 
         out << "public static final class hidl_discriminator ";
         out.block([&] {
-            std::vector<std::string> enumNames;
-            for (const auto& field : *mFields) {
-                enumNames.push_back(field->name());
-            }
-            enumNames.push_back("hidl_no_init");
+            std::vector<std::pair<std::string, std::string>> elements;
+            getSafeUnionEnumElements(&elements, false /* useCppTypeName */);
 
-            for (size_t idx = 0; idx < enumNames.size(); idx++) {
+            for (size_t idx = 0; idx < elements.size(); idx++) {
                 out << "public static final "
                     << discriminatorStorageType
                     << " "
-                    << enumNames[idx]
+                    << elements[idx].first
                     << " = "
                     << idx
-                    << ";\n";
+                    << ";  // "
+                    << elements[idx].second
+                    << "\n";
             }
 
             out << "\n"
@@ -1377,11 +1399,11 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             out.block([&] {
                 out << "switch (value) ";
                 out.block([&] {
-                    for (size_t idx = 0; idx < enumNames.size(); idx++) {
+                    for (size_t idx = 0; idx < elements.size(); idx++) {
                         out << "case "
                             << idx
                             << ": { return \""
-                            << enumNames[idx]
+                            << elements[idx].first
                             << "\"; }\n";
                     }
                     out << "default: { return \"Unknown\"; }\n";
