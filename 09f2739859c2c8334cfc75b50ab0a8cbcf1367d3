@@ -173,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "0e2006b1_b480e5e3",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T00:04:00Z",
+      "side": 1,
+      "message": "Done, the non-zero FDs test-case passes successfully (in both C++ and Java) :) Unfortunately I couldn\u0027t get PipeRelay to work, so I ended up using the regular C file-handling API; I\u0027ll try debugging my PipeRelay implementation, but, in the worst-case, it can always be updated later.\n\nFor reference, here\u0027s the relevant CL:\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/724168",
+      "parentUuid": "9eb6cd8d_19bdb9e6",
+      "range": {
+        "startLine": 2082,
+        "startChar": 46,
+        "endLine": 2082,
+        "endChar": 47
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d348375_7a8399cc",
         "filename": "test/java_test/hidl_test_java_native.cpp",
         "patchSetId": 4
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "I was thinking on hidl_handle, but I guess native_handle would be easy as well. I suspect enh will complain that it is of limited usefulness, but this is fine for now.",
       "parentUuid": "4dfaa210_637f67a1",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 53
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d0598d2_9dbc2fc7",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T00:04:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e7f9ef5_56bf8d6e",
       "range": {
         "startLine": 719,
         "startChar": 4,
@@ -524,6 +572,30 @@
       "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed38bab_656b2585",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T00:04:00Z",
+      "side": 1,
+      "message": "(Marking as resolved)",
+      "parentUuid": "02a08f43_06cb05dc",
+      "range": {
+        "startLine": 292,
+        "startChar": 55,
+        "endLine": 292,
+        "endChar": 88
+      },
+      "revId": "09f2739859c2c8334cfc75b50ab0a8cbcf1367d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
