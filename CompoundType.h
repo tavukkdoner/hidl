@@ -161,6 +161,14 @@ private:
         Layout discriminator;
     };
 
+    struct SafeUnionEnumElement {
+        std::string fieldName;
+        std::string fieldTypeName;
+
+        SafeUnionEnumElement(const std::string& fieldName,
+                             const std::string& fieldTypeName);
+    };
+
     Style mStyle;
     std::vector<NamedReference<Type>*>* mFields;
 
@@ -179,6 +187,8 @@ private:
                                               const std::string& parameterName,
                                               bool isCopyConstructor,
                                               bool usesMoveSemantics) const;
+
+    std::vector<SafeUnionEnumElement> getSafeUnionEnumElements(bool useCppTypeName) const;
 
     CompoundLayout getCompoundAlignmentAndSize() const;
 
