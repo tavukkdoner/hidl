@@ -22,6 +22,30 @@
       "revId": "078284b990b7c68fbbab872cacc1f6ed44ee4abb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f554dea9_bcc44e94",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T01:08:22Z",
+      "side": 0,
+      "message": "Done\n\nI think I subconsciously arranged them in increasing order of line length :)",
+      "parentUuid": "02d735a0_1f233099",
+      "range": {
+        "startLine": 2077,
+        "startChar": 4,
+        "endLine": 2077,
+        "endChar": 49
+      },
+      "revId": "078284b990b7c68fbbab872cacc1f6ed44ee4abb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

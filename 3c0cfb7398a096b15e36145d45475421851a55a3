@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05507df4_256cd350",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T01:08:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93ecf301_0ca0bab4",
+      "range": {
+        "startLine": 2084,
+        "startChar": 19,
+        "endLine": 2084,
+        "endChar": 44
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cfc9598_d47c23b5",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d3f3bf_a2f22876",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T01:08:22Z",
+      "side": 1,
+      "message": "Sure! Done",
+      "parentUuid": "9cfc9598_d47c23b5",
+      "range": {
+        "startLine": 2162,
+        "startChar": 53,
+        "endLine": 2162,
+        "endChar": 54
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e7ad5b07_d1186ea0",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T01:08:22Z",
+      "side": 1,
+      "message": "The FDs are implicitly dup\u0027d by the copy constructor and copy-assignment operator for hidl_handle (calls native_handle_clone(); reference: https://cs.corp.google.com/android/system/libhidl/base/HidlSupport.cpp?l\u003d71). I agree that this is not a particularly robust assertion, but I think it\u0027s a good sanity check: hidl_handle closes any self-owned FDs in its destructor, so it shouldn\u0027t be holding onto any references to the original FD.",
+      "parentUuid": "5caec1ad_53b65199",
+      "range": {
+        "startLine": 2180,
+        "startChar": 24,
+        "endLine": 2180,
+        "endChar": 80
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1732cc3_a355bb5d",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-01T00:18:09Z",
       "side": 1,
       "message": "if you EXPECT_EQ on close and remove, you should probably also EXPECT_EQ here as well",
+      "range": {
+        "startLine": 2183,
+        "startChar": 24,
+        "endLine": 2183,
+        "endChar": 40
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5bdd306_7b10233f",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-01T01:08:22Z",
+      "side": 1,
+      "message": "Done. Thank you for catching this!",
+      "parentUuid": "b1732cc3_a355bb5d",
       "range": {
         "startLine": 2183,
         "startChar": 24,
