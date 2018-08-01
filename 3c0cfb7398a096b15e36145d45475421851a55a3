@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ecf301_0ca0bab4",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-01T00:18:09Z",
+      "side": 1,
+      "message": "or you can do reference-\u003edata + offset; but I guess it is clearer in this way indeed...",
+      "range": {
+        "startLine": 2084,
+        "startChar": 19,
+        "endLine": 2084,
+        "endChar": 44
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5caec1ad_53b65199",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-01T00:18:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we enforce the kernel to not return the original fd if there is one opened before. Maybe remove this check?\n\nOr, do we always dup fds in userspace even before sending it to kernel or after receiving it from kernel?",
+      "range": {
+        "startLine": 2180,
+        "startChar": 24,
+        "endLine": 2180,
+        "endChar": 80
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1732cc3_a355bb5d",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-01T00:18:09Z",
+      "side": 1,
+      "message": "if you EXPECT_EQ on close and remove, you should probably also EXPECT_EQ here as well",
+      "range": {
+        "startLine": 2183,
+        "startChar": 24,
+        "endLine": 2183,
+        "endChar": 40
+      },
+      "revId": "3c0cfb7398a096b15e36145d45475421851a55a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

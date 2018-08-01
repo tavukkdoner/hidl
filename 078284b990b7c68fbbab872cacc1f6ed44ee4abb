@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02d735a0_1f233099",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-01T00:18:09Z",
+      "side": 0,
+      "message": "why move this line?\n\nAlso, it should be:\nASSERT_EQ(version)\nEXPECT_EQ(numints)\nEXPECT_EQ(numfds)\n\nsince \"version\" defines the fields numints and numfds.",
+      "range": {
+        "startLine": 2077,
+        "startChar": 4,
+        "endLine": 2077,
+        "endChar": 49
+      },
+      "revId": "078284b990b7c68fbbab872cacc1f6ed44ee4abb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
