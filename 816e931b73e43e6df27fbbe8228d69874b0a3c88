@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9bdd62e3_f74c0797",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-02T21:01:08Z",
+      "side": 1,
+      "message": "Done, changed to an empty string",
+      "parentUuid": "dd5fe276_7f10f355",
+      "range": {
+        "startLine": 1047,
+        "startChar": 61,
+        "endLine": 1047,
+        "endChar": 65
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9be3ba83_bbe80f25",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "40754bb3_1ed1d6e9",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-02T21:01:08Z",
+      "side": 1,
+      "message": "Done. Steven, I think Yifan meant for this to build on his earlier comment (fieldTypeName corresponding to \"hidl_no_init\" should be an empty string).",
+      "parentUuid": "6624533a_bd8d8bc8",
+      "range": {
+        "startLine": 1385,
+        "startChar": 25,
+        "endLine": 1386,
+        "endChar": 50
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d3efa41_290d5d01",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709e6f77_8e772353",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-02T21:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3efa41_290d5d01",
+      "range": {
+        "startLine": 2286,
+        "startChar": 0,
+        "endLine": 2289,
+        "endChar": 0
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "bfa00adc_08020ada",
+        "filename": "CompoundType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-02T21:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "732f08c3_383d46c8",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 63
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32845b0a_e17ea0f2",
         "filename": "CompoundType.h",
         "patchSetId": 2
@@ -132,6 +228,24 @@
       "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7c69e6_e5f3f6fa",
+        "filename": "CompoundType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1320646
+      },
+      "writtenOn": "2018-08-02T21:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32845b0a_e17ea0f2",
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
