@@ -45,6 +45,93 @@
       "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6624533a_bd8d8bc8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T18:25:51Z",
+      "side": 1,
+      "message": "It should never be empty? (we could probably check that in getSafeUnionEnumElements if you were really concerned)",
+      "parentUuid": "9be3ba83_bbe80f25",
+      "range": {
+        "startLine": 1385,
+        "startChar": 25,
+        "endLine": 1386,
+        "endChar": 50
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3efa41_290d5d01",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T18:25:51Z",
+      "side": 1,
+      "message": "and then you could delete this",
+      "range": {
+        "startLine": 2286,
+        "startChar": 0,
+        "endLine": 2289,
+        "endChar": 0
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "732f08c3_383d46c8",
+        "filename": "CompoundType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T18:25:51Z",
+      "side": 1,
+      "message": "nit: this is not really that necessary since they are public\n\nyou can just say \u0027foo \u003d {\"a\", \"b\"}\u0027",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 63
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32845b0a_e17ea0f2",
+        "filename": "CompoundType.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T18:25:51Z",
+      "side": 1,
+      "message": "and, nit, put the struct right where it is used",
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
