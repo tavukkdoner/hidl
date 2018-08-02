@@ -77,6 +77,14 @@ void Coordinator::setOwner(const std::string& owner) {
     mOwner = owner;
 }
 
+const FQName& Coordinator::getAdaptee() const {
+    return mAdaptee;
+}
+
+void Coordinator::setAdaptee(const FQName& fqName) {
+    mAdaptee = fqName;
+}
+
 status_t Coordinator::addPackagePath(const std::string& root, const std::string& path, std::string* error) {
     FQName package = FQName(root, "0.0", "");
     for (const PackageRoot &packageRoot : mPackageRoots) {

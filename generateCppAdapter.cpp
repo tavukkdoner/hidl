@@ -34,7 +34,7 @@
 
 namespace android {
 
-void AST::generateCppAdapterHeader(Formatter& out) const {
+void AST::generateCppAdapterHeader(Formatter& out, const FQName& adaptee) const {
     const std::string klassName = AST::isInterface() ? getInterface()->getAdapterName() : "Atypes";
     const std::string guard = makeHeaderGuard(klassName, true /* indicateGenerated */);
 
@@ -43,18 +43,23 @@ void AST::generateCppAdapterHeader(Formatter& out) const {
 
     if (AST::isInterface()) {
         generateCppPackageInclude(out, mPackage, getInterface()->localName());
+        if (mPackage != adaptee.getPackageAndVersion() ||
+            getInterface()->localName() != adaptee.getInterfaceName()) {
+            generateCppPackageInclude(out, adaptee, adaptee.getInterfaceName());
+        }
 
         enterLeaveNamespace(out, true /* enter */);
         out.endl();
 
         const std::string mockName = getInterface()->fqName().cppName();
+        const std::string adapteeName = adaptee.cppName();
 
         out << "class " << klassName << " : public " << mockName << " ";
         out.block([&] {
             out << "public:\n";
             out << "typedef " << mockName << " Pure;\n";
 
-            out << klassName << "(::android::sp<" << mockName << "> impl);\n";
+            out << klassName << "(::android::sp<" << adapteeName << "> impl);\n";
 
             generateMethods(out, [&](const Method* method, const Interface* /* interface */) {
                 if (method->isHidlReserved()) {
@@ -66,7 +71,7 @@ void AST::generateCppAdapterHeader(Formatter& out) const {
                 out << " override;\n";
             });
             out << "private:\n";
-            out << "::android::sp<" << mockName << "> mImpl;\n";
+            out << "::android::sp<" << adapteeName << "> mImpl;\n";
 
         }) << ";\n\n";
 
