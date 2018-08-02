@@ -493,6 +493,21 @@ status_t isTestPackage(const FQName& fqName, const Coordinator* coordinator, boo
     return OK;
 }
 
+static status_t generateCppAdapterHeader(Formatter& out, const FQName& targetFQName,
+                                         const Coordinator* coordinator) {
+    AST* targetAST = coordinator->parse(targetFQName);
+    if (targetAST == nullptr) {
+        fprintf(stderr, "ERROR: Could not parse %s. Aborting.\n", targetFQName.string().c_str());
+        return UNKNOWN_ERROR;
+    }
+    const FQName& adaptee = coordinator->getAdaptee();
+    targetAST->generateCppAdapterHeader(
+        out, adaptee.hasVersion()
+                 ? FQName(adaptee.package(), adaptee.version(), targetFQName.name())
+                 : targetFQName);
+    return OK;
+}
+
 static status_t generateAdapterMainSource(Formatter& out, const FQName& packageFQName,
                                           const Coordinator* coordinator) {
     std::vector<FQName> packageInterfaces;
@@ -954,7 +969,7 @@ static const std::vector<FileGenerator> kCppAdapterHeaderFormats = {
         [](const FQName& fqName) {
             return fqName.isInterfaceName() ? fqName.getInterfaceAdapterName() + ".h" : "Atypes.h";
         },
-        astGenerationFunction(&AST::generateCppAdapterHeader),
+        generateCppAdapterHeader,
     },
 };
 
@@ -1176,14 +1191,15 @@ static const std::vector<OutputHandler> kFormats = {
 
 static void usage(const char *me) {
     fprintf(stderr,
-            "usage: %s [-p <root path>] -o <output path> -L <language> [-O <owner>] (-r <interface "
-            "root>)+ [-v] [-d <depfile>] FQNAME...\n\n",
+            "usage: %s [-p <root path>] -o <output path> -L <language> [-O <owner>] [-a <adaptee>] "
+            "(-r <interface root>)+ [-v] [-d <depfile>] FQNAME...\n\n",
             me);
 
     fprintf(stderr,
             "Process FQNAME, PACKAGE(.SUBPACKAGE)*@[0-9]+.[0-9]+(::TYPE)?, to create output.\n\n");
 
     fprintf(stderr, "         -h: Prints this menu.\n");
+    fprintf(stderr, "         -a <adaptee>: The adaptee FQName for -Lc++-adapter(-headers|-sources|-main)?.\n");
     fprintf(stderr, "         -L <language>: The following options are available:\n");
     for (auto& e : kFormats) {
         fprintf(stderr, "            %-16s: %s\n", e.name().c_str(), e.description().c_str());
@@ -1213,7 +1229,7 @@ int main(int argc, char **argv) {
     std::string outputPath;
 
     int res;
-    while ((res = getopt(argc, argv, "hp:o:O:r:L:vd:")) >= 0) {
+    while ((res = getopt(argc, argv, "hp:o:O:a:r:L:vd:")) >= 0) {
         switch (res) {
             case 'p': {
                 if (!coordinator.getRootPath().empty()) {
@@ -1249,6 +1265,22 @@ int main(int argc, char **argv) {
                     exit(1);
                 }
                 coordinator.setOwner(optarg);
+                break;
+            }
+
+            case 'a': {
+                if (coordinator.getAdaptee().hasVersion()) {
+                    fprintf(stderr, "ERROR: -a <adaptee> can only be specified once.\n");
+                    exit(1);
+                }
+                FQName adaptee;
+                if (!FQName::parse(optarg, &adaptee)) {
+                    fprintf(stderr, "ERROR: -a <adaptee> requires a fully-qualified name.");
+                }
+                if (!adaptee.hasVersion()) {
+                    fprintf(stderr, "ERROR: -a <adaptee> requires package and version.\n");
+                }
+                coordinator.setAdaptee(adaptee);
                 break;
             }
 

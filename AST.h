@@ -130,7 +130,7 @@ struct AST {
     void generateCppImplHeader(Formatter& out) const;
     void generateCppImplSource(Formatter& out) const;
 
-    void generateCppAdapterHeader(Formatter& out) const;
+    void generateCppAdapterHeader(Formatter& out, const FQName& adaptee) const;
     void generateCppAdapterSource(Formatter& out) const;
 
     void generateJava(Formatter& out, const std::string& limitToType) const;
