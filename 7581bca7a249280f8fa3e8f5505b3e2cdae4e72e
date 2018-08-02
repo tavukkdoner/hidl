@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d25630a_ff585e54",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T00:31:59Z",
+      "side": 1,
+      "message": "can just delete w/ the struct",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 53
+      },
+      "revId": "7581bca7a249280f8fa3e8f5505b3e2cdae4e72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa42c073_890adbef",
+        "filename": "CompoundType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T00:31:59Z",
+      "side": 1,
+      "message": "just return? (cpp makes this fast now)",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "7581bca7a249280f8fa3e8f5505b3e2cdae4e72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ffa26a_5568d7ad",
+        "filename": "CompoundType.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-02T00:31:59Z",
+      "side": 1,
+      "message": "Best would be to just have this on the above line:\nstruct SafeUnionEnumElement {\n     string semanticNameA;\n     string semanticNameB;\n};\n\n(it makes the code using this more readable w/o needing comments)",
+      "range": {
+        "startLine": 183,
+        "startChar": 46,
+        "endLine": 183,
+        "endChar": 55
+      },
+      "revId": "7581bca7a249280f8fa3e8f5505b3e2cdae4e72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
