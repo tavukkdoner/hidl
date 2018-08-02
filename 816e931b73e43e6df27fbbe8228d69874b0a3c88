@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd5fe276_7f10f355",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-02T17:45:48Z",
+      "side": 1,
+      "message": "nit: empty string\nor \"void\"; \"null\" is not a type.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 61,
+        "endLine": 1047,
+        "endChar": 65
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be3ba83_bbe80f25",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-02T17:45:48Z",
+      "side": 1,
+      "message": "nit: not emit if empty string",
+      "range": {
+        "startLine": 1385,
+        "startChar": 25,
+        "endLine": 1386,
+        "endChar": 50
+      },
+      "revId": "816e931b73e43e6df27fbbe8228d69874b0a3c88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
