@@ -47,6 +47,9 @@ struct Coordinator {
     const std::string& getOwner() const;
     void setOwner(const std::string& owner);
 
+    const FQName& getAdaptee() const;
+    void setAdaptee(const FQName& fqName);
+
     // adds path only if it doesn't exist
     status_t addPackagePath(const std::string& root, const std::string& path, std::string* error);
     // adds path if it hasn't already been added
@@ -171,6 +174,7 @@ private:
 
     // hidl-gen options
     bool mVerbose = false;
+    FQName mAdaptee;
     std::string mOwner;
 
     // cache to parse().

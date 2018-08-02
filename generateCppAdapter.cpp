@@ -34,7 +34,7 @@
 
 namespace android {
 
-void AST::generateCppAdapterHeader(Formatter& out) const {
+void AST::generateCppAdapterHeader(Formatter& out, const FQName& adapteePackage) const {
     const std::string klassName = AST::isInterface() ? getInterface()->getAdapterName() : "Atypes";
     const std::string guard = makeHeaderGuard(klassName, true /* indicateGenerated */);
 
@@ -42,19 +42,26 @@ void AST::generateCppAdapterHeader(Formatter& out) const {
     out << "#define " << guard << "\n\n";
 
     if (AST::isInterface()) {
+        const FQName adapteeInterface(adapteePackage.package(), adapteePackage.version(),
+                                      getInterface()->localName());
+
         generateCppPackageInclude(out, mPackage, getInterface()->localName());
+        if (mPackage != adapteePackage) {
+            generateCppPackageInclude(out, adapteeInterface, adapteeInterface.getInterfaceName());
+        }
 
         enterLeaveNamespace(out, true /* enter */);
         out.endl();
 
         const std::string mockName = getInterface()->fqName().cppName();
+        const std::string adapteeName = adapteeInterface.cppName();
 
         out << "class " << klassName << " : public " << mockName << " ";
         out.block([&] {
             out << "public:\n";
             out << "typedef " << mockName << " Pure;\n";
 
-            out << klassName << "(::android::sp<" << mockName << "> impl);\n";
+            out << klassName << "(::android::sp<" << adapteeName << "> impl);\n";
 
             generateMethods(out, [&](const Method* method, const Interface* /* interface */) {
                 if (method->isHidlReserved()) {
@@ -66,7 +73,7 @@ void AST::generateCppAdapterHeader(Formatter& out) const {
                 out << " override;\n";
             });
             out << "private:\n";
-            out << "::android::sp<" << mockName << "> mImpl;\n";
+            out << "::android::sp<" << adapteeName << "> mImpl;\n";
 
         }) << ";\n\n";
 
@@ -78,19 +85,28 @@ void AST::generateCppAdapterHeader(Formatter& out) const {
     out << "#endif // " << guard << "\n";
 }
 
-void AST::generateCppAdapterSource(Formatter& out) const {
+void AST::generateCppAdapterSource(Formatter& out, const FQName& adapteePackage,
+                                   const std::set<AST*>& adapteeASTs) const {
     const std::string klassName = AST::isInterface() ? getInterface()->getAdapterName() : "Atypes";
 
     generateCppPackageInclude(out, mPackage, klassName);
 
     if (AST::isInterface()) {
+        const FQName adapteeInterface(adapteePackage.package(), adapteePackage.version(),
+                                      getInterface()->localName());
+
         out << "#include <hidladapter/HidlBinderAdapter.h>\n";
         generateCppPackageInclude(out, mPackage, getInterface()->localName());
 
         std::set<FQName> allImportedNames;
         getAllImportedNames(&allImportedNames);
+        for (const auto ast : adapteeASTs) {
+            if (ast->isInterface()) {
+                allImportedNames.insert(ast->getInterface()->fqName());
+            }
+        }
         for (const auto& item : allImportedNames) {
-            if (item.name() == "types") {
+            if (getInterface()->fqName() == item || item.name() == "types") {
                 continue;
             }
             generateCppPackageInclude(out, item, item.getInterfaceAdapterName());
@@ -102,9 +118,10 @@ void AST::generateCppAdapterSource(Formatter& out) const {
         out.endl();
 
         const std::string mockName = getInterface()->fqName().cppName();
+        const std::string adapteeName = adapteeInterface.cppName();
 
-        out << klassName << "::" << klassName << "(::android::sp<" << mockName
-            << "> impl) : mImpl(impl) {}";
+        out << klassName << "::" << klassName << "(::android::sp<" << adapteeName
+            << "> impl) : mImpl(impl) {}\n";
 
         generateMethods(out, [&](const Method* method, const Interface* /* interface */) {
             generateAdapterMethod(out, method);
