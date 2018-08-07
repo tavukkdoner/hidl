@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c49d8d03_bfdfe9d4",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-07T18:39:54Z",
+      "side": 1,
+      "message": "check for this",
+      "range": {
+        "startLine": 546,
+        "startChar": 22,
+        "endLine": 546,
+        "endChar": 64
+      },
+      "revId": "5a23dda893c5219aa974533ce8a40956e7c1515e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "385cb7ca_68ecf501",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "huh?",
       "parentUuid": "385cb7ca_68ecf501",
+      "range": {
+        "startLine": 879,
+        "startChar": 44,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "5a23dda893c5219aa974533ce8a40956e7c1515e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e262691_3d774c21",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-07T18:39:54Z",
+      "side": 1,
+      "message": "as in, check to make sure the error message that is expected is actually produced?",
+      "parentUuid": "bb95be55_f99dad9b",
       "range": {
         "startLine": 879,
         "startChar": 44,
