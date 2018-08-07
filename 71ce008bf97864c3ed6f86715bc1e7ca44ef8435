@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd70949e_e0fbd64c",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-07T18:35:46Z",
+      "side": 0,
+      "message": "haha!",
+      "revId": "71ce008bf97864c3ed6f86715bc1e7ca44ef8435",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
