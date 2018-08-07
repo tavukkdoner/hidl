@@ -22,6 +22,30 @@
       "revId": "5a23dda893c5219aa974533ce8a40956e7c1515e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb95be55_f99dad9b",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1014088
+      },
+      "writtenOn": "2018-08-07T18:37:26Z",
+      "side": 1,
+      "message": "huh?",
+      "parentUuid": "385cb7ca_68ecf501",
+      "range": {
+        "startLine": 879,
+        "startChar": 44,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "5a23dda893c5219aa974533ce8a40956e7c1515e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
