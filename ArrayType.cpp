@@ -97,14 +97,7 @@ std::string ArrayType::getCppType(StorageMode mode,
     std::string arrayType = space + "hidl_array<" + base;
 
     for (size_t i = 0; i < mSizes.size(); ++i) {
-        arrayType += ", ";
-        arrayType += mSizes[i]->cppValue();
-
-        if (!mSizes[i]->descriptionIsTrivial()) {
-            arrayType += " /* ";
-            arrayType += mSizes[i]->description();
-            arrayType += " */";
-        }
+        arrayType += ", " + mSizes[i]->cppValue();
     }
 
     arrayType += ">";
@@ -142,12 +135,8 @@ std::string ArrayType::getJavaType(bool forInitializer) const {
 
         if (forInitializer) {
             base += mSizes[i]->javaValue();
-        }
-
-        if (!forInitializer || !mSizes[i]->descriptionIsTrivial()) {
-            if (forInitializer)
-                base += " ";
-            base += "/* " + mSizes[i]->description() + " */";
+        } else {
+            base += "/* " + mSizes[i]->expression() + " */";
         }
 
         base += "]";
