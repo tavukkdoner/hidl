@@ -59,7 +59,7 @@ void AST::generateVts(Formatter& out) const {
 
     out << "component_type_version_major: " << mPackage.getPackageMajorVersion() << "\n";
     out << "component_type_version_minor: " << mPackage.getPackageMinorVersion() << "\n";
-    out << "package: \"" << mPackage.package() << "\"\n\n";
+    out << "package: !FAIL! \"" << mPackage.package() << "\"\n\n";
 
     // Generate import statement for all imported interface/types.
     std::set<FQName> allImportedNames;
