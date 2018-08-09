@@ -376,62 +376,47 @@ void AST::generateJava(Formatter& out, const std::string& limitToType) const {
         out << "\nandroid.os.HwParcel _hidl_reply = new android.os.HwParcel();\n";
 
         out.sTry([&] {
-            out << "mRemote.transact("
-                << method->getSerialId()
-                << " /* "
-                << method->name()
-                << " */, _hidl_request, _hidl_reply, ";
+               out << "mRemote.transact(" << method->getSerialId() << " /* " << method->name()
+                   << " */, _hidl_request, _hidl_reply, " << method->flags()->javaValue() << ");\n";
 
-            if (method->isOneway()) {
-                out << Interface::FLAG_ONE_WAY->cppValue();
-            } else {
-                out << "0 /* flags */";
-            }
+               if (!method->isOneway()) {
+                   out << "_hidl_reply.verifySuccess();\n";
+               } else {
+                   CHECK(!returnsValue);
+               }
 
-            out << ");\n";
+               out << "_hidl_request.releaseTemporaryStorage();\n";
 
-            if (!method->isOneway()) {
-                out << "_hidl_reply.verifySuccess();\n";
-            } else {
-                CHECK(!returnsValue);
-            }
+               if (returnsValue) {
+                   out << "\n";
 
-            out << "_hidl_request.releaseTemporaryStorage();\n";
+                   for (const auto& arg : method->results()) {
+                       emitJavaReaderWriter(out, "_hidl_reply", arg, true /* isReader */,
+                                            true /* addPrefixToName */);
+                   }
 
-            if (returnsValue) {
-                out << "\n";
+                   if (needsCallback) {
+                       out << "_hidl_cb.onValues(";
 
-                for (const auto &arg : method->results()) {
-                    emitJavaReaderWriter(
-                            out,
-                            "_hidl_reply",
-                            arg,
-                            true /* isReader */,
-                            true /* addPrefixToName */);
-                }
+                       bool firstField = true;
+                       for (const auto& arg : method->results()) {
+                           if (!firstField) {
+                               out << ", ";
+                           }
 
-                if (needsCallback) {
-                    out << "_hidl_cb.onValues(";
+                           out << "_hidl_out_" << arg->name();
+                           firstField = false;
+                       }
 
-                    bool firstField = true;
-                    for (const auto &arg : method->results()) {
-                        if (!firstField) {
-                            out << ", ";
-                        }
-
-                        out << "_hidl_out_" << arg->name();
-                        firstField = false;
-                    }
-
-                    out << ");\n";
-                } else {
-                    const std::string returnName = method->results()[0]->name();
-                    out << "return _hidl_out_" << returnName << ";\n";
-                }
-            }
-        }).sFinally([&] {
-            out << "_hidl_reply.release();\n";
-        }).endl();
+                       out << ");\n";
+                   } else {
+                       const std::string returnName = method->results()[0]->name();
+                       out << "return _hidl_out_" << returnName << ";\n";
+                   }
+               }
+           })
+            .sFinally([&] { out << "_hidl_reply.release();\n"; })
+            .endl();
 
         out.unindent();
         out << "}\n\n";
@@ -535,9 +520,8 @@ void AST::generateJava(Formatter& out, const std::string& limitToType) const {
 
         out.indent();
 
-        out << "boolean _hidl_is_oneway = (_hidl_flags & " << Interface::FLAG_ONE_WAY->cppValue()
-            << " != 0\n;";
-        out << "if (_hidl_is_oneway != " << (method->isOneway() ? "true" : "false") << ") ";
+        out << "if ((_hidl_flags & " << Method::careFlags()->javaValue()
+            << ") != " << method->flags()->javaValue() << " ) ";
         out.block([&] {
             out << "_hidl_reply.writeStatus(" << UNKNOWN_ERROR << ");\n";
             out << "_hidl_reply.send();\n";

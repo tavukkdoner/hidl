@@ -68,8 +68,13 @@ enum {
     LAST_HIDL_TRANSACTION   = 0x0fffffff,
 };
 
-const std::unique_ptr<ConstantExpression> Interface::FLAG_ONE_WAY =
-    std::make_unique<LiteralConstantExpression>(ScalarType::KIND_UINT32, 0x01, "oneway");
+// These values are taken from the binder driver.
+const std::shared_ptr<ConstantExpression> Interface::FLAG_NONE =
+    std::make_shared<LiteralConstantExpression>(ScalarType::KIND_UINT32, 0x00, "no flags");
+const std::shared_ptr<ConstantExpression> Interface::FLAG_ONE_WAY =
+    std::make_shared<LiteralConstantExpression>(ScalarType::KIND_UINT32, 0x01, "oneway");
+const std::shared_ptr<ConstantExpression> Interface::FLAG_ACCEPT_FDS =
+    std::make_shared<LiteralConstantExpression>(ScalarType::KIND_UINT32, 0x10, "accept fds");
 
 Interface::Interface(const char* localName, const FQName& fullName, const Location& location,
                      Scope* parent, const Reference<Type>& superType, const Hash* fileHash)

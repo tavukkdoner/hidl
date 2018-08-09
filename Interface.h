@@ -32,7 +32,9 @@ struct Method;
 struct InterfaceAndMethod;
 
 struct Interface : public Scope {
-    const static std::unique_ptr<ConstantExpression> FLAG_ONE_WAY;
+    const static std::shared_ptr<ConstantExpression> FLAG_NONE;
+    const static std::shared_ptr<ConstantExpression> FLAG_ONE_WAY;
+    const static std::shared_ptr<ConstantExpression> FLAG_ACCEPT_FDS;
 
     Interface(const char* localName, const FQName& fullName, const Location& location,
               Scope* parent, const Reference<Type>& superType, const Hash* fileHash);

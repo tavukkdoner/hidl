@@ -18,6 +18,7 @@
 
 #include "Annotation.h"
 #include "ConstantExpression.h"
+#include "Interface.h"
 #include "ScalarType.h"
 #include "Type.h"
 
@@ -117,6 +118,21 @@ std::vector<const ConstantExpression*> Method::getConstantExpressions() const {
         ret.insert(ret.end(), retAnnotation.begin(), retAnnotation.end());
     }
     return ret;
+}
+
+std::shared_ptr<ConstantExpression> Method::flags() const {
+    if (isOneway()) {
+        return Interface::FLAG_ONE_WAY;
+    }
+
+    // FIXME: if contains fd
+
+    return Interface::FLAG_NONE;
+}
+
+std::shared_ptr<ConstantExpression> Method::careFlags() {
+    return std::make_shared<BinaryConstantExpression>(Interface::FLAG_ONE_WAY.get(), "&",
+                                                      Interface::FLAG_ACCEPT_FDS.get());
 }
 
 void Method::cppImpl(MethodImplType type, Formatter &out) const {

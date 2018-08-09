@@ -77,6 +77,14 @@ struct Method : DocCommentable {
     std::vector<ConstantExpression*> getConstantExpressions();
     std::vector<const ConstantExpression*> getConstantExpressions() const;
 
+    // The flags that need to be set by this method
+    std::shared_ptr<ConstantExpression> flags() const;
+
+    // The flags that must be set for a given method.
+    // If you receive a transaction with flags 'f' set for a method that should
+    // have flags() set, then it must be the case that flags() == f & careFlags();
+    static std::shared_ptr<ConstantExpression> careFlags();
+
     // Make a copy with the same name, args, results, oneway, annotations.
     // Implementations, serial are not copied.
     Method *copySignature() const;

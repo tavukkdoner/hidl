@@ -1087,15 +1087,8 @@ void AST::generateStaticProxyMethodSource(Formatter& out, const std::string& kla
         out << "::android::hardware::ProcessState::self()->startThreadPool();\n";
     }
     out << "_hidl_err = ::android::hardware::IInterface::asBinder(_hidl_this)->transact("
-        << method->getSerialId()
-        << " /* "
-        << method->name()
-        << " */, _hidl_data, &_hidl_reply";
-
-    if (method->isOneway()) {
-        out << ", " << Interface::FLAG_ONE_WAY->javaValue();
-    }
-    out << ");\n";
+        << method->getSerialId() << " /* " << method->name() << " */, _hidl_data, &_hidl_reply"
+        << ", " << method->flags()->cppValue() << ");\n";
 
     out << "if (_hidl_err != ::android::OK) { goto _hidl_error; }\n\n";
 
@@ -1324,9 +1317,8 @@ void AST::generateStubSource(Formatter& out, const Interface* iface) const {
 
         out.indent();
 
-        out << "bool _hidl_is_oneway = _hidl_flags & " << Interface::FLAG_ONE_WAY->javaValue()
-            << ";\n";
-        out << "if (_hidl_is_oneway != " << (method->isOneway() ? "true" : "false") << ") ";
+        out << "if ((_hidl_flags & " << Method::careFlags()->cppValue()
+            << ") != " << method->flags()->cppValue() << " ) ";
         out.block([&] { out << "return ::android::UNKNOWN_ERROR;\n"; }).endl().endl();
 
         generateStubSourceForMethod(out, method, superInterface);
