@@ -93,11 +93,11 @@ struct ConstantExpression {
 
     /* Returns true iff the value has already been evaluated. */
     bool isEvaluated() const;
-    /* Evaluated result in a string form. */
+    /* Evaluated result in a string form with comment if applicable. */
     std::string value() const;
-    /* Evaluated result in a string form. */
+    /* Evaluated result in a string form with comment if applicable. */
     std::string cppValue() const;
-    /* Evaluated result in a string form. */
+    /* Evaluated result in a string form with comment if applicable. */
     std::string javaValue() const;
     /* Evaluated result in a string form, with given contextual kind. */
     std::string value(ScalarType::Kind castKind) const;
@@ -105,10 +105,10 @@ struct ConstantExpression {
     std::string cppValue(ScalarType::Kind castKind) const;
     /* Evaluated result in a string form, with given contextual kind. */
     std::string javaValue(ScalarType::Kind castKind) const;
-    /* Formatted expression with type. */
-    const std::string& description() const;
-    /* See mTrivialDescription */
-    bool descriptionIsTrivial() const;
+
+    /* The expression representing this value for use in comments when the value is not needed */
+    const std::string& expression() const;
+
     /* Return a ConstantExpression that is 1 plus the original. */
     std::unique_ptr<ConstantExpression> addOne(ScalarType::Kind baseKind);
 
@@ -138,6 +138,11 @@ struct ConstantExpression {
      * digits) converted from mValue.
      */
     std::string rawValue(ScalarType::Kind castKind) const;
+
+    /*
+     * Helper function, gives suffix comment to add to value/cppValue/javaValue
+     */
+    std::string descriptionSuffix() const;
 
     /*
      * Return the value casted to the given type.
