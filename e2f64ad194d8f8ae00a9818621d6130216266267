@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9e05220_7c4cf3c9",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-10T18:58:43Z",
+      "side": 1,
+      "message": "since I\u0027m adding equality in Java, I\u0027ll add it in native as well",
+      "range": {
+        "startLine": 2068,
+        "startChar": 0,
+        "endLine": 2081,
+        "endChar": 1
+      },
+      "revId": "e2f64ad194d8f8ae00a9818621d6130216266267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
