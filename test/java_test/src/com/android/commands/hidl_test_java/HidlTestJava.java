@@ -970,6 +970,21 @@ public final class HidlTestJava {
     }
 
     class Baz extends IBaz.Stub {
+        @Override
+        public void debug(NativeHandle handle, ArrayList<String> args) {
+            FileDescriptor fd = handle.getFileDescriptor();
+
+            try {
+                FileOutputStream stream = new FileOutputStream(fd);
+                stream.write("asdfasdf!!!\n".getBytes());
+                stream.flush();
+                stream.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+                Log.w(TAG, "asdfasdf FAILURE");
+            }
+        }
+
         // from IBase
         public void someBaseMethod() {
             Log.d(TAG, "Baz someBaseMethod");
