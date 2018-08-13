@@ -22,6 +22,30 @@
       "revId": "3345fc51fb4f0d5ea9f2013d9255a95f4e503008",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2a5ac3_b0f8caf0",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-13T17:56:08Z",
+      "side": 1,
+      "message": "Meh. We shouldn\u0027t have this type of problem. Maybe we should add a formatter.",
+      "parentUuid": "aa683a15_f53ad8cc",
+      "range": {
+        "startLine": 403,
+        "startChar": 20,
+        "endLine": 403,
+        "endChar": 23
+      },
+      "revId": "3345fc51fb4f0d5ea9f2013d9255a95f4e503008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
