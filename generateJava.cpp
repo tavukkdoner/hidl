@@ -454,10 +454,7 @@ void AST::generateJava(Formatter& out, const std::string& limitToType) const {
         std::string resultType = method->results().size() == 0 ? "void" :
                 method->results()[0]->type().getJavaType();
 
-        bool canBeOverriden = method->name() == "debug";
-
-        out << "@Override\npublic " << (canBeOverriden ? "" : "final ") << resultType << " "
-            << method->name() << "(";
+        out << "@Override\npublic " << resultType << " " << method->name() << "(";
         method->emitJavaArgSignature(out);
         out << ") {\n";
 
