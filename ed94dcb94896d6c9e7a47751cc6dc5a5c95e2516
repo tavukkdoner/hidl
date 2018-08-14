@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "91d6c1ab_42c28569",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-14T21:50:17Z",
+      "side": 1,
+      "message": "s/specific/explicit/",
+      "parentUuid": "f1cd95e2_8a423331",
+      "range": {
+        "startLine": 437,
+        "startChar": 68,
+        "endLine": 437,
+        "endChar": 87
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f60944_668f7ec3",
         "filename": "generateJava.cpp",
         "patchSetId": 3
