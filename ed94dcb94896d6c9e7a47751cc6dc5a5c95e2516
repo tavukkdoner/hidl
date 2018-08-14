@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1cd95e2_8a423331",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-14T21:43:32Z",
+      "side": 1,
+      "message": "I know, but I added it here to be specific",
+      "parentUuid": "34b57b0c_b1b2070b",
+      "range": {
+        "startLine": 437,
+        "startChar": 68,
+        "endLine": 437,
+        "endChar": 87
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f60944_668f7ec3",
         "filename": "generateJava.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-14T21:40:42Z",
       "side": 1,
       "message": "Please follow up and use method-\u003ecanBeOverridenInJava() or something",
+      "range": {
+        "startLine": 457,
+        "startChar": 8,
+        "endLine": 457,
+        "endChar": 56
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ac7737_4a46f0ed",
+        "filename": "generateJava.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-14T21:43:32Z",
+      "side": 1,
+      "message": "Oh, I had forgotten about this one. Do you know why they are final at all? We allow them to be overridden in C++ (and I\u0027d like the stubs to be consistent in both). I\u0027ll put another change on top of this that makes it consistent.",
+      "parentUuid": "65f60944_668f7ec3",
       "range": {
         "startLine": 457,
         "startChar": 8,
