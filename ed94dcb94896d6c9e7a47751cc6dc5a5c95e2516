@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34b57b0c_b1b2070b",
+        "filename": "Interface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-14T21:40:42Z",
+      "side": 1,
+      "message": "you don\u0027t even need return;",
+      "range": {
+        "startLine": 437,
+        "startChar": 68,
+        "endLine": 437,
+        "endChar": 87
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f60944_668f7ec3",
+        "filename": "generateJava.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-14T21:40:42Z",
+      "side": 1,
+      "message": "Please follow up and use method-\u003ecanBeOverridenInJava() or something",
+      "range": {
+        "startLine": 457,
+        "startChar": 8,
+        "endLine": 457,
+        "endChar": 56
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
