@@ -117,6 +117,30 @@
       "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f3663b_c9e60808",
+        "filename": "generateJava.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-08-15T23:31:38Z",
+      "side": 1,
+      "message": "They are originally added here: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/291973/20/generateJava.cpp#437\n\nI don\u0027t think we should allow them to override interfaceChain for example, right?\nOnly some of the methods should be overridden (like this one)",
+      "parentUuid": "d0ac7737_4a46f0ed",
+      "range": {
+        "startLine": 457,
+        "startChar": 8,
+        "endLine": 457,
+        "endChar": 56
+      },
+      "revId": "ed94dcb94896d6c9e7a47751cc6dc5a5c95e2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
