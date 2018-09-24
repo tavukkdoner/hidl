@@ -16,8 +16,6 @@ cc_defaults {
     name: "hidl-gen-defaults",
     cpp_std: "experimental",
     cflags: [
-        "-O0",
-        "-g",
         "-Wall",
         "-Werror",
     ],
