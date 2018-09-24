@@ -22,6 +22,30 @@
       "revId": "2dafb927508ecfc57b14f966fa4728ac2f1038cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ec085e_d6c25a4f",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-09-24T23:07:52Z",
+      "side": 0,
+      "message": "err, this should be the other way around. There:\n\ntarget: {\n    host: {\n        cflags: [\"-O0\", \"-g\"],\n    }\n}",
+      "parentUuid": "0acf2e86_9da28375",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "2dafb927508ecfc57b14f966fa4728ac2f1038cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
