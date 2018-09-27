@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "019e7814_91bb5f6e",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2018-09-27T01:08:57Z",
+      "side": 1,
+      "message": "shall we add something here for the generated interface? now all the generated android.bp under hardware/interfaces lacks license header",
+      "revId": "7fa8426acd2069ab8cb780c7b04c2f19ababfca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
