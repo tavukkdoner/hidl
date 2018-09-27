@@ -34,6 +34,24 @@
       "revId": "7fa8426acd2069ab8cb780c7b04c2f19ababfca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35f3576_0ef8f93a",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2018-09-27T03:59:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74cab8ad_6abfe37a",
+      "revId": "7fa8426acd2069ab8cb780c7b04c2f19ababfca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
