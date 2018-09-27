@@ -1,0 +1,97 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <iostream>
+
+#include <android/hidl/allocator/1.0/IAllocator.h>
+#include <android/hidl/manager/1.0/IServiceNotification.h>
+#include <android/hidl/manager/1.2/IClientCallback.h>
+#include <android/hidl/manager/1.2/IServiceManager.h>
+#include <hidl/HidlSupport.h>
+#include <hidl/HidlTransportSupport.h>
+#include <hidl/HidlTransportUtils.h>
+
+using namespace android;
+using namespace android::hidl;      // don't do this, for non-production repro only
+using namespace android::hardware;  // don't do this, for non-production repro only
+
+using ::android::hidl::allocator::V1_0::IAllocator;
+using ::android::hidl::manager::V1_2::IClientCallback;
+
+// This is just a small hal. Type is of no importance for this test.
+class A : public IAllocator {
+    Return<void> allocate(uint64_t size, allocate_cb _hidl_cb) override {
+        (void)size;
+        _hidl_cb({}, {});
+        return Status::ok();
+    }
+    Return<void> batchAllocate(uint64_t size, uint64_t count, batchAllocate_cb _hidl_cb) override {
+        (void)size;
+        (void)count;
+        _hidl_cb({}, {});
+        return Status::ok();
+    }
+};
+
+class Cb : public IClientCallback {
+    Return<void> onNoClients(const sp<IBase>& base) override {
+        std::cout << "No clients: " << base.get() << std::endl;
+        exit(EXIT_SUCCESS);
+        return Status::ok();
+    }
+};
+
+void client() {
+    sp<IAllocator> a;
+    do {
+        a = IAllocator::getService("asdf");
+    } while (a == nullptr);
+    std::cout << "Got a" << std::endl;
+    sleep(10);
+    std::cout << "Dropping a" << std::endl;
+}
+
+int main() {
+    setenv("TREBLE_TESTING_OVERRIDE", "true", true);
+    std::cout << "Start" << std::endl;
+
+    if (fork() == 0) {
+        client();
+        return EXIT_SUCCESS;
+    }
+
+    std::cout << "Configuring threadpool" << std::endl;
+    configureRpcThreadpool(1, true /*willJoin*/);
+
+    std::cout << "Init allocator" << std::endl;
+    sp<A> a = new A;
+
+    std::cout << "Register as service" << std::endl;
+    status_t stat = a->registerAsService("asdf");
+
+    if (stat != OK) {
+        std::cout << "Could not register: " << stat << std::endl;
+        return EXIT_FAILURE;
+    }
+
+    std::cout << "Getting manager" << std::endl;
+
+    using manager::V1_2::IServiceManager;
+
+    // FIXME: fails with UNKNOWN_TRANSACTION
+    // sp<IServiceManager> manager = defaultServiceManager1_2();
+
+    sp<IServiceManager> manager = IServiceManager::getService();
+
+    std::cout << "Manager: " << details::getDescriptor(manager.get()) << std::endl;
+
+    std::cout << "Register client callback" << std::endl;
+    auto ret = manager->registerClientCallback(a, new Cb);
+    if (!ret.withDefault(false)) {
+        // if it is okay, then it must be false success return
+        std::cout << "failed to register: " << ret.description() << std::endl;
+        return EXIT_FAILURE;
+    }
+
+    joinRpcThreadpool();
+    return EXIT_FAILURE;
+}
