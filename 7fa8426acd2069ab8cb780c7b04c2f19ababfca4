@@ -16,6 +16,24 @@
       "revId": "7fa8426acd2069ab8cb780c7b04c2f19ababfca4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74cab8ad_6abfe37a",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-09-27T02:00:47Z",
+      "side": 1,
+      "message": "Known problem. I was told it doesn\u0027t matter for these auto-generated files.",
+      "parentUuid": "019e7814_91bb5f6e",
+      "revId": "7fa8426acd2069ab8cb780c7b04c2f19ababfca4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
