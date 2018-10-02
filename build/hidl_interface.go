@@ -372,7 +372,8 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Name:              proptools.StringPtr(name.javaConstantsName()),
 			Owner:             i.properties.Owner,
 			Defaults:          []string{"hidl-java-module-defaults"},
-			No_framework_libs: proptools.BoolPtr(true),
+			Sdk_version: proptools.StringPtr("core_current"),
+			// No_framework_libs: proptools.BoolPtr(true),
 			Srcs:              []string{":" + name.javaConstantsSourcesName()},
 		})
 	}
