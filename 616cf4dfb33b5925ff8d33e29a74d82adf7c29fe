@@ -22,6 +22,30 @@
       "revId": "616cf4dfb33b5925ff8d33e29a74d82adf7c29fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5cae6e_93ed7382",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-02T23:35:44Z",
+      "side": 1,
+      "message": "It\u0027ll be the interface that the method is associated with. This is convention in HIDL. Generally, \u0027interface\u0027 is the interface being compiled and \u0027superInterface\u0027 is the package/version/interface that the method was originally declared on.\n\nSo if you have:\n\ninterface IFoo {\n    doFoo();\n}\n\ninterface IBar : IFoo {\n    doBar();\n}\n\nAnd you are compiling IBar, then you\u0027ll have:\n\ninterface, superInterface, method\nIBar, IFoo, doFoo\nIBar, IBar, doBar",
+      "parentUuid": "e74845d8_9883a3a8",
+      "range": {
+        "startLine": 1942,
+        "startChar": 11,
+        "endLine": 1942,
+        "endChar": 25
+      },
+      "revId": "616cf4dfb33b5925ff8d33e29a74d82adf7c29fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
