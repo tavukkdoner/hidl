@@ -69,6 +69,30 @@
       "revId": "616cf4dfb33b5925ff8d33e29a74d82adf7c29fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d55daf_da18f4fc",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2018-10-02T23:47:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca5cae6e_93ed7382",
+      "range": {
+        "startLine": 1942,
+        "startChar": 11,
+        "endLine": 1942,
+        "endChar": 25
+      },
+      "revId": "616cf4dfb33b5925ff8d33e29a74d82adf7c29fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
