@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e74845d8_9883a3a8",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2018-10-02T23:00:45Z",
+      "side": 1,
+      "message": "For HALs with minor version 0, what will be its superInterface?",
+      "range": {
+        "startLine": 1942,
+        "startChar": 11,
+        "endLine": 1942,
+        "endChar": 25
+      },
+      "revId": "616cf4dfb33b5925ff8d33e29a74d82adf7c29fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
