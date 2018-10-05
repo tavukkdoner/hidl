@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d6ddb2e_71a47ae7",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-05T19:08:40Z",
+      "side": 1,
+      "message": "You want one of these (depending on what we decide) btw.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 75
+      },
+      "revId": "5d090df1afc8cddb3444e1d092ddaa484123fa8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e10d98_d12eb999",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-05T19:08:40Z",
+      "side": 1,
+      "message": "can you s/depend/list_deps/ or similar?",
+      "range": {
+        "startLine": 1172,
+        "startChar": 9,
+        "endLine": 1172,
+        "endChar": 15
+      },
+      "revId": "5d090df1afc8cddb3444e1d092ddaa484123fa8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
