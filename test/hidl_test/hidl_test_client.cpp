@@ -463,10 +463,8 @@ public:
     }
 };
 
-TEST_F(HidlTest, ToStringTest) {
-    using namespace android::hardware;
-
-    LOG(INFO) << toString(IFoo::Everything{});
+IFoo::Everything makeEverything() {
+    using android::hardware::GrantorDescriptor;
 
     // Note that handles don't need to be deleted because MQDescriptor takes ownership
     // and deletes them when destructed.
@@ -488,6 +486,14 @@ TEST_F(HidlTest, ToStringTest) {
         .anotherStruct = {.first = "first", .last = "last"},
         .bf = IFoo::BitField::V0 | IFoo::BitField::V2
     };
+
+    return e;
+}
+
+TEST_F(HidlTest, ToStringTest) {
+    LOG(INFO) << toString(IFoo::Everything{});
+
+    IFoo::Everything e = makeEverything();
     LOG(INFO) << toString(e);
     LOG(INFO) << toString(foo);
     // toString is for debugging purposes only; no good EXPECT
@@ -1429,6 +1435,14 @@ TEST_F(HidlTest, FooNullCallbackTest) {
                    EXPECT_TRUE(receivedNull);
                    EXPECT_EQ(intf, nullptr);
                 }));
+}
+
+TEST_F(HidlTest, EchoEverything) {
+    IFoo::Everything e = makeEverything();
+    Return<void> ret = foo->repeatEverything(
+        e, [&](const IFoo::Everything& returned) { EXPECT_EQ(e.number, returned.number); });
+
+    EXPECT_OK(ret);
 }
 
 TEST_F(HidlTest, FooNonNullCallbackTest) {
