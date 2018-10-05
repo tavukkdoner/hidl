@@ -1169,6 +1169,21 @@ static const std::vector<OutputHandler> kFormats = {
             },
         }
     },
+    {
+        "depend",
+        "Prints the depended types.",
+        OutputMode::NOT_NEEDED,
+        Coordinator::Location::STANDARD_OUT,
+        GenerationGranularity::PER_FILE,
+        validateForSource,
+        {
+            {
+                FileGenerator::alwaysGenerate,
+                nullptr /* filename for fqname */,
+                astGenerationFunction(&AST::generateDependencies),
+            },
+        },
+    },
 };
 // clang-format on
 
