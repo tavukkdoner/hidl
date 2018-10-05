@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3604b5f2_f016e497",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-05T16:57:03Z",
+      "side": 1,
+      "message": "this shouldn\u0027t work over hwbinder -\u003e b/117322722\n\nSo, I won\u0027t submit this CL.",
+      "range": {
+        "startLine": 482,
+        "startChar": 8,
+        "endLine": 482,
+        "endChar": 42
+      },
+      "revId": "de1498964ab724edc5e724af79bb90739826e61b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
