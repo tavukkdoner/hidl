@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c14fe3ac_434d25f0",
+        "filename": "test/simple_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-05T22:27:19Z",
+      "side": 1,
+      "message": "calling this to guarantee the wait is hit. getService will only wait IFF the hal is declared as hwbinder in the manifest and it is not already present. This downside (that if the service is not present, it will not wait) was discussed in b/78288185, but the performance (faster getService) was still wanted. This means as it stands, there is a race (if a getService happens too early, it could deadlock, or rather, in this bug, if getService was called late enough during boot, camera server wouldn\u0027t be deadlocking). Either way, this is a reason why I think we should fix this bug by allowing threads to be started earlier.",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "10f4c07f7a95a7e2e0085c53143c390e07437ad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
