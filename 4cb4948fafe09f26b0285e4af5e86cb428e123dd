@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00303df4_19528d3b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T22:23:44Z",
+      "side": 1,
+      "message": "so, this std::move sometimes tries to move things that are const. This will return a const\u0026\u0026 and is in the standard to make generic code work better. Since the MQDescriptor is on the binder buffer, we will have a reference to it returned from readBlob, and so this will actually do a copy (and exactly one copy at that which is required because scatter gather is explicitly not working here).",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
