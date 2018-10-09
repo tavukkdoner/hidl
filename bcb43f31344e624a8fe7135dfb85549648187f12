@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c85d912_4026fe7e",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T19:35:26Z",
+      "side": 1,
+      "message": "Notice that before, the error was ignored (although it would have caused nullptr later). I\u0027ll have to test this CL more.",
+      "revId": "bcb43f31344e624a8fe7135dfb85549648187f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
