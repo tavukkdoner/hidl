@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9feede87_86aa77b5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T23:06:39Z",
+      "side": 1,
+      "message": "I mean, it appears the reason why std::move is in the C++ standard is so that generic code (templates specifically but in this case generated code) can work on \u0027T\u0027 and \u0027const T\u0027 without having to be changed. The result from this object can only be used with the copy operator. It makes the code slightly unreadable (looks like a move when it is not), but bending over backwards to only call move if the object is non-const seems a bit too much here (especially since copying the object when scatter-gather can\u0027t be employed is what we want to happen).",
+      "parentUuid": "065fe7be_cf666659",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfd72034_cfb7cf81",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0008c8_1c9dda1d",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T23:06:39Z",
+      "side": 1,
+      "message": "This is cut from below. Changed to \"EXPECT_EQ(reference, result)\" which is also equivalent. Thanks.",
+      "parentUuid": "dfd72034_cfb7cf81",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 59
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
