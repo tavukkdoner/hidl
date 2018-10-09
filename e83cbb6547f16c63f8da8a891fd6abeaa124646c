@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70e6aa4b_6651c249",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T18:33:45Z",
+      "side": 1,
+      "message": "Just curious, is there any reason \"!\u003d\" will always print \"lhs\", but \"\u003d\u003d\" may print \"/* lhs */\"? It seems like they should be consistent.",
+      "range": {
+        "startLine": 811,
+        "startChar": 41,
+        "endLine": 811,
+        "endChar": 44
+      },
+      "revId": "e83cbb6547f16c63f8da8a891fd6abeaa124646c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef88781_ad562805",
+        "filename": "Type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T18:33:45Z",
+      "side": 1,
+      "message": "typo? \"at\" doesn\u0027t seem to fit in this sentence",
+      "range": {
+        "startLine": 280,
+        "startChar": 68,
+        "endLine": 280,
+        "endChar": 70
+      },
+      "revId": "e83cbb6547f16c63f8da8a891fd6abeaa124646c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
