@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "09fe6ee2_2617a329",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T23:45:47Z",
+      "side": 1,
+      "message": "Thanks for the clarification! Is the generated code calling std::move on a const value, then? If it\u0027s coming from another l-value or r-value reference, I think it\u0027s generally preferred and clearer to use std::forward.",
+      "parentUuid": "9feede87_86aa77b5",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfd72034_cfb7cf81",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
