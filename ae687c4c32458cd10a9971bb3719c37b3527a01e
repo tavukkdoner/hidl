@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af6c2ab8_c7b2455f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T19:12:22Z",
+      "side": 1,
+      "message": "nit: this line has a space, but line 810 doesn\u0027t.",
+      "range": {
+        "startLine": 807,
+        "startChar": 45,
+        "endLine": 807,
+        "endChar": 46
+      },
+      "revId": "ae687c4c32458cd10a9971bb3719c37b3527a01e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
