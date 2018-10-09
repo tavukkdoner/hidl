@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9de33759_cfca7ac6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T18:45:42Z",
+      "side": 1,
+      "message": "It\u0027s because these header declarations are just copied from below, and so it is according to whether lhs/rhs is actually used. This doesn\u0027t make much sense to worry about here, so fixed.",
+      "parentUuid": "70e6aa4b_6651c249",
+      "range": {
+        "startLine": 811,
+        "startChar": 41,
+        "endLine": 811,
+        "endChar": 44
+      },
+      "revId": "e83cbb6547f16c63f8da8a891fd6abeaa124646c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bef88781_ad562805",
         "filename": "Type.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e83cbb6547f16c63f8da8a891fd6abeaa124646c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39735637_daad79ca",
+        "filename": "Type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T18:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef88781_ad562805",
+      "range": {
+        "startLine": 280,
+        "startChar": 68,
+        "endLine": 280,
+        "endChar": 70
+      },
+      "revId": "e83cbb6547f16c63f8da8a891fd6abeaa124646c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
