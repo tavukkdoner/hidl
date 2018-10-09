@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "eae3acd3_7b9d559f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-09T23:51:47Z",
+      "side": 1,
+      "message": "It depends on StorageType_Result. This isn\u0027t const for some things and so the move is actually useful in those cases. In those cases, I think we would prefer to just not emit move at all (we don\u0027t need forward since we just have a \u0027const T*\u0027) and just emit the copy. However, I don\u0027t believe we have the logic to figure out whether or not std::move should be called, so I\u0027m okay with continuing to rely on the default behavior.",
+      "parentUuid": "09fe6ee2_2617a329",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfd72034_cfb7cf81",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
