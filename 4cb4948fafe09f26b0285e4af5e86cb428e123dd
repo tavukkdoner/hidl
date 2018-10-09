@@ -22,6 +22,53 @@
       "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "065fe7be_cf666659",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T22:58:15Z",
+      "side": 1,
+      "message": "Can you elaborate a little on the statement \"This will return a const\u0026\u0026 and is in the standard to make generic code work better.\"? When you say \"the standard\", do you mean the C++ standard? When you say \"generic code\", do you mean template code or just \"code in general\"?",
+      "parentUuid": "00303df4_19528d3b",
+      "range": {
+        "startLine": 340,
+        "startChar": 31,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfd72034_cfb7cf81",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-10-09T22:58:15Z",
+      "side": 1,
+      "message": "Because either reference or result is nullptr, and this EXPECT checks if they\u0027re either both nullptr or neither nullptr, I think this would be clearer as:\n\nEXPECT_EQ(reference, nullptr);\nEXPECT_EQ(result, nullptr);",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 59
+      },
+      "revId": "4cb4948fafe09f26b0285e4af5e86cb428e123dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
