@@ -70,6 +70,12 @@ status_t CompoundType::validate() const {
         }
     }
 
+    if (mStyle == STYLE_SAFE_UNION && mFields->size() < 2) {
+        std::cerr << "ERROR: Safe union must contain at least two types to be useful at "
+                  << location() << "\n";
+        return UNKNOWN_ERROR;
+    }
+
     status_t err = validateUniqueNames();
     if (err != OK) return err;
 
@@ -213,7 +219,6 @@ void CompoundType::emitSafeUnionReaderWriterForInterfaces(
         ErrorMode mode) const {
 
     CHECK(mStyle == STYLE_SAFE_UNION);
-    if (mFields->empty()) { return; }
 
     out.block([&] {
         const auto discriminatorType = getUnionDiscriminatorType();
@@ -564,15 +569,6 @@ void CompoundType::emitSafeUnionTypeDeclarations(Formatter& out) const {
                             ? CompoundLayout()
                             : getCompoundAlignmentAndSize();
 
-    if (mFields->empty()) {
-        out.unindent();
-        out << "};\n\n";
-
-        emitLayoutAsserts(out, layout.overall, "");
-        out << "\n";
-        return;
-    }
-
     out << "enum class hidl_discriminator : "
         << getUnionDiscriminatorType()->getCppType(StorageMode_Stack, false)
         << " ";
@@ -818,7 +814,7 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
             << "std::string os;\n";
         out << "os += \"{\";\n";
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "\nswitch (o.getDiscriminator()) {\n";
             out.indent();
         }
@@ -850,7 +846,7 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: ";
             out.block([&] {
                 out << "details::logAlwaysFatal(\"Unknown union discriminator.\");\n";
@@ -867,7 +863,7 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
             << getCppArgumentType() << " " << (mFields->empty() ? "/* lhs */" : "lhs") << ", "
             << getCppArgumentType() << " " << (mFields->empty() ? "/* rhs */" : "rhs") << ") ";
         out.block([&] {
-            if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+            if (mStyle == STYLE_SAFE_UNION) {
                 out.sIf("lhs.getDiscriminator() != rhs.getDiscriminator()", [&] {
                     out << "return false;\n";
                 }).endl();
@@ -898,7 +894,7 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
                 }
             }
 
-            if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+            if (mStyle == STYLE_SAFE_UNION) {
                 out << "default: ";
                 out.block([&] {
                     out << "details::logAlwaysFatal(\"Unknown union discriminator.\");\n";
@@ -1179,7 +1175,6 @@ void CompoundType::emitSafeUnionTypeConstructors(Formatter& out) const {
 }
 
 void CompoundType::emitSafeUnionTypeDefinitions(Formatter& out) const {
-    if (mFields->empty()) { return; }
     emitSafeUnionTypeConstructors(out);
 
     out << "void "
@@ -1301,7 +1296,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
 
     Scope::emitJavaTypeDeclarations(out, false /* atTopLevel */);
 
-    if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+    if (mStyle == STYLE_SAFE_UNION) {
         const std::string discriminatorStorageType = (
                 getUnionDiscriminatorType()->getJavaType(false));
 
@@ -1416,7 +1411,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             << discriminatorStorageType
             << " getDiscriminator() { return hidl_d; }\n\n";
 
-    } else if (!mFields->empty()) {
+    } else {
         for (const auto& field : *mFields) {
             field->emitDocComment(out);
 
@@ -1444,14 +1439,14 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }).endl();
             out << fullJavaName() << " other = (" << fullJavaName() << ")otherObject;\n";
 
-            if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+            if (mStyle == STYLE_SAFE_UNION) {
                 out.sIf("this.hidl_d != other.hidl_d", [&] {
                     out << "return false;\n";
                 }).endl();
                 out.sIf("!android.os.HidlSupport.deepEquals(this.hidl_o, other.hidl_o)", [&] {
                     out << "return false;\n";
                 }).endl();
-            } else if (!mFields->empty()) {
+            } else {
                 for (const auto &field : *mFields) {
                     std::string condition = (field->type().isScalar() || field->type().isEnum())
                         ? "this." + field->name() + " != other." + field->name()
@@ -1469,7 +1464,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         out.block([&] {
             out << "return java.util.Objects.hash(\n";
             out.indent(2, [&] {
-                if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+                if (mStyle == STYLE_SAFE_UNION) {
                     out << "android.os.HidlSupport.deepHashCode(this.hidl_o),\n"
                         << "java.util.Objects.hashCode(this.hidl_d)";
                 } else {
@@ -1491,7 +1486,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         out << "java.lang.StringBuilder builder = new java.lang.StringBuilder();\n"
             << "builder.append(\"{\");\n";
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "switch (this.hidl_d) {\n";
             out.indent();
         }
@@ -1522,7 +1517,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1540,7 +1535,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
     out.indent();
     if (containsInterface()) {
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "hidl_d = ";
             getUnionDiscriminatorType()->emitJavaReaderWriter(
                     out, "parcel", "hidl_d", true);
@@ -1567,7 +1562,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1621,7 +1616,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         out << "android.os.HwParcel parcel, android.os.HwBlob _hidl_blob, long _hidl_offset) {\n";
         out.unindent();
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             getUnionDiscriminatorType()->emitJavaFieldReaderWriter(
                 out, 0 /* depth */, "parcel", "_hidl_blob", "hidl_d",
                 "_hidl_offset + " + std::to_string(layout.discriminator.offset),
@@ -1659,7 +1654,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1675,7 +1670,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
     out.indent();
 
     if (containsInterface()) {
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             getUnionDiscriminatorType()->emitJavaReaderWriter(
                 out, "parcel", "hidl_d", false);
 
@@ -1698,7 +1693,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1750,7 +1745,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         out << "android.os.HwBlob _hidl_blob, long _hidl_offset) {\n";
         out.unindent();
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             getUnionDiscriminatorType()->emitJavaFieldReaderWriter(
                 out, 0 /* depth */, "parcel", "_hidl_blob", "hidl_d",
                 "_hidl_offset + " + std::to_string(layout.discriminator.offset),
@@ -1786,7 +1781,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
             }
         }
 
-        if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+        if (mStyle == STYLE_SAFE_UNION) {
             out << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1831,7 +1826,7 @@ void CompoundType::emitStructReaderWriter(
 
     out << "::android::status_t _hidl_err = ::android::OK;\n\n";
 
-    if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+    if (mStyle == STYLE_SAFE_UNION) {
         out << "switch (" << name << ".getDiscriminator()) {\n";
         out.indent();
     }
@@ -1876,7 +1871,7 @@ void CompoundType::emitStructReaderWriter(
         }
     }
 
-    if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+    if (mStyle == STYLE_SAFE_UNION) {
         out << "default: { break; }\n";
         out.unindent();
         out << "}\n";
@@ -2132,7 +2127,7 @@ CompoundType::CompoundLayout CompoundType::getCompoundAlignmentAndSize() const {
     Layout& innerStruct = compoundLayout.innerStruct;
     Layout& discriminator = compoundLayout.discriminator;
 
-    if (mStyle == STYLE_SAFE_UNION && !mFields->empty()) {
+    if (mStyle == STYLE_SAFE_UNION) {
         getUnionDiscriminatorType()->getAlignmentAndSize(
             &(discriminator.align), &(discriminator.size));
 
