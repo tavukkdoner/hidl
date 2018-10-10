@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab443bec_65605dac",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-10T23:02:53Z",
+      "side": 1,
+      "message": "I will need to make sure this is initialized as well.",
+      "range": {
+        "startLine": 860,
+        "startChar": 12,
+        "endLine": 860,
+        "endChar": 25
+      },
+      "revId": "f0bedf5622c15eae83473fb90b58a75d9f52777f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
