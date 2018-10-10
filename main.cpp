@@ -1207,6 +1207,7 @@ static void usage(const char *me) {
     fprintf(stderr, "         -r <package:path root>: E.g., android.hardware:hardware/interfaces.\n");
     fprintf(stderr, "         -v: verbose output.\n");
     fprintf(stderr, "         -d <depfile>: location of depfile to write to.\n");
+    fprintf(stderr, "         -R: Do not add default package roots if not specified in -r\n");
 }
 
 // hidl is intentionally leaky. Turn off LeakSanitizer by default.
@@ -1224,9 +1225,10 @@ int main(int argc, char **argv) {
     const OutputHandler* outputFormat = nullptr;
     Coordinator coordinator;
     std::string outputPath;
+    bool suppressDefaultPackagePaths = false;
 
     int res;
-    while ((res = getopt(argc, argv, "hp:o:O:r:L:vd:")) >= 0) {
+    while ((res = getopt(argc, argv, "hp:o:O:r:L:vd:R")) >= 0) {
         switch (res) {
             case 'p': {
                 if (!coordinator.getRootPath().empty()) {
@@ -1283,6 +1285,11 @@ int main(int argc, char **argv) {
                     exit(1);
                 }
 
+                break;
+            }
+
+            case 'R': {
+                suppressDefaultPackagePaths = true;
                 break;
             }
 
@@ -1375,10 +1382,12 @@ int main(int argc, char **argv) {
 
     coordinator.setOutputPath(outputPath);
 
-    coordinator.addDefaultPackagePath("android.hardware", "hardware/interfaces");
-    coordinator.addDefaultPackagePath("android.hidl", "system/libhidl/transport");
-    coordinator.addDefaultPackagePath("android.frameworks", "frameworks/hardware/interfaces");
-    coordinator.addDefaultPackagePath("android.system", "system/hardware/interfaces");
+    if (!suppressDefaultPackagePaths) {
+        coordinator.addDefaultPackagePath("android.hardware", "hardware/interfaces");
+        coordinator.addDefaultPackagePath("android.hidl", "system/libhidl/transport");
+        coordinator.addDefaultPackagePath("android.frameworks", "frameworks/hardware/interfaces");
+        coordinator.addDefaultPackagePath("android.system", "system/hardware/interfaces");
+    }
 
     for (int i = 0; i < argc; ++i) {
         FQName fqName;
