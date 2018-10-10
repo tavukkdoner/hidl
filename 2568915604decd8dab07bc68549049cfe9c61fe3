@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fe9b9da_26eaa5f8",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-10T02:19:54Z",
+      "side": 1,
+      "message": "I think this bug is the right way to handle it (if we want to at all).",
+      "range": {
+        "startLine": 2071,
+        "startChar": 8,
+        "endLine": 2071,
+        "endChar": 28
+      },
+      "revId": "2568915604decd8dab07bc68549049cfe9c61fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
