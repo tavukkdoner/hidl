@@ -122,7 +122,7 @@ bool isValidIdentifier(const std::string& identifier, std::string *errorMsg) {
         "int8_t", "int16_t", "int32_t", "int64_t", "bool", "float", "double",
         "interface", "struct", "union", "string", "vec", "enum", "ref", "handle",
         "package", "import", "typedef", "generates", "oneway", "extends",
-        "fmq_sync", "fmq_unsync", "safe_union",
+        "fmq_sync", "fmq_unsync", "safe_union", "optional_safe_union",
     });
     static const std::vector<std::string> cppKeywords({
         "alignas", "alignof", "and", "and_eq", "asm", "atomic_cancel", "atomic_commit",
@@ -237,6 +237,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %token<str> INTEGER "integer value"
 %token<str> FLOAT "float value"
 %token<void> INTERFACE "keyword `interface`"
+%token<void> OPTIONAL_SAFE_UNION "keyword `optional_safe_union`"
 %token<str> PACKAGE "keyword `package`"
 %token<type> TYPE "type"
 %token<void> STRUCT "keyword `struct`"
@@ -889,10 +890,10 @@ typed_var
       }
     ;
 
-
 struct_or_union_keyword
     : STRUCT { $$ = CompoundType::STYLE_STRUCT; }
     | UNION { $$ = CompoundType::STYLE_UNION; }
+    | OPTIONAL_SAFE_UNION { $$ = CompoundType::STYLE_OPTIONAL_SAFE_UNION; }
     | SAFE_UNION { $$ = CompoundType::STYLE_SAFE_UNION; }
     ;
 
