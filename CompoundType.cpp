@@ -304,6 +304,30 @@ void CompoundType::emitSafeUnionReaderWriterForInterfaces(
     }).endl();
 }
 
+void CompoundType::emitValidator(Formatter& out, const std::string& name, bool nameIsPointer, ErrorMode mode) const {
+    if (mStyle != STYLE_SAFE_UNION) {
+        out << "// no additional validation for " << name << "\n";
+        return;
+    }
+
+    const std::string deref = nameIsPointer ? "->" : ".";
+
+    out.sIf(name + deref + "getDiscriminator() == " + fullName() + "::hidl_discriminator::hidl_no_init", [&] {
+        out << "_hidl_err = UNEXPECTED_NULL;\n";
+        handleError(out, mode);
+    }).endl();
+}
+
+void CompoundType::javaHandleNoInit(Formatter& out) const {
+    CHECK(isSafeUnion());
+
+    if (mStyle == STYLE_OPTIONAL_SAFE_UNION) {
+        out << "/* allowing no init */ break;";
+    } else {
+        out << "throw new NullPointerException(\"safe_union must have value\");";
+    }
+}
+
 void CompoundType::emitReaderWriter(
         Formatter &out,
         const std::string &name,
@@ -315,45 +339,51 @@ void CompoundType::emitReaderWriter(
     const std::string parcelObjDeref =
         parcelObj + (parcelObjIsPointer ? "->" : ".");
 
-    if(containsInterface()){
+    const bool containsInterfaceCached = containsInterface();
+    const bool nameIsPointer = !containsInterfaceCached && isReader;
+
+    if (!isReader) {
+        emitValidator(out, name, nameIsPointer, mode);
+    }
+
+    if(containsInterfaceCached) {
         if (isSafeUnion()) {
             emitSafeUnionReaderWriterForInterfaces(out, name, parcelObj,
                                                    parcelObjIsPointer,
                                                    isReader, mode);
-            return;
-        }
+        } else {
+            for (const auto& field : *mFields) {
+                const std::string tempFieldName = "_hidl_temp_" + field->name();
+                const std::string fieldValue = name + "." + field->name();
 
-        for (const auto& field : *mFields) {
-            const std::string tempFieldName = "_hidl_temp_" + field->name();
-            const std::string fieldValue = name + "." + field->name();
+                out.block([&] {
+                    if (isReader) {
+                        out << field->type().getCppResultType()
+                            << " "
+                            << tempFieldName
+                            << ";\n";
+                    } else {
+                        out << field->type().getCppArgumentType()
+                            << " "
+                            << tempFieldName
+                            << " = "
+                            << fieldValue
+                            << ";\n";
+                    }
 
-            out.block([&] {
-                if (isReader) {
-                    out << field->type().getCppResultType()
-                        << " "
-                        << tempFieldName
-                        << ";\n";
-                } else {
-                    out << field->type().getCppArgumentType()
-                        << " "
-                        << tempFieldName
-                        << " = "
-                        << fieldValue
-                        << ";\n";
-                }
-
-                field->type().emitReaderWriter(out, tempFieldName, parcelObj,
-                                               parcelObjIsPointer, isReader, mode);
-                if (isReader) {
-                    const std::string derefOperator = field->type().resultNeedsDeref()
-                                                      ? "*" : "";
-                    out << fieldValue
-                        << " = std::move("
-                        << derefOperator
-                        << tempFieldName
-                        << ");\n";
-                }
-            }).endl();
+                    field->type().emitReaderWriter(out, tempFieldName, parcelObj,
+                                                   parcelObjIsPointer, isReader, mode);
+                    if (isReader) {
+                        const std::string derefOperator = field->type().resultNeedsDeref()
+                                                          ? "*" : "";
+                        out << fieldValue
+                            << " = std::move("
+                            << derefOperator
+                            << tempFieldName
+                            << ");\n";
+                    }
+                }).endl();
+            }
         }
     } else {
         const std::string parentName = "_hidl_" + name + "_parent";
@@ -387,6 +417,10 @@ void CompoundType::emitReaderWriter(
                                      isReader /* nameIsPointer */, parcelObj, parcelObjIsPointer,
                                      isReader, mode, parentName, "0 /* parentOffset */");
         }
+    }
+
+    if (isReader) {
+        emitValidator(out, name, nameIsPointer, mode);
     }
 }
 
@@ -1593,7 +1627,9 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         }
 
         if (isSafeUnion() && !mFields->empty()) {
-            out << "case hidl_discriminator.hidl_no_init: { break; }\n"
+            out << "case hidl_discriminator.hidl_no_init: { ";
+            javaHandleNoInit(out);
+            out << " }\n"
                 << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1604,6 +1640,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         out << layout.overall.size << " /* size */);\n";
         out << "readEmbeddedFromParcel(parcel, blob, 0 /* parentOffset */);\n";
     }
+
     out.unindent();
     out << "}\n\n";
 
@@ -1686,7 +1723,9 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         }
 
         if (isSafeUnion() && !mFields->empty()) {
-            out << "case hidl_discriminator.hidl_no_init: { break; }\n"
+            out << "case hidl_discriminator.hidl_no_init: { ";
+            javaHandleNoInit(out);
+            out << " }\n"
                 << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1726,7 +1765,9 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         }
 
         if (isSafeUnion() && !mFields->empty()) {
-            out << "case hidl_discriminator.hidl_no_init: { break; }\n"
+            out << "case hidl_discriminator.hidl_no_init: { ";
+            javaHandleNoInit(out);
+            out << " }\n"
                 << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
@@ -1815,7 +1856,9 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
         }
 
         if (isSafeUnion() && !mFields->empty()) {
-            out << "case hidl_discriminator.hidl_no_init: { break; }\n"
+            out << "case hidl_discriminator.hidl_no_init: { ";
+            javaHandleNoInit(out);
+            out << " }\n"
                 << "default: { throw new Error(\"Unknown union discriminator.\"); }\n";
 
             out.unindent();
