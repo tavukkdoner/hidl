@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7068b8d2_b7a6f8f7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2018-10-10T16:40:29Z",
+      "side": 1,
+      "message": "This will break VTS, need to add it to proto: https://cs.corp.google.com/android/test/vts/proto/ComponentSpecificationMessage.proto?rcl\u003de50d33b8b37c4190a80cea932fd43dbdc1ee4a57\u0026l\u003d118\n\nAnd add the support for driver/profiler etc..",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 44
+      },
+      "revId": "c025abc627333601dbdc80a8ecc461ec6b2e3348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
