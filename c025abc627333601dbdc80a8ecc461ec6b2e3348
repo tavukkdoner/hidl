@@ -70,6 +70,30 @@
       "revId": "c025abc627333601dbdc80a8ecc461ec6b2e3348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83284464_aa78ff40",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2018-10-10T17:14:40Z",
+      "side": 1,
+      "message": "We can add another field optional bool optional_safe_union \u003d 157 [default \u003d true]; in here: https://cs.corp.google.com/android/test/vts/proto/ComponentSpecificationMessage.proto?rcl\u003de50d33b8b37c4190a80cea932fd43dbdc1ee4a57\u0026l\u003d460 \n\nAnd when you generate the .vts file in hidl-gen, out \u003c\u003c \"optional_safe_union: true/false\" when generate safe_union_value here: https://cs.corp.google.com/aosp-master/system/tools/hidl/CompoundType.cpp?rcl\u003d04b5a124bcffc0520ee18d7097712475995941ca\u0026l\u003d2123",
+      "parentUuid": "14e488e9_81c0b78a",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 44
+      },
+      "revId": "c025abc627333601dbdc80a8ecc461ec6b2e3348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
