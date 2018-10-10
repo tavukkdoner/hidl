@@ -22,6 +22,30 @@
       "revId": "c025abc627333601dbdc80a8ecc461ec6b2e3348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d18662e_0cb8cadc",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114063
+      },
+      "writtenOn": "2018-10-10T16:42:31Z",
+      "side": 1,
+      "message": "Instead of introducing a new type, couldn\u0027t we just use SAFE_UNION and have a flag (e.g. optional)",
+      "parentUuid": "7068b8d2_b7a6f8f7",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 44
+      },
+      "revId": "c025abc627333601dbdc80a8ecc461ec6b2e3348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
