@@ -29,6 +29,7 @@ struct CompoundType : public Scope {
     enum Style {
         STYLE_STRUCT,
         STYLE_UNION,
+        STYLE_OPTIONAL_SAFE_UNION,
         STYLE_SAFE_UNION,
     };
 
@@ -36,6 +37,7 @@ struct CompoundType : public Scope {
                  const Location& location, Scope* parent);
 
     Style style() const;
+    bool isSafeUnion() const;
 
     void setFields(std::vector<NamedReference<Type>*>* fields);
 

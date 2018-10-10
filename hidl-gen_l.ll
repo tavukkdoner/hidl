@@ -100,20 +100,21 @@ static std::string gCurrentComment;
 
 "//"[^\r\n]*        { /* skip C++ style comment */ }
 
-"enum"              { return token::ENUM; }
-"extends"           { return token::EXTENDS; }
-"generates"         { return token::GENERATES; }
-"import"            { return token::IMPORT; }
-"interface"         { return token::INTERFACE; }
-"package"           { return token::PACKAGE; }
-"safe_union"        { return token::SAFE_UNION; }
-"struct"            { return token::STRUCT; }
-"typedef"           { return token::TYPEDEF; }
-"union"             { return token::UNION; }
-"bitfield"          { yylval->templatedType = new BitFieldType(*scope); return token::TEMPLATED; }
-"vec"               { yylval->templatedType = new VectorType(*scope); return token::TEMPLATED; }
-"ref"               { yylval->templatedType = new RefType(*scope); return token::TEMPLATED; }
-"oneway"            { return token::ONEWAY; }
+"enum"                { return token::ENUM; }
+"extends"             { return token::EXTENDS; }
+"generates"           { return token::GENERATES; }
+"import"              { return token::IMPORT; }
+"interface"           { return token::INTERFACE; }
+"optional_safe_union" { return token::OPTIONAL_SAFE_UNION; }
+"package"             { return token::PACKAGE; }
+"safe_union"          { return token::SAFE_UNION; }
+"struct"              { return token::STRUCT; }
+"typedef"             { return token::TYPEDEF; }
+"union"               { return token::UNION; }
+"bitfield"            { yylval->templatedType = new BitFieldType(*scope); return token::TEMPLATED; }
+"vec"                 { yylval->templatedType = new VectorType(*scope); return token::TEMPLATED; }
+"ref"                 { yylval->templatedType = new RefType(*scope); return token::TEMPLATED; }
+"oneway"              { return token::ONEWAY; }
 
 "bool"              { SCALAR_TYPE(KIND_BOOL); }
 "int8_t"            { SCALAR_TYPE(KIND_INT8); }
