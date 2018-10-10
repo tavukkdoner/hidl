@@ -151,6 +151,8 @@ using HandleTypeSafeUnion = ISafeUnion::HandleTypeSafeUnion;
 using InterfaceTypeSafeUnion = ISafeUnion::InterfaceTypeSafeUnion;
 using LargeSafeUnion = ISafeUnion::LargeSafeUnion;
 using SmallSafeUnion = ISafeUnion::SmallSafeUnion;
+using RequiredSafeUnion = ISafeUnion::RequiredSafeUnion;
+using RequiredInterfaceSafeUnion = ISafeUnion::RequiredInterfaceSafeUnion;
 
 template <typename T>
 using hidl_enum_range = ::android::hardware::hidl_enum_range<T>;
@@ -2045,6 +2047,38 @@ TEST_F(HidlTest, SafeUnionBitFieldTest) {
                 EXPECT_EQ(LargeSafeUnion::hidl_discriminator::n, safeUnion.getDiscriminator());
                 EXPECT_EQ(0 | ISafeUnion::BitField::V1, safeUnion.n());
             }));
+    }));
+}
+
+TEST_F(HidlTest, SafeUnionRepeatTest) {
+    RequiredSafeUnion a;
+    a.a(7);
+    EXPECT_OK(safeunionInterface->repeatRequiredSafeUnion(a, [&](const RequiredSafeUnion& safeUnion) {
+        ASSERT_EQ(a.getDiscriminator(), safeUnion.getDiscriminator());
+        EXPECT_EQ(a.a(), safeUnion.a());
+    }));
+
+    RequiredInterfaceSafeUnion b;
+    b.a(7);
+    EXPECT_OK(safeunionInterface->repeatRequiredInterfaceSafeUnion(b, [&](const RequiredInterfaceSafeUnion& safeUnion) {
+        ASSERT_EQ(b.getDiscriminator(), safeUnion.getDiscriminator());
+        EXPECT_EQ(b.a(), safeUnion.a());
+    }));
+}
+
+TEST_F(HidlTest, SafeUnionRequiredValueTest) {
+    if (mode != BINDERIZED) {
+        // TODO(b/116861644)
+        return;
+    }
+
+    RequiredSafeUnion a;
+    EXPECT_FAIL(safeunionInterface->repeatRequiredSafeUnion(a, [&](const RequiredSafeUnion&) {
+        ADD_FAILURE() << "Should not be reached";
+    }));
+    RequiredInterfaceSafeUnion b;
+    EXPECT_FAIL(safeunionInterface->repeatRequiredInterfaceSafeUnion(b, [&](const RequiredInterfaceSafeUnion&) {
+        ADD_FAILURE() << "Should not be reached";
     }));
 }
 
