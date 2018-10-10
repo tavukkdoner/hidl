@@ -200,6 +200,9 @@ private:
             bool isReader,
             ErrorMode mode) const;
 
+    void emitValidator(Formatter& out, const std::string& name, bool nameIsPointer, ErrorMode mode) const;
+    void javaHandleNoInit(Formatter& out) const;
+
     void emitStructReaderWriter(
             Formatter &out, const std::string &prefix, bool isReader) const;
     void emitResolveReferenceDef(Formatter& out, const std::string& prefix, bool isReader) const;

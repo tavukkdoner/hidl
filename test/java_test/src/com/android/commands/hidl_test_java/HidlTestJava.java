@@ -29,6 +29,8 @@ import android.hardware.tests.safeunion.V1_0.ISafeUnion.HandleTypeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.InterfaceTypeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.LargeSafeUnion;
 import android.hardware.tests.safeunion.V1_0.ISafeUnion.SmallSafeUnion;
+import android.hardware.tests.safeunion.V1_0.ISafeUnion.RequiredSafeUnion;
+import android.hardware.tests.safeunion.V1_0.ISafeUnion.RequiredInterfaceSafeUnion;
 import android.os.HwBinder;
 import android.os.NativeHandle;
 import android.os.RemoteException;
@@ -487,6 +489,32 @@ public final class HidlTestJava {
 
             two = safeunionInterface.setH(two, (ArrayList<Boolean>) testVector.clone());
             ExpectTrue(one.hashCode() == two.hashCode());
+        }
+        {
+            // SafeUnionRepeatTest
+            RequiredSafeUnion required = new RequiredSafeUnion();
+            required.a(7);
+            ExpectTrue(safeunionInterface.repeatRequiredSafeUnion(required).a() == 7);
+
+            RequiredInterfaceSafeUnion requiredI = new RequiredInterfaceSafeUnion();
+            requiredI.a(7);
+            ExpectTrue(safeunionInterface.repeatRequiredInterfaceSafeUnion(requiredI).a() == 7);
+        }
+        {
+            // SafeUnionRequiredValueTest
+            try {
+                safeunionInterface.repeatRequiredSafeUnion(new RequiredSafeUnion());
+                ExpectTrue(false); // should not be reached
+            } catch (Exception e) {
+                ExpectTrue(e instanceof NullPointerException);
+            }
+
+            try {
+                safeunionInterface.repeatRequiredInterfaceSafeUnion(new RequiredInterfaceSafeUnion());
+                ExpectTrue(false); // should not be reached
+            } catch (Exception e) {
+                ExpectTrue(e instanceof NullPointerException);
+            }
         }
     }
 
@@ -1611,6 +1639,18 @@ public final class HidlTestJava {
             safeUnion.c(c);
 
             return safeUnion;
+        }
+
+        @Override
+        public RequiredSafeUnion repeatRequiredSafeUnion(RequiredSafeUnion value) {
+            Log.d(TAG, "SERVER: repeatRequiredSafeUnion(" + value + ")");
+            return value;
+        }
+
+        @Override
+        public RequiredInterfaceSafeUnion repeatRequiredInterfaceSafeUnion(RequiredInterfaceSafeUnion value) {
+            Log.d(TAG, "SERVER: repeatRequiredInterfaceSafeUnion(" + value + ")");
+            return value;
         }
     }
 
