@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74426277_d052ea09",
+        "filename": "test/error_test/no_empty_safe_union/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1105338
+      },
+      "writtenOn": "2018-10-11T09:51:00Z",
+      "side": 1,
+      "message": "2018?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f51dd309f052c17796373018badb1eeef5e96d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12a8692_c0331097",
+        "filename": "test/error_test/no_single_element_safe_union/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1105338
+      },
+      "writtenOn": "2018-10-11T09:51:00Z",
+      "side": 1,
+      "message": "2018?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f51dd309f052c17796373018badb1eeef5e96d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
