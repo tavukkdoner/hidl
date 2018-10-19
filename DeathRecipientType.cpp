@@ -58,24 +58,45 @@ std::string DeathRecipientType::getVtsType() const {
 
 void DeathRecipientType::emitReaderWriter(
         Formatter& out,
-        const std::string& /* name */,
+        const std::string& name,
         const std::string& /* parcelObj */,
         bool /* parcelObjIsPointer */,
         bool /* isReader */,
         ErrorMode /* mode */) const {
+    out << "(void)" << name << ";\n";
     out << "LOG_ALWAYS_FATAL(\"DeathRecipient is only supported in passthrough mode\");\n";
 }
 
+void DeathRecipientType::emitReaderWriterEmbedded(
+        Formatter& out,
+        size_t /*depth*/,
+        const std::string& name,
+        const std::string& /*sanitizedName*/,
+        bool /*nameIsPointer*/,
+        const std::string& parcelObj,
+        bool parcelObjIsPointer,
+        bool isReader,
+        ErrorMode mode,
+        const std::string& parentName,
+        const std::string& offsetText) const {
+    out << "(void) " << parcelObj << ";\n";
+    out << "(void) " << parentName << ";\n";
+    out << "(void) (" << offsetText << ");\n";
+
+    // same exact code
+    emitReaderWriter(out, name, parcelObj, parcelObjIsPointer, isReader, mode);
+}
+
 bool DeathRecipientType::needsEmbeddedReadWrite() const {
-    return false;
+    return true;
 }
 
 bool DeathRecipientType::resultNeedsDeref() const {
     return true;
 }
 
-void DeathRecipientType::getAlignmentAndSize(size_t *align, size_t *size) const {
-    *align = *size = 0; // this object should only be used in passthrough mode
+bool DeathRecipientType::deepContainsPointer(std::unordered_set<const Type*>* /* visited */) const {
+    return true;
 }
 
 void DeathRecipientType::emitVtsTypeDeclarations(Formatter& out) const {

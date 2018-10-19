@@ -42,10 +42,23 @@ struct DeathRecipientType : public Type {
             bool isReader,
             ErrorMode mode) const override;
 
+    void emitReaderWriterEmbedded(
+            Formatter &out,
+            size_t depth,
+            const std::string &name,
+            const std::string &sanitizedName,
+            bool nameIsPointer,
+            const std::string &parcelObj,
+            bool parcelObjIsPointer,
+            bool isReader,
+            ErrorMode mode,
+            const std::string &parentName,
+            const std::string &offsetText) const override;
+
     bool needsEmbeddedReadWrite() const override;
     bool resultNeedsDeref() const override;
 
-    void getAlignmentAndSize(size_t *align, size_t *size) const override;
+    bool deepContainsPointer(std::unordered_set<const Type*>* visited) const override;
 
     void emitVtsTypeDeclarations(Formatter& out) const override;
 };
