@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6794380f_af8d192a",
+        "filename": "AST.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-23T23:20:33Z",
+      "side": 1,
+      "message": "nit: CHECK(oldStage \u003c type-\u003egetParseStage())\n\n(because right now in this scope, we\u0027re assuming how recursivePass works)",
+      "revId": "3cf71d1afdd2ead0e458b8b133602c4d50178cd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
