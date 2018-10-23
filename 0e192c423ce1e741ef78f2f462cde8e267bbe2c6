@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05864410_5bae3841",
+        "filename": "AST.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-23T23:58:46Z",
+      "side": 1,
+      "message": "It could be \u0027\u003c\u0027 but not in this usage? Alright. Makes sense to me.",
+      "range": {
+        "startLine": 166,
+        "startChar": 68,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "0e192c423ce1e741ef78f2f462cde8e267bbe2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
