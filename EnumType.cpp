@@ -283,9 +283,21 @@ void EnumType::emitIteratorDeclaration(Formatter& out) const {
 
     out << "template<> struct hidl_enum_range<" << getCppStackType() << "> ";
     out.block([&] {
-        out << "const " << getCppStackType() << "* begin() { return static_begin(); }\n";
-        out << "const " << getCppStackType() << "* end() { return begin() + " << elementCount
+        out << "const " << getCppStackType() << "* begin() const { return static_begin(); }\n";
+        out << "const " << getCppStackType() << "* end() const { return begin() + " << elementCount
             << "; }\n";
+        out << "const " << getCppStackType() << "* cbegin() const { return begin(); }\n";
+        out << "const " << getCppStackType() << "* cend() const { return end(); }\n";
+        out << "std::reverse_iterator<const " << getCppStackType()
+            << "*> rbegin() const { return std::reverse_iterator<const " << getCppStackType()
+            << "*>(end()); }\n";
+        out << "std::reverse_iterator<const " << getCppStackType()
+            << "*> rend() const { return std::reverse_iterator<const " << getCppStackType()
+            << "*>(begin()); }\n";
+        out << "std::reverse_iterator<const " << getCppStackType()
+            << "*> crbegin() const { return rbegin(); }\n";
+        out << "std::reverse_iterator<const " << getCppStackType()
+            << "*> crend() const { return rend(); }\n";
         out << "private:\n";
         out << "static const " << getCppStackType() << "* static_begin() ";
         out.block([&] {
