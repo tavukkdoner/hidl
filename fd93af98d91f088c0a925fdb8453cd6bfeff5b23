@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "893caff4_11ddfb09",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1136369
+      },
+      "writtenOn": "2018-10-26T21:46:26Z",
+      "side": 1,
+      "message": "So you did not end up following my proposal. Any reason why ?",
+      "revId": "fd93af98d91f088c0a925fdb8453cd6bfeff5b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "011e902f_39e11854",
         "filename": "test/hidl_test/hidl_test_client.cpp",
         "patchSetId": 1
