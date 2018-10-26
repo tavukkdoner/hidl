@@ -16,6 +16,24 @@
       "revId": "d668299fdd8a59f95665d77dca4739556f1e02de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c384fb_0471af9c",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-10-26T23:06:24Z",
+      "side": 1,
+      "message": "Yeah, we should. All of this toString code was written before we had hidl_enum_range. The only refactor was to move it into the header. Next time this gets touched (or if I have some spare time), I\u0027ll update it. Thanks!",
+      "parentUuid": "5adc1098_2f1196cf",
+      "revId": "d668299fdd8a59f95665d77dca4739556f1e02de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
