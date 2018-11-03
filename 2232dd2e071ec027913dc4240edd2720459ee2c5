@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91cf7aa_a4c19338",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-03T00:45:09Z",
+      "side": 1,
+      "message": "this was a pre-existing test, but it was written several years ago, and so there wasn\u0027t enum range, and so it was only ever tested by inspection. Added now :)",
+      "range": {
+        "startLine": 530,
+        "startChar": 57,
+        "endLine": 530,
+        "endChar": 76
+      },
+      "revId": "2232dd2e071ec027913dc4240edd2720459ee2c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
