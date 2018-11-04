@@ -281,16 +281,22 @@ void EnumType::emitIteratorDeclaration(Formatter& out) const {
         elementCount += type->mValues.size();
     }
 
-    out << "template<> constexpr std::array<" << getCppStackType() << ", " << elementCount
-        << "> hidl_enum_values<" << getCppStackType() << "> = ";
+    out << "template<>\n"
+        << "struct hidl_meta_enum<" << getCppStackType() << "> ";
+
     out.block([&] {
-        auto enumerators = typeChain();
-        std::reverse(enumerators.begin(), enumerators.end());
-        for (const auto* type : enumerators) {
-            for (const auto* enumValue : type->mValues) {
-                out << fullName() << "::" << enumValue->name() << ",\n";
+        out << "using type = std::integer_sequence<" << getCppStackType();
+        out.indent([&] {
+            auto enumerators = typeChain();
+            std::reverse(enumerators.begin(), enumerators.end());
+            for (const auto* type : enumerators) {
+                for (const auto* enumValue : type->mValues) {
+                    out << ",\n";
+                    out << fullName() << "::" << enumValue->name();
+                }
             }
-        }
+            out << "\n";
+        }) << ">;\n";
     }) << ";\n";
 }
 
