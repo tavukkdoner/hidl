@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6360d029_894a0a44",
+        "filename": "test/error_test/len_tag_wrong_type/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-05T21:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96935dcb_cb0a98be",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2232dd2e071ec027913dc4240edd2720459ee2c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77457150_a3f3973f",
         "filename": "test/error_test/tag_name_does_not_exist/1.0/IFoo.hal",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2232dd2e071ec027913dc4240edd2720459ee2c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed170a98_bdcd5665",
+        "filename": "test/error_test/tag_name_does_not_exist/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-05T21:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77457150_a3f3973f",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2232dd2e071ec027913dc4240edd2720459ee2c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
