@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "43102c25_f6bc2556",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-11-06T22:43:43Z",
+      "side": 1,
+      "message": "nit: It would be easier to read if this were \"constantExpressionsLookupNames\", \"constantExpressionsCheckAcyclic\", etc...\n\nIt sounds like this function looks up constant expressions in another context, but in fact we are looking up names in a constant expression\u0027s context.",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "12f0ab1416343b060d078af88bd64e3d37473966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b115c7e0_0f00675d",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 3
