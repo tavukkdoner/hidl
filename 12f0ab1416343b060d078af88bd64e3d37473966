@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b115c7e0_0f00675d",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2018-11-06T19:40:28Z",
+      "side": 1,
+      "message": "what about user put len twice in the same enum?",
+      "range": {
+        "startLine": 359,
+        "startChar": 4,
+        "endLine": 359,
+        "endChar": 22
+      },
+      "revId": "12f0ab1416343b060d078af88bd64e3d37473966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
