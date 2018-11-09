@@ -33,16 +33,24 @@ type hidlPackageRoot struct {
 		// path to the package root from android build root
 		Path *string
 	}
+
+	currentPath android.Path
 }
 
 func (r *hidlPackageRoot) getFullPackageRoot() string {
 	return "-r" + r.Name() + ":" + *r.properties.Path
 }
 
+func (r *hidlPackageRoot) getCurrentPath() android.Path {
+	return r.currentPath
+}
+
 func (r *hidlPackageRoot) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 	if r.properties.Path == nil {
 		r.properties.Path = proptools.StringPtr(ctx.ModuleDir())
 	}
+
+	r.currentPath = android.PathForModuleSrc(ctx, "current.txt")
 }
 func (r *hidlPackageRoot) DepsMutator(ctx android.BottomUpMutatorContext) {
 }
