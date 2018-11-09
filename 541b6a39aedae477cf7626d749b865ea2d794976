@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c82fa4b4_1158de80",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-09T02:17:25Z",
+      "side": 1,
+      "message": "specifically, this is the problem (when Path is manually specified)\n\nI *want* to point to {r.properties.Path}/current.txt\n\nGuess maybe I can clean everything up (and in downstream branches) :(",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "541b6a39aedae477cf7626d749b865ea2d794976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
