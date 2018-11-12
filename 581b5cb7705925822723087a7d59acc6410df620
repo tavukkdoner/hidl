@@ -46,6 +46,30 @@
       "revId": "581b5cb7705925822723087a7d59acc6410df620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f60fabb_474d50ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-12T18:51:34Z",
+      "side": 1,
+      "message": "Also, these branches exist in our cpp file, so if we referenced the strings here, they would get baked into this library.",
+      "parentUuid": "9256889e_f5c81729",
+      "range": {
+        "startLine": 9,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "581b5cb7705925822723087a7d59acc6410df620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
