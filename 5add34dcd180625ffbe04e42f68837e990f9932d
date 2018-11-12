@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb0cfec5_661812ad",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-11-12T18:30:19Z",
+      "side": 1,
+      "message": "Where do we throw this back to the remote process?",
+      "range": {
+        "startLine": 1326,
+        "startChar": 16,
+        "endLine": 1326,
+        "endChar": 37
+      },
+      "revId": "5add34dcd180625ffbe04e42f68837e990f9932d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
