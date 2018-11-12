@@ -22,6 +22,30 @@
       "revId": "581b5cb7705925822723087a7d59acc6410df620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9256889e_f5c81729",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-12T18:49:46Z",
+      "side": 1,
+      "message": "They are. However, these branches are never expected to get hit. If we bake the code into ever client, it will be a waste for them.",
+      "parentUuid": "51946d8a_105d6fec",
+      "range": {
+        "startLine": 9,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "581b5cb7705925822723087a7d59acc6410df620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
