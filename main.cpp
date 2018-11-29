@@ -582,6 +582,10 @@ static status_t generateAndroidBpForPackage(Formatter& out, const FQName& packag
     bool isVndk = !generateForTest && isSystemPackage(packageFQName);
     bool isVndkSp = isVndk && isSystemProcessSupportedPackage(packageFQName);
 
+    // Currently, all platform-provided interfaces are in the VNDK, so if it isn't in the VNDK, it
+    // is device specific and so should be put in the product partition.
+    bool isProduct = !isVndk;
+
     std::string packageRoot;
     err = coordinator->getPackageRoot(packageFQName, &packageRoot);
     if (err != OK) return err;
@@ -603,6 +607,9 @@ static status_t generateAndroidBpForPackage(Formatter& out, const FQName& packag
                     out << "support_system_process: true,\n";
                 }
             }) << ",\n";
+        }
+        if (isProduct) {
+            out << "product_specific: true,\n";
         }
         (out << "srcs: [\n").indent([&] {
            for (const auto& fqName : packageInterfaces) {
