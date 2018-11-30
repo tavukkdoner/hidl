@@ -22,6 +22,30 @@
       "revId": "aa961904cf13874f6ff1feceebbb515faef35470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e91be3c_d9bb8440",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-30T02:25:35Z",
+      "side": 1,
+      "message": "Thanks for the catch. Done.",
+      "parentUuid": "1d376dda_e0c09fac",
+      "range": {
+        "startLine": 582,
+        "startChar": 18,
+        "endLine": 582,
+        "endChar": 34
+      },
+      "revId": "aa961904cf13874f6ff1feceebbb515faef35470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
