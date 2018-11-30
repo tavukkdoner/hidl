@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d376dda_e0c09fac",
+        "filename": "main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2018-11-30T00:06:30Z",
+      "side": 1,
+      "message": "hmm, isn\u0027t this making \u0027generatedForTest\u0027 product specific?\n\nso... isProduct should be !isSystemPackage(packageFQName) \u0026\u0026 !generateForTest ??",
+      "range": {
+        "startLine": 582,
+        "startChar": 18,
+        "endLine": 582,
+        "endChar": 34
+      },
+      "revId": "aa961904cf13874f6ff1feceebbb515faef35470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
