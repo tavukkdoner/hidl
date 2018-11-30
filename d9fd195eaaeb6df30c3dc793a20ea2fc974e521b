@@ -22,6 +22,30 @@
       "revId": "d9fd195eaaeb6df30c3dc793a20ea2fc974e521b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00c5869_f3f41ade",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-11-30T22:23:29Z",
+      "side": 1,
+      "message": "The reason is that the dependency issues aren\u0027t actually all fixed yet. I need to fix a bunch of hidl_package_root files so that I can change Use_current to default to true and then fix hidl-gen so it actually respects that dependency. After that, if there is a usecase, we could change it to something like to *[]string even. That would also require fixing up some dependencies in VTS to not assume the file.\n\nI had already run this by Dan in person. He said he didn\u0027t mind having an assumed file name (the important thing is having the error which tells people what the problem is and also fixing the dependency story).",
+      "parentUuid": "f8627e37_37f71296",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "d9fd195eaaeb6df30c3dc793a20ea2fc974e521b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
