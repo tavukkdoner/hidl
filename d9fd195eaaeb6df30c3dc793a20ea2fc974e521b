@@ -46,6 +46,30 @@
       "revId": "d9fd195eaaeb6df30c3dc793a20ea2fc974e521b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb237a3_2df8fa37",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2018-11-30T22:24:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f00c5869_f3f41ade",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "d9fd195eaaeb6df30c3dc793a20ea2fc974e521b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
