@@ -442,7 +442,7 @@ status_t Coordinator::getPackagePath(const FQName& fqName, bool relative, bool s
 status_t Coordinator::getPackageInterfaceFiles(
         const FQName &package,
         std::vector<std::string> *fileNames) const {
-    fileNames->clear();
+    if (fileNames) fileNames->clear();
 
     std::string packagePath;
     status_t err =
@@ -484,22 +484,26 @@ status_t Coordinator::getPackageInterfaceFiles(
             continue;
         }
 
-        fileNames->push_back(std::string(ent->d_name, d_namelen - suffix_len));
+        if (fileNames) {
+            fileNames->push_back(std::string(ent->d_name, d_namelen - suffix_len));
+        }
     }
 
     closedir(dir);
     dir = nullptr;
 
-    std::sort(fileNames->begin(), fileNames->end(),
-              [](const std::string& lhs, const std::string& rhs) -> bool {
-                  if (lhs == "types") {
-                      return true;
-                  }
-                  if (rhs == "types") {
-                      return false;
-                  }
-                  return lhs < rhs;
-              });
+    if (fileNames) {
+        std::sort(fileNames->begin(), fileNames->end(),
+                  [](const std::string& lhs, const std::string& rhs) -> bool {
+                      if (lhs == "types") {
+                          return true;
+                      }
+                      if (rhs == "types") {
+                          return false;
+                      }
+                      return lhs < rhs;
+                  });
+    }
 
     return OK;
 }
