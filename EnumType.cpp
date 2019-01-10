@@ -489,11 +489,13 @@ void EnumType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
     out << "public static final String toString("
         << typeName << " o) ";
     out.block([&] {
+#ifdef HIDL_DETAILED_JAVA_TO_STRING
         forEachValueFromRoot([&](EnumValue* value) {
             out.sIf("o == " + value->name(), [&] {
                 out << "return \"" << value->name() << "\";\n";
             }).endl();
         });
+#endif  // HIDL_DETAILED_JAVA_TO_STRING
         out << "return \"0x\" + ";
         scalarType->emitConvertToJavaHexString(out, "o");
         out << ";\n";
@@ -504,6 +506,7 @@ void EnumType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
         << "public static final String dumpBitfield("
         << bitfieldType << " o) ";
     out.block([&] {
+#ifdef HIDL_DETAILED_JAVA_TO_STRING
         out << "java.util.ArrayList<String> list = new java.util.ArrayList<>();\n";
         out << bitfieldType << " flipped = 0;\n";
         forEachValueFromRoot([&](EnumValue* value) {
@@ -523,6 +526,9 @@ void EnumType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
             out << ");\n";
         }).endl();
         out << "return String.join(\" | \", list);\n";
+#else  // HIDL_DETAILED_JAVA_TO_STRING
+        out << "return toString(o);\n";
+#endif  // HIDL_DETAILED_JAVA_TO_STRING
     }).endl().endl();
 
     out.unindent();

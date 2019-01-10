@@ -1537,6 +1537,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
 
     ////////////////////////////////////////////////////////////////////////////
 
+#ifdef HIDL_DETAILED_JAVA_TO_STRING
     out << "@Override\npublic final String toString() ";
     out.block([&] {
         out << "java.lang.StringBuilder builder = new java.lang.StringBuilder();\n"
@@ -1584,6 +1585,7 @@ void CompoundType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) con
 
         out << "builder.append(\"}\");\nreturn builder.toString();\n";
     }).endl().endl();
+#endif
 
     CompoundLayout layout = getCompoundAlignmentAndSize();
 

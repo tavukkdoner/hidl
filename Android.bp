@@ -18,6 +18,9 @@ cc_defaults {
     cflags: [
         "-Wall",
         "-Werror",
+
+        // For detailed Java toString
+        // "-DHIDL_DETAILED_JAVA_TO_STRING",
     ],
     target: {
         host: {
@@ -99,8 +102,8 @@ cc_library_host_shared {
     export_include_dirs: ["."], // for tests
 }
 
-cc_library_host_shared {
-    name: "libhidl-gen-ast",
+cc_defaults {
+    name: "libhidl-gen-ast_defaults",
     defaults: ["hidl-gen-defaults"],
     srcs: [
         "Coordinator.cpp",
@@ -127,6 +130,20 @@ cc_library_host_shared {
         "libhidl-gen-utils",
     ],
     export_include_dirs: ["."], // for tests
+}
+
+cc_library_host_shared {
+    name: "libhidl-gen-ast",
+    defaults: ["libhidl-gen-ast_defaults"],
+}
+
+// Make sure option continues to compile.
+cc_library_host_shared {
+    name: "libhidl-gen-ast_test-compile-options",
+    defaults: ["libhidl-gen-ast_defaults"],
+    cflags: [
+        "-DHIDL_DETAILED_JAVA_TO_STRING"
+    ],
 }
 
 cc_binary_host {
