@@ -33,6 +33,7 @@
 
 #include <numeric>
 #include <sys/stat.h>
+#include <thread>
 
 using ::android::sp;
 using ::android::hardware::tests::baz::V1_0::IBase;
@@ -144,7 +145,15 @@ TEST_F(HidlTest, GetDescriptorTest) {
 }
 
 TEST_F(HidlTest, BazSomeBaseMethodTest) {
-    EXPECT_OK(baz->someBaseMethod());
+    std::vector<std::thread> threads;
+
+    for(int i = 0; i < 100; i++) {
+        threads.emplace_back(std::thread([=] {
+            EXPECT_OK(baz->someBaseMethod());
+        }));
+    }
+
+    for (auto& thread : threads) { thread.join(); }
 }
 
 TEST_F(HidlTest, BazSomeOtherBaseMethodTest) {

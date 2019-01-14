@@ -1135,6 +1135,8 @@ public final class HidlTestJava {
         // from IBase
         public void someBaseMethod() {
             Log.d(TAG, "Baz someBaseMethod");
+            Log.d(TAG, "asdfasdf");
+            try { Thread.sleep(500); } catch(Exception e) {}
         }
 
         public IBase.Foo someOtherBaseMethod(IBase.Foo foo) {
@@ -1621,7 +1623,7 @@ public final class HidlTestJava {
     }
 
     private void server() throws RemoteException {
-        HwBinder.configureRpcThreadpool(1, true);
+        HwBinder.configureRpcThreadpool(5, false);
 
         Baz baz = new Baz();
         baz.registerAsService("default");
@@ -1632,6 +1634,6 @@ public final class HidlTestJava {
         OtherInterface otherInterface = new OtherInterface();
         otherInterface.registerAsService("default");
 
-        HwBinder.joinRpcThreadpool();
+        while(true) { try { Thread.sleep(200000); } catch(Exception e) {} }
     }
 }
