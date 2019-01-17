@@ -32,7 +32,9 @@ var (
 
 	pctx = android.NewPackageContext("android/hidl")
 
-	hidl     = pctx.HostBinToolVariable("hidl", "hidl-gen")
+	hidl = pctx.HostBinToolVariable("hidl", "hidl-gen")
+	vts  = pctx.HostBinToolVariable("vts", "vtsc")
+
 	hidlRule = pctx.StaticRule("hidlRule", blueprint.RuleParams{
 		Depfile:     "${depfile}",
 		Deps:        blueprint.DepsGCC,
@@ -40,6 +42,12 @@ var (
 		CommandDeps: []string{"${hidl}"},
 		Description: "HIDL ${language}: ${in} => ${out}",
 	}, "depfile", "fqName", "genDir", "language", "roots")
+
+	vtsRule = pctx.StaticRule("vtsRule", blueprint.RuleParams{
+		Command:     "rm -rf ${genDir} && ${vts} -m${mode} -t${type} -b${genDir} ${path} ${genDir}/${path}",
+		CommandDeps: []string{"${vts}"},
+		Description: "VTS ${mode} ${type}: ${in} => ${out}",
+	}, "mode", "type", "genDir", "path")
 )
 
 func init() {
@@ -501,6 +509,19 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		}, wrap("", dependencies, "-adapter-helper"), cppDependencies, libraryIfExists),
 		Group_static_libs: proptools.BoolPtr(true),
 	}, &i.inheritCommonProperties)
+
+	// vtsSpecs := concat(wrap(name.dir(), interfaces, ".vts"), wrap(name.dir(), types, ".vts"))
+
+	// mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+	// 	Name: proptools.StringPtr(name.vtsSpecName()),
+	// }, &hidlGenProperties{
+	// 	Language:   "vts",
+	// 	FqName:     name.string(),
+	// 	Root:       i.properties.Root,
+	// 	Interfaces: i.properties.Interfaces,
+	// 	Inputs:     i.properties.Srcs,
+	// 	Outputs:    []string{"main.cpp"},
+	// }, &i.inheritCommonProperties)
 }
 
 func (h *hidlInterface) Name() string {
