@@ -32,7 +32,9 @@ var (
 
 	pctx = android.NewPackageContext("android/hidl")
 
-	hidl     = pctx.HostBinToolVariable("hidl", "hidl-gen")
+	hidl = pctx.HostBinToolVariable("hidl", "hidl-gen")
+	vts  = pctx.HostBinToolVariable("vts", "vtsc")
+
 	hidlRule = pctx.StaticRule("hidlRule", blueprint.RuleParams{
 		Depfile:     "${depfile}",
 		Deps:        blueprint.DepsGCC,
@@ -40,6 +42,12 @@ var (
 		CommandDeps: []string{"${hidl}"},
 		Description: "HIDL ${language}: ${in} => ${out}",
 	}, "depfile", "fqName", "genDir", "language", "roots")
+
+	vtsRule = pctx.StaticRule("vtsRule", blueprint.RuleParams{
+		Command:     "rm -rf ${genDir} && ${vts} -m${mode} -t${type} -b${inputDir} ${packagePath} ${genDir}/${packagePath}",
+		CommandDeps: []string{"${vts}"},
+		Description: "VTS ${mode} ${type}: ${in} => ${out}",
+	}, "mode", "type", "inputDir", "genDir", "packagePath")
 )
 
 func init() {
@@ -136,6 +144,79 @@ func (g *hidlGenRule) DepsMutator(ctx android.BottomUpMutatorContext) {
 }
 
 func hidlGenFactory() android.Module {
+	g := &hidlGenRule{}
+	g.AddProperties(&g.properties)
+	android.InitAndroidModule(g)
+	return g
+}
+
+type vtscProperties struct {
+	Mode        string
+	Type        string
+	Inputs      []string
+	Outputs     []string
+	PackagePath string // e.g. android/hardware/foo/1.0/
+}
+
+type vtscRule struct {
+	android.ModuleBase
+
+	properties vtscProperties
+
+	genOutputDir android.Path
+	genInputs    android.Paths
+	genOutputs   android.WritablePaths
+}
+
+var _ android.SourceFileProducer = (*vtscRule)(nil)
+var _ genrule.SourceFileGenerator = (*vtscRule)(nil)
+
+func (g *vtscRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
+	g.genOutputDir = android.PathForModuleGen(ctx)
+
+	for _, input := range g.properties.Inputs {
+		g.genInputs = append(g.genInputs, android.PathForModuleSrc(ctx, input))
+	}
+
+	for _, output := range g.properties.Outputs {
+		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
+	}
+
+	ctx.ModuleBuild(pctx, android.ModuleBuildParams{
+		Rule:    hidlRule,
+		Inputs:  g.genInputs,
+		Outputs: g.genOutputs,
+		Args: map[string]string{
+			"mode":        g.properties.Mode,
+			"type":        g.properties.Type,
+			"inputDir":    "", // FIXME
+			"genDir":      g.genOutputDir.String(),
+			"packagePath": g.properties.PackagePath,
+		},
+	})
+}
+
+func (g *vtscRule) GeneratedSourceFiles() android.Paths {
+	return g.genOutputs.Paths()
+}
+
+func (g *vtscRule) Srcs() android.Paths {
+	return g.genOutputs.Paths()
+}
+
+func (g *vtscRule) GeneratedDeps() android.Paths {
+	return g.genOutputs.Paths()
+}
+
+func (g *vtscRule) GeneratedHeaderDirs() android.Paths {
+	return android.Paths{g.genOutputDir}
+}
+
+func (g *vtscRule) DepsMutator(ctx android.BottomUpMutatorContext) {
+	// FIXME: dependency on vts spec generating hidl interface
+}
+
+func vtscFactory() android.Module {
 	g := &hidlGenRule{}
 	g.AddProperties(&g.properties)
 	android.InitAndroidModule(g)
@@ -501,6 +582,23 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		}, wrap("", dependencies, "-adapter-helper"), cppDependencies, libraryIfExists),
 		Group_static_libs: proptools.BoolPtr(true),
 	}, &i.inheritCommonProperties)
+
+	vtsSpecs := concat(wrap(name.dir(), interfaces, ".vts"), wrap(name.dir(), types, ".vts"))
+
+	mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+		Name: proptools.StringPtr(name.vtsSpecName()),
+	}, &hidlGenProperties{
+		Language:   "vts",
+		FqName:     name.string(),
+		Root:       i.properties.Root,
+		Interfaces: i.properties.Interfaces,
+		Inputs:     i.properties.Srcs,
+		Outputs:    vtsSpecs,
+	}, &i.inheritCommonProperties)
+
+	// FIXME:
+	//hidl-gen -o $ANDROID_BUILD_TOP/tmp/intermediate_dir -Lvts android.hardware.audio@2.0
+	//vtsc -mDRIVER -tSOURCE -b$ANDROID_BUILD_TOP/tmp/intermediate_dir android/hardware/audio/2.0/ $ANDROID_BUILD_TOP/tmp/output_dir
 }
 
 func (h *hidlInterface) Name() string {
