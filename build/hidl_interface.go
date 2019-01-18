@@ -359,7 +359,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Name:               proptools.StringPtr(name.string()),
 			Recovery_available: proptools.BoolPtr(true),
 			Vendor_available:   proptools.BoolPtr(true),
-			Double_loadable:    proptools.BoolPtr(isDoubleLoadable(name.string())),
+			Double_loadable:    proptools.BoolPtr(true),
 			Defaults:           []string{"hidl-module-defaults"},
 			Generated_sources:  []string{name.sourcesName()},
 			Generated_headers:  []string{name.headersName()},
@@ -537,26 +537,6 @@ func hidlInterfaceFactory() android.Module {
 	android.AddLoadHook(i, func(ctx android.LoadHookContext) { hidlInterfaceMutator(ctx, i) })
 
 	return i
-}
-
-var doubleLoadablePackageNames = []string{
-	"android.hardware.configstore@",
-	"android.hardware.graphics.allocator@",
-	"android.hardware.graphics.bufferqueue@",
-	"android.hardware.media.omx@",
-	"android.hardware.media@",
-	"android.hardware.neuralnetworks@",
-	"android.hidl.allocator@",
-	"android.hidl.token@",
-}
-
-func isDoubleLoadable(name string) bool {
-	for _, pkgname := range doubleLoadablePackageNames {
-		if strings.HasPrefix(name, pkgname) {
-			return true
-		}
-	}
-	return false
 }
 
 // packages in libhidltransport
