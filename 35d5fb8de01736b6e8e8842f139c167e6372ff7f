@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ac960b_f31aa418",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-01-25T23:34:49Z",
+      "side": 1,
+      "message": "Important part from the logs. This first line is when this runs. Then this is called again\n\n01-25 23:24:53.488   601   601 I hwservicemanager: Notifying android.hidl.allocator@1.0::IAllocator/asdf they have clients: 0\n01-25 23:24:54.493   601   601 I hwservicemanager: Notifying android.hidl.allocator@1.0::IAllocator/asdf they have clients: 1\n01-25 23:24:54.493   601   601 I hwservicemanager: Tried to unregister for android.hidl.allocator@1.0::IAllocator/asdf but there are clients: 2\n\nFor some reason, calling this method adds another client (the last logline includes the count for hwservicemanager). If I remove the unregister and the exit, however, no additional clients are added.",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
