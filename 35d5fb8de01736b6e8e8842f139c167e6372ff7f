@@ -46,6 +46,30 @@
       "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea5ae57b_ad0f06be",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-01-29T18:21:07Z",
+      "side": 1,
+      "message": "Aha! That makes sense. We are already relying on this for get service (where the kernel is guaranteed to hold a reference for the duration of the call).\n\n\nI will update the patch to reflect this, run some further tests, and see what you think.",
+      "parentUuid": "90a02b1c_3f956bfa",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
