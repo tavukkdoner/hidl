@@ -94,6 +94,30 @@
       "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acda87d3_9906efce",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-01-29T20:09:10Z",
+      "side": 1,
+      "message": "tryUnregister internally checks for the number of refs to be 1 (meaning only hwservicemanager holds a ref). I\u0027ve now updated this to be 2 (one for the binder driver, and one for hwservicemanager). This seems consistent with your explanation and causes various tests to fail. Will message offline.",
+      "parentUuid": "e2e2514f_84670829",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
