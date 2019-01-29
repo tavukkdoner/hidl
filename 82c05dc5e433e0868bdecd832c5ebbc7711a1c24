@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b4f35d0_ed62782a",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-01-29T03:35:43Z",
+      "side": 1,
+      "message": "the stack of these threads look like this:\n\n01-29 03:09:56.570  4370  4489 E asdfasdf: #00 pc 000000000001619c  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::executeCommand(int)+516)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #01 pc 0000000000015cac  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::getAndExecuteCommand()+204)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #02 pc 00000000000168c4  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::joinThreadPool(bool)+68)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #03 pc 0000000000021470  /system/lib64/libhwbinder.so (android::hardware::PoolThread::threadLoop()+24)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #04 pc 00000000000137a8  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+296)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #05 pc 00000000000b328c  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+140)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #06 pc 00000000000e4a0c  /system/lib64/libc.so (__pthread_start(void*)+36)\n01-29 03:09:56.570  4370  4489 E asdfasdf: #07 pc 0000000000086608  /system/lib64/libc.so (__start_thread+64)\n\nVs the main thread looks like this:\n01-29 03:09:42.029  4370  4370 E asdfasdf: #00 pc 000000000001619c  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::executeCommand(int)+516)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #01 pc 0000000000016f2c  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::waitForResponse(android::hardware::Parcel*, int*)+148)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #02 pc 0000000000016ba8  /system/lib64/libhwbinder.so (android::hardware::IPCThreadState::transact(int, unsigned int, android::hardware::Parcel const\u0026, android::hardware::Parcel*, unsigned int)+176)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #03 pc 0000000000012d78  /system/lib64/libhwbinder.so (android::hardware::BpHwBinder::transact(unsigned int, android::hardware::Parcel const\u0026, android::hardware::Parcel*, unsigned int, std::__1::function\u003cvoid (android::hardware::Parcel\u0026)\u003e)+72)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #04 pc 0000000000047a4c  /system/lib64/libhidltransport.so (android::hidl::manager::V1_0::BpHwServiceManager::_hidl_add(android::hardware::IInterface*, android::hardware::details::HidlInstrumentor*, android::hardware::hidl_string const\u0026, android::sp\u003candroid::hidl::base::V1_0::IBase\u003e const\u0026)+396)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #05 pc 0000000000114a04  /system/lib64/libandroid_runtime.so (JHwBinder_native_registerService(_JNIEnv*, _jobject*, _jstring*)+236)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #06 pc 00000000002df898  /system/framework/arm64/boot-framework.oat (android.graphics.SurfaceTexture.nativeGetTransformMatrix [DEDUPED]+152)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #07 pc 0000000000132334  /system/lib64/libart.so (art_quick_invoke_stub+548)\n...\n...\n...\n01-29 03:09:42.030  4370  4370 E asdfasdf: #52 pc 00000000000034e8  /system/bin/app_process64 (main+1176)\n01-29 03:09:42.030  4370  4370 E asdfasdf: #53 pc 0000000000080214  /system/lib64/libc.so (__libc_init+108)\n\nSo, something is calling javaThreadShell for forked threads.",
+      "range": {
+        "startLine": 1626,
+        "startChar": 40,
+        "endLine": 1626,
+        "endChar": 41
+      },
+      "revId": "82c05dc5e433e0868bdecd832c5ebbc7711a1c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
