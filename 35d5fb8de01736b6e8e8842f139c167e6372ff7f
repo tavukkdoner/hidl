@@ -70,6 +70,30 @@
       "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e2514f_84670829",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2019-01-29T18:29:18Z",
+      "side": 1,
+      "message": "There are two types of temporary references on nodes in the kernel: 1) \"node-\u003etmp_refs\" which is purely internal to the kernel and not visible to userspace. 2) an extra strong reference that is taken on a target_node when initiating the transaction and dropped when the transaction is cleaned up. This ref is not taken unless there is already a strong reference, so the pattern here of 0 --\u003e 1 --\u003e 2 wouldn\u0027t be a side-effect of this extra ref -- if the number of strong refcounts is 0, then this extra ref would not be taken and the transaction fails.\n\nSo I don\u0027t understand what the issue is.\n\nWhat events occur in the driver during tryUnregister()? Where does the client count in these messages come from, ioctl(BINDER_GET_NODE_INFO_FOR_REF)? How can it ever be 0 if there is a ref on it to make the ioctl call with?",
+      "parentUuid": "90a02b1c_3f956bfa",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
