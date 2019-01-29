@@ -22,6 +22,30 @@
       "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a02b1c_3f956bfa",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2019-01-29T15:02:27Z",
+      "side": 1,
+      "message": "I think this is because the kernel driver takes a (temporary) strong reference on any node that you pass in, to prevent it from being destructed while the call is in progress. I don\u0027t think there\u0027s really anything we can do about that. We could assume in hwservicemanager that while tryUnregister runs, at least one ref is because of the call itself. This is hacky, but I think it will work.\n\nWill think about a better solution, maybe Todd has ideas.",
+      "parentUuid": "a2ac960b_f31aa418",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "35d5fb8de01736b6e8e8842f139c167e6372ff7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
