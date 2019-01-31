@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "648eb811_d48cc504",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-01-31T23:54:06Z",
+      "side": 1,
+      "message": "Or, make this a variable in code\n\nifdef HIDL_DETAILED_JAVA_TO_STRING\nbool kJavaToString \u003d true;\nelse\nbool kJavaToString \u003d false;\nendif\n\nif (kJavaToString) {\n    emitToString();\n}",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "9da84bb851630c94a8c74e24de76fbb433621041",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
