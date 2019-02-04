@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17013ea6_1deb9a45",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-04T18:05:43Z",
+      "side": 1,
+      "message": "someone could add \u0027-D...\u0027 here if they wanted to enabled it. I was keeping it around because it could be useful for debugging.",
+      "revId": "78ab753e066e6f35a5a91104c98efb8bcc0a000e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
