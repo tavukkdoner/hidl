@@ -79,6 +79,23 @@ function do_makefiles_update() {
       shift 2
   fi
 
+  echo "$1" "$2"
+
+  local iface=
+  if [[ "$1" = "-a" ]]; then
+    shift 1
+  elif [[ "$1" = "-i" ]]; then
+    iface="$2"
+    shift 2
+  else
+    echo "Usage: update-makefiles.sh [-o OWNER] -a | -i <interface>" 1>&2
+    echo "  -o : specify owner for 'owner' field in Android.bp files (e.g. owning company)" 1>&2
+    echo "       For interfaces which are part of AOSP, this shouldn't be specified." 1>&2
+    echo "  -a : update all interfaces" 1>&2
+    echo "  -i : update a specific interface (e.g. android.hardware.foo@1.0)" 1>&2
+    return 1
+  fi
+
   local root_or_cwd=${ANDROID_BUILD_TOP%%/}${ANDROID_BUILD_TOP:+/}
 
   local current_package=$(package_root_to_package $1)
@@ -88,8 +105,12 @@ function do_makefiles_update() {
 
   check_dirs "$root_or_cwd" $@ || return 1
 
-  local packages=$(get_packages $current_dir $current_package) || return 1
-  local root_arguments=$(get_root_arguments $@) || return 1
+  local packages=
+  if [[ -z "$iface" ]]; then
+    packages="$(get_packages $current_dir $current_package)" || return 1
+  else
+    packages="$iface"
+  fi
 
   for p in $packages; do
     echo "Updating $p";
