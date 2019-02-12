@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969a9ccd_dc1a0da1",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-12T05:06:53Z",
+      "side": 1,
+      "message": "this case was missing",
+      "range": {
+        "startLine": 863,
+        "startChar": 33,
+        "endLine": 863,
+        "endChar": 40
+      },
+      "revId": "fc32bf204c97f870fb08ab916dbaab8dcbbe59dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
