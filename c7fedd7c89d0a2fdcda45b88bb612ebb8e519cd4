@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85c14dd6_8470bf6f",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-02-12T18:05:54Z",
+      "side": 1,
+      "message": "indentation",
+      "revId": "c7fedd7c89d0a2fdcda45b88bb612ebb8e519cd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fab321a_3b71fa76",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2019-02-12T18:05:54Z",
+      "side": 1,
+      "message": "This returns the returning the return values of sysctl or nproc, that are 0 the commands were successful. And `xargs -P 0` should have the same behavior as `make -j` (spawn everything).\n\nI think you need something like this (not tested):\n\n```\nfunction get_num_processors() {\n  if command -v nproc \u003e/dev/null 2\u003e\u00261; then\n    PROCS\u003d$(nproc --all) \u0026\u0026 echo $PROCS \u0026\u0026 return 0\n  elif command -v sysctl \u003e/dev/null 2\u003e\u00261; then\n    PROCS\u003d$(sysctl -n hw.logicalcpu) \u0026\u0026 echo $PROCS \u0026\u0026 return 0\n  fi\n\n  echo \"1\"\n}\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 1
+      },
+      "revId": "c7fedd7c89d0a2fdcda45b88bb612ebb8e519cd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
