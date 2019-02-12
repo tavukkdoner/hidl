@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b2afab6_afc27e62",
+        "filename": "update-makefiles-helper.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-12T03:39:11Z",
+      "side": 1,
+      "message": "probably should also just encourage using hidl-gen directly here",
+      "revId": "16d8d207e1511a35ffe29c109764b6fedbd828f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
