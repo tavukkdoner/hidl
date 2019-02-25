@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09964139_69762bf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-25T23:28:27Z",
+      "side": 1,
+      "message": "I manually checked the VTS_SPEC... variable still got created. Not sure what other checks I should do there to make sure everything still works.",
+      "revId": "24a2ebdf86fa114a52dfd76218213e34e9a50c28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
