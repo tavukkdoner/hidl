@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52306b2_492b5db3",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T20:02:12Z",
+      "side": 1,
+      "message": "Do we also need a depfile like hidlRule above?",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c467f5_80ebe61c",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T20:02:12Z",
+      "side": 1,
+      "message": "I see vtsc \"-b\" flag used in the original .bp file. Do we still need it?",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379159f3_d27ecb9e",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T20:02:12Z",
+      "side": 1,
+      "message": "This assumes that vtsc only depends on .vts spec files in the same package, e.g. only need 1.2.vts files (not 1.1.vts) to generate 1.2.cpp file. I can\u0027t recall if vtsc actually has that behavior. The current .bp approach would have the same problem, so maybe we\u0027re OK.",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 35
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f2fb38_350e9e41",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T20:02:12Z",
+      "side": 1,
+      "message": "Maybe worth documenting what behavior we expect from vtsc in order to correctly handle dependencies.",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 43
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1154660f_9342d813",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T20:02:12Z",
+      "side": 1,
+      "message": "Does this include all hidl_interfaces that the current hidl_interface depends on?",
+      "range": {
+        "startLine": 644,
+        "startChar": 39,
+        "endLine": 644,
+        "endChar": 54
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
