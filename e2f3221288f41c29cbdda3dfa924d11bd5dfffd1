@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "9c7fd2b3_a9673a07",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T23:07:55Z",
+      "side": 1,
+      "message": "We\u0027ll see, but I don\u0027t think anyone has the bandwidth for this kind of thing right now. Maybe in R or later. Who knows.",
+      "parentUuid": "b406f48f_00e11312",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 43
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1154660f_9342d813",
         "filename": "build/hidl_interface.go",
         "patchSetId": 9
