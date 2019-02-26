@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "c4208155_b490579c",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T22:21:15Z",
+      "side": 1,
+      "message": "If this is specifically about the outputs, the build system verifies that these are created, so any change will immediately result in a build failure. Anyway, it would be broken for any build tool to randomly start relying on additional files that are not on the commandline without very carefully examining and checking all of its users. I think it\u0027s more likely that vtsc would just be absorbed into hidl-gen, and the cost if someone messes this up is pretty low.",
+      "parentUuid": "b4b7a47e_35952e53",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 43
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1154660f_9342d813",
         "filename": "build/hidl_interface.go",
         "patchSetId": 9
