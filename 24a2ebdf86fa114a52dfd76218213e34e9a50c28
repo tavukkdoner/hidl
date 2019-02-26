@@ -16,6 +16,24 @@
       "revId": "24a2ebdf86fa114a52dfd76218213e34e9a50c28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b55860c6_a3feaa70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-02-26T00:27:38Z",
+      "side": 1,
+      "message": "make vts :)",
+      "parentUuid": "09964139_69762bf8",
+      "revId": "24a2ebdf86fa114a52dfd76218213e34e9a50c28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
