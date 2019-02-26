@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "67ef827e_6f0b3ea8",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T21:40:56Z",
+      "side": 1,
+      "message": "vtsc only reads the files in the directory that is passed as an input, and it doesn\u0027t have the ability to create a depfile. The depfile option for the rules I\u0027m deleting was really just added for the use of hidl-gen there.",
+      "parentUuid": "a52306b2_492b5db3",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4ada6b_a131c78e",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T21:40:56Z",
+      "side": 1,
+      "message": "It stands for \u0027base\u0027 or something similar. Basically, if you have \u0027-b A B C\u0027, then VTS is taking hal files at A/B and putting them in A/C. Because the input/output files are in totally unrelated directories now (vs before when hidl-gen was running in the same directory), we don\u0027t need it.",
+      "parentUuid": "61c467f5_80ebe61c",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "379159f3_d27ecb9e",
         "filename": "build/hidl_interface.go",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafcb3a0_d7bf8453",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T21:40:56Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m pretty sure that it does (even before, it had no way to see/read the other files). All the type information that it needs are in the VTS files.",
+      "parentUuid": "379159f3_d27ecb9e",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 35
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "88c89a35_29c284bc",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T21:40:56Z",
+      "side": 1,
+      "message": "Since the command line isn\u0027t exposing any more file locations, I think we will have that guarantee now. I think any changes to vtsc moving forward are necessarily in concert with changes here.",
+      "parentUuid": "03f2fb38_350e9e41",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 43
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1154660f_9342d813",
         "filename": "build/hidl_interface.go",
         "patchSetId": 9
@@ -114,6 +210,30 @@
       "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ebb5a2_0b2e2fbc",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-02-26T21:40:56Z",
+      "side": 1,
+      "message": "Yes (I did build every single driver/profiler in the tree as well).",
+      "parentUuid": "1154660f_9342d813",
+      "range": {
+        "startLine": 644,
+        "startChar": 39,
+        "endLine": 644,
+        "endChar": 54
+      },
+      "revId": "e2f3221288f41c29cbdda3dfa924d11bd5dfffd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
