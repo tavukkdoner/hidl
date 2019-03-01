@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ba0ad5_41048942",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-01T21:01:17Z",
+      "side": 1,
+      "message": "will follow-up with some changes to clean up with these",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "06f6802aabfafcbe6526facd8ed5419ea8b92696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
