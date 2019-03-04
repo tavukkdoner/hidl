@@ -46,6 +46,30 @@
       "revId": "feaee3b483c20435f26b40d3207a074ec11db61a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167d94a6_59d36b16",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-04T19:32:15Z",
+      "side": 1,
+      "message": "Hmm, RuleBuilder looks like it doesn\u0027t support depfiles right now? I\u0027ll just switch this to some simple de-duplication now.",
+      "parentUuid": "f1d119c9_8b210d48",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 117
+      },
+      "revId": "feaee3b483c20435f26b40d3207a074ec11db61a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
