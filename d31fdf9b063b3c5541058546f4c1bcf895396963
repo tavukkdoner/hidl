@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49540b43_2be3e64b",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2019-03-06T17:55:32Z",
+      "side": 1,
+      "message": "Comment: stress test getting and dropping service as fast as possible, in a loop, on a single thread, with no sleep or delay",
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f19c65_46d8e299",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2019-03-06T17:55:32Z",
+      "side": 1,
+      "message": "Why EXPECT_TRUE ping() here, but ASSERT_TRUE ping() in testWithTimes?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75419ec7_f48eeb5f",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2019-03-06T17:55:32Z",
+      "side": 1,
+      "message": "Maybe rename to generateRandomWaitTimes?",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7f2cae_1ae8a44f",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2019-03-06T17:55:32Z",
+      "side": 1,
+      "message": "Comment: stress test getting and dropping service on multiple concurrent threads, each time holding the service for a random timeout",
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
