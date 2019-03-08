@@ -339,7 +339,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 
 program
     // Don't care if license header is a doc comment or not
-    : DOC_COMMENT package imports type_declarations
+    : doc_comments package imports type_declarations
     | package imports type_declarations
     ;
 
@@ -349,11 +349,6 @@ doc_comments
       {
         $1->merge($2);
         $$ = $1;
-      }
-    | doc_comments '}'
-      {
-        std::cerr << "ERROR: Doc comments must preceed what they describe at " << @1 << "\n";
-        YYERROR;
       }
     ;
 
@@ -711,7 +706,7 @@ interface_declaration
 
           enterScope(ast, scope, iface);
       }
-      '{' interface_declarations '}'
+      interface_declaration_body
       {
           CHECK((*scope)->isInterface());
 
@@ -722,6 +717,11 @@ interface_declaration
           ast->addScopedType(iface, *scope);
           $$ = iface;
       }
+    ;
+
+interface_declaration_body
+    : '{' interface_declarations '}'
+    | '{' interface_declarations doc_comments '}'
     ;
 
 typedef_declaration
@@ -925,6 +925,7 @@ named_struct_or_union_declaration
 
 struct_or_union_body
     : '{' field_declarations '}' { $$ = $2; }
+    | '{' field_declarations doc_comments '}' { $$ = $2; /*FIXME*/}
     ;
 
 field_declarations
@@ -1002,11 +1003,6 @@ enum_storage_type
     | /* empty */ { $$ = nullptr; }
     ;
 
-opt_comma
-    : /* empty */
-    | ','
-    ;
-
 named_enum_declaration
     : ENUM valid_type_name enum_storage_type
       {
@@ -1036,7 +1032,10 @@ named_enum_declaration
     ;
 
 enum_declaration_body
-    : '{' enum_values opt_comma '}' { $$ = $2; }
+    : '{' enum_values '}' { $$ = $2; }
+    | '{' enum_values ',' '}' { $$ = $2; }
+    // FIXME: | '{' enum_values doc_comments '}' { $$ = $2; }
+    | '{' enum_values ',' doc_comments '}' { $$ = $2; }
     ;
 
 commentable_enum_value
