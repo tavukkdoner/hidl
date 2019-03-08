@@ -43,6 +43,7 @@ struct NamedType;
 template <class T>
 struct NamedReference;
 struct Type;
+struct DocComment;
 
 struct ImportStatement {
     FQName fqName;
@@ -213,13 +214,28 @@ struct AST {
     bool addMethod(Method* method, Interface* iface);
     bool addAllReservedMethodsToInterface(Interface* iface);
 
+    void setLicense(const DocComment* license) { mLicense = license; }
+    const DocComment* getLicense() const { return mLicense; }
+
+    void addTrailingDocComment(const DocComment* docComment) {
+        if (docComment != nullptr) mTrailingDocComments.push_back(docComment);
+    }
+
+    const std::vector<const DocComment*> getTrailingDocComments() const {
+        return mTrailingDocComments;
+    }
+
   private:
     const Coordinator* mCoordinator;
     const Hash* mFileHash;
+    const DocComment* mLicense = nullptr;
 
     RootScope mRootScope;
 
     FQName mPackage;
+
+    // A list of trailing DocComments.
+    std::vector<const DocComment*> mTrailingDocComments;
 
     // A list of the FQNames present in the import statements
     std::vector<ImportStatement> mImportStatements;
