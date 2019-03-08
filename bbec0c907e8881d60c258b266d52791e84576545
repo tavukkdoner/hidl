@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c0e9203_f7acedd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-08T18:41:03Z",
+      "side": 1,
+      "message": "I do feel a bit weird about this though since you should always statically include \u0027-java-shared\u0027. Maybe it should be \u0027-java-nodeps\u0027?\n\nColin?",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "bbec0c907e8881d60c258b266d52791e84576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
