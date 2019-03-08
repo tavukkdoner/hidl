@@ -274,7 +274,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 
 %token '#'
 
-%type<docComment> doc_comments
+%type<docComment> doc_comments opt_doc_comments
 
 %type<str> error_stmt error
 %type<str> package
@@ -297,7 +297,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %type<enumValue> enum_value commentable_enum_value
 %type<enumValues> enum_values enum_declaration_body
 %type<typedVars> typed_vars non_empty_typed_vars
-%type<typedVar> typed_var
+%type<typedVar> typed_var uncommented_typed_var
 %type<method> method_declaration commentable_method_declaration
 %type<compoundStyle> struct_or_union_keyword
 %type<stringVec> annotation_string_values annotation_string_value
@@ -338,8 +338,10 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %%
 
 program
-    // Don't care if license header is a doc comment or not
-    : DOC_COMMENT package imports type_declarations
+    // FIXME: do not ignore doc comments
+    : doc_comments package imports type_declarations doc_comments
+    | doc_comments package imports type_declarations
+    | package imports type_declarations doc_comments
     | package imports type_declarations
     ;
 
@@ -350,11 +352,11 @@ doc_comments
         $1->merge($2);
         $$ = $1;
       }
-    | doc_comments '}'
-      {
-        std::cerr << "ERROR: Doc comments must preceed what they describe at " << @1 << "\n";
-        YYERROR;
-      }
+    ;
+
+opt_doc_comments
+    : /*empty*/ { $$ = nullptr; }
+    | doc_comments { $$ = $1; }
     ;
 
 valid_identifier
@@ -711,7 +713,7 @@ interface_declaration
 
           enterScope(ast, scope, iface);
       }
-      '{' interface_declarations '}'
+      interface_declaration_body
       {
           CHECK((*scope)->isInterface());
 
@@ -722,6 +724,12 @@ interface_declaration
           ast->addScopedType(iface, *scope);
           $$ = iface;
       }
+    ;
+
+interface_declaration_body
+    : '{' interface_declarations '}'
+    // FIXME: do not ignore trailing doc comments
+    | '{' interface_declarations doc_comments '}'
     ;
 
 typedef_declaration
@@ -880,9 +888,16 @@ non_empty_typed_vars
     ;
 
 typed_var
-    : type valid_identifier
+    // FIXME: do not ignore doc comments
+    : doc_comments uncommented_typed_var { $$ = $2; }
+    | uncommented_typed_var { $$ = $1; }
+    ;
+
+uncommented_typed_var
+    // FIXME: do not ignore doc comments
+    : type opt_doc_comments valid_identifier opt_doc_comments
       {
-          $$ = new NamedReference<Type>($2, *$1, convertYYLoc(@2));
+          $$ = new NamedReference<Type>($3, *$1, convertYYLoc(@3));
       }
     | type
       {
@@ -925,6 +940,8 @@ named_struct_or_union_declaration
 
 struct_or_union_body
     : '{' field_declarations '}' { $$ = $2; }
+    // FIXME: do not ignore trailing doc comments
+    | '{' field_declarations doc_comments '}' { $$ = $2; }
     ;
 
 field_declarations
@@ -998,13 +1015,9 @@ compound_declaration
     ;
 
 enum_storage_type
-    : ':' fqtype { $$ = $2; }
+    // FIXME: don't ignore doc comments
+    : ':' fqtype opt_doc_comments { $$ = $2; }
     | /* empty */ { $$ = nullptr; }
-    ;
-
-opt_comma
-    : /* empty */
-    | ','
     ;
 
 named_enum_declaration
@@ -1036,11 +1049,20 @@ named_enum_declaration
     ;
 
 enum_declaration_body
-    : '{' enum_values opt_comma '}' { $$ = $2; }
+    : '{' enum_values '}' { $$ = $2; }
+    | '{' enum_values ',' '}' { $$ = $2; }
+    // FIXME: do not ignore trailing doc comments
+    | '{' enum_values ',' doc_comments '}' { $$ = $2; }
     ;
 
 commentable_enum_value
-    : doc_comments enum_value
+    // FIXME: do not ignore trailing doc comments
+    : doc_comments enum_value doc_comments
+      {
+        $2->setDocComment($1);
+        $$ = $2;
+      }
+    | doc_comments enum_value
       {
         $2->setDocComment($1);
         $$ = $2;
