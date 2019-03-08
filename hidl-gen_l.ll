@@ -77,12 +77,12 @@ static std::string gCurrentComment;
 %option bison-bridge
 %option bison-locations
 
-%x COMMENT_STATE
 %x DOC_COMMENT_STATE
 
 %%
 
 "/**"                       { gCurrentComment.clear(); BEGIN(DOC_COMMENT_STATE); }
+"/*"                        { gCurrentComment.clear(); BEGIN(DOC_COMMENT_STATE); }
 <DOC_COMMENT_STATE>"*/"     {
                                 BEGIN(INITIAL);
                                 yylval->docComment = new DocComment(gCurrentComment);
@@ -91,11 +91,6 @@ static std::string gCurrentComment;
 <DOC_COMMENT_STATE>[^*\n]*                          { gCurrentComment += yytext; }
 <DOC_COMMENT_STATE>[\n]                             { gCurrentComment += yytext; yylloc->lines(); }
 <DOC_COMMENT_STATE>[*]                              { gCurrentComment += yytext; }
-
-"/*"                        { BEGIN(COMMENT_STATE); }
-<COMMENT_STATE>"*/"         { BEGIN(INITIAL); }
-<COMMENT_STATE>[\n]         { yylloc->lines(); }
-<COMMENT_STATE>.            { }
 
 "//"[^\r\n]*        { /* skip C++ style comment */ }
 
