@@ -100,6 +100,9 @@ func (f *fqName) headersName() string {
 func (f *fqName) javaName() string {
 	return f.sanitizedString() + "-java"
 }
+func (f *fqName) javaSharedName() string {
+	return f.sanitizedString() + "-java-shared"
+}
 func (f *fqName) javaSourcesName() string {
 	return f.sanitizedString() + "-java_gen_java"
 }
