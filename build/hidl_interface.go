@@ -739,14 +739,12 @@ var doubleLoadablePackageNames = []string{
 	"android.hardware.drm@1.0",
 	"android.hardware.drm@1.1",
 	"android.hardware.graphics.allocator@",
-	"android.hardware.graphics.bufferqueue@",
+	"android.hardware.graphics.bufferqueue@1.0",
 	"android.hardware.media@",
 	"android.hardware.media.omx@",
-	"android.hardware.memtrack@1.0",
 	"android.hardware.neuralnetworks@",
 	"android.hidl.allocator@",
 	"android.hidl.token@",
-	"android.system.suspend@1.0",
 }
 
 func isDoubleLoadable(name string) bool {
