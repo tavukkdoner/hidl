@@ -22,6 +22,30 @@
       "revId": "bbec0c907e8881d60c258b266d52791e84576545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45f0b0a_2dcd67c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-12T20:20:14Z",
+      "side": 1,
+      "message": "Changed the name to \u0027-java-shallow\u0027 which is somewhat more accurate and also avoids using \u0027shared\u0027 in the name of a library that should be \u0027static\u0027",
+      "parentUuid": "0c0e9203_f7acedd3",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "bbec0c907e8881d60c258b266d52791e84576545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
