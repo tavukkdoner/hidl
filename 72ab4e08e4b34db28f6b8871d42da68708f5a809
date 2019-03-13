@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed6718ba_e2efbf38",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-03-13T20:59:38Z",
+      "side": 1,
+      "message": "you mean start \u003c comment.size()?",
+      "revId": "72ab4e08e4b34db28f6b8871d42da68708f5a809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108c9293_9bf79750",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-03-13T20:59:38Z",
+      "side": 1,
+      "message": "you mean end \u003c comment.size()? since ((size_t)-1) \u003e\u003d comments.size()\n\nWhy not just use android::base::Trim?",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "72ab4e08e4b34db28f6b8871d42da68708f5a809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
