@@ -21,11 +21,21 @@
 #include <cctype>
 #include <sstream>
 
+#include <iostream>
+
 namespace android {
 
 DocComment::DocComment(const std::string& comment) {
+    size_t start = 0;
+    for (; comment.size() > 0 && isspace(comment[start]); start++)
+        ;
+
+    size_t end = comment.size() - 1;
+    for (; comment.size() > 0 && isspace(comment[end]); end--)
+        ;
+
     std::vector<std::string> lines;
-    StringHelper::SplitString(comment, '\n', &lines);
+    StringHelper::SplitString(comment.substr(start, end - start + 1), '\n', &lines);
 
     bool foundFirstLine = false;
 
@@ -40,17 +50,12 @@ DocComment::DocComment(const std::string& comment) {
         if (idx < line.size() && line[idx] == '*') idx++;
         if (idx < line.size() && line[idx] == ' ') idx++;
 
-        if (idx < line.size()) {
-            foundFirstLine = true;
-        }
+        bool isEmptyLine = idx == line.size();
 
+        foundFirstLine = foundFirstLine || !isEmptyLine;
         if (!foundFirstLine) continue;
 
-        is << line.substr(idx);
-
-        if (l + 1 < lines.size()) {
-            is << "\n";
-        }
+        is << line.substr(idx) << "\n";
     }
 
     mComment = is.str();
