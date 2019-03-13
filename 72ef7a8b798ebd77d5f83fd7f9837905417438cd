@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2941756f_6e1e10cb",
+        "filename": "DocComment.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-13T02:23:55Z",
+      "side": 1,
+      "message": "btw, in case you were wondering, the motivation of the changes here was to make DocComment(\"foo\") work. Before, we were relying on the extra newline at the end of the parsed comment.",
+      "revId": "72ef7a8b798ebd77d5f83fd7f9837905417438cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
