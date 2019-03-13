@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5113994_2df50cfa",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-13T22:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6718ba_e2efbf38",
+      "revId": "72ab4e08e4b34db28f6b8871d42da68708f5a809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "108c9293_9bf79750",
         "filename": "DocComment.cpp",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "72ab4e08e4b34db28f6b8871d42da68708f5a809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bddb1cb_9b38f1dc",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-13T22:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108c9293_9bf79750",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "72ab4e08e4b34db28f6b8871d42da68708f5a809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
