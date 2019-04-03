@@ -23,7 +23,12 @@ function run() {
     $ANDROID_BUILD_TOP/build/soong/soong_ui.bash --make-mode -j \
         ${RUN_TIME_TESTS[*]} ${SCRIPT_TESTS[*]} || return
 
-    adb sync || return
+    # TODO(b/129507417): build with supported configurationS
+    mkdir -p $ANDROID_PRODUCT_OUT/data/framework/hidl_test_java.jar || return 1
+    cp $ANDROID_PRODUCT_OUT/testcases/hidl_test_java_java/arm64/hidl_test_java_java.jar \
+       $ANDROID_PRODUCT_OUT/data/framework/hidl_test_java_java.jar || return 1
+
+    adb sync data || return 1
 
     local BITNESS=("nativetest" "nativetest64")
 
