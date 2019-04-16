@@ -139,6 +139,18 @@ bool CompoundType::deepCanCheckEquality(std::unordered_set<const Type*>* visited
     return true;
 }
 
+bool CompoundType::deepCanCompare(std::unordered_set<const Type*>* visited) const {
+    if (mStyle == STYLE_UNION) {
+        return false;
+    }
+    for (const auto* field : *mFields) {
+        if (!field->get()->canCompare(visited)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 std::string CompoundType::typeName() const {
     switch (mStyle) {
         case STYLE_STRUCT: {
@@ -740,12 +752,26 @@ void CompoundType::emitPackageTypeDeclarations(Formatter& out) const {
         out << "// operator== and operator!= are not generated for " << localName() << "\n";
     }
 
+    if (canCompare()) {
+        for (auto&& op : {"<", ">", "<=", ">="}) {
+            out << "static inline bool operator" << op << "(" << getCppArgumentType() << " lhs, "
+                << getCppArgumentType() << " rhs);\n";
+        }
+    } else {
+        out << "// comparison operators are not generated for " << localName() << "\n";
+    }
+
     out.endl();
 }
 
 void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
     Scope::emitPackageTypeHeaderDefinitions(out);
+    emitToStringDefinition(out);
+    emitEqualityOperatorDefinitions(out);
+    emitCompareOperatorDefinitions(out);
+}
 
+void CompoundType::emitToStringDefinition(Formatter& out) const {
     out << "static inline std::string toString("
         << getCppArgumentType()
         << (mFields->empty() ? "" : " o")
@@ -802,7 +828,9 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
         }
         out << "os += \"}\"; return os;\n";
     }).endl().endl();
+}
 
+void CompoundType::emitEqualityOperatorDefinitions(Formatter& out) const {
     if (canCheckEquality()) {
         out << "static inline bool operator==("
             << getCppArgumentType() << " " << (mFields->empty() ? "/* lhs */" : "lhs") << ", "
@@ -861,6 +889,82 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
     } else {
         out << "// operator== and operator!= are not generated for " << localName() << "\n\n";
     }
+}
+
+void CompoundType::emitTiedFields(Formatter& out, const std::string& thiz) const {
+    CHECK(mStyle == STYLE_STRUCT);
+    out << "std::tie(";
+    if (!mFields->empty()) {
+        out << "\n";
+        out.indent(2, [&] {
+            for (const auto& field : *mFields) {
+                out << thiz << "." << field->name();
+                if (&field != &mFields->back()) {
+                    out << ",";
+                }
+                out << "\n";
+            }
+        });
+    }
+    out << ")";
+}
+
+void CompoundType::emitCompareOperatorDefinitions(Formatter& out) const {
+    if (!canCompare()) {
+        out << "// comparison operators are not generated for " << localName() << "\n\n";
+        return;
+    }
+
+    // TODO: Generate operator<=> when we have C++20.
+    out << "static inline bool operator<(" << getCppArgumentType() << " "
+        << (mFields->empty() ? "/* lhs */" : "lhs") << ", " << getCppArgumentType() << " "
+        << (mFields->empty() ? "/* rhs */" : "rhs") << ") ";
+    out.block([&] {
+           if (mStyle == STYLE_SAFE_UNION) {
+               out.sIf("lhs.getDiscriminator() != rhs.getDiscriminator()",
+                       [&] { out << "return lhs.getDiscriminator() < rhs.getDiscriminator();\n"; })
+                       .endl();
+
+               out << "switch (lhs.getDiscriminator())";
+               out.block([&] {
+                      for (const auto& field : *mFields) {
+                          out << "case " << fullName() << "::hidl_discriminator::" << field->name()
+                              << ": ";
+
+                          out.block([&] {
+                                 out << "return (lhs." << field->name() << "() < rhs."
+                                     << field->name() << "());\n";
+                             })
+                                  .endl();
+                      }
+                      out << "default: ";
+                      out.block([&] {
+                             emitSafeUnionUnknownDiscriminatorError(out, "lhs.getDiscriminator()",
+                                                                    true /*fatal*/);
+                         })
+                              .endl();
+                  })
+                       .endl();
+               out << "return false;\n";
+           } else {
+               out << "return ";
+               emitTiedFields(out, "lhs");
+               out << " < ";
+               emitTiedFields(out, "rhs");
+               out << ";\n";
+           }
+       })
+            .endl();
+
+    out << "static inline bool operator>(" << getCppArgumentType() << " lhs, "
+        << getCppArgumentType() << " rhs) ";
+    out.block([&] { out << "return rhs < lhs;\n"; }).endl();
+    out << "static inline bool operator<=(" << getCppArgumentType() << " lhs, "
+        << getCppArgumentType() << " rhs) ";
+    out.block([&] { out << "return !(rhs < lhs);\n"; }).endl();
+    out << "static inline bool operator>=(" << getCppArgumentType() << " lhs, "
+        << getCppArgumentType() << " rhs) ";
+    out.block([&] { out << "return !(lhs < rhs);\n"; }).endl();
 }
 
 void CompoundType::emitPackageHwDeclarations(Formatter& out) const {

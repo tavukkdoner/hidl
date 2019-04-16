@@ -32,6 +32,7 @@ struct ArrayType : public Type {
 
     bool isArray() const override;
     bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const override;
+    bool deepCanCompare(std::unordered_set<const Type*>* visited) const override;
 
     const Type* getElementType() const;
 
