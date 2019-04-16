@@ -140,6 +140,10 @@ struct Type : DocCommentable {
     bool canCheckEquality(std::unordered_set<const Type*>* visited) const;
     virtual bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const;
 
+    virtual bool canCompare() const;
+    bool canCompare(std::unordered_set<const Type*>* visited) const;
+    virtual bool deepCanCompare(std::unordered_set<const Type*>* visited) const;
+
     // ParseStage can only be incremented.
     ParseStage getParseStage() const;
     void setParseStage(ParseStage stage);

@@ -43,6 +43,10 @@ bool ScalarType::deepCanCheckEquality(std::unordered_set<const Type*>* /* visite
     return true;
 }
 
+bool ScalarType::deepCanCompare(std::unordered_set<const Type*>* /* visited */) const {
+    return true;
+}
+
 std::string ScalarType::typeName() const {
     return getCppStackType();
 }
