@@ -32,6 +32,10 @@ bool StringType::deepCanCheckEquality(std::unordered_set<const Type*>* /* visite
     return true;
 }
 
+bool StringType::deepCanCompare(std::unordered_set<const Type*>* /* visited */) const {
+    return true;
+}
+
 std::string StringType::typeName() const {
     return "string";
 }
