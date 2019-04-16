@@ -120,9 +120,15 @@ using ::android::hardware::tests::bar::V1_0::IComplicated;
 using ::android::hardware::tests::baz::V1_0::IBaz;
 using ::android::hardware::tests::expression::V1_0::IExpression;
 using ::android::hardware::tests::foo::V1_0::Abc;
+using ::android::hardware::tests::foo::V1_0::AnotherComparableSafeUnion;
+using ::android::hardware::tests::foo::V1_0::AnotherComparableStruct;
+using ::android::hardware::tests::foo::V1_0::ComparableSafeUnion;
+using ::android::hardware::tests::foo::V1_0::ComparableStruct;
+using ::android::hardware::tests::foo::V1_0::Enum;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::foo::V1_0::ISimple;
+using ::android::hardware::tests::foo::V1_0::toString;
 using ::android::hardware::tests::foo::V1_0::implementation::FooCallback;
 using ::android::hardware::tests::hash::V1_0::IHash;
 using ::android::hardware::tests::inheritance::V1_0::IChild;
@@ -2412,6 +2418,143 @@ TEST_F(HidlTest, SafeUnionCppSpecificTest) {
             ASSERT_EQ(fmqSafeUnion.getDiscriminator(), fmq.getDiscriminator());
             checkMQDescriptorEquality(fmqSafeUnion.fmqUnsync(), fmq.fmqUnsync());
         }));
+}
+
+/**
+ * Return an AssertionResult depend on return value of comparison operators
+ * between x and y.
+ * - If compare > 0, expect that x is greater than y (x > y, x >= y,
+ *   !(x < y), y < x, etc.)
+ * - If compare = 0, expect that x equals y
+ * - If compare < 0, expect that x is less than y
+ */
+template <typename T>
+static ::testing::AssertionResult CompareResultIs(T x, T y, int compare) {
+    bool success = true;
+    auto failure = ::testing::AssertionFailure();
+#define CHECK_COMPARE(sign)                                                        \
+    do {                                                                           \
+        bool actual = x sign y;                                                    \
+        if (actual != (compare sign 0)) {                                          \
+            failure << "\nx " #sign " y is " << actual << "(but it shouldn't be)"; \
+            success = false;                                                       \
+        }                                                                          \
+        actual = y sign x;                                                         \
+        if (actual != (-compare sign 0)) {                                         \
+            failure << "\ny " #sign " x is " << actual << "(but it shouldn't be)"; \
+            success = false;                                                       \
+        }                                                                          \
+    } while (0)
+    CHECK_COMPARE(>);
+    CHECK_COMPARE(<);
+    CHECK_COMPARE(>=);
+    CHECK_COMPARE(<=);
+    CHECK_COMPARE(==);
+    CHECK_COMPARE(!=);
+#undef CHECK_COMPARE
+    if (success) return ::testing::AssertionSuccess();
+    return failure << "\nWhere x = \n" << toString(x) << "\ny = \n" << toString(y);
+}
+
+static ComparableStruct CreateComparableStruct() {
+    ComparableStruct object = {};
+    object.e = Enum::FIRST;
+    object.i8 = 1 << 5;
+    object.u64 = 1ULL << 63;
+    object.str = "Hello, World!";
+    for (int i = 0; i < 4; ++i) {
+        object.intArray[i >> 1][i & 1] = i;
+    }
+    object.stringVector.resize(2);
+    for (int i = 0; i < object.stringVector.size(); ++i) {
+        object.stringVector[i].resize(2);
+        for (int j = 0; j < object.stringVector[i].size(); ++j) {
+            object.stringVector[i][j] = "data" + to_string(i) + to_string(j);
+        }
+    }
+    return object;
+}
+
+TEST_F(HidlTest, CompareStruct) {
+    auto a = CreateComparableStruct();
+    {
+        auto b = CreateComparableStruct();
+        EXPECT_TRUE(CompareResultIs(a, b, 0));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.e = Enum::SECOND;
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.i8 = 1;
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.u64 = 0;
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.str = "Oops";
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.intArray[1][1] = 4;
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
+    {
+        auto b = CreateComparableStruct();
+        b.stringVector[0][1] = "DATA";
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+}
+
+TEST_F(HidlTest, CompareSafeUnion) {
+    ComparableSafeUnion a;
+    a.str("Hello, World!");
+    {
+        ComparableSafeUnion b;
+        b.e({});
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        ComparableSafeUnion b;
+        b.i8(0);
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        ComparableSafeUnion b;
+        b.u64(0);
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        ComparableSafeUnion b;
+        b.str("Good");
+        EXPECT_TRUE(CompareResultIs(a, b, 1));
+    }
+    {
+        ComparableSafeUnion b = a;
+        EXPECT_TRUE(CompareResultIs(a, b, 0));
+    }
+    {
+        ComparableSafeUnion b;
+        b.str("Oops");
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
+    {
+        ComparableSafeUnion b;
+        b.intArray({});
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
+    {
+        ComparableSafeUnion b;
+        b.stringVector({});
+        EXPECT_TRUE(CompareResultIs(a, b, -1));
+    }
 }
 
 class HidlMultithreadTest : public ::testing::Test {
