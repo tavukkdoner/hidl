@@ -145,6 +145,10 @@ struct CompoundType : public Scope {
     void getAlignmentAndSize(size_t *align, size_t *size) const override;
 
     bool containsInterface() const;
+
+    void emitToStringDefinition(Formatter& out) const override;
+    void emitEqualityOperatorDefinitions(Formatter& out) const override;
+    void emitCompareOperatorDefinitions(Formatter& out) const override;
 private:
 
     struct Layout {

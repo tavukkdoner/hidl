@@ -352,6 +352,24 @@ bool Type::deepCanCheckEquality(std::unordered_set<const Type*>* /* visited */) 
     return false;
 }
 
+bool Type::canCompare() const {
+    std::unordered_set<const Type*> visited;
+    return canCompare(&visited);
+}
+
+bool Type::canCompare(std::unordered_set<const Type*>* visited) const {
+    // See isJavaCompatible for similar structure.
+    if (visited->find(this) != visited->end()) {
+        return true;
+    }
+    visited->insert(this);
+    return deepCanCompare(visited);
+}
+
+bool Type::deepCanCompare(std::unordered_set<const Type*>* /* visited */) const {
+    return false;
+}
+
 Type::ParseStage Type::getParseStage() const {
     return mParseStage;
 }

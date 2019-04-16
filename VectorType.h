@@ -37,6 +37,7 @@ struct VectorType : public TemplatedType {
     std::vector<const Reference<Type>*> getStrongReferences() const override;
 
     bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const override;
+    bool deepCanComprae(std::unordered_set<const Type*>* visited) const override;
 
     std::string getCppType(
             StorageMode mode,

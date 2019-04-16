@@ -163,6 +163,10 @@ bool EnumType::deepCanCheckEquality(std::unordered_set<const Type*>* /* visited 
     return true;
 }
 
+bool EnumType::deepCanCompare(std::unordered_set<const Type*>* /* visited */) const {
+    return true;
+}
+
 std::string EnumType::getCppType(StorageMode,
                                  bool /* specifyNamespaces */) const {
     return fullName();
@@ -844,6 +848,11 @@ bool BitFieldType::isElidableType() const {
 bool BitFieldType::deepCanCheckEquality(std::unordered_set<const Type*>* visited) const {
     return resolveToScalarType()->canCheckEquality(visited);
 }
+
+bool BitFieldType::deepCanCompare(std::unordered_set<const Type*>* visited) const {
+    return resolveToScalarType()->canCompare(visited);
+}
+
 
 void BitFieldType::emitVtsAttributeType(Formatter& out) const {
     out << "type: " << getVtsType() << "\n";
