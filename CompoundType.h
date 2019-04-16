@@ -42,6 +42,7 @@ struct CompoundType : public Scope {
     bool isCompoundType() const override;
 
     bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const override;
+    bool deepCanCompare(std::unordered_set<const Type*>* visited) const override;
 
     std::string typeName() const override;
 
@@ -122,8 +123,12 @@ struct CompoundType : public Scope {
     void getAlignmentAndSize(size_t *align, size_t *size) const override;
 
     bool containsInterface() const;
-private:
 
+    void emitToStringDefinition(Formatter& out) const;
+    void emitEqualityOperatorDefinitions(Formatter& out) const;
+    void emitCompareOperatorDefinitions(Formatter& out) const;
+
+  private:
     struct Layout {
         size_t offset;
         size_t align;

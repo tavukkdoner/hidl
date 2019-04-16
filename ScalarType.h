@@ -45,6 +45,7 @@ struct ScalarType : public Type {
     const ScalarType *resolveToScalarType() const override;
 
     bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const override;
+    bool deepCanCompare(std::unordered_set<const Type*>* visited) const override;
 
     std::string typeName() const override;
     bool isValidEnumStorageType() const;
