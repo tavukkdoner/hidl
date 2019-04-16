@@ -45,6 +45,10 @@ bool ArrayType::deepCanCheckEquality(std::unordered_set<const Type*>* visited) c
     return mElementType->canCheckEquality(visited);
 }
 
+bool ArrayType::deepCanCompare(std::unordered_set<const Type*>* visited) const {
+    return mElementType->canCompare(visited);
+}
+
 const Type* ArrayType::getElementType() const {
     return mElementType.get();
 }
