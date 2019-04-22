@@ -33,6 +33,10 @@ struct DocComment {
 
    private:
     std::string mComment;
+
+    // a doc comment can only be emitted once
+    // TODO(b/37749857): error when not emitted
+    mutable bool mEmitted = false;
 };
 
 struct DocCommentable {
