@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "893ccbf2_464eb08c",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-04-22T22:03:30Z",
+      "side": 0,
+      "message": "This function was made obsolete by this CL:\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/785242\n\nRemoving it here since we need access to the actual field above.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 62,
+        "endLine": 1056,
+        "endChar": 86
+      },
+      "revId": "5046182c46d617ab820fe37158919f1c84df9997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
