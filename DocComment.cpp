@@ -16,6 +16,7 @@
 
 #include "DocComment.h"
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <hidl-util/StringHelper.h>
 
@@ -58,6 +59,9 @@ void DocComment::merge(const DocComment* comment) {
 }
 
 void DocComment::emit(Formatter& out) const {
+    CHECK(!mEmitted);
+    mEmitted = true;
+
     out << "/**\n";
     out.setLinePrefix(" * ");
     out << mComment;
