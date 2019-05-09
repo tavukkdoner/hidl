@@ -37,8 +37,8 @@ void AST::generateFetchSymbol(Formatter &out, const std::string& ifaceName) cons
     out << "HIDL_FETCH_" << ifaceName;
 }
 
-void AST::generateStubImplMethod(Formatter& out, const std::string& className,
-                                 const Method* method) const {
+void AST::generateCppStubImplMethod(Formatter& out, const std::string& className,
+                                    const Method* method) const {
     // ignore HIDL reserved methods -- implemented in IFoo already.
     if (method->isHidlReserved()) {
         return;
@@ -147,7 +147,7 @@ void AST::generateCppImplSource(Formatter& out) const {
     out << "namespace implementation {\n\n";
 
     generateMethods(out, [&](const Method* method, const Interface*) {
-        generateStubImplMethod(out, baseName, method);
+        generateCppStubImplMethod(out, baseName, method);
     });
 
     out.setLinePrefix("//");

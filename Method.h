@@ -99,6 +99,9 @@ struct Method : DocCommentable {
     void emitCppArgSignature(Formatter &out, bool specifyNamespaces = true) const;
     void emitCppResultSignature(Formatter &out, bool specifyNamespaces = true) const;
 
+    void generateJavaReturnType(Formatter& out) const;
+    void generateJavaSignature(Formatter& out) const;
+
     void emitJavaArgSignature(Formatter &out) const;
     void emitJavaResultSignature(Formatter &out) const;
 

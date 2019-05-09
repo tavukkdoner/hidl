@@ -144,6 +144,7 @@ struct AST {
     void generateCppAdapterSource(Formatter& out) const;
 
     void generateJava(Formatter& out, const std::string& limitToType) const;
+    void generateJavaImpl(Formatter& out) const;
     void generateJavaTypes(Formatter& out, const std::string& limitToType) const;
 
     void generateVts(Formatter& out) const;
@@ -270,8 +271,9 @@ struct AST {
 
     void generateMethods(Formatter& out, const MethodGenerator& gen,
                          bool includeParents = true) const;
-    void generateStubImplMethod(Formatter& out, const std::string& className,
-                                const Method* method) const;
+    void generateCppStubImplMethod(Formatter& out, const std::string& className,
+                                   const Method* method) const;
+    void generateJavaStubImplMethod(Formatter& out, const Method* method) const;
     void generatePassthroughMethod(Formatter& out, const Method* method, const Interface* superInterface) const;
     void generateStaticProxyMethodSource(Formatter& out, const std::string& className,
                                          const Method* method, const Interface* superInterface) const;
