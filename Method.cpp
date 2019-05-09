@@ -197,6 +197,25 @@ void Method::generateCppSignature(Formatter &out,
     out << ")";
 }
 
+void Method::generateJavaReturnType(Formatter& out) const {
+    const NamedReference<Type>* elidedReturn = canElideCallback();
+
+    if (elidedReturn == nullptr) {
+        out << "void ";
+    } else {
+        out << elidedReturn->type().getJavaType() << " ";
+    }
+}
+
+void Method::generateJavaSignature(Formatter& out) const {
+    out << "public ";
+    generateJavaReturnType(out);
+
+    out << name() << "(";
+    emitJavaArgSignature(out);
+    out << ")";
+}
+
 static void emitCppArgResultSignature(Formatter& out,
                                       const std::vector<NamedReference<Type>*>& args,
                                       bool specifyNamespaces) {
