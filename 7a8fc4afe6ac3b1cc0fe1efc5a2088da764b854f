@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24633e08_7e2e9db1",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:44:50Z",
+      "side": 1,
+      "message": "Hmmm, these should probably set the enumeration to the default value.\n\nFor instance, if we have:\nenum Foo : int32_t {\n   A \u003d 2;\n};\n\nThen this would emit:\nint32_t a \u003d 0;\n\nI also want to check where implementing these might change the auto-generated Java output.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25545d74_ab39482e",
+        "filename": "Method.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:44:50Z",
+      "side": 1,
+      "message": "nit: Can you avoid the extra space? I think it would make the calling code look slightly better or allow this to be used in more contexts",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c189869_316471ad",
+        "filename": "Method.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:44:50Z",
+      "side": 1,
+      "message": "use these in the Java-generating code as well in a follow-up?",
+      "range": {
+        "startLine": 102,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5548f5_cb62db92",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:44:50Z",
+      "side": 1,
+      "message": "nit: use \u0027cb\u0027 here to be consistent with the other Java code?",
+      "range": {
+        "startLine": 74,
+        "startChar": 51,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
