@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b30fc08c_999efcfd",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-14T01:41:42Z",
+      "side": 1,
+      "message": "Not changing the implementation for now. \n\nb/132655416",
+      "parentUuid": "24633e08_7e2e9db1",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25545d74_ab39482e",
         "filename": "Method.cpp",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a5e96a6a_dc4fcc92",
+        "filename": "Method.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-14T01:41:42Z",
+      "side": 1,
+      "message": "b/132654975",
+      "parentUuid": "5c189869_316471ad",
+      "range": {
+        "startLine": 102,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5394bc6e_f4e54d0e",
         "filename": "generateJavaImpl.cpp",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b6b35e75_cffc9da5",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-14T01:41:42Z",
+      "side": 1,
+      "message": "Used in lines 51-53",
+      "parentUuid": "5394bc6e_f4e54d0e",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f5548f5_cb62db92",
         "filename": "generateJavaImpl.cpp",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2019-05-14T00:44:50Z",
       "side": 1,
       "message": "nit: use \u0027cb\u0027 here to be consistent with the other Java code?",
+      "range": {
+        "startLine": 74,
+        "startChar": 51,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64f36a1_7a705444",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-14T01:41:42Z",
+      "side": 1,
+      "message": "cb is used for custom callback objects. The name _hidl_cb was copied from generateJava.cpp",
+      "parentUuid": "6f5548f5_cb62db92",
       "range": {
         "startLine": 74,
         "startChar": 51,
