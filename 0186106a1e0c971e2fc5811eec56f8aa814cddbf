@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "525315af_49ccd0a0",
+        "filename": "EnumType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T15:40:57Z",
+      "side": 1,
+      "message": "nit: actually omit this since we might just document the current behavior (rather than changing it)",
+      "revId": "0186106a1e0c971e2fc5811eec56f8aa814cddbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
