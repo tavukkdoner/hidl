@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "5394bc6e_f4e54d0e",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T01:05:03Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f5548f5_cb62db92",
         "filename": "generateJavaImpl.cpp",
         "patchSetId": 2
