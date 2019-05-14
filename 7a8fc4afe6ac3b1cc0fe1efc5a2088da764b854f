@@ -91,6 +91,52 @@
       "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e913bbf7_6abf28a2",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:56:15Z",
+      "side": 1,
+      "message": "nit: use\n\nout.join(method-\u003eresults().begin(), method-\u003eresults().end(), \",\", [\u0026] {\n    out \u003c\u003c arg-\u003ename();\n});",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46844577_edc36cdf",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-14T00:56:15Z",
+      "side": 1,
+      "message": "nit: use \u0027.at\u0027 here (or CHECK size) so that there won\u0027t be undefined behavior if there is only one result",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "7a8fc4afe6ac3b1cc0fe1efc5a2088da764b854f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
