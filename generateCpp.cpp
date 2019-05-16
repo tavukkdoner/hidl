@@ -332,10 +332,8 @@ void AST::generateInterfaceHeader(Formatter& out) const {
                 << "(";
             method->emitCppArgSignature(out, true /* specify namespaces */);
             out << ")";
-            if (method->isHidlReserved()) {
-                if (!isIBase()) {
-                    out << " override";
-                }
+            if (method->isHidlReserved() && !isIBase()) {
+                out << " override";
             } else {
                 out << " = 0";
             }
