@@ -132,7 +132,9 @@ struct Coordinator {
     status_t enforceRestrictionsOnPackage(const FQName& fqName,
                                           Enforce enforcement = Enforce::FULL) const;
 
-private:
+    void parseOptions(int, char**, std::string, std::function<void(int, char*)> f);
+
+  private:
     static bool MakeParentHierarchy(const std::string &path);
 
     enum class HashStatus {
