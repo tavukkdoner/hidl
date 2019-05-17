@@ -16,6 +16,8 @@
 
 #define LOG_TAG "libhidl-gen-utils"
 
+#include <vector>
+
 #include <gtest/gtest.h>
 
 #include <ConstantExpression.h>
@@ -33,6 +35,8 @@
 namespace android {
 
 class HidlGenHostTest : public ::testing::Test {};
+
+class HidlGenHostDeathTest : public ::testing::Test {};
 
 TEST_F(HidlGenHostTest, CoordinatorTest) {
     Coordinator coordinator;
@@ -105,6 +109,86 @@ TEST_F(HidlGenHostTest, LocationTest) {
     EXPECT_LT(b, c);
     EXPECT_LT(a, c);
     EXPECT_FALSE(Location::inSameFile(a, other));
+}
+
+TEST_F(HidlGenHostTest, CoordinatorRootPathTest) {
+    // Test that rootPath is set correctly
+    Coordinator coordinator;
+
+    std::vector<char*> options = {(char*)"hidl-gen", (char*)"-p", (char*)"~/"};
+    coordinator.parseOptions(options.size(), options.data(), "", [&](int res, char* arg) {
+        (void)arg;
+        (void)res;
+        // Coordinator should always handle -p
+        FAIL() << "Coordinator should handle -p";
+    });
+
+    EXPECT_EQ(coordinator.getRootPath(), "~/");
+}
+
+TEST_F(HidlGenHostDeathTest, CoordinatorTooManyRootPathsTest) {
+    // Test that cannot set multiple rootPaths
+    Coordinator coordinator;
+
+    std::vector<char*> options = {(char*)"hidl-gen", (char*)"-p", (char*)"~/", (char*)"-p",
+                                  (char*)"."};
+    EXPECT_DEATH(coordinator.parseOptions(options.size(), options.data(), "",
+                                          [&](int res, char* arg) {
+                                              (void)arg;
+                                              (void)res;
+                                              // Coordinator should always handle -p
+                                              FAIL() << "Coordinator should handle -p";
+                                          }),
+                 "ERROR: -p <root path> can only be specified once.");
+}
+
+TEST_F(HidlGenHostTest, CoordinatorNoDefaultRootTest) {
+    // Test that overrides default root paths without specifying new roots
+    Coordinator coordinator;
+
+    std::vector<char*> options = {(char*)"hidl-gen", (char*)"-R"};
+    coordinator.parseOptions(options.size(), options.data(), "", [&](int res, char* arg) {
+        (void)arg;
+        (void)res;
+        // Coordinator should always handle -R
+        FAIL() << "Coordinator should handle -R";
+    });
+
+    // android.hardware is a default path. with -R specified it should not be set
+    std::string root;
+    EXPECT_NE(::android::OK, coordinator.getPackagePath(FQName("android.hardware.tests.Baz", "1.0"),
+                                                        false, false, &root));
+    EXPECT_EQ("", root);
+}
+
+TEST_F(HidlGenHostTest, CoordinatorCustomArgParseTest) {
+    // Test custom args are sent to the function
+    Coordinator coordinator;
+
+    std::string optstring = "xy:";
+    std::vector<char*> options = {(char*)"hidl-gen", (char*)"-y", (char*)"yvalue", (char*)"-x"};
+
+    bool xCalled = false;
+    bool yCalled = false;
+    coordinator.parseOptions(options.size(), options.data(), optstring, [&](int res, char* arg) {
+        switch (res) {
+            case 'x': {
+                EXPECT_STREQ(arg, NULL);
+                xCalled = true;
+                break;
+            }
+            case 'y': {
+                EXPECT_STREQ(arg, (char*)"yvalue");
+                yCalled = true;
+                break;
+            }
+            default: { FAIL() << "Coordinator sent invalid param " << (char)res; }
+        }
+    });
+
+    // Ensure the function was called with both x and y
+    EXPECT_TRUE(xCalled);
+    EXPECT_TRUE(yCalled);
 }
 
 int main(int argc, char **argv) {
