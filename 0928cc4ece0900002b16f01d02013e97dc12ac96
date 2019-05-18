@@ -122,6 +122,76 @@
     },
     {
       "key": {
+        "uuid": "9a34432f_0be310ca",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T19:33:01Z",
+      "side": 1,
+      "message": "Talked to mneel offline. This starts to get complicated b/c you have to support \u0027-randroid...\u0027 options which are... somewhat ambiguous actually coupled with the default paths. Either way is fine. We should probably move to an arg parsing library in the future.",
+      "parentUuid": "0d0c6249_16f03e88",
+      "range": {
+        "startLine": 135,
+        "startChar": 48,
+        "endLine": 135,
+        "endChar": 81
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7b14140_bc8edcda",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T19:33:01Z",
+      "side": 1,
+      "message": "make const\u0026",
+      "range": {
+        "startLine": 135,
+        "startChar": 48,
+        "endLine": 135,
+        "endChar": 51
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcba161e_bc850039",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T19:33:01Z",
+      "side": 1,
+      "message": "rename f to handleArg or similar",
+      "range": {
+        "startLine": 135,
+        "startChar": 80,
+        "endLine": 135,
+        "endChar": 81
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8b94974_8e7785ff",
         "filename": "main.cpp",
         "patchSetId": 1
