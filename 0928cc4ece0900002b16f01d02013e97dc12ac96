@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8366933f_60c665f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "overall, great change! This will be convenient for the linter and perhaps also for other projects. Thanks!",
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be3817cd_6980b8ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "add description of why this change is being made",
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14321491_9fb65776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "you can put the bug number here if you want (since they are related)",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff4ebd0_fd6adb1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "nit: consider adding some test cases for this in \u0027hidl_error_test\u0027 (e.g. specifying two root paths, etc..). I\u0027ve been gradually adding more coverage, but we still have a ways to go.",
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1131c9da_5c019722",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "add arg names",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0c6249_16f03e88",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "Maybe use existing calling convention instead of lambda since it will be more familiar to people and doesn\u0027t require defining new types e.g.:\n\n// same semantics as getopt\nint parseOptions(int argc, char** argv, const char* optstring);\n\nint Coordinator::parseOptions(int argc, char** argv, const char* optstring) {\n    int res \u003d getopt(...common options...);\n    switch (res) ...\n        ...\n    // for \u0027?\u0027 case\n    return getopt(argc, argv, optstring);\n}\n\n(sorry, I was misremembering this pattern before)",
+      "range": {
+        "startLine": 135,
+        "startChar": 48,
+        "endLine": 135,
+        "endChar": 81
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b94974_8e7785ff",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "Verbose should be a common option",
+      "range": {
+        "startLine": 1277,
+        "startChar": 28,
+        "endLine": 1277,
+        "endChar": 38
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15432bcd_ce701832",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-18T01:17:43Z",
+      "side": 1,
+      "message": "Depfile also (for instance, if we want to use the linter as part of the build)",
+      "range": {
+        "startLine": 1282,
+        "startChar": 28,
+        "endLine": 1282,
+        "endChar": 38
+      },
+      "revId": "0928cc4ece0900002b16f01d02013e97dc12ac96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
