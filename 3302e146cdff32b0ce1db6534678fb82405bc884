@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f959689e_00fd35c9",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "nit: good might be ambiguous, might just say \"reset global state for getopt\" or similar",
+      "range": {
+        "startLine": 948,
+        "startChar": 36,
+        "endLine": 948,
+        "endChar": 40
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4741fab_b2a548d9",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "nit: is",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 36
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a864716f_fcb9f375",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "is this separate class needed? Can\u0027t just use HidlGenHostTest everywhere?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b64071f_a28b9cf0",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "potentially dangerous since these strings may be read-only.",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c3e180_87a75d41",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "nit: code here typically just says \"int /*res*/\" for cases like this",
+      "range": {
+        "startLine": 119,
+        "startChar": 69,
+        "endLine": 119,
+        "endChar": 87
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ebff06_1da0713e",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "nit: user lower-level call getPackageRoot (there are less reasons it could go wrong)",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfd1148_4525a43f",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T21:36:12Z",
+      "side": 1,
+      "message": "expected, actual (everywhere), also s/NULL/nullptr/",
+      "range": {
+        "startLine": 176,
+        "startChar": 29,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
