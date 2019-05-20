@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b013e363_1840c86c",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T18:47:36Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 951,
+        "startChar": 4,
+        "endLine": 951,
+        "endChar": 7
+      },
+      "revId": "911fc6b45483d941f095202375f2915cdbe19e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c015c5f_6f65b0e8",
+        "filename": "Coordinator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T18:47:36Z",
+      "side": 1,
+      "message": "comment that this is the same format as for optarg?",
+      "range": {
+        "startLine": 135,
+        "startChar": 64,
+        "endLine": 135,
+        "endChar": 71
+      },
+      "revId": "911fc6b45483d941f095202375f2915cdbe19e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a6394b8_4c9216d4",
+        "filename": "Coordinator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T18:47:36Z",
+      "side": 1,
+      "message": "can you say optarg here? also maybe specify what happens if \u0027int\u0027 is not expecting an arg",
+      "range": {
+        "startLine": 136,
+        "startChar": 52,
+        "endLine": 136,
+        "endChar": 57
+      },
+      "revId": "911fc6b45483d941f095202375f2915cdbe19e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0704520b_efdc498b",
+        "filename": "Coordinator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-20T18:47:36Z",
+      "side": 1,
+      "message": "can you say \u0027int opt\u0027 here? One thing you might consider is adding above so that there is a place to go to to reference the documentation:\n\n// ...\nusing HandleArg \u003d std::function\u003c...\u003e;",
+      "range": {
+        "startLine": 136,
+        "startChar": 47,
+        "endLine": 136,
+        "endChar": 50
+      },
+      "revId": "911fc6b45483d941f095202375f2915cdbe19e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
