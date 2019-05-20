@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1666dfb5_513686ae",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f959689e_00fd35c9",
+      "range": {
+        "startLine": 948,
+        "startChar": 36,
+        "endLine": 948,
+        "endChar": 40
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4741fab_b2a548d9",
         "filename": "Coordinator.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d2b46417_5f3273f6",
+        "filename": "Coordinator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4741fab_b2a548d9",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 36
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a864716f_fcb9f375",
         "filename": "test/host_test/main.cpp",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-20T21:36:12Z",
       "side": 1,
       "message": "is this separate class needed? Can\u0027t just use HidlGenHostTest everywhere?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52eaa5d3_7673ccc4",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "It\u0027s recommended to have death tests in a separate test suite.\nhttps://github.com/google/googletest/blob/master/googletest/docs/advanced.md#death-test-naming",
+      "parentUuid": "a864716f_fcb9f375",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "88eb656e_93435275",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b64071f_a28b9cf0",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6c3e180_87a75d41",
         "filename": "test/host_test/main.cpp",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "519b2edd_2acf2c7b",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c3e180_87a75d41",
+      "range": {
+        "startLine": 119,
+        "startChar": 69,
+        "endLine": 119,
+        "endChar": 87
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ab6251dc_b7092e96",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ebff06_1da0713e",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bfd1148_4525a43f",
         "filename": "test/host_test/main.cpp",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624639f5_804b3c36",
+        "filename": "test/host_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-20T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfd1148_4525a43f",
+      "range": {
+        "startLine": 176,
+        "startChar": 29,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "3302e146cdff32b0ce1db6534678fb82405bc884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
