@@ -210,4 +210,24 @@ status_t parseFile(AST* ast, std::unique_ptr<FILE, std::function<void(FILE *)>> 
     return OK;
 }
 
+status_t parseString(AST* ast, const char* halInput) {
+    yyscan_t scanner;
+    yylex_init(&scanner);
+
+    YY_BUFFER_STATE buf;
+    buf = yy_scan_string(halInput, scanner);
+
+    Scope* scopeStack = ast->getRootScope();
+    int res = yy::parser(scanner, ast, &scopeStack).parse();
+
+    yy_delete_buffer(buf, scanner);
+    yylex_destroy(scanner);
+
+    if (res != 0 || ast->syntaxErrors() != 0) {
+        return UNKNOWN_ERROR;
+    }
+
+    return OK;
+}
+
 }  // namespace android
