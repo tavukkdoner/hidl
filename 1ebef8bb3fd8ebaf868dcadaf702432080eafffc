@@ -1,0 +1,820 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a98028df_a17f4b5b",
+        "filename": "lint/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "is this necessary? (same below)",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796149bf_7ccfdf47",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: we could consider starting to put \"#pragma once\" here to avoid collisions/possible problems.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9818a0a7_8c297217",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab21d5ed_b907ccc2",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d22394_95b139e9",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debfa3d5_838d75d9",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "DISALLOW_COPY_AND_ASSIGN (same elsewhere)",
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1897a4e_47122494",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: this would be nice for HIDL in general (if it were in libhidl-gen-host-utils for instance), but here, since it only needs to be used in hidl-lint main.cpp, it might be easier to avoid complexity\n\n(note later comments in lint file, maybe this should be changed to help create \u0027Lint\u0027 objects neatly instead)",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d2b966_645f40a4",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "probably not since you only ever want to exit from main (random bits of code doing the lints shouldn\u0027t make a decision about whether they want to exit or not)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17490f7a_b62b11fd",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: all these plural types get confusing. May be more clear to use the underlying type",
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7307897_2bd66103",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "spacing",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9dee1f_e74417cb",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "This list will get hard to maintain in the future. You might consider having each lint file add itself to this list (or a similar list) so that you don\u0027t have to remember to update things in both places.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4442a9_dbac33ca",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "here and below, for duplicated parts, this is duplicated in hidl-gen main.cpp and here. Move to coordinator?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15876955_c95b969f",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "unreachable (etc, but maybe std::cerr should be used here instead)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b5d4cc_894555a9",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "this could be omitted since appendPackageInterfacesToVector is always called",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbda55df_b2e5cc68",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "check if nullptr",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 12
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adbac0e0_40f77d93",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab96ddf2_43d8df39",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026 (this is the type of thing why I find plural T for vector\u003cT\u003e problematic)",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3f5ecc_018a91d7",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "I guess with DISALLOW_COPY_AND_ASSIGN, you\u0027ll have to use something like std::make_move_iterator here which gets quite complicated.\n\nMaybe consider having the lintFunction be of type \"void(*)(const AST\u0026, std::vector\u003cLint\u003e* lints)\", and lint functions would be expected to only add additional errors",
+      "range": {
+        "startLine": 121,
+        "startChar": 40,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e741cfa_96b1a0cf",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84113583_85e24b8f",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "so I mean, since LINT_ERROR is only used in this one place, I don\u0027t think it necessarily justifies having a lint-specific error class",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da068d2_f1199185",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: ONEWAY | TWOWAY",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e86756b_8d2a346d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: incl \u0027oneway\u0027 in name",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1fa4ff_f2c34ce1",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: consider const\u0026, since the client code should probably know whether it is null or not",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2bdb34_db9b8c5e",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "isIBase is a more explicit/portable",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 57
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0166cc_f2279102",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "consider using InterfaceMethodType as a bitfield here (for instance lines 71..80 could be collapsed into \u0027return onewayType;\u0027)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3921ceef_2748f099",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "this branch can be deleted (I think there may be a bug here actually, shouldn\u0027t includeParentMethods be considered?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26cf690_3a588533",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "and this could be:\n\nonewayType |\u003d getInterfaceType(iface-\u003esuperType(), true);",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4440dc0d_de0506df",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: {} here to be explicit, although this won\u0027t matter if you make the std::vector an out param",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fe2b97_fa2b0193",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "nit: check this is nullptr instead of calling isInterface separately above",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3415abd2_d310890d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "this branch doesn\u0027t need parentType, although, maybe it should?",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc318a2e_2ed38530",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "How can main/flags control the level of this lint in the future?",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cfa8e72_d9975e1d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "this is for instance where I could see a lint class object becoming more useful:\n\nLint myLint \u003d LINT(..., iface-\u003elocation()) \u003c\u003c iface-\u003etypeName()\n    \u003c\u003c \" has both ...\";\nreturn {myLint};\n\n(since you will otherwise be adding a bunch of strings, and they tend to get squished on the RHS)",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14522007_3d6d521f",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "also add why (I can give you a description if you want)",
+      "range": {
+        "startLine": 103,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 89
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a533423_5bc56c70",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "parentType MIXED \u003d\u003e lint would have hit on the parent interface",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ffc3d9_265c22e0",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "non-",
+      "range": {
+        "startLine": 115,
+        "startChar": 78,
+        "endLine": 115,
+        "endChar": 81
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53f1d387_84d54cbe",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-22T16:59:54Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 68
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
