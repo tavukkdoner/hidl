@@ -943,6 +943,23 @@ bool Coordinator::MakeParentHierarchy(const std::string &path) {
     return true;
 }
 
+std::string Coordinator::getOptionsUsageString() {
+    return "[-p <root path>] (-r <interface root>)+ [-R] [-v] [-d <depfile>]";
+}
+
+std::string Coordinator::getOptionsDetailString(const std::string& indent) {
+    std::string detailString;
+    detailString +=
+            indent + "-p <root path>: Android build root, defaults to $ANDROID_BUILD_TOP or pwd.\n";
+    detailString += indent + "-R: Do not add default package roots if not specified in -r.\n";
+    detailString +=
+            indent + "-r <package:path root>: E.g., android.hardware:hardware/interfaces.\n";
+    detailString += indent + "-v: verbose output.";
+    detailString += indent + "-d <depfile>: location of depfile to write to.\n";
+
+    return detailString;
+}
+
 void Coordinator::parseOptions(int argc, char** argv, const std::string& options,
                                const HandleArg& handleArg) {
     // reset global state for getopt
