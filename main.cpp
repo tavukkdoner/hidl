@@ -1233,10 +1233,8 @@ static const std::vector<OutputHandler> kFormats = {
 // clang-format on
 
 static void usage(const char *me) {
-    fprintf(stderr,
-            "usage: %s [-p <root path>] -o <output path> -L <language> [-O <owner>] (-r <interface "
-            "root>)+ [-R] [-v] [-d <depfile>] FQNAME...\n\n",
-            me);
+    fprintf(stderr, "usage: %s -o <output path> -L <language> [-O <owner>] %s FQNAME...\n\n", me,
+            Coordinator::getOptionsUsageString().c_str());
 
     fprintf(stderr,
             "Process FQNAME, PACKAGE(.SUBPACKAGE)*@[0-9]+.[0-9]+(::TYPE)?, to create output.\n\n");
@@ -1248,11 +1246,7 @@ static void usage(const char *me) {
     }
     fprintf(stderr, "         -O <owner>: The owner of the module for -Landroidbp(-impl)?.\n");
     fprintf(stderr, "         -o <output path>: Location to output files.\n");
-    fprintf(stderr, "         -p <root path>: Android build root, defaults to $ANDROID_BUILD_TOP or pwd.\n");
-    fprintf(stderr, "         -R: Do not add default package roots if not specified in -r.\n");
-    fprintf(stderr, "         -r <package:path root>: E.g., android.hardware:hardware/interfaces.\n");
-    fprintf(stderr, "         -v: verbose output.\n");
-    fprintf(stderr, "         -d <depfile>: location of depfile to write to.\n");
+    fprintf(stderr, "%s", Coordinator::getOptionsDetailString("         ").c_str());
 }
 
 // hidl is intentionally leaky. Turn off LeakSanitizer by default.
