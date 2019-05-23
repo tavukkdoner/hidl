@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b3ead42_4c5ae68b",
+        "filename": "lint/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Yes, AST.h requires it. libhidl-gen-ast includes this but Soong is unable to find hidl-hash/Hash.h without adding that line.",
+      "parentUuid": "a98028df_a17f4b5b",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796149bf_7ccfdf47",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdac893_1bd1d7b8",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796149bf_7ccfdf47",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "807287ae_b57a2bf7",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9818a0a7_8c297217",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab21d5ed_b907ccc2",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3627ddd_a90ed2af",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab21d5ed_b907ccc2",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d36fde40_413e8234",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d22394_95b139e9",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "debfa3d5_838d75d9",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -131,6 +251,24 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72025a8d_13f145c5",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "debfa3d5_838d75d9",
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "ef01f584_cebfd756",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1897a4e_47122494",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d2b966_645f40a4",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "a4333592_ce761037",
+        "filename": "lint/Lint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d2b966_645f40a4",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17490f7a_b62b11fd",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -194,6 +380,24 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7554ac89_56561c74",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17490f7a_b62b11fd",
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "d1db52a7_38254be4",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "this code has been deleted.",
+      "parentUuid": "e7307897_2bd66103",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d9dee1f_e74417cb",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -240,6 +468,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7a646d_0f1731cf",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9dee1f_e74417cb",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "e9e0893a_2685133c",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Since this involves modifying hidl-gen code I thought it would be beyond the scope of this CL. b/133368829.",
+      "parentUuid": "eb4442a9_dbac33ca",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15876955_c95b969f",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -286,6 +562,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e78bde3_f220cad0",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15876955_c95b969f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -312,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "6ee4e299_97747d0e",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b5d4cc_894555a9",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbda55df_b2e5cc68",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -332,6 +656,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d717f492_ea2bc55b",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbda55df_b2e5cc68",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 12
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -358,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "b959dddb_88358731",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbac0e0_40f77d93",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab96ddf2_43d8df39",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -378,6 +750,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da043473_b5708b1d",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Line removed. Simply calling `lintFunction(ast, errors)` now.",
+      "parentUuid": "ab96ddf2_43d8df39",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -404,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "d1c32cb3_78f88c9f",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3f5ecc_018a91d7",
+      "range": {
+        "startLine": 121,
+        "startChar": 40,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e741cfa_96b1a0cf",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -424,6 +844,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe63f562_fa54c5cb",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e741cfa_96b1a0cf",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 13
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -450,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "dffededf_7a126011",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84113583_85e24b8f",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da068d2_f1199185",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -473,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "eb857433_47f625bf",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da068d2_f1199185",
+      "range": {
+        "startLine": 27,
+        "startChar": 69,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e86756b_8d2a346d",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -493,6 +985,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a3ac4a_1592d36d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "changed to getInterfaceOnewayType. Let me know if you have better ideas.",
+      "parentUuid": "6e86756b_8d2a346d",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -542,6 +1058,54 @@
     },
     {
       "key": {
+        "uuid": "8720114d_db94571c",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "iface-\u003esuperType() is also a `const Interface*` so a pointer is better in my opinion. However, I will remove this check since nothing should be calling this function with a nullptr.",
+      "parentUuid": "2d1fa4ff_f2c34ce1",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ecd6764_4c66100d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2bdb34_db9b8c5e",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 57
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0166cc_f2279102",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -565,6 +1129,30 @@
     },
     {
       "key": {
+        "uuid": "dcb793e3_60e30ec7",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0166cc_f2279102",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3921ceef_2748f099",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -576,6 +1164,30 @@
       "writtenOn": "2019-05-22T16:59:54Z",
       "side": 1,
       "message": "this branch can be deleted (I think there may be a bug here actually, shouldn\u0027t includeParentMethods be considered?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77e4e06_18913bf3",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "We need this branch since there are empty interfaces that just inherit from parents.\n`android.hardware.tests.foo@1.0::IMyTypes` and `android.hardware.tests.baz@1.0::IQuux` are examples. \n\nGood catch on the includeParentMethods though. Added that in.",
+      "parentUuid": "3921ceef_2748f099",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -611,6 +1223,30 @@
     },
     {
       "key": {
+        "uuid": "f4e87f36_1ece7b15",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26cf690_3a588533",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4440dc0d_de0506df",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -634,6 +1270,30 @@
     },
     {
       "key": {
+        "uuid": "f34c9924_8968f186",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Since the function now takes the vector as input, this is no longer relevant.",
+      "parentUuid": "4440dc0d_de0506df",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1fe2b97_fa2b0193",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -645,6 +1305,30 @@
       "writtenOn": "2019-05-22T16:59:54Z",
       "side": 1,
       "message": "nit: check this is nullptr instead of calling isInterface separately above",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8a77fd_78779232",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I need to null check here since `ast-\u003eisInterface()` is true, this should not be null. Maybe a CHECK?",
+      "parentUuid": "b1fe2b97_fa2b0193",
       "range": {
         "startLine": 91,
         "startChar": 21,
@@ -680,6 +1364,30 @@
     },
     {
       "key": {
+        "uuid": "f4b7db95_f92e8014",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "No it doesn\u0027t. If an interface is mixed we want to flag that to the user regardless of what the parent is doing. \n\nIf it is not mixed, then we care about what type the parent is. (to ensure the interface matches the parent).",
+      "parentUuid": "3415abd2_d310890d",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc318a2e_2ed38530",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -691,6 +1399,30 @@
       "writtenOn": "2019-05-22T16:59:54Z",
       "side": 1,
       "message": "How can main/flags control the level of this lint in the future?",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52003257_ae7971b1",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "So I was thinking that WARNING is the level of this lint. Then based on the flags, main.cpp (or wherever the lints are being printed) would decided whether or not to print this lint. \n\nWe can make the WARNING/ERROR more granular at a later date if we want more granularity with the flags. It would just involve adding more fields to the enum.",
+      "parentUuid": "bc318a2e_2ed38530",
       "range": {
         "startLine": 101,
         "startChar": 30,
@@ -726,6 +1458,30 @@
     },
     {
       "key": {
+        "uuid": "61147bb1_32a82a0d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cfa8e72_d9975e1d",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14522007_3d6d521f",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -737,6 +1493,30 @@
       "writtenOn": "2019-05-22T16:59:54Z",
       "side": 1,
       "message": "also add why (I can give you a description if you want)",
+      "range": {
+        "startLine": 103,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 89
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b609bf0a_93e5d8fd",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Could you provide me with a description of this and the other lint?",
+      "parentUuid": "14522007_3d6d521f",
       "range": {
         "startLine": 103,
         "startChar": 51,
@@ -772,6 +1552,30 @@
     },
     {
       "key": {
+        "uuid": "15d3222c_c568feae",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a533423_5bc56c70",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5ffc3d9_265c22e0",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -795,6 +1599,30 @@
     },
     {
       "key": {
+        "uuid": "cf6a2943_7225b2a5",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ffc3d9_265c22e0",
+      "range": {
+        "startLine": 115,
+        "startChar": 78,
+        "endLine": 115,
+        "endChar": 81
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53f1d387_84d54cbe",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -806,6 +1634,30 @@
       "writtenOn": "2019-05-22T16:59:54Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 68
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fbb21ea_38aec907",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-23T02:40:34Z",
+      "side": 1,
+      "message": "Could you provide me with this information?",
+      "parentUuid": "53f1d387_84d54cbe",
       "range": {
         "startLine": 116,
         "startChar": 44,
