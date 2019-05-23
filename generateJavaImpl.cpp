@@ -57,24 +57,9 @@ void AST::generateJavaImpl(Formatter& out) const {
             const bool needsCallback = method->results().size() > 1;
 
             out << "@Override\npublic ";
-            if (returnsValue && !needsCallback) {
-                out << method->results()[0]->type().getJavaType();
-            } else {
-                out << "void";
-            }
+            method->emitJavaSignature(out);
 
-            out << " " << method->name() << "(";
-            method->emitJavaArgSignature(out);
-
-            if (needsCallback) {
-                if (!method->args().empty()) {
-                    out << ", ";
-                }
-
-                out << method->name() << "Callback _hidl_cb";
-            }
-
-            out << ")\n";
+            out << "\n";
             out.indent([&] {
                 out.indent();
                 out << "throws android.os.RemoteException {\n";
