@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f3d66df_60bce637",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T22:17:59Z",
+      "side": 1,
+      "message": "I thought that might be harder to do since I\u0027d have to keep a copy of pre CL code and then check against post CL. This ensures functionality is fine.",
+      "parentUuid": "18984146_a9c24c50",
+      "revId": "06e68dc0e323779850173b1a4e650246b94b6443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "100233df_c3fef8ea",
         "filename": "generateJavaImpl.cpp",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "06e68dc0e323779850173b1a4e650246b94b6443",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a34cfc1_3be20552",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T22:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "100233df_c3fef8ea",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "06e68dc0e323779850173b1a4e650246b94b6443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
