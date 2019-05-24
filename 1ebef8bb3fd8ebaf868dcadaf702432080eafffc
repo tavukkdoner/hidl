@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5703979c_83c67d0e",
+        "filename": "lint/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "Ah, just for the headers, libhidl-gen-ast should have export_shared_lib_headers with this. Can you add it in another CL? I can\u0027t think of a way to remove the dependency",
+      "parentUuid": "6b3ead42_4c5ae68b",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796149bf_7ccfdf47",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -530,6 +554,30 @@
       "side": 1,
       "message": "Since this involves modifying hidl-gen code I thought it would be beyond the scope of this CL. b/133368829.",
       "parentUuid": "eb4442a9_dbac33ca",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f961a3_7490b42b",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "e9e0893a_2685133c",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -1106,6 +1154,30 @@
     },
     {
       "key": {
+        "uuid": "0910eec0_239421d2",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "We *should* be using \u0027\u0026\u0027 everywhere that we know the type can\u0027t be null in hidl-gen. This poor practice has caused b/37749857, and it would be fixed (and some other insanity) by using \u0027\u0026\u0027 more.",
+      "parentUuid": "8720114d_db94571c",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc0166cc_f2279102",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -1341,6 +1413,30 @@
     },
     {
       "key": {
+        "uuid": "cd925a24_fc4216c8",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "What I mean is, delete the \u0027isInterface check\u0027 and add this instead, then no CHECK is needed (it is a nit):\n\nconst Interface* iface \u003d ast-\u003egetInterface();\nif (iface \u003d\u003d nullptr) {\n    // No interfaces so no oneway methods.\n    return;\n}",
+      "parentUuid": "ed8a77fd_78779232",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3415abd2_d310890d",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -1376,6 +1472,30 @@
       "side": 1,
       "message": "No it doesn\u0027t. If an interface is mixed we want to flag that to the user regardless of what the parent is doing. \n\nIf it is not mixed, then we care about what type the parent is. (to ensure the interface matches the parent).",
       "parentUuid": "3415abd2_d310890d",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae8e66e_14e8bbf1",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "parentType is not used inside of this if-statement (only inside of the else branch)",
+      "parentUuid": "f4b7db95_f92e8014",
       "range": {
         "startLine": 99,
         "startChar": 8,
@@ -1432,6 +1552,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc853b3_e3dae45a",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "+1, I think we may also need user studies for this",
+      "parentUuid": "52003257_ae7971b1",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1517,6 +1661,30 @@
       "side": 1,
       "message": "Could you provide me with a description of this and the other lint?",
       "parentUuid": "14522007_3d6d521f",
+      "range": {
+        "startLine": 103,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 89
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa24400_c139075b",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "Also add something like this:\n\n\"Since a function being oneway/non-oneway has large implications on the threading model and how client code needs to call an interface, it can be confusing/problematic when similar looking calls to the same interface result in wildly different behavior.\"",
+      "parentUuid": "b609bf0a_93e5d8fd",
       "range": {
         "startLine": 103,
         "startChar": 51,
@@ -1658,6 +1826,30 @@
       "side": 1,
       "message": "Could you provide me with this information?",
       "parentUuid": "53f1d387_84d54cbe",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 68
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80348cd_9c031b1d",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:45:29Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "9fbb21ea_38aec907",
       "range": {
         "startLine": 116,
         "startChar": 44,
