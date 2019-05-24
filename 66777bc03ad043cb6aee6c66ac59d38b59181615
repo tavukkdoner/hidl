@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "178eb459_5401876f",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "I would say CHECK superType is non-null here to avoid UB/coupling w/ isIBase.",
+      "range": {
+        "startLine": 50,
+        "startChar": 62,
+        "endLine": 50,
+        "endChar": 79
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5baed481_e0d1f1a5",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "nit: I would omit this comment:\n- implicit const cast is also bad, but these are explicit const casts ;)\n- const cast is bad, but more important for comment is why, why are they bad? and why is this code being written here? it\u0027s just because of convenience/interface of getopt.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809c7a37_d3d672b6",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "nit: always use C++-style casts (this way, you get an error if the compiler does a reinterpret_cast but you only wanted a const_cast etc...)",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8825260f_92aa4768",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "do { \\\n... \\\n} while (false)\n\nThis pattern should always be used here so that the compiler requires a semicolon. This ensures that you can change the macro into a function, and no dependent code (which is missing a semicolon) will crash. In this case, it probably doesn\u0027t actually matter, but it is so ingrained into C culture that I must comment. :)",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04d80db_4709a02f",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "You can also \"\u003c\u003c customToString(errors)\" here in the future.",
+      "range": {
+        "startLine": 82,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbe1fb16_d564a330",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T22:04:58Z",
+      "side": 1,
+      "message": "If there are 0 errors, this will segfault.\nIf there are \u003e1 errors, this may clutter the output.\n\nConsider adding (not sure of a cleaner way):\n\nif (errors.size() !\u003d 1) break;",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "66777bc03ad043cb6aee6c66ac59d38b59181615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
