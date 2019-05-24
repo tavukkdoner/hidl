@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18984146_a9c24c50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T21:45:16Z",
+      "side": 1,
+      "message": "nit: you can also diff code in out/soong/.intermediates/\u003cpath to module\u003e/\u003cmodule name\u003e if you want to check this doesn\u0027t change the output.",
+      "revId": "06e68dc0e323779850173b1a4e650246b94b6443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100233df_c3fef8ea",
+        "filename": "generateJavaImpl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T21:45:16Z",
+      "side": 1,
+      "message": "nit: move to line 70 where used",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "06e68dc0e323779850173b1a4e650246b94b6443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
