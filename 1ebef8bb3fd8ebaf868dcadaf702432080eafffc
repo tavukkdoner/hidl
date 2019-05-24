@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fd562544_91d28011",
+        "filename": "lint/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "aosp/970828\n\nKeeping this unresolved so I remember to remove libhidl-gen-hash from here (once the other CL is merged)",
+      "parentUuid": "5703979c_83c67d0e",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796149bf_7ccfdf47",
         "filename": "lint/Lint.h",
         "patchSetId": 1
@@ -1178,6 +1202,30 @@
     },
     {
       "key": {
+        "uuid": "4d12ed0e_a4a8485f",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0910eec0_239421d2",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0166cc_f2279102",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -1269,6 +1317,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b88710_7eadcb53",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77e4e06_18913bf3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1437,6 +1509,30 @@
     },
     {
       "key": {
+        "uuid": "66e71ae4_87611128",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd925a24_fc4216c8",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3415abd2_d310890d",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -1505,6 +1601,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c411f336_329bfb71",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae8e66e_14e8bbf1",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -1697,6 +1817,30 @@
     },
     {
       "key": {
+        "uuid": "38d738db_018a8bb5",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa24400_c139075b",
+      "range": {
+        "startLine": 103,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 89
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a533423_5bc56c70",
         "filename": "lint/onewayLint.cpp",
         "patchSetId": 1
@@ -1859,6 +2003,30 @@
       "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c6a888_1e68ae52",
+        "filename": "lint/onewayLint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T20:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80348cd_9c031b1d",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 68
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
