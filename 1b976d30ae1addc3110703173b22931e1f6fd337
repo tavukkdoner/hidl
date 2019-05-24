@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3ac6398_22126eb3",
+        "filename": "Coordinator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:59:50Z",
+      "side": 1,
+      "message": "consider changing all of this to pass \u0027Formatter\u0026\u0027 instead (where the formatter would be constructed to be stderr). Formatter handles indent quite nicely, and it\u0027s a shame to have to rebuild that functionality here.",
+      "range": {
+        "startLine": 145,
+        "startChar": 46,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "1b976d30ae1addc3110703173b22931e1f6fd337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7e5d02_4b79815a",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T00:59:50Z",
+      "side": 1,
+      "message": "consider making this a separate CL and putting the lint one on top of this (faster merging). The lint CL is largely independent of this as is",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 80
+      },
+      "revId": "1b976d30ae1addc3110703173b22931e1f6fd337",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
