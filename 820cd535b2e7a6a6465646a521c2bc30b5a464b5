@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2de67bb_0404951b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T01:23:25Z",
+      "side": 1,
+      "message": "./",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "820cd535b2e7a6a6465646a521c2bc30b5a464b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93148efa_d639166d",
+        "filename": "Method.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-24T01:23:25Z",
+      "side": 1,
+      "message": "these can be derived from member variables",
+      "range": {
+        "startLine": 242,
+        "startChar": 47,
+        "endLine": 242,
+        "endChar": 84
+      },
+      "revId": "820cd535b2e7a6a6465646a521c2bc30b5a464b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
