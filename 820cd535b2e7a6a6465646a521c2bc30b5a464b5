@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39b1e45e_8b4f922c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T21:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2de67bb_0404951b",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "820cd535b2e7a6a6465646a521c2bc30b5a464b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93148efa_d639166d",
         "filename": "Method.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "820cd535b2e7a6a6465646a521c2bc30b5a464b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4804f81_e2a46ff3",
+        "filename": "Method.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-24T21:12:12Z",
+      "side": 1,
+      "message": "Yes, but I initially didn\u0027t do it because all 3 callers would have had their own copies of this variable. If any of them were to change (in the future) how they calculated that variable then this would automatically update the method signature. \n\nAlthough I guess those variables are not something that should be changing.",
+      "parentUuid": "93148efa_d639166d",
+      "range": {
+        "startLine": 242,
+        "startChar": 47,
+        "endLine": 242,
+        "endChar": 84
+      },
+      "revId": "820cd535b2e7a6a6465646a521c2bc30b5a464b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
