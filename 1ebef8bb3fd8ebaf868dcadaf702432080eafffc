@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "1f9e0b57_89739ed1",
+        "filename": "lint/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-28T17:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd562544_91d28011",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1ebef8bb3fd8ebaf868dcadaf702432080eafffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796149bf_7ccfdf47",
         "filename": "lint/Lint.h",
         "patchSetId": 1

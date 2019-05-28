@@ -1354,6 +1354,30 @@
     },
     {
       "key": {
+        "uuid": "176eb36c_d32d9a75",
+        "filename": "test/lint_test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-28T17:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba1e95d7_3dfb985a",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "dbd287e9c8434a115c38ab9fa24075342b0dfb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ba1a9f_ef9db536",
         "filename": "test/lint_test/main.cpp",
         "patchSetId": 4
