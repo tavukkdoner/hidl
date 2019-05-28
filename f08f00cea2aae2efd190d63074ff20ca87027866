@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73be3197_e9dd8363",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-28T23:53:02Z",
+      "side": 1,
+      "message": "Only the `isFullyQualified` branch could potentially be deduplicated since hidl-gen/main.cpp uses OutputHandlers. Changing this seems to make things more complicated than necessary. Will change this if more commonalities arise.",
+      "parentUuid": "069de891_a0820a4a",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "f08f00cea2aae2efd190d63074ff20ca87027866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a851f02e_3d232ac4",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f08f00cea2aae2efd190d63074ff20ca87027866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb075700_47c7917e",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-28T23:53:02Z",
+      "side": 1,
+      "message": "Talked to smoreland@ offline. Keeping this here since this replicates the command line arguments passed into hidl-lint.",
+      "parentUuid": "a851f02e_3d232ac4",
+      "range": {
+        "startLine": 119,
+        "startChar": 42,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "f08f00cea2aae2efd190d63074ff20ca87027866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
