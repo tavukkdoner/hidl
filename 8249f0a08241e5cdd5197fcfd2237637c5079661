@@ -16,6 +16,24 @@
       "revId": "8249f0a08241e5cdd5197fcfd2237637c5079661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "911cbd21_ca2cafaf",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-29T18:02:26Z",
+      "side": 1,
+      "message": "The current error for this is:\n\nERROR: ref is a HIDL keyword and is therefore not a valid identifier at ./hardware/interfaces/tests/pointer/1.0/IGraph.hal:25.5-7\n\nthose keyword lists aren\u0027t maintained, but I guess they do the trick :)",
+      "parentUuid": "2f1f9518_9bbf4b31",
+      "revId": "8249f0a08241e5cdd5197fcfd2237637c5079661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
