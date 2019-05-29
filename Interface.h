@@ -131,7 +131,10 @@ struct Interface : public Scope {
 
     bool isNeverStrongReference() const override;
 
-   private:
+    // This resets internal state. Use in extraneous situations only.
+    static void resetCache();
+
+  private:
     Reference<Type> mSuperType;
 
     std::vector<Method*> mUserMethods;

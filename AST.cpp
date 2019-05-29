@@ -45,6 +45,10 @@ Scope* AST::getRootScope() {
     return &mRootScope;
 }
 
+const Scope& AST::getRootScope() const {
+    return mRootScope;
+}
+
 // used by the parser.
 void AST::addSyntaxError() {
     mSyntaxErrors++;
