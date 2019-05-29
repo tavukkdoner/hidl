@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f1f9518_9bbf4b31",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-05-29T05:57:26Z",
+      "side": 1,
+      "message": "nit: Instead of deleting \"ref\" from the language completely, I\u0027ll reserve it as a keyword and emit an error when \"ref\" is used. Something like\n\n    \"ref\"     { LOG(FATAL) \u003c\u003c \"You can\u0027t use ref\"; }",
+      "revId": "8249f0a08241e5cdd5197fcfd2237637c5079661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
