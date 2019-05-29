@@ -192,6 +192,7 @@ struct AST {
     std::string getBaseName() const;
 
     Scope* getRootScope();
+    const Scope& getRootScope() const;
 
     static void generateCppPackageInclude(Formatter& out, const FQName& package,
                                           const std::string& klass);

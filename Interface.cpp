@@ -443,6 +443,10 @@ bool Interface::fillDebugMethod(Method *method) const {
 
 static std::map<std::string, Method *> gAllReservedMethods;
 
+void Interface::resetCache() {
+    gAllReservedMethods.clear();
+}
+
 bool Interface::addMethod(Method *method) {
     if (isIBase()) {
         if (!gAllReservedMethods.emplace(method->name(), method).second) {
