@@ -19,6 +19,7 @@
 #include <android/hardware/tests/bar/1.0/IBar.h>
 #include <android/hardware/tests/bar/1.0/IComplicated.h>
 #include <android/hardware/tests/bar/1.0/IImportRules.h>
+#include <android/hardware/tests/baz/1.0/BnHwBaz.h>
 #include <android/hardware/tests/baz/1.0/IBaz.h>
 #include <android/hardware/tests/expression/1.0/IExpression.h>
 #include <android/hardware/tests/foo/1.0/BnHwSimple.h>
@@ -1904,6 +1905,58 @@ TEST_F(HidlTest, InvalidTransactionTest) {
     EXPECT_EQ(status, ::android::UNKNOWN_TRANSACTION);
     // Try another call, to make sure nothing is messed up
     EXPECT_OK(bar->thisIsNew());
+}
+
+TEST_F(HidlTest, OnewayEnabledForNonOnewayMethodTest) {
+    using ::android::hardware::IBinder;
+    using ::android::hardware::Parcel;
+    using ::android::hardware::tests::baz::V1_0::BnHwBaz;
+
+    sp<IBinder> binder;
+    if (mode == BINDERIZED) {
+        EXPECT_TRUE(baz->isRemote());
+        binder = ::android::hardware::toBinder(baz);
+    } else {
+        // For a local test, just wrap the implementation with a BnHwBaz
+        binder = new BnHwBaz(baz);
+    }
+
+    Parcel request, reply;
+    EXPECT_EQ(::android::OK, request.writeInterfaceToken(
+                                     ::android::hardware::tests::baz::V1_0::IBase::descriptor));
+    // IBaz::someBaseMethod is not oneway but we call it using FLAG_ONEWAY.
+    EXPECT_EQ(::android::OK,
+              binder->transact(1 /*someBaseMethod*/, request, &reply, IBinder::FLAG_ONEWAY));
+
+    EXPECT_OK(baz->ping());  // still works
+}
+
+TEST_F(HidlTest, OnewayDisabledForOnewayMethodTest) {
+    using ::android::hardware::IBinder;
+    using ::android::hardware::Parcel;
+    using ::android::hardware::tests::baz::V1_0::BnHwBaz;
+
+    sp<IBinder> binder;
+    if (mode == BINDERIZED) {
+        EXPECT_TRUE(baz->isRemote());
+        binder = ::android::hardware::toBinder(baz);
+    } else {
+        // For a local test, just wrap the implementation with a BnHwBaz
+        binder = new BnHwBaz(baz);
+    }
+
+    Parcel request, reply;
+    EXPECT_EQ(::android::OK, request.writeInterfaceToken(IBaz::descriptor));
+    EXPECT_EQ(::android::OK, request.writeFloat(1.0f));
+    nsecs_t now;
+    now = systemTime();
+    // IBaz::doThis is oneway but we call it without using FLAG_ONEWAY.
+    EXPECT_EQ(::android::OK,
+              binder->transact(17 /*doThis*/, request, &reply, 0 /* Not FLAG_ONEWAY */));
+    // IBaz::doThis is oneway, should return instantly.
+    EXPECT_LT(systemTime() - now, ONEWAY_TOLERANCE_NS);
+
+    EXPECT_OK(baz->ping());  // still works
 }
 
 TEST_F(HidlTest, TrieSimpleTest) {
