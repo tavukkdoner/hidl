@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7c610fb_0f7f94b0",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "can you rename this to getMutableScope and update other usages of this which should be immutable (perhaps another CL)?",
+      "range": {
+        "startLine": 194,
+        "startChar": 11,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f75272e_d10650de",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "make gAllReservedMethods a member variable (e.g. mReservedMethods), and it will only be used for isIBase. No need to manually clear it.",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 1
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918ac812_2980b883",
+        "filename": "lint/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "nit: missed this before, you might consider:\n\nLint-oneway.cpp\nLint-safeunion.cpp\n\n(or even a subdir, otherwise, they might get hard to manage. subdir is nice because you could do \u0027lints/*\u0027 here and don\u0027t have to list them individually)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8896b367_1f9ba011",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "why not have CompoundType as input argument?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a941db_d4d14569",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "Can the existing recursive pass methods be used here?",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e63cccb_6f9164de",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24a2d1d_2d7f5240",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "should do a nullptr check w/ dynamic_cast (rather than relying on implementation of isCompoundType). Otherwise, use static_cast. Since RTTI is not used much in hidl-gen, following the convention here might be the best.",
+      "range": {
+        "startLine": 45,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226af735_cdb175af",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "why shallow everywhere?",
+      "range": {
+        "startLine": 64,
+        "startChar": 86,
+        "endLine": 64,
+        "endChar": 96
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a16ab6_9cd20f91",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b991fa_cce32adc",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "I want to talk to you about reusing recursivePass so that this automatically happens",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 88
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de54ef11_ade77e65",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-05-30T01:02:58Z",
+      "side": 1,
+      "message": "would it make sense to standardize this by having a constructor to Lint?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 94
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
