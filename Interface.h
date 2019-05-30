@@ -136,6 +136,7 @@ struct Interface : public Scope {
 
     std::vector<Method*> mUserMethods;
     std::vector<Method*> mReservedMethods;
+    std::map<std::string, Method*> mAllReservedMethods;
 
     const Hash* mFileHash;
 

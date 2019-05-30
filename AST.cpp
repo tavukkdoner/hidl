@@ -98,6 +98,10 @@ status_t AST::postParse() {
     err = lookupTypes();
     if (err != OK) return err;
 
+    // addInterfaceReservedMethods adds hidl reserved methods to all the interfaces
+    err = addInterfaceReservedMethods();
+    if (err != OK) return err;
+
     // Indicate that all types are now in "postParse" stage.
     err = setParseStage(Type::ParseStage::PARSE, Type::ParseStage::POST_PARSE);
     if (err != OK) return err;
@@ -189,31 +193,31 @@ status_t AST::setParseStage(Type::ParseStage oldStage, Type::ParseStage newStage
                                     &visited);
 }
 
-status_t AST::lookupTypes() {
+status_t AST::lookupTypes(Type* root) {
     std::unordered_set<const Type*> visited;
-    return mRootScope.recursivePass(
-        Type::ParseStage::PARSE,
-        [&](Type* type) -> status_t {
-            Scope* scope = type->isScope() ? static_cast<Scope*>(type) : type->parent();
+    return root->recursivePass(
+            Type::ParseStage::PARSE,
+            [&](Type* type) -> status_t {
+                Scope* scope = type->isScope() ? static_cast<Scope*>(type) : type->parent();
 
-            for (auto* nextRef : type->getReferences()) {
-                if (nextRef->isResolved()) {
-                    continue;
+                for (auto* nextRef : type->getReferences()) {
+                    if (nextRef->isResolved()) {
+                        continue;
+                    }
+
+                    Type* nextType = lookupType(nextRef->getLookupFqName(), scope);
+                    if (nextType == nullptr) {
+                        std::cerr << "ERROR: Failed to lookup type '"
+                                  << nextRef->getLookupFqName().string() << "' at "
+                                  << nextRef->location() << "\n";
+                        return UNKNOWN_ERROR;
+                    }
+                    nextRef->set(nextType);
                 }
 
-                Type* nextType = lookupType(nextRef->getLookupFqName(), scope);
-                if (nextType == nullptr) {
-                    std::cerr << "ERROR: Failed to lookup type '"
-                              << nextRef->getLookupFqName().string() << "' at "
-                              << nextRef->location() << "\n";
-                    return UNKNOWN_ERROR;
-                }
-                nextRef->set(nextType);
-            }
-
-            return OK;
-        },
-        &visited);
+                return OK;
+            },
+            &visited);
 }
 
 status_t AST::gatherReferencedTypes() {
@@ -274,6 +278,24 @@ status_t AST::lookupConstantExpressions() {
             return OK;
         },
         &visitedTypes);
+}
+
+status_t AST::addInterfaceReservedMethods() {
+    std::unordered_set<const Type*> visited;
+    return mRootScope.recursivePass(
+            Type::ParseStage::PARSE,
+            [&](Type* type) -> status_t {
+                // We only want to validate type definition names in this place.
+                if (type->isInterface()) {
+                    if (!static_cast<Interface*>(type)->addAllReservedMethods())
+                        return UNKNOWN_ERROR;
+
+                    // Since this adds new references that need to be resolved
+                    return lookupTypes(type);
+                }
+                return OK;
+            },
+            &visited);
 }
 
 status_t AST::validateDefinedTypesUniqueNames() const {

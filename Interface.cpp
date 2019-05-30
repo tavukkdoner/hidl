@@ -441,11 +441,9 @@ bool Interface::fillDebugMethod(Method *method) const {
     return true;
 }
 
-static std::map<std::string, Method *> gAllReservedMethods;
-
 bool Interface::addMethod(Method *method) {
     if (isIBase()) {
-        if (!gAllReservedMethods.emplace(method->name(), method).second) {
+        if (!mAllReservedMethods.emplace(method->name(), method).second) {
             std::cerr << "ERROR: hidl-gen encountered duplicated reserved method " << method->name()
                       << std::endl;
             return false;
@@ -603,7 +601,16 @@ status_t Interface::validateAnnotations() const {
 bool Interface::addAllReservedMethods() {
     // use a sorted map to insert them in serial ID order.
     std::map<int32_t, Method *> reservedMethodsById;
-    for (const auto &pair : gAllReservedMethods) {
+
+    // only IBase has mAllReservedMethods populated
+    std::map<std::string, Method*> allReservedMethods;
+    for (const auto& iface : typeChain()) {
+        if (iface->isIBase()) {
+            allReservedMethods = iface->mAllReservedMethods;
+        }
+    }
+
+    for (const auto& pair : allReservedMethods) {
         Method *method = pair.second->copySignature();
         bool fillSuccess = fillPingMethod(method)
             || fillDescriptorChainMethod(method)

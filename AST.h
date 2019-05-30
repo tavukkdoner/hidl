@@ -92,11 +92,15 @@ struct AST {
     status_t setParseStage(Type::ParseStage oldStage, Type::ParseStage newStage);
 
     // Recursive tree pass that looks up all referenced types
-    status_t lookupTypes();
+    status_t lookupTypes() { return lookupTypes(&mRootScope); }
+    status_t lookupTypes(Type* base);
 
     // Recursive tree pass that looks up all referenced local identifiers
     // and types referenced by constant expressions
     status_t lookupConstantExpressions();
+
+    // Recursive tree pass that adds hidl reserved methods to all the interfaces in the tree
+    status_t addInterfaceReservedMethods();
 
     // Recursive tree pass that validates that all defined types
     // have unique names in their scopes.

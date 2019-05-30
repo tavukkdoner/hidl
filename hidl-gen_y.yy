@@ -717,7 +717,7 @@ interface_declaration
           CHECK((*scope)->isInterface());
 
           Interface *iface = static_cast<Interface *>(*scope);
-          CHECK(iface->addAllReservedMethods());
+          // CHECK(iface->addAllReservedMethods());
 
           leaveScope(ast, scope);
           ast->addScopedType(iface, *scope);
