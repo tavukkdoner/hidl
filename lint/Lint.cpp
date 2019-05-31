@@ -43,14 +43,29 @@ Lint&& Lint::operator<<(const std::string& in) {
     return std::move(*this);
 }
 
+enum Color { RED = 31, YELLOW = 33 };
+
+static std::string getColoredString(Color color, bool bold, const std::string& str) {
+    std::string ret;
+    ret += "\033[";
+    if (bold) ret += "1;";
+    ret += std::to_string(color);
+    ret += "m";
+    ret += str;
+    ret += "\033[m";
+
+    return ret;
+}
+
 std::ostream& operator<<(std::ostream& os, const Lint& lint) {
     if (lint.getLevel() == WARNING) {
-        os << "WARNING: ";
+        os << getColoredString(YELLOW, true, "WARNING: ");
     } else {
         CHECK(lint.getLevel() == ERROR);
-        os << "ERROR: ";
+        os << getColoredString(RED, true, "ERROR: ");
     }
 
-    return os << lint.getLocation() << ": " << lint.getMessage() << std::endl;
+    return os << "\033[1m" << lint.getLocation() << "\033[0m"
+              << ": " << lint.getMessage() << std::endl;
 }
 }  // namespace android
