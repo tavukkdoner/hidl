@@ -16,7 +16,7 @@
 
 package lint_test.safeunion@1.1;
 
-import @1.0::types;
+import @1.0::InTypes;
 
 struct SomeStruct {
     InTypes unionType;
