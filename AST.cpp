@@ -22,6 +22,7 @@
 #include "HandleType.h"
 #include "Interface.h"
 #include "Location.h"
+#include "Method.h"
 #include "Scope.h"
 #include "TypeDef.h"
 
@@ -32,6 +33,9 @@
 #include <stdlib.h>
 #include <algorithm>
 #include <iostream>
+
+#include <map>
+#include <string>
 
 namespace android {
 
@@ -843,6 +847,33 @@ void AST::addReferencedTypes(std::set<FQName> *referencedTypes) const {
             [referencedTypes](const auto &fqName) {
                 referencedTypes->insert(fqName);
             });
+}
+
+bool AST::addMethod(Method* method, Interface* iface) {
+    if (iface->isIBase()) {
+        if (!mAllReservedMethods.emplace(method->name(), method).second) {
+            std::cerr << "ERROR: hidl-gen encountered duplicated reserved method " << method->name()
+                      << std::endl;
+            return false;
+        }
+
+        // will add it in addAllReservedMethods
+        return true;
+    }
+
+    iface->addUserDefinedMethod(method);
+
+    return true;
+}
+
+bool AST::addAllReservedMethodsToInterface(Interface* iface) {
+    std::map<std::string, Method*> allReservedMethods(mAllReservedMethods);
+    for (const AST* importedAST : mImportedASTs) {
+        allReservedMethods.insert(importedAST->mAllReservedMethods.begin(),
+                                  importedAST->mAllReservedMethods.end());
+    }
+
+    return iface->addAllReservedMethods(allReservedMethods);
 }
 
 }  // namespace android;
