@@ -378,6 +378,9 @@ bool AST::addImport(const char *import) {
 
     fqName.applyDefaults(mPackage.package(), mPackage.version());
 
+    // TODO: get location data?
+    mImportStatements.insert(fqName);
+
     if (fqName.name().empty()) {
         // import a package
 
@@ -755,6 +758,10 @@ Type *AST::findDefinedType(const FQName &fqName, FQName *matchingName) const {
     }
 
     return nullptr;
+}
+
+void AST::getImportStatements(std::set<FQName>* importSet) const {
+    importSet->insert(mImportStatements.begin(), mImportStatements.end());
 }
 
 void AST::getImportedPackages(std::set<FQName> *importSet) const {
