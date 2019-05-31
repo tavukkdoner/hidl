@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2044c8c5_77b74e84",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "aosp/973129. I don\u0027t think it\u0027ll conflict since the changes are the same, but I can resolve them if it comes to that.",
+      "parentUuid": "f7c610fb_0f7f94b0",
+      "range": {
+        "startLine": 194,
+        "startChar": 11,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f75272e_d10650de",
         "filename": "Interface.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-30T01:02:58Z",
       "side": 1,
       "message": "make gAllReservedMethods a member variable (e.g. mReservedMethods), and it will only be used for isIBase. No need to manually clear it.",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 1
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3bdbf6f_d83a3cad",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "blocked on aosp/973831",
+      "parentUuid": "2f75272e_d10650de",
       "range": {
         "startLine": 444,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d2d67791_c6dd3b75",
+        "filename": "lint/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "918ac812_2980b883",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8896b367_1f9ba011",
         "filename": "lint/safeunionLint.cpp",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "10403c7846128b14a5df6124461c297b7763b3da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702abf9f_25860233",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "remnants of older code.",
+      "parentUuid": "8896b367_1f9ba011",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "dbf7c2ae_fd0bd443",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e63cccb_6f9164de",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d24a2d1d_2d7f5240",
         "filename": "lint/safeunionLint.cpp",
         "patchSetId": 2
@@ -160,6 +280,30 @@
       "revId": "10403c7846128b14a5df6124461c297b7763b3da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab1af53_65a295bb",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d24a2d1d_2d7f5240",
+      "range": {
+        "startLine": 45,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +344,24 @@
       "revId": "10403c7846128b14a5df6124461c297b7763b3da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e2a358_7017f6df",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-05-31T03:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a16ab6_9cd20f91",
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
