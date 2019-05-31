@@ -17,7 +17,9 @@
 #include "Lint.h"
 
 #include <android-base/logging.h>
+
 #include <iostream>
+#include <sstream>
 
 #include "Location.h"
 
@@ -43,14 +45,31 @@ Lint&& Lint::operator<<(const std::string& in) {
     return std::move(*this);
 }
 
+enum Color { NONE = 0, RED = 31, YELLOW = 33 };
+
+template <typename T>
+static std::string getColoredString(Color color, bool bold, const T& str) {
+    std::stringstream ret;
+    ret << "\033[";
+    if (bold) ret << "1";
+    if (bold && color != NONE) ret << ";";
+    if (color != NONE) ret << color;
+    ret << "m";
+    ret << str;
+    ret << "\033[m";
+
+    return ret.str();
+}
+
 std::ostream& operator<<(std::ostream& os, const Lint& lint) {
     if (lint.getLevel() == WARNING) {
-        os << "WARNING: ";
+        os << getColoredString(YELLOW, true, "WARNING: ");
     } else {
         CHECK(lint.getLevel() == ERROR);
-        os << "ERROR: ";
+        os << getColoredString(RED, true, "ERROR: ");
     }
 
-    return os << lint.getLocation() << ": " << lint.getMessage() << std::endl;
+    return os << getColoredString(NONE, true, lint.getLocation()) << ": " << lint.getMessage()
+              << std::endl;
 }
 }  // namespace android
