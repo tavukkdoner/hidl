@@ -25,7 +25,7 @@
 #include "../LintRegistry.h"
 #include "Coordinator.h"
 
-using ::testing::HasSubstr;
+using ::testing::ContainsRegex;
 
 namespace android {
 class HidlLintTest : public ::testing::Test {
@@ -73,13 +73,13 @@ class HidlLintTest : public ::testing::Test {
         EXPECT_EQ(0, errors.size());        \
     } while (false)
 
-#define EXPECT_LINT(interface, errorMsg)                          \
-    do {                                                          \
-        std::vector<Lint> errors;                                 \
-        getLintsForHal(interface, &errors);                       \
-        EXPECT_EQ(1, errors.size());                              \
-        if (errors.size() != 1) break;                            \
-        EXPECT_THAT(errors[0].getMessage(), HasSubstr(errorMsg)); \
+#define EXPECT_LINT(interface, errorMsg)                              \
+    do {                                                              \
+        std::vector<Lint> errors;                                     \
+        getLintsForHal(interface, &errors);                           \
+        EXPECT_EQ(1, errors.size());                                  \
+        if (errors.size() != 1) break;                                \
+        EXPECT_THAT(errors[0].getMessage(), ContainsRegex(errorMsg)); \
     } while (false)
 
 TEST_F(HidlLintTest, OnewayLintTest) {
@@ -112,5 +112,19 @@ TEST_F(HidlLintTest, OnewayLintTest) {
 
     EXPECT_LINT("lint_test.oneway@1.0::INonOnewayOpposite",
                 "INonOnewayOpposite should only have non-oneway methods");
+}
+
+TEST_F(HidlLintTest, ImportTypesTest) {
+    // Imports types.hal file from package
+    EXPECT_LINT("lint_test.import_types@1.0::IImport", "Redundant import");
+
+    // Imports types.hal from other package
+    EXPECT_LINT("lint_test.import_types@1.0::IImportOther", "Importing types\\.hal.*every type");
+
+    // Imports types.hal from previous version of the same package
+    EXPECT_LINT("lint_test.import_types@1.1::types", "Importing types\\.hal.*every type");
+
+    // Imports types.hal from same package with fully qualified name
+    EXPECT_LINT("lint_test.import_types@1.1::IImport", "Redundant import");
 }
 }  // namespace android

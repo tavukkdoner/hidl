@@ -151,6 +151,7 @@ struct AST {
 
     void generateDependencies(Formatter& out) const;
 
+    void getImportStatements(std::set<FQName>* importSet) const;
     void getImportedPackages(std::set<FQName> *importSet) const;
 
     // Run getImportedPackages on this, then run getImportedPackages on
@@ -212,6 +213,9 @@ struct AST {
     RootScope mRootScope;
 
     FQName mPackage;
+
+    // A set of the FQNames present in the import statement
+    std::set<FQName> mImportStatements;
 
     // A set of all external interfaces/types that are _actually_ referenced
     // in this AST, this is a subset of those specified in import statements.
