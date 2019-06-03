@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "521042e2_8196f88f",
+        "filename": "Type.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-03T17:48:37Z",
+      "side": 1,
+      "message": "What happens if deepCanCompare returns false? The next time canCompare is called on the same instance it would find `this` in visited and return true?",
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
