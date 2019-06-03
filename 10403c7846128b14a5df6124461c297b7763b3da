@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e8f90b73_27c1bd2c",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-03T18:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3bdbf6f_d83a3cad",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 1
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "918ac812_2980b883",
         "filename": "lint/Android.bp",
         "patchSetId": 2
@@ -327,6 +351,30 @@
       "revId": "10403c7846128b14a5df6124461c297b7763b3da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e577195_e1bedb10",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-03T18:43:23Z",
+      "side": 1,
+      "message": "I was mirroring recursivePass\u0027s implementation. But by lint time everything should be resolved +1.",
+      "parentUuid": "226af735_cdb175af",
+      "range": {
+        "startLine": 64,
+        "startChar": 86,
+        "endLine": 64,
+        "endChar": 96
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
