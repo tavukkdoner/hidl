@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1aabc99c_394542df",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:15:19Z",
+      "side": 1,
+      "message": "This still seems kind of strange because AST shouldn\u0027t know about methods. We\u0027re taking advantage of AST already being a parse-param. We could move it there to uncouple it with the AST, but then it would also be mixed with the parsing code.\n\nIt seems like it was just a bad idea to have IBase at all. Since all the information for all of these methods is already contained in hidl-gen, we could consider getting rid of mAllReservedMethods entirely.\n\nAnyway, I\u0027m okay with this solution since it fixes the global state problem, and I can\u0027t really think of a better solution that is still possible.",
+      "parentUuid": "691450b8_3a75e6fe",
+      "range": {
+        "startLine": 852,
+        "startChar": 36,
+        "endLine": 852,
+        "endChar": 52
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b379e1a4_4e190d4e",
         "filename": "AST.cpp",
         "patchSetId": 2
