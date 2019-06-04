@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc86b00_74b94943",
+        "filename": "lint/lints/safeunion.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T21:58:04Z",
+      "side": 1,
+      "message": "nit: this will be executed many times, but if you are worried about performance, you could consider returning an error on line 91 (and this will immediately halt the recursive pass).\n\nFor instance:\n\n... FOUND_UNION \u003d 1;\nstatus_t status \u003d ...\n    if (... UNION) { return FOUND_UNION; };",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "0c3728d3bd39703eaf3effae45adc84baee30e0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
