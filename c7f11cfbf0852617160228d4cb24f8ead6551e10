@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b741c894_3e25cb8d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:46:08Z",
+      "side": 1,
+      "message": "also, is there any reason we have comparison code as well as equality code implemented in two different ways?",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 5
+      },
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb540794_48857848",
         "filename": "CompoundType.h",
         "patchSetId": 7
