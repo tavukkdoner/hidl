@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbce895b_71679063",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:57:30Z",
+      "side": 1,
+      "message": "this will always be the interface that this AST contains, right? Any thoughts on removing this arg and using the one inside this AST?",
+      "range": {
+        "startLine": 852,
+        "startChar": 36,
+        "endLine": 852,
+        "endChar": 52
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b379e1a4_4e190d4e",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:57:30Z",
+      "side": 1,
+      "message": "addAllReservedMethodsToInterface :)\n\nmaybe just delete comment",
+      "range": {
+        "startLine": 860,
+        "startChar": 26,
+        "endLine": 860,
+        "endChar": 47
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86539dcf_124ead73",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:57:30Z",
+      "side": 1,
+      "message": "is this guaranteed to contain IBase? This seems a bit hacky, but it\u0027s less hacky than the existing solution. Maybe comment that you only need to get to IBase",
+      "range": {
+        "startLine": 871,
+        "startChar": 34,
+        "endLine": 871,
+        "endChar": 47
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
