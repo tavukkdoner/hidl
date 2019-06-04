@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c9e45c9_f68040b8",
+        "filename": "AST.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T23:19:41Z",
+      "side": 1,
+      "message": "nit: consider moving implementations of functions to cpp or just this for simplicity:\n\nstruct ImportStatement {\n    FQName fqName;\n    Location location;\n};",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 61
+      },
+      "revId": "ee652d40d4d8a35b83813013cda05ff94205c9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3a5f7a_1c0e80b2",
+        "filename": "AST.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T23:19:41Z",
+      "side": 1,
+      "message": "btw, having this made me realize, we probably don\u0027t want a set here. The linting infrastructure should be able to detect duplicate imports.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 90
+      },
+      "revId": "ee652d40d4d8a35b83813013cda05ff94205c9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65dbb5e8_2df33e30",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T23:19:41Z",
+      "side": 1,
+      "message": "nit: ast.getImportStatements here instead (the previous line starts this at a later column)",
+      "range": {
+        "startLine": 29,
+        "startChar": 41,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "ee652d40d4d8a35b83813013cda05ff94205c9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
