@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4235f6c_294d71c7",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "nit: return \u0027const std::set...\u0026\u0027? the performance is much better, and the client can do whatever they want with it",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 1
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ac1316_0bba9726",
+        "filename": "AST.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of having all of this duplicated information, but I think cleaning that up would be quite a lot of work (mImportStatement is definitely necessary, but some of these others are probably not).",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 53
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e24e0c37_558d1f72",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "any reason for namespace here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23828c3f_a0d555e3",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "So, in this case, the copy could have been avoided",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d84a34_455bfb37",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "why not pass it from the parser? You could add a new argument to AST::addImport easily.",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 75
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec626ac_234d5611",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T20:39:46Z",
+      "side": 1,
+      "message": "nit: why not just check for \"This imports every type from the file.\" Regex can be slow",
+      "range": {
+        "startLine": 122,
+        "startChar": 61,
+        "endLine": 122,
+        "endChar": 94
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
