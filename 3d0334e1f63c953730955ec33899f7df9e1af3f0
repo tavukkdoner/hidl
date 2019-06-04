@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f56a7687_08443259",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:38:34Z",
+      "side": 0,
+      "message": "why?",
+      "revId": "3d0334e1f63c953730955ec33899f7df9e1af3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
