@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "d037e9c8_e8dd86e5",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T21:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a941db_d4d14569",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e63cccb_6f9164de",
         "filename": "lint/safeunionLint.cpp",
         "patchSetId": 2
@@ -436,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "bb14c789_ea1046b5",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T21:10:07Z",
+      "side": 1,
+      "message": "Added a comment based on our offline conversation. If this pattern of separate execution for defined types and references shows up again, it can be abstracted.",
+      "parentUuid": "a7b991fa_cce32adc",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 88
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de54ef11_ade77e65",
         "filename": "lint/safeunionLint.cpp",
         "patchSetId": 2
@@ -456,6 +504,30 @@
       "revId": "10403c7846128b14a5df6124461c297b7763b3da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4caaf537_296378c5",
+        "filename": "lint/safeunionLint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T21:10:07Z",
+      "side": 1,
+      "message": "I am not sure how often it will come up. If it does, will add a ctor parameter.",
+      "parentUuid": "de54ef11_ade77e65",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 94
+      },
+      "revId": "10403c7846128b14a5df6124461c297b7763b3da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
