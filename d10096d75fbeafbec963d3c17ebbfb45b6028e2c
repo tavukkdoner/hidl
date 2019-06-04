@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "691450b8_3a75e6fe",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T19:58:18Z",
+      "side": 1,
+      "message": "The interface is only added to the AST once its complete (which is after addAllReservedMethodsToInterface is called). This means over here ast-\u003egetInterface() \u003d\u003d nullptr.",
+      "parentUuid": "cbce895b_71679063",
+      "range": {
+        "startLine": 852,
+        "startChar": 36,
+        "endLine": 852,
+        "endChar": 52
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b379e1a4_4e190d4e",
         "filename": "AST.cpp",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "18e41ec0_73d83f60",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T19:58:18Z",
+      "side": 1,
+      "message": "I like this comment because returning true may seem arbitrary. Fixed the function name.",
+      "parentUuid": "b379e1a4_4e190d4e",
+      "range": {
+        "startLine": 860,
+        "startChar": 26,
+        "endLine": 860,
+        "endChar": 47
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86539dcf_124ead73",
         "filename": "AST.cpp",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d1b48c_8def9e3f",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T19:58:18Z",
+      "side": 1,
+      "message": "It is guaranteed to contain IBase since IBase is always imported for all interfaces that are not IBase (which is a implementation detail, I guess).\n\nI\u0027ll add a comment.",
+      "parentUuid": "86539dcf_124ead73",
+      "range": {
+        "startLine": 871,
+        "startChar": 34,
+        "endLine": 871,
+        "endChar": 47
+      },
+      "revId": "d10096d75fbeafbec963d3c17ebbfb45b6028e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
