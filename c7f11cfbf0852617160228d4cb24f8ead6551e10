@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb540794_48857848",
+        "filename": "CompoundType.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-04T16:39:48Z",
+      "side": 1,
+      "message": "also, can you use HeaderDefinitions for consistency between these and emitPackageTypeHeaderDefinitions?",
+      "range": {
+        "startLine": 127,
+        "startChar": 21,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "521042e2_8196f88f",
         "filename": "Type.cpp",
         "patchSetId": 7
