@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98e54587_09b02f3a",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T22:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4235f6c_294d71c7",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 1
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40ac1316_0bba9726",
         "filename": "AST.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "bf9e2cec_e70b65fe",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T22:29:28Z",
+      "side": 1,
+      "message": "convention mostly. `using namespace android` would achieve the same result, but it would be unlike the rest of the code.",
+      "parentUuid": "e24e0c37_558d1f72",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23828c3f_a0d555e3",
         "filename": "lint/lints/importTypes.cpp",
         "patchSetId": 1
@@ -91,6 +139,30 @@
       "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94db14da_e809928f",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T22:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23828c3f_a0d555e3",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "a883d805_ec6d7a1e",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T22:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d84a34_455bfb37",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 75
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec626ac_234d5611",
         "filename": "lint/test/main.cpp",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c155cf_866367da",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-04T22:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec626ac_234d5611",
+      "range": {
+        "startLine": 122,
+        "startChar": 61,
+        "endLine": 122,
+        "endChar": 94
+      },
+      "revId": "c2647ba390fc2b838b35a91860ed4884132c075c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
