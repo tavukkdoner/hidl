@@ -715,6 +715,15 @@ TEST_F(HidlTest, ServiceListManifestByInterfaceTest) {
         [](const hidl_vec<hidl_string>& registered) { ASSERT_EQ(0, registered.size()); }));
 }
 
+TEST_F(HidlTest, RegisterSameInterfaceRepeatedly) {
+    sp<IChild> child = new SimpleChild();
+    for (size_t i = 0; i < 1000; i++) {
+        EXPECT_EQ(::android::OK, child->registerAsService());
+    }
+
+    sleep(100);
+}
+
 TEST_F(HidlTest, SubInterfaceServiceRegistrationTest) {
     using ::android::hardware::interfacesEqual;
 
