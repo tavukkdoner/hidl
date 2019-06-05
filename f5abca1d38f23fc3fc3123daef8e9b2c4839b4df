@@ -62,6 +62,30 @@
       "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed1b326_9696406f",
+        "filename": "lint/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T17:06:31Z",
+      "side": 1,
+      "message": "We\u0027ll have an entire folder of lints all very similar in format, and none should get missed. I asked for this :)",
+      "parentUuid": "f6c840a1_73b20f93",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
