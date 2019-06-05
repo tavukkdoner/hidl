@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "502c2740_342f82bb",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T22:40:20Z",
+      "side": 1,
+      "message": "cannot do `ret \u003c\u003c color` if it is a enum class.",
+      "parentUuid": "1a10d7f9_000f54d1",
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25983246_3ebe96bd",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1741b9dd_0ca9a226",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T22:40:20Z",
+      "side": 1,
+      "message": "Changed here. Not sure we need it for mMessage (https://stackoverflow.com/questions/14741144/stdstringstream-vs-stdstring-for-concatenating-many-strings/14741295).",
+      "parentUuid": "25983246_3ebe96bd",
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6642645_dca0dfa7",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2019-06-05T21:06:34Z",
       "side": 1,
       "message": "should application of color be an option? Or should we detect the terminal emulator? I\u0027m not sure how portable this is (e.g. test w/ grep).",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0fb421_0e034e46",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T22:40:20Z",
+      "side": 1,
+      "message": "At some point we will need this for sure (eg when adding machine readable output). \nWe could add an option, but that would be in main. Did you have any ideas on how we would tell the lint instance that it should/shouldn\u0027t print colors?\n\nOn the other hand, this is in operator\u003c\u003c which _ideally_ should only be used when outputting. Everything else should use getMessage().",
+      "parentUuid": "e6642645_dca0dfa7",
       "range": {
         "startLine": 62,
         "startChar": 31,
@@ -79,6 +139,30 @@
       "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434ebd66_36becdfe",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T22:40:20Z",
+      "side": 1,
+      "message": "Because getColoredString took a string as input and I wasn\u0027t sure how I would deal with it. Changed that function to be templated, so now it works fine.",
+      "parentUuid": "9c8c34ea_408ff8f0",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
