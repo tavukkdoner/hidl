@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b3e309b7_f351ed9f",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T17:13:03Z",
+      "side": 1,
+      "message": "This will never throw a lint with the current CL.\n\nNeel, can you add an action item to follow up on this (probably additional constructor for Location)?",
+      "parentUuid": "66d17df5_55372397",
+      "range": {
+        "startLine": 681,
+        "startChar": 65,
+        "endLine": 681,
+        "endChar": 81
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c840a1_73b20f93",
         "filename": "lint/Android.bp",
         "patchSetId": 4
