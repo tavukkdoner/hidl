@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aff650ed_54f610ae",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T23:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f0fb421_0e034e46",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c8c34ea_408ff8f0",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
@@ -163,6 +187,30 @@
       "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac72f512_d1a25d31",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T23:32:23Z",
+      "side": 1,
+      "message": "Ah, I see. Actually, I think you might consider:\n\ngetColor(Color color, bool bold) {\n    std::string ret;\n    ret +\u003d \"\\033[\";\n    if (bold) ret +\u003d \"1;\";\n    ret +\u003d std::to_string(color);\n    ret +\u003d \"m\";\n    return ret;\n}\n\nThen you don\u0027t need templates.\n\nYou can do:\n\nos \u003c\u003c getColor(YELLOW, true) \u003c\u003c lint.getMessage() \u003c\u003c getColor(NONE, false);\n\nif things get more complicated in the future, Color could be a class w/ operator \u003c\u003c, so for instance:\n\nos \u003c\u003c Color(Color::YELLOW, true) \u003c\u003c lint.getMessage() \u003c\u003c Color::NONE;",
+      "parentUuid": "434ebd66_36becdfe",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
