@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a10d7f9_000f54d1",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T21:06:34Z",
+      "side": 1,
+      "message": "nit: consider \u0027enum class Color\u0027 :D",
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25983246_3ebe96bd",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T21:06:34Z",
+      "side": 1,
+      "message": "consider stringstream (actually, maybe mMessage should be doing this to avoid extra copies, something to consider)",
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6642645_dca0dfa7",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T21:06:34Z",
+      "side": 1,
+      "message": "should application of color be an option? Or should we detect the terminal emulator? I\u0027m not sure how portable this is (e.g. test w/ grep).",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8c34ea_408ff8f0",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T21:06:34Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this use getColoredString?",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
