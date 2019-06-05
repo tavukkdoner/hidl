@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05a07f45_0bd10f6a",
+        "filename": "AST.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:13:21Z",
+      "side": 1,
+      "message": "nit: Unnecessary change\n\nor you can re-group them using https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\n1. C++ includes\n2. include\u003c\u003e from other libs\n3. local include \"\"",
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d17df5_55372397",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:13:21Z",
+      "side": 1,
+      "message": "nit: A developer may not understand that the \"interface\" keyword implicitly imports IBase. Maybe improve the error message (where you actually use this location) to include the text \"implicitly imported at...\"?\n\nNBD though",
+      "range": {
+        "startLine": 681,
+        "startChar": 65,
+        "endLine": 681,
+        "endChar": 81
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6c840a1_73b20f93",
+        "filename": "lint/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:13:21Z",
+      "side": 1,
+      "message": "please be explicit about the file names",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

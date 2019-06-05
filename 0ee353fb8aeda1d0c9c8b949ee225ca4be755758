@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ee895c0_d322a2b7",
+        "filename": "lint/lints/importTypes.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:13:21Z",
+      "side": 0,
+      "message": "nit please use \"ImportTypes.cpp\" as the file name (same as other source files in hidl-gen)\n\nor import_types",
+      "revId": "0ee353fb8aeda1d0c9c8b949ee225ca4be755758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
