@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7b3eeb5_24cab33f",
+        "filename": "AST.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T17:49:20Z",
+      "side": 1,
+      "message": "Maybe we should add something to .clang-format to do this automatically.",
+      "parentUuid": "05a07f45_0bd10f6a",
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d17df5_55372397",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 4
@@ -90,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "6cc098bf_4fddcefd",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T17:49:20Z",
+      "side": 1,
+      "message": "b/134584967",
+      "parentUuid": "d4525918_dbc885b0",
+      "range": {
+        "startLine": 681,
+        "startChar": 65,
+        "endLine": 681,
+        "endChar": 81
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c840a1_73b20f93",
         "filename": "lint/Android.bp",
         "patchSetId": 4
@@ -134,6 +176,30 @@
       "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad3c8a5_52907c66",
+        "filename": "lint/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-05T17:49:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ed1b326_9696406f",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
