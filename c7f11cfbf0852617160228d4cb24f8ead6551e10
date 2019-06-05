@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b6d7c6c_885538a8",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:00:36Z",
+      "side": 1,
+      "message": "Do you mean factoring out the common code between emitEqualityOperatorDefinitions and emitCompareOperatorDefinitions? Or implement opeartor\u003d\u003d in operator\u003c?\n\n1. I can do that.\n2. Some types don\u0027t have operator\u003c but have operator\u003d\u003d",
+      "parentUuid": "b741c894_3e25cb8d",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 5
+      },
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb540794_48857848",
         "filename": "CompoundType.h",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f5b02a48_19749ca4",
+        "filename": "CompoundType.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:00:36Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "cb540794_48857848",
+      "range": {
+        "startLine": 127,
+        "startChar": 21,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "521042e2_8196f88f",
         "filename": "Type.cpp",
         "patchSetId": 7
@@ -59,6 +107,24 @@
       "writtenOn": "2019-06-03T17:48:37Z",
       "side": 1,
       "message": "What happens if deepCanCompare returns false? The next time canCompare is called on the same instance it would find `this` in visited and return true?",
+      "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559c3720_a3d5437e",
+        "filename": "Type.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:00:36Z",
+      "side": 1,
+      "message": "See L698. I think the answer is \"it won\u0027t be called on the same instance with the same \u0027visited\u0027 set object\".",
+      "parentUuid": "521042e2_8196f88f",
       "revId": "c7f11cfbf0852617160228d4cb24f8ead6551e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true

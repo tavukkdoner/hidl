@@ -16,6 +16,24 @@
       "revId": "3d0334e1f63c953730955ec33899f7df9e1af3f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f3d5b4_1b1aa8d4",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T03:00:36Z",
+      "side": 0,
+      "message": "This is a workaround for b/134115493. I don\u0027t mean to include this in this CL. I will remove this change.",
+      "parentUuid": "f56a7687_08443259",
+      "revId": "3d0334e1f63c953730955ec33899f7df9e1af3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
