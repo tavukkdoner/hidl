@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "d4525918_dbc885b0",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T17:14:09Z",
+      "side": 1,
+      "message": "You could also lint to make sure people don\u0027t explicitly import IBase.",
+      "parentUuid": "b3e309b7_f351ed9f",
+      "range": {
+        "startLine": 681,
+        "startChar": 65,
+        "endLine": 681,
+        "endChar": 81
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c840a1_73b20f93",
         "filename": "lint/Android.bp",
         "patchSetId": 4
