@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03ef3aab_7d71fe3f",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T16:23:41Z",
+      "side": 1,
+      "message": "when does canCompare not equal canCheckEquality?",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 755,
+        "endChar": 18
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f1a7b7_906aa6ad",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-05T16:23:41Z",
+      "side": 1,
+      "message": "op?",
+      "range": {
+        "startLine": 840,
+        "startChar": 47,
+        "endLine": 840,
+        "endChar": 49
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
