@@ -22,5 +22,7 @@ interface IUnionInStruct {
             uint8_t number;
             int32_t otherNumber;
         };
+        uint8_t preventLint;
+        uint8_t preventLint2;
     };
 };
