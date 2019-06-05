@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa5a9b74_9f8d5d8c",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1510332
+      },
+      "writtenOn": "2019-06-05T22:00:05Z",
+      "side": 1,
+      "message": "Did you try with this statement inside the loop?",
+      "range": {
+        "startLine": 719,
+        "startChar": 4,
+        "endLine": 719,
+        "endChar": 41
+      },
+      "revId": "5871ca7f40e5843faceb7f218e66ec6f19175c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
