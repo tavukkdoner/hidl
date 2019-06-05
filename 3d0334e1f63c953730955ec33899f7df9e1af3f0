@@ -34,6 +34,24 @@
       "revId": "3d0334e1f63c953730955ec33899f7df9e1af3f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7e6bbf_6bd76eab",
+        "filename": "test/hidl_test/hidl_test",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-05T04:45:47Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "65f3d5b4_1b1aa8d4",
+      "revId": "3d0334e1f63c953730955ec33899f7df9e1af3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
