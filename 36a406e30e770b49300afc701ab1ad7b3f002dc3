@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3cf00967_996c78e7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T15:45:48Z",
+      "side": 1,
+      "message": "If we have operator\u003d\u003d for them, we might as well provide an ordering as well (it\u0027s always possible to so by address).",
+      "parentUuid": "1edaec3d_e6a3b8e2",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 755,
+        "endChar": 18
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85f1a7b7_906aa6ad",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -93,6 +117,30 @@
       "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "510353a6_343fdd68",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T15:45:48Z",
+      "side": 1,
+      "message": "Sorry, I was confused. However, why not make it this to avoid the extra argument:\n\nif (lhs.getDiscriminator() !\u003d rhs.getDiscriminator()) {\n    return lhs.getDiscriminator() \u003cop\u003e rhs.getDiscriminator();\n}",
+      "parentUuid": "a366361f_8f3c2809",
+      "range": {
+        "startLine": 840,
+        "startChar": 47,
+        "endLine": 840,
+        "endChar": 49
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
