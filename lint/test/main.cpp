@@ -152,4 +152,24 @@ TEST_F(HidlLintTest, ImportTypesTest) {
     // Imports types.hal from same package with fully qualified name
     EXPECT_LINT("lint_test.import_types@1.1::IImport", "Redundant import");
 }
+
+TEST_F(HidlLintTest, MethodVersionsTest) {
+    // is named incorrectly
+    // could not find method
+
+    // Extends baseMethod correctly
+    EXPECT_NO_LINT("lint_test.method_versions@1.0::IChangeBase");
+
+    // Extends IBase.foo through @1.0::IChangeBase correctly
+    EXPECT_NO_LINT("lint_test.method_versions@1.1::IChangeBase");
+
+    // Lints because lintBadName_V1_x is not minor_major version naming
+    EXPECT_LINT("lint_test.method_versions@1.0::IBase", "is named incorrectly");
+
+    // Lints because incorrect package name
+    EXPECT_LINT("lint_test.method_versions@1.0::IChild", "is named incorrectly");
+
+    // Method does not exist in any of the super types
+    EXPECT_LINT("lint_test.method_versions@1.1::IMethodDNE", "Could not find method");
+}
 }  // namespace android
