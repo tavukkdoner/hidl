@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b0ec6695_d6117aad",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-06T03:24:35Z",
+      "side": 1,
+      "message": "You can do something like what grep does:\n\ngrep [--color\u003d{auto,never,always}] default is \"auto\".\n\nOtherwise, if you write the output to a text file it could be messed up (not sure, please test).\n\nYou can implement the command line option in a follow up CL though.",
+      "parentUuid": "aff650ed_54f610ae",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c8c34ea_408ff8f0",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
