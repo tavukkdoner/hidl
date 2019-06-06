@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1e7fdb_4b8a54fb",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T23:56:49Z",
+      "side": 1,
+      "message": "inline",
+      "revId": "42aa9d67eb4646214c2fc73295b410cbdc53f4db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
