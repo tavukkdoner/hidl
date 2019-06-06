@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8b45ef2_2e6efdd4",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T19:30:20Z",
+      "side": 1,
+      "message": "nit: declare and use on same line?",
+      "range": {
+        "startLine": 1915,
+        "startChar": 0,
+        "endLine": 1916,
+        "endChar": 23
+      },
+      "revId": "f0199b77032397cee5423bf5bb196f65fe6d0942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
