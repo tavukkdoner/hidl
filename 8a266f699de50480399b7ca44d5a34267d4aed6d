@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbb59998_07803fbf",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T20:58:15Z",
+      "side": 1,
+      "message": "\"do_foo()\" would return \u0027do\u0027 here, seems like this would lead to strange errors below",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9cd615_c0136fc0",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T20:58:15Z",
+      "side": 1,
+      "message": "seems weird to have string parsing mixed with validation logic, consider separate method for this?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1135280_8f40624a",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T20:58:15Z",
+      "side": 1,
+      "message": "consider using libbase functions (see ParseUint that hidl already uses)",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20bd730_801c7e37",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T20:58:15Z",
+      "side": 1,
+      "message": "specifically versions, we will also want to do camel case  (notice StringHelper already has methods to help with this)",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6318595_cc73ae02",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T20:58:15Z",
+      "side": 1,
+      "message": "why build list?\n\nfor (Method* method : ...) {\n    if \"_\" not in method: continue\n\n    ...\n}",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
