@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "fe4ea28a_7dd8c7ee",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T17:44:51Z",
+      "side": 1,
+      "message": "Yeah the output is messed up in a text file. Implementing another option is not a problem, I just don\u0027t know how to communicate the \"option\" to the individual lint objects. Shouldn\u0027t be too hard. Will add in a followup CL.",
+      "parentUuid": "b0ec6695_d6117aad",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "47c90f0595a1e3eac2ae955fd2b46094cb182547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c8c34ea_408ff8f0",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
