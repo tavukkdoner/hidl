@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f59d8df_a29f6048",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T18:22:36Z",
+      "side": 1,
+      "message": "braces if not sameline",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "15cf164b4f3237963e436e18a38d1c9a0f5ccb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4443023_f6bf2ec6",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T18:22:36Z",
+      "side": 1,
+      "message": "You might consider mentioning that android.hidl.safe_union@1.0::Monostate should be used instead. Does this hit this case?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 95
+      },
+      "revId": "15cf164b4f3237963e436e18a38d1c9a0f5ccb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d9cdbe_d7a34b68",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T18:22:36Z",
+      "side": 1,
+      "message": "You could combine these into one (and make them a single error). The reason is memory and performance overhead (the same thing applies to unions as structs).\n\nYou could even say \"Prefer using the type directly since when wrapping it adds overhead.\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "15cf164b4f3237963e436e18a38d1c9a0f5ccb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7121e8_348dce38",
+        "filename": "lint/test/interfaces/import_types/1.1/types.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-06T18:22:36Z",
+      "side": 1,
+      "message": "nit: explicit preventLintForSingleElement",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "15cf164b4f3237963e436e18a38d1c9a0f5ccb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
