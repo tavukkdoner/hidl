@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e85407da_f01e0f27",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T21:36:36Z",
+      "side": 1,
+      "message": "`do_foo()` would actually never get here since `isMethodVersionCorrect` would have filtered names like that out.",
+      "parentUuid": "bbb59998_07803fbf",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9cd615_c0136fc0",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-06T20:58:15Z",
       "side": 1,
       "message": "seems weird to have string parsing mixed with validation logic, consider separate method for this?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da237b9_8ee6589f",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T21:36:36Z",
+      "side": 1,
+      "message": "I thought about that, but we only need to parse the versions in this one location so it didn\u0027t make sense to separate them. Should I rename the method to something more accurate?",
+      "parentUuid": "ff9cd615_c0136fc0",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b6f61e6_5528d656",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T21:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1135280_8f40624a",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 40
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d20bd730_801c7e37",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ff26a946_6f744bc1",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T21:36:36Z",
+      "side": 1,
+      "message": "Changed to methodVersions everywhere.",
+      "parentUuid": "d20bd730_801c7e37",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6318595_cc73ae02",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32ff22c_e9b55165",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-06T21:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6318595_cc73ae02",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
