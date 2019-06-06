@@ -200,6 +200,30 @@
       "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8a921a2_754c6337",
+        "filename": "lint/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-06T03:31:10Z",
+      "side": 1,
+      "message": "Ack, fine :)",
+      "parentUuid": "9ad3c8a5_52907c66",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "f5abca1d38f23fc3fc3123daef8e9b2c4839b4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
