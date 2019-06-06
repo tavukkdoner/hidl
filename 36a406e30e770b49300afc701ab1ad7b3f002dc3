@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1edaec3d_e6a3b8e2",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-06T03:38:37Z",
+      "side": 1,
+      "message": "Looks like they are the same now. Maybe I should merge them?\n\nAre we ever going to have operator\u003d\u003d for hidl_handle, fmq, etc.?",
+      "parentUuid": "03ef3aab_7d71fe3f",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 755,
+        "endChar": 18
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85f1a7b7_906aa6ad",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a366361f_8f3c2809",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-06T03:38:37Z",
+      "side": 1,
+      "message": "Nope, this is correct (for operator\u003d\u003d and operator\u003c).\n\nIf discriminators don\u0027t match, exit early (with discriminatorNotMatch statement)",
+      "parentUuid": "85f1a7b7_906aa6ad",
+      "range": {
+        "startLine": 840,
+        "startChar": 47,
+        "endLine": 840,
+        "endChar": 49
+      },
+      "revId": "36a406e30e770b49300afc701ab1ad7b3f002dc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
