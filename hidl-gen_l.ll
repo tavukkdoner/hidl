@@ -85,7 +85,7 @@ static std::string gCurrentComment;
 "/**"                       { gCurrentComment.clear(); BEGIN(DOC_COMMENT_STATE); }
 <DOC_COMMENT_STATE>"*/"     {
                                 BEGIN(INITIAL);
-                                yylval->docComment = new DocComment(gCurrentComment);
+                                yylval->str = strdup(gCurrentComment.c_str());
                                 return token::DOC_COMMENT;
                             }
 <DOC_COMMENT_STATE>[^*\n]*                          { gCurrentComment += yytext; }

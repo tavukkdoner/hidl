@@ -176,4 +176,14 @@ TEST_F(HidlLintTest, SmallStructsTest) {
     EXPECT_LINT("lint_test.small_structs@1.0::ISingleStruct", "only contains 1 element");
     EXPECT_A_LINT("lint_test.small_structs@1.0::ISingleUnion", "only contains 1 element");
 }
+
+TEST_F(HidlLintTest, DocCommentRefTest) {
+    // Should lint since nothing follows the keyword
+    EXPECT_LINT("lint_test.doc_comments@1.0::INoReturn", "should be followed by a return value");
+    EXPECT_LINT("lint_test.doc_comments@1.0::INoParam", "should be followed by a parameter name");
+
+    // Typos should be caught
+    EXPECT_LINT("lint_test.doc_comments@1.0::IWrongReturn", "is not a valid return value");
+    EXPECT_LINT("lint_test.doc_comments@1.0::IWrongParam", "is not a valid argument");
+}
 }  // namespace android
