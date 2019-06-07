@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5580e5d_946ee641",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T21:44:58Z",
+      "side": 1,
+      "message": "this would be a confusing error message for the method \"open_driver_instance\" for instance",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2352e87e_5f6f6b46",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T21:44:58Z",
+      "side": 1,
+      "message": "same",
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

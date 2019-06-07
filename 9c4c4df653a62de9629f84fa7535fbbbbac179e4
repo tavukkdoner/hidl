@@ -281,6 +281,30 @@
       "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "745c4244_ae102a0d",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T21:44:58Z",
+      "side": 1,
+      "message": "I would be more worried about readability here. There may be an additional fixed cost for using the lambda, but it doesn\u0027t really matter here.",
+      "parentUuid": "6a9d9977_d12157af",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
