@@ -31,7 +31,9 @@ struct DocComment {
 
     void emit(Formatter& out) const;
 
-   private:
+    const std::string& string() const { return mComment; }
+
+  private:
     std::string mComment;
 };
 
@@ -43,7 +45,6 @@ struct DocCommentable {
         }
     }
 
-  protected:
     const DocComment* getDocComment() const { return mDocComment; }
 
   private:
