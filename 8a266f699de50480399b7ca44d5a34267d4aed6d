@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "9c65ea0d_c2f9dc1e",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:12:25Z",
+      "side": 1,
+      "message": "I would say if you can\u0027t parse it (i.e. it is not in the format \\w+(_\\d+_\\d+)? ), then throw a lint error. We don\u0027t want underscores in method names except only for this case.",
+      "parentUuid": "351427d4_88d1e092",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9cd615_c0136fc0",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
