@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0dd5e6fa_a895e8cc",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T01:46:40Z",
+      "side": 1,
+      "message": "Ah, I had missed this. I\u0027m also worried about cases like \"method2_0\". Can you think of a way to handle that w/o additional complexity? I was thinking maybe part of this would need to be combined with a \u0027camelcase only\u0027 lint",
+      "parentUuid": "e85407da_f01e0f27",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9cd615_c0136fc0",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I thought about that, but we only need to parse the versions in this one location so it didn\u0027t make sense to separate them. Should I rename the method to something more accurate?",
       "parentUuid": "ff9cd615_c0136fc0",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d6d5ed_07b4cd2a",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T01:46:40Z",
+      "side": 1,
+      "message": "Maybe checkMethodVersion? \"Correct\" doesn\u0027t sound so much like it is a comparison (more like a computation on a single value)",
+      "parentUuid": "1da237b9_8ee6589f",
       "range": {
         "startLine": 39,
         "startChar": 0,
