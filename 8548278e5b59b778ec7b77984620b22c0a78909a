@@ -22,6 +22,30 @@
       "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ccfdf9_8394e8b9",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-07T01:46:48Z",
+      "side": 1,
+      "message": "no, because of the Location::inSameFile check on line 39. \n\nIt will only lint if you run `hidl-lint android.hidl.safe_union@1.0`.",
+      "parentUuid": "a11d8cc5_45e8234c",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
