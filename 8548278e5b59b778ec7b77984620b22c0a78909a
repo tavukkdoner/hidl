@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a11d8cc5_45e8234c",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-07T01:41:36Z",
+      "side": 1,
+      "message": "nit: will this lint on this interface?",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
