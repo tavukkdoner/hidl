@@ -46,6 +46,30 @@
       "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d446a595_be6b2315",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:23:32Z",
+      "side": 1,
+      "message": "We don\u0027t want a lint error on our own interfaces (i.e. hidl-lint safe_union@1.0). But we don\u0027t want to hack a special case either.\n\nMaybe we should hack this...\n\nAlso, vendor HIDL code may need an empty struct definition for some other purpose that we don\u0027t know of (but not for safe unions). Do we actually want to lint this?",
+      "parentUuid": "d9ccfdf9_8394e8b9",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
