@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef22dd2e_ff3d8ca7",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "e.g. you can return an error message here:\n\n    std::string* error",
+      "range": {
+        "startLine": 38,
+        "startChar": 67,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b87f5ff_f0b82208",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "Return a better error string. How about \"No underscore allowed in method names (except for new version of methods)\"?",
+      "range": {
+        "startLine": 46,
+        "startChar": 48,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae24357_67050cdf",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "ditto. How about \"The name looks like a new version of (sanitizedName) but (major version) is not a number\"?",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46539239_99d1ac67",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffa4463_288f97c2",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "ditto. How about \"The name looks like version x.y of (sanitizedName) but interface is in package version x\u0027.y\u0027\"?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecaba47_73906ec0",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-07T03:10:00Z",
+      "side": 1,
+      "message": "nit: (since you use find_if below) use std::any_of here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "9c4c4df653a62de9629f84fa7535fbbbbac179e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
