@@ -94,6 +94,30 @@
       "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f593a3_115ddb90",
+        "filename": "lint/lints/emptyStructs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-10T09:00:32Z",
+      "side": 1,
+      "message": "Ack for the first point. I am okay with this if we never lint our core interfaces.\n\nFor the second point, technically no, but it has \"safe_union\" in its package name, and it is named \"Monostate\" (which I understood as some type with one state, not necessary an empty struct). An empty struct is just a clever implementation of a monostate type that is used in a safe union.\n\nHere, it is just an error message to the developer, so I think it is fine to mention this alternative.",
+      "parentUuid": "9e80012f_ae31b86b",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 81
+      },
+      "revId": "8548278e5b59b778ec7b77984620b22c0a78909a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
