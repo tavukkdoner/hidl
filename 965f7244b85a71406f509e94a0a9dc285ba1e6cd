@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b48503e9_efd6a2cf",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-10T22:49:44Z",
+      "side": 1,
+      "message": "I was thinking we will need exactly one lint routine for method names (or maybe for naming in general). This is because the camelcase lint would also have to detect that foo_1_2 is okay (not a camel-case violation). The two cases end up being coupled.",
+      "parentUuid": "2502097a_d1eecae9",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2352e87e_5f6f6b46",
         "filename": "lint/lints/methodVersions.cpp",
         "patchSetId": 4
