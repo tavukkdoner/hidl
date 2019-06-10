@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2502097a_d1eecae9",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-10T18:00:28Z",
+      "side": 1,
+      "message": "I think this case would be handled by the camel case method name lint. I\u0027ll add that into this same file so that this confusion doesn\u0027t occur.\n\nIt might be hard to then detect when the user was going for camel case vs naming the versions incorrectly. (eg method_V1_2)",
+      "parentUuid": "243e1d05_413ced25",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2352e87e_5f6f6b46",
         "filename": "lint/lints/methodVersions.cpp",
         "patchSetId": 4
@@ -89,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "ff484e13_6888d00c",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-10T18:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e254bf73_c0e2e782",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5f0f522_4d6bfe48",
         "filename": "lint/test/main.cpp",
         "patchSetId": 4
@@ -100,6 +148,30 @@
       "writtenOn": "2019-06-10T03:18:42Z",
       "side": 1,
       "message": "leftover comments?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 28
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f57394_667ef0ea",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-10T18:00:28Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "a5f0f522_4d6bfe48",
       "range": {
         "startLine": 181,
         "startChar": 0,

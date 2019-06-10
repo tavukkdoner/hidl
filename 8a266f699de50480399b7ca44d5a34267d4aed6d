@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "133f2acf_7f8bd6c7",
+        "filename": "lint/lints/methodName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-10T18:00:28Z",
+      "side": 1,
+      "message": "I think this is resolved now.",
+      "parentUuid": "24fe6ec7_b5cc3efb",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8a266f699de50480399b7ca44d5a34267d4aed6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff9cd615_c0136fc0",
         "filename": "lint/lints/methodName.cpp",
         "patchSetId": 1
