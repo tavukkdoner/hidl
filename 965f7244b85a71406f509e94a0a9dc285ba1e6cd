@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "243e1d05_413ced25",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-10T03:18:42Z",
+      "side": 1,
+      "message": "so... do you mean copying the error message above (L49)?",
+      "parentUuid": "a5580e5d_946ee641",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2352e87e_5f6f6b46",
         "filename": "lint/lints/methodVersions.cpp",
         "patchSetId": 4
@@ -39,6 +63,52 @@
       "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e254bf73_c0e2e782",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-10T03:18:42Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f0f522_4d6bfe48",
+        "filename": "lint/test/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-10T03:18:42Z",
+      "side": 1,
+      "message": "leftover comments?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 28
+      },
+      "revId": "965f7244b85a71406f509e94a0a9dc285ba1e6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
