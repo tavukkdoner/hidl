@@ -35,6 +35,9 @@ cc_library_host_shared {
 cc_binary_host {
     name: "hidl-lint",
     defaults: ["hidl-gen-defaults"],
+    dist: {
+        targets: ["dist_files"],
+    },
     srcs: ["main.cpp"],
     shared_libs: [
         "libbase",
