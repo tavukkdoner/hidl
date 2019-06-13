@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e85b10d_d18de81f",
+        "filename": "Location.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-13T21:22:20Z",
+      "side": 1,
+      "message": "hmmm, now that I think about this. This might break assumptions in other code that uses operator\u003c. Can you check to see where else this operator is used (try deleting it)?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3a3dc41f60543d853c35061e5e19f1f755f28c05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
