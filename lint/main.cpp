@@ -16,6 +16,7 @@
 
 #include <hidl-util/FQName.h>
 
+#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -23,6 +24,7 @@
 #include "Coordinator.h"
 #include "Lint.h"
 #include "LintRegistry.h"
+#include "Location.h"
 
 using namespace android;
 
@@ -111,6 +113,19 @@ int main(int argc, char** argv) {
 
         if (!errors.empty())
             std::cerr << "Lints for: " << fqName.string() << std::endl << std::endl;
+
+        std::sort(errors.begin(), errors.end(), [](const Lint& lhs, const Lint& rhs) {
+            const Location& lhsLoc = lhs.getLocation();
+            const Location& rhsLoc = rhs.getLocation();
+
+            if (!Location::inSameFile(lhsLoc, rhsLoc)) {
+                return lhsLoc.begin().filename() < rhsLoc.begin().filename();
+            }
+            if (Location::intersect(lhsLoc, rhsLoc)) return lhsLoc.begin() < rhsLoc.begin();
+
+            return lhsLoc < rhsLoc;
+        });
+
         for (const Lint& error : errors) {
             std::cerr << error;
         }
