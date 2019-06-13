@@ -22,6 +22,30 @@
       "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d62912d_96869c7b",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T00:31:52Z",
+      "side": 1,
+      "message": "Coordinator already has this method. I just wasn\u0027t sure if this (yy) should even know about the existence of a Coordinator in the first place. If you think that is okay then I can expose the coordinator.",
+      "parentUuid": "a5f0f8d7_0734b749",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
