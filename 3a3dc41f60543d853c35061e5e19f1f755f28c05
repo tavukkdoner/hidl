@@ -22,6 +22,30 @@
       "revId": "3a3dc41f60543d853c35061e5e19f1f755f28c05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2ae4bc_8844bbae",
+        "filename": "Location.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T21:30:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it breaks assumptions. All code that uses this right now ensures that they don\u0027t intersect (since operator\u003c would have failed otherwise). This means that all callers call this such that lhs doesn\u0027t intersect rhs. In this situation mBegin \u003e mEnd \u003e rhs.begin \u003e rhs.end (since they would have intersected otherwise), which means the semantics of this function still hold.\n\nPS: This only seems to be used in Type.cpp:301 and that usage should be unaffected given the above reasoning.",
+      "parentUuid": "9e85b10d_d18de81f",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3a3dc41f60543d853c35061e5e19f1f755f28c05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

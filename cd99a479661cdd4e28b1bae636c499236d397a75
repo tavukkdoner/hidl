@@ -94,6 +94,30 @@
       "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1b7abd4_3b1fcba6",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T21:30:09Z",
+      "side": 1,
+      "message": "I could put that check in operator\u003c, but then operator\u003c would be responsible for ordering the files, which I don\u0027t think should be the case. Although idk, either way would work fine.",
+      "parentUuid": "32b8e8ce_7814059a",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 92
+      },
+      "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
