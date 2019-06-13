@@ -118,6 +118,30 @@
       "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9561273_1fc70727",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T22:02:59Z",
+      "side": 1,
+      "message": "Sounds like a good idea. I was only able to change two usages (the others were trying to do other things), but this is a good function to have for the future.",
+      "parentUuid": "b6201740_15811a93",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
