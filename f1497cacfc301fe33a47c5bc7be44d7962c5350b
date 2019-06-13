@@ -94,6 +94,30 @@
       "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6201740_15811a93",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-13T20:15:05Z",
+      "side": 1,
+      "message": "I meant something like makeRelative (similar to Coordinator makeAbsolute). We have the same LTrim code in 4-5 places now. Any thoughts?",
+      "parentUuid": "e8aeeea0_f91a2957",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
