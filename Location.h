@@ -64,7 +64,7 @@ struct Location {
     static bool inSameFile(const Location& lhs, const Location& rhs);
     static bool intersect(const Location& lhs, const Location& rhs);
 
-    // Precondition: inSameFile() && !intersect()
+    // Precondition: inSameFile()
     bool operator<(const Location& loc) const;
 
    private:

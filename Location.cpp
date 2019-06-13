@@ -92,8 +92,8 @@ bool Location::intersect(const Location& lhs, const Location& rhs) {
 
 bool Location::operator<(const Location& loc) const {
     CHECK(inSameFile(*this, loc)) << "Cannot compare locations in different files";
-    CHECK(!intersect(*this, loc));
-    return mEnd < loc.mBegin;
+
+    return mBegin < loc.mBegin;
 }
 
 std::ostream& operator<<(std::ostream& ostr, const Location& loc) {
