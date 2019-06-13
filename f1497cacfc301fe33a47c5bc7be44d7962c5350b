@@ -70,6 +70,30 @@
       "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8aeeea0_f91a2957",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T01:11:08Z",
+      "side": 1,
+      "message": "I didn\u0027t think about that. Changed to LTrim and Coordinator.",
+      "parentUuid": "224f58f2_adb837d4",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
