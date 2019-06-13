@@ -46,6 +46,30 @@
       "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf75a024_2a201a33",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-13T21:19:20Z",
+      "side": 1,
+      "message": "You can technically put the inSameFile check in operator\u003c as well; that way you don\u0027t need inSameFile() precondition for operator\u003c.",
+      "parentUuid": "1638717a_56a9386c",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 92
+      },
+      "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
