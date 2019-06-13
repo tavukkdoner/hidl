@@ -22,6 +22,30 @@
       "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1638717a_56a9386c",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-13T20:22:57Z",
+      "side": 1,
+      "message": "I added the case with Location::intersect into Location operator\u003c. I don\u0027t think Location operator\u003c should worry about ordering filenames (that is specific to what is happening here). \nLint operator\u003c also seems odd since lint1 \u003c lint2 could have other meaning too (for instance how important it is or something like that). The fact that it\u0027s location is not clear.",
+      "parentUuid": "49661185_3ce5c7ae",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 92
+      },
+      "revId": "cd99a479661cdd4e28b1bae636c499236d397a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
