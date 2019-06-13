@@ -46,6 +46,30 @@
       "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "224f58f2_adb837d4",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-13T00:40:07Z",
+      "side": 1,
+      "message": "Yes, I think that would be better. Also, by using LTrim, you can make sure that the path starts with the root path. I think this might break when absolute paths are used for package roots:\n\ne.g.\nhidl-gen -Lcheck -r android.hidl:$(realpath ~/android/\u003cother branch\u003e/system/libhidl/transport) android.hardware.nfc@1.1\n\nNotice, HIDL doesn\u0027t currently support \u0027~\u0027 in -r.",
+      "parentUuid": "5d62912d_96869c7b",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "f1497cacfc301fe33a47c5bc7be44d7962c5350b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
