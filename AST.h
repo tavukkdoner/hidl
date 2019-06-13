@@ -65,6 +65,7 @@ struct AST {
 
     void addScopedType(NamedType* type, Scope* scope);
 
+    const std::string& getRootPath() const;
     const std::string& getFilename() const;
     const Hash* getFileHash() const;
 

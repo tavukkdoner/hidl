@@ -42,7 +42,8 @@ namespace android {
 AST::AST(const Coordinator* coordinator, const Hash* fileHash)
     : mCoordinator(coordinator),
       mFileHash(fileHash),
-      mRootScope("(root scope)", FQName(), Location::startOf(fileHash->getPath()),
+      mRootScope("(root scope)", FQName(),
+                 Location::startOf(fileHash->getPath().substr(coordinator->getRootPath().length())),
                  nullptr /* parent */) {}
 
 Scope* AST::getMutableRootScope() {
@@ -60,6 +61,10 @@ void AST::addSyntaxError() {
 
 size_t AST::syntaxErrors() const {
     return mSyntaxErrors;
+}
+
+const std::string& AST::getRootPath() const {
+    return mCoordinator->getRootPath();
 }
 
 const std::string& AST::getFilename() const {
