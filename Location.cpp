@@ -40,7 +40,10 @@ bool Position::inSameFile(const Position& lhs, const Position& rhs) {
 }
 
 bool Position::operator<(const Position& pos) const {
-    CHECK(inSameFile(*this, pos)) << "Cannot compare positions in different files";
+    if (!inSameFile(*this, pos)) {
+        return mFilename < pos.mFilename;
+    }
+
     if (mLine == pos.mLine) {
         return mColumn < pos.mColumn;
     }
@@ -91,9 +94,7 @@ bool Location::intersect(const Location& lhs, const Location& rhs) {
 }
 
 bool Location::operator<(const Location& loc) const {
-    CHECK(inSameFile(*this, loc)) << "Cannot compare locations in different files";
-    CHECK(!intersect(*this, loc));
-    return mEnd < loc.mBegin;
+    return mBegin < loc.mBegin;
 }
 
 std::ostream& operator<<(std::ostream& ostr, const Location& loc) {
