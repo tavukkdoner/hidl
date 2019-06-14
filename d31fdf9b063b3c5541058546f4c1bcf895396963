@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f2b93c8_11f12657",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-14T17:00:49Z",
+      "side": 1,
+      "message": "this is done below?",
+      "parentUuid": "49540b43_2be3e64b",
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56f19c65_46d8e299",
         "filename": "test/lazy_test/main.cpp",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22fcdab7_97d15f1b",
+        "filename": "test/lazy_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-14T17:00:49Z",
+      "side": 1,
+      "message": "Probably should be less asserts and expect here in general so that the test continues to executing. Can always update these if it\u0027s found to be helpful while debugging a specific lazy hal.",
+      "parentUuid": "56f19c65_46d8e299",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "d31fdf9b063b3c5541058546f4c1bcf895396963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
