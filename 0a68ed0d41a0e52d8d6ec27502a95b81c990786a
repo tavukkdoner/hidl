@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e036370d_d2393f97",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "I was supposed to do this earlier :/. Done.",
+      "parentUuid": "e3274b83_678f2869",
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "835993c3_b2d5b375",
         "filename": "lint/lints/methodDocComment.cpp",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a310b85f_2b87e650",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835993c3_b2d5b375",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7d6cc833_2f9d36d5",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "\"@return \" works. This seems to be an issue with base::Split wherein it always pushes atleast 1 element? I\u0027ll add an if here in case this behavior ever changes.",
+      "parentUuid": "08ac8416_943ed469",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5e89d92_b2b88887",
         "filename": "lint/lints/methodDocComment.cpp",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15a3ef2_8dee8a0e",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e89d92_b2b88887",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "69aba444_38741910",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Well, then every single interface will cause a lint. I\u0027ll add a if iface-\u003eisIBase condition here.",
+      "parentUuid": "f7a92765_27953ebd",
+      "range": {
+        "startLine": 71,
+        "startChar": 39,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "075578cd_b9d68c35",
         "filename": "lint/lints/methodDocComment.cpp",
         "patchSetId": 3
@@ -131,6 +245,30 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120663a1_e2319b2d",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "075578cd_b9d68c35",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "ce03cb51_ff22b189",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2bc6e54_eb4b83cd",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34207490_2ab08bcc",
         "filename": "lint/lints/methodDocComment.cpp",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b70de0_8a3a41a1",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34207490_2ab08bcc",
+      "range": {
+        "startLine": 84,
+        "startChar": 81,
+        "endLine": 84,
+        "endChar": 86
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "3fa9af67_f1979a44",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ad335f_4cc659f6",
+      "range": {
+        "startLine": 91,
+        "startChar": 52,
+        "endLine": 91,
+        "endChar": 75
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2db54c77_72f14e65",
         "filename": "lint/lints/methodDocComment.cpp",
         "patchSetId": 3
@@ -223,6 +433,30 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c29984_89055c2f",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "I don\u0027t even need the variable here since it isn\u0027t used, I can just inline it. I have kept the variable purely for readability since it is not apparent what `getFirstWordAfterPrefix` returns. \n\nif w/ init statement is nice though.",
+      "parentUuid": "2db54c77_72f14e65",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "ce4307fc_aea0a5be",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28441494_019785d1",
+      "range": {
+        "startLine": 109,
+        "startChar": 50,
+        "endLine": 109,
+        "endChar": 66
+      },
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5919ae26_89bca3d7",
         "filename": "lint/test/interfaces/doc_comments/1.0/INoReturn.hal",
         "patchSetId": 3
@@ -263,6 +521,24 @@
       "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a5d2e2_1e862c9e",
+        "filename": "lint/test/interfaces/doc_comments/1.0/INoReturn.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T21:55:05Z",
+      "side": 1,
+      "message": "Added both. Added correct and incorrect versions of the multiple returns.",
+      "parentUuid": "5919ae26_89bca3d7",
+      "revId": "0a68ed0d41a0e52d8d6ec27502a95b81c990786a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
