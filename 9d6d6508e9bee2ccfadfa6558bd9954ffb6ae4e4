@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "85699986_10fc58ac",
+        "filename": "Location.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-14T17:06:57Z",
+      "side": 1,
+      "message": "what to do if they are equal here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "9d6d6508e9bee2ccfadfa6558bd9954ffb6ae4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c17ba1ae_a5c3fae3",
         "filename": "lint/main.cpp",
         "patchSetId": 3
