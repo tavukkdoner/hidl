@@ -94,6 +94,30 @@
       "revId": "3a3dc41f60543d853c35061e5e19f1f755f28c05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c29db37_fa779fff",
+        "filename": "Location.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-14T00:57:29Z",
+      "side": 1,
+      "message": "I think there is high value in providing a total ordering by default in order to make it easy to make things more deterministic. Since sorting files alphabetically is common and fits a current usecase, it seems to be a reasonable default.\n\nAnyway, thank you for checking the usages.",
+      "parentUuid": "a50665f3_ecaf28d5",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "3a3dc41f60543d853c35061e5e19f1f755f28c05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
