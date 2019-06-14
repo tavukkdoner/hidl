@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "91e25787_8fca71ed",
+        "filename": "Location.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T17:19:09Z",
+      "side": 1,
+      "message": "I think mLine should come before mColumn since we compare that first. But yes, done.",
+      "parentUuid": "f58205ac_5cb4f7dd",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "9d6d6508e9bee2ccfadfa6558bd9954ffb6ae4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85699986_10fc58ac",
         "filename": "Location.cpp",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2019-06-14T17:06:57Z",
       "side": 1,
       "message": "what to do if they are equal here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "9d6d6508e9bee2ccfadfa6558bd9954ffb6ae4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef3bc50_50156860",
+        "filename": "Location.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-14T17:19:09Z",
+      "side": 1,
+      "message": "Return false? I don\u0027t know if we should add an end check here. This way loc1 \u003c loc2 \u003d\u003e loc1 starts before loc2, whereas with end it might get harder to explain.",
+      "parentUuid": "85699986_10fc58ac",
       "range": {
         "startLine": 97,
         "startChar": 4,
