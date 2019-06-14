@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "dab79a5d_2963c5a7",
+        "filename": "Location.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-14T17:26:52Z",
+      "side": 1,
+      "message": "The basic idea is to make sure that for any list \u0027a\u0027, sort(shuffle(a)) \u003d\u003d sort(a). This is required for deterministic output (Android build requires deterministic output). Although, it might not be essential in this case, more determinism is almost always a good thing. I think like Yifan suggested, std::tie(being, end) would be the easiest way. For instance, when comparing lints, you might consider comparing the message as well if Locations are equal. This is because if lints are run in a different order, the output would change (I believe this is deterministic now, but it might not be in the future).",
+      "parentUuid": "fef3bc50_50156860",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "9d6d6508e9bee2ccfadfa6558bd9954ffb6ae4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c17ba1ae_a5c3fae3",
         "filename": "lint/main.cpp",
         "patchSetId": 3
