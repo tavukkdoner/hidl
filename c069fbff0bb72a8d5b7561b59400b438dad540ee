@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c21d347a_5415f61e",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:50:34Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not sure why I know this.",
+      "parentUuid": "3762f0ef_697b3a2e",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c71ee16d_ec04d60e",
         "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "do we want to enforce order as well? if yes I\u0027ll add a follow up CL",
       "parentUuid": "c71ee16d_ec04d60e",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68363ae1_8a8dac31",
+        "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:50:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "74e08740_53a0b4af",
       "range": {
         "startLine": 24,
         "startChar": 8,
