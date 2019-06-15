@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8aca26a_a0e0e479",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:12:38Z",
+      "side": 1,
+      "message": "this function should also take lines as an argument",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71ee16d_ec04d60e",
+        "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:12:38Z",
+      "side": 1,
+      "message": "should this lint also enforce order (maybe in another CL)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
