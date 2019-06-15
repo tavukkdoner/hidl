@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83556490_87b97ad3",
+        "filename": "AST.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "implementations in C++ to match hidl-gen style?",
+      "range": {
+        "startLine": 217,
+        "startChar": 48,
+        "endLine": 217,
+        "endChar": 67
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43a5252_fba9a331",
+        "filename": "AST.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "get/setHeader instead since we aren\u0027t sure what this is? This would only really be used if we do something like hidl2aidl.",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4598d13_0b1b5897",
+        "filename": "AST.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "can you change this to something like \u0027addUnhandledComment\u0027? Trailing is kind of confusing since it sounds like it would only be those comments at the end of the file. Also consider adding comment, perhaps:\n\nTODO: Maybe clean up all interface usages of comments to ensure that comments get attached to the right element.",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 30
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ced698_2f7accca",
+        "filename": "AST.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "when is it ever called w/ null?",
+      "range": {
+        "startLine": 221,
+        "startChar": 12,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "975d4946_06175396",
+        "filename": "AST.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "consider putting this next to unhandled comments",
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d840b2_1bf0e3fe",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "one thing I still meant to do was to try and combine these cases so that this change isn\u0027t so invasive in the grammar. Do you see any places where it is possible?",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 5
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4983cf8d_b09d82b1",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "nit: you could consider renaming this to \"ignore_doc_comments\" and add them to AST here. Would that help much?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 16
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ced55d_eb5b3149",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 10
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "like is opt_doc_comments possible here?",
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba028f5_d0cca791",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 10
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-15T01:33:49Z",
+      "side": 1,
+      "message": "why handle here and in function?",
+      "range": {
+        "startLine": 909,
+        "startChar": 10,
+        "endLine": 909,
+        "endChar": 28
+      },
+      "revId": "f134618d820c9fcee3133135c1b578b82ea86e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
