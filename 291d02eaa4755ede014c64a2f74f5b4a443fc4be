@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc29ef75_d6ff99fc",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-17T18:10:46Z",
+      "side": 1,
+      "message": "What\u0027s this \u0027*\u0027 for? It looks like the greedy + before it will make sure there\u0027s no \u0027*\u0027 here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12b72f2c_2aef2ea9",
         "filename": "hidl-gen_l.ll",
         "patchSetId": 6
@@ -46,6 +69,29 @@
       "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55ca7ee_4a5f2fb5",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-17T18:10:46Z",
+      "side": 1,
+      "message": "Does this mean it is allowed to have:\n\n/**\n *\n */\n/**\n */\nfoo();\n\n? Do we actually want to allow this case?",
+      "range": {
+        "startLine": 352,
+        "startChar": 12,
+        "endLine": 352,
+        "endChar": 17
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

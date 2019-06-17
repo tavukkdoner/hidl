@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ef99f0a4_31b6a0ca",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-17T18:10:46Z",
+      "side": 1,
+      "message": "Apparently you or Jiyong use it for AIDL compiler. I don\u0027t find any public documentations either.",
+      "parentUuid": "c21d347a_5415f61e",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c71ee16d_ec04d60e",
         "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
         "patchSetId": 5
