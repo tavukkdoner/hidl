@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb0e0f0_c5c7139e",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-17T23:11:05Z",
+      "side": 1,
+      "message": "Will you check this separately? (e.g. a \u003d method.name().substr(0, underscore); a \u003d\u003d StringHelper::ToCamelCase(a))",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "7362ce167c73ed5070c26a50e300f3eafc228df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
