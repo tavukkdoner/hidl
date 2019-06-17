@@ -22,6 +22,30 @@
       "revId": "7362ce167c73ed5070c26a50e300f3eafc228df3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eefc4b8_a8eeee83",
+        "filename": "lint/lints/methodVersions.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-17T23:18:23Z",
+      "side": 1,
+      "message": "for cases of `SomeMethod_1_0` which should lint because they are not camelcase?",
+      "parentUuid": "bdb0e0f0_c5c7139e",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 67
+      },
+      "revId": "7362ce167c73ed5070c26a50e300f3eafc228df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
