@@ -141,6 +141,30 @@
       "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ec95ac_db4e493f",
+        "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-17T18:04:33Z",
+      "side": 1,
+      "message": "b/135458441",
+      "parentUuid": "68363ae1_8a8dac31",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
