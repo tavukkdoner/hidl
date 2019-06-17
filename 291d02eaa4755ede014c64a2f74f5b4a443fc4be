@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "561b427e_0b857893",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-17T18:38:07Z",
+      "side": 1,
+      "message": "Consider \n```\n/** foo **/\nsomeDocCommentable\n/** bar */\n```\n\nWithout that *, this whole block would match as one comment. With that star it would match both doc comments individually.",
+      "parentUuid": "bc29ef75_d6ff99fc",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12b72f2c_2aef2ea9",
         "filename": "hidl-gen_l.ll",
         "patchSetId": 6
@@ -83,6 +107,30 @@
       "writtenOn": "2019-06-17T18:10:46Z",
       "side": 1,
       "message": "Does this mean it is allowed to have:\n\n/**\n *\n */\n/**\n */\nfoo();\n\n? Do we actually want to allow this case?",
+      "range": {
+        "startLine": 352,
+        "startChar": 12,
+        "endLine": 352,
+        "endChar": 17
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c889de7_47820941",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-17T18:38:07Z",
+      "side": 1,
+      "message": "This was current behavior so I wasn\u0027t sure if I should change it. It breaks stuff like hardware/interfaces/wifi/supplicant/1.0/ISupplicantStaNetwork.hal:152.3-163.1.",
+      "parentUuid": "e55ca7ee_4a5f2fb5",
       "range": {
         "startLine": 352,
         "startChar": 12,
