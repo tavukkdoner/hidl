@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5172c1fb_0ee7e784",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-17T20:30:30Z",
+      "side": 1,
+      "message": "While this is simpler to read, I don\u0027t think Flex supports `?` lazy regex matching. I\u0027m not 100% sure about this but I wasn\u0027t able to find docs about this and some of tests would not work with this in place.",
+      "parentUuid": "7f75edf8_914c1bcb",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12b72f2c_2aef2ea9",
         "filename": "hidl-gen_l.ll",
         "patchSetId": 6
