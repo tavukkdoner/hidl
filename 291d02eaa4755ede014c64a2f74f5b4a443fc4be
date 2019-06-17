@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "3c5fe494_b8f09072",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-17T20:36:05Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation!",
+      "parentUuid": "5172c1fb_0ee7e784",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "291d02eaa4755ede014c64a2f74f5b4a443fc4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12b72f2c_2aef2ea9",
         "filename": "hidl-gen_l.ll",
         "patchSetId": 6
