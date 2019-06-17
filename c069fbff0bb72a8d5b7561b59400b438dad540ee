@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "78a824a8_6b8a0e57",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-17T18:12:15Z",
+      "side": 1,
+      "message": "Also, you can always check the auto-generated code for a definition of yylloc.",
+      "parentUuid": "ef99f0a4_31b6a0ca",
+      "range": {
+        "startLine": 88,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "c069fbff0bb72a8d5b7561b59400b438dad540ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c71ee16d_ec04d60e",
         "filename": "lint/test/interfaces/doc_comments/1.0/ISwitched.hal",
         "patchSetId": 5
