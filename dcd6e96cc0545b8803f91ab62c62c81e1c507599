@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc5bef1_ef835328",
+        "filename": "lint/lints/enumMaxAndAll.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-18T22:23:48Z",
+      "side": 1,
+      "message": "nit: add suggestion to consider changing it to an API?",
+      "revId": "dcd6e96cc0545b8803f91ab62c62c81e1c507599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
