@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "734ff6d4_8cbb25f5",
+        "filename": "lint/lints/enumMaxAndAll.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-18T20:13:43Z",
+      "side": 1,
+      "message": "I am not sure why it was implemented. Removing it doesn\u0027t break any test, so I\u0027ll do that.",
+      "parentUuid": "f487b8d5_0674185b",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "0de1eb1760254980d202745b13c54ca11c738cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0da584e_2b3481f5",
         "filename": "lint/lints/enumMaxAndAll.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0de1eb1760254980d202745b13c54ca11c738cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f42716_714db6b9",
+        "filename": "lint/lints/enumMaxAndAll.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-18T20:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0da584e_2b3481f5",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 67,
+        "endChar": 80
+      },
+      "revId": "0de1eb1760254980d202745b13c54ca11c738cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
