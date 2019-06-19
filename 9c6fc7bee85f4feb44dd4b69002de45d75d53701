@@ -52,6 +52,24 @@
       "revId": "9c6fc7bee85f4feb44dd4b69002de45d75d53701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e314470_2f5ed8bc",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-19T21:27:22Z",
+      "side": 1,
+      "message": "That works! Thanks",
+      "parentUuid": "59cefa6d_17e32043",
+      "revId": "9c6fc7bee85f4feb44dd4b69002de45d75d53701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
