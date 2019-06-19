@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a0abc2_3e10fb25",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-19T21:08:25Z",
+      "side": 1,
+      "message": "Nothing ever depends on this output file, which is why your rule does not get run.\n\nThis implementation is overkill, you don\u0027t need to create a whole new module just to add a rule and a phony target.  Move the rule into a function called by hidlInterface.GenerateAndroidBuildActions(), and then add:\n\nlintPhony :\u003d PathForPhony(ctx, name.lintFileName())\nctx.Build(pctx, BuildParams{\n\tRule:      blueprint.Phony,\n\tOutput:    lintPhony,\n\tImplicits: m.genOutput,\n})",
+      "revId": "9c6fc7bee85f4feb44dd4b69002de45d75d53701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
