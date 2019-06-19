@@ -16,6 +16,7 @@ package hidl
 
 import (
 	"fmt"
+	"io"
 	"sort"
 	"strings"
 	"sync"
@@ -36,6 +37,7 @@ var (
 
 	hidl      = pctx.HostBinToolVariable("hidl", "hidl-gen")
 	vtsc      = pctx.HostBinToolVariable("vtsc", "vtsc")
+	hidlLint  = pctx.HostBinToolVariable("lint", "hidl-lint")
 	soong_zip = pctx.HostBinToolVariable("soong_zip", "soong_zip")
 
 	hidlRule = pctx.StaticRule("hidlRule", blueprint.RuleParams{
@@ -61,6 +63,13 @@ var (
 		CommandDeps: []string{"${vtsc}"},
 		Description: "VTS ${mode} ${type}: ${in} => ${out}",
 	}, "mode", "type", "inputDir", "genDir", "packagePath")
+
+	// TODO: do we need depfiles?
+	lintRule = pctx.StaticRule("lintRule", blueprint.RuleParams{
+		Command:     "rm -f ${output} && touch ${output} && ${lint} -R -p . ${roots} ${fqName} 2> ${output}",
+		CommandDeps: []string{"${lint}"},
+		Description: "hidl-lint ${fqName}: ${out}",
+	}, "output", "roots", "fqName")
 )
 
 func init() {
@@ -328,6 +337,8 @@ type hidlInterface struct {
 
 	properties              hidlInterfaceProperties
 	inheritCommonProperties manuallyInheritCommonProperties
+
+	lintOutput android.WritablePath
 }
 
 func processSources(mctx android.LoadHookContext, srcs []string) ([]string, []string, bool) {
@@ -708,24 +719,73 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	}
 }
 
+var _ android.AndroidMkDataProvider = (*hidlInterface)(nil)
+
+func (m *hidlInterface) AndroidMk() android.AndroidMkData {
+	return android.AndroidMkData{
+		Custom: func(w io.Writer, name, prefix, moduleDir string, data android.AndroidMkData) {
+			android.WriteAndroidMkData(w, data)
+			fmt.Fprintln(w, "ALL_HIDL_LINTS += ", m.lintOutput)
+		},
+	}
+}
+
 func (h *hidlInterface) Name() string {
 	return h.ModuleBase.Name() + hidlInterfaceSuffix
 }
 func (h *hidlInterface) GenerateAndroidBuildActions(ctx android.ModuleContext) {
+	var fullRootOptions []string
+	var currentPath android.OptionalPath
+
 	visited := false
 	ctx.VisitDirectDeps(func(dep android.Module) {
-		if visited {
-			panic("internal error, multiple dependencies found but only one added")
+		switch t := dep.(type) {
+		case *hidlInterface:
+			fullRootOptions = append(fullRootOptions, t.properties.Full_root_option)
+		case *hidlPackageRoot:
+			if visited {
+				panic("internal error, multiple dependencies found but only one added")
+			}
+			visited = true
+			h.properties.Full_root_option = dep.(*hidlPackageRoot).getFullPackageRoot()
+			currentPath = t.getCurrentPath()
 		}
-		visited = true
-		h.properties.Full_root_option = dep.(*hidlPackageRoot).getFullPackageRoot()
 	})
 	if !visited {
 		panic("internal error, no dependencies found but dependency added")
 	}
 
+	fullRootOptions = append(fullRootOptions, h.properties.Full_root_option)
+	fullRootOptions = android.FirstUniqueStrings(fullRootOptions)
+
+	var inputs android.Paths
+	for _, input := range h.properties.Srcs {
+		inputs = append(inputs, android.PathForModuleSrc(ctx, input))
+	}
+
+	if currentPath.Valid() {
+		inputs = append(inputs, currentPath.Path())
+	}
+
+	name, err := parseFqName(h.ModuleBase.Name())
+	if err != nil {
+		ctx.PropertyErrorf("name", err.Error())
+	}
+
+	h.lintOutput = android.PathForModuleGen(ctx, "lint.txt")
+	ctx.Build(pctx, android.BuildParams{
+		Rule:   lintRule,
+		Inputs: inputs,
+		Output: h.lintOutput,
+		Args: map[string]string{
+			"output": h.lintOutput.String(),
+			"fqName": name.string(),
+			"roots":  strings.Join(fullRootOptions, " "),
+		},
+	})
 }
 func (h *hidlInterface) DepsMutator(ctx android.BottomUpMutatorContext) {
+	ctx.AddDependency(ctx.Module(), nil, wrap("", h.properties.Interfaces, hidlInterfaceSuffix)...)
 	ctx.AddDependency(ctx.Module(), nil, h.properties.Root)
 }
 
