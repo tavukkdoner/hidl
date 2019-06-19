@@ -16,6 +16,24 @@
       "revId": "9c6fc7bee85f4feb44dd4b69002de45d75d53701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25d0790_1af70397",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-19T21:20:43Z",
+      "side": 1,
+      "message": "I think the phony target is my mistake. I had added that in earlier to try something out. \n\nI think the way this would work is I would add a single phony target called `all-hidl-lints` somewhere and then that would depend on all these rules. So something like\n\n .PHONY: all-hidl-lints\n droidcore: all-hidl-lints\n\n // with each of the hidl rules\n ...\n all-hidl-lints: \u003cinterface\u003e-lint\n\nall-hidl-lints would move the output files from each of these rules into $DIST_DIR. I was just trying to get the first bit working. \n\nIs the solution to make this run just to have something depend on the output?",
+      "parentUuid": "63a0abc2_3e10fb25",
+      "revId": "9c6fc7bee85f4feb44dd4b69002de45d75d53701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
