@@ -16,6 +16,7 @@ package hidl
 
 import (
 	"fmt"
+	"io"
 	"sort"
 	"strings"
 	"sync"
@@ -36,6 +37,7 @@ var (
 
 	hidl      = pctx.HostBinToolVariable("hidl", "hidl-gen")
 	vtsc      = pctx.HostBinToolVariable("vtsc", "vtsc")
+	hidlLint  = pctx.HostBinToolVariable("lint", "hidl-lint")
 	soong_zip = pctx.HostBinToolVariable("soong_zip", "soong_zip")
 
 	hidlRule = pctx.StaticRule("hidlRule", blueprint.RuleParams{
@@ -61,6 +63,13 @@ var (
 		CommandDeps: []string{"${vtsc}"},
 		Description: "VTS ${mode} ${type}: ${in} => ${out}",
 	}, "mode", "type", "inputDir", "genDir", "packagePath")
+
+	// TODO: do we need depfiles?
+	lintRule = pctx.StaticRule("lintRule", blueprint.RuleParams{
+		Command:     "rm -f ${output} && touch ${output} && ${lint} -R -p . ${roots} ${fqName} 2> ${output}",
+		CommandDeps: []string{"${lint}"},
+		Description: "hidl-lint ${fqName}: ${out}",
+	}, "output", "roots", "fqName")
 )
 
 func init() {
@@ -89,6 +98,20 @@ type hidlGenRule struct {
 
 var _ android.SourceFileProducer = (*hidlGenRule)(nil)
 var _ genrule.SourceFileGenerator = (*hidlGenRule)(nil)
+var _ android.AndroidMkDataProvider = (*hidlGenRule)(nil)
+
+func (m *hidlGenRule) AndroidMk() android.AndroidMkData {
+	if m.properties.Language != "lint" {
+		return android.AndroidMkData{}
+	}
+
+	return android.AndroidMkData{
+		Custom: func(w io.Writer, name, prefix, moduleDir string, data android.AndroidMkData) {
+			android.WriteAndroidMkData(w, data)
+			fmt.Fprintln(w, "ALL_HIDL_LINTS += ", m.genOutputs[0])
+		},
+	}
+}
 
 func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 	g.genOutputDir = android.PathForModuleGen(ctx)
@@ -97,8 +120,12 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 		g.genInputs = append(g.genInputs, android.PathForModuleSrc(ctx, input))
 	}
 
-	for _, output := range g.properties.Outputs {
-		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
+	if g.properties.Language == "lint" {
+		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, "lint.txt"))
+	} else {
+		for _, output := range g.properties.Outputs {
+			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
+		}
 	}
 
 	if g.properties.Language == "vts" && isVtsSpecPackage(ctx.ModuleName()) {
@@ -135,6 +162,21 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 	rule := hidlRule
 	if g.properties.Language == "java" {
 		rule = hidlSrcJarRule
+	}
+
+	if g.properties.Language == "lint" {
+		ctx.Build(pctx, android.BuildParams{
+			Rule:   lintRule,
+			Inputs: inputs,
+			Output: g.genOutputs[0],
+			Args: map[string]string{
+				"output": g.genOutputs[0].String(),
+				"fqName": g.properties.FqName,
+				"roots":  strings.Join(fullRootOptions, " "),
+			},
+		})
+
+		return
 	}
 
 	ctx.ModuleBuild(pctx, android.ModuleBuildParams{
@@ -706,6 +748,16 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Cflags: []string{"-Wno-unused-variable"},
 		}, &i.inheritCommonProperties)
 	}
+
+	mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+		Name: proptools.StringPtr(name.lintFileName()),
+	}, &hidlGenProperties{
+		Language:   "lint",
+		FqName:     name.string(),
+		Root:       i.properties.Root,
+		Interfaces: i.properties.Interfaces,
+		Inputs:     i.properties.Srcs,
+	}, &i.inheritCommonProperties)
 }
 
 func (h *hidlInterface) Name() string {
