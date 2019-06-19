@@ -149,3 +149,7 @@ func (f *fqName) vtsProfilerHeadersName() string {
 func (f *fqName) vtsProfilerName() string {
 	return f.string() + "-vts.profiler"
 }
+
+func (f *fqName) lintFileName() string {
+	return f.string() + "-lint"
+}
