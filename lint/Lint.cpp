@@ -17,7 +17,8 @@
 #include "Lint.h"
 
 #include <android-base/logging.h>
-#include <iostream>
+#include <hidl-util/Formatter.h>
+#include <sstream>
 #include <tuple>
 
 #include "Location.h"
@@ -62,15 +63,40 @@ static std::string setColor(Color color, bool bold = false) {
     return ret;
 }
 
-std::ostream& operator<<(std::ostream& os, const Lint& lint) {
-    if (lint.getLevel() == WARNING) {
-        os << setColor(YELLOW, true) << "WARNING: " << setColor(DEFAULT);
+static std::string getLocationString(const Location& location) {
+    std::stringstream loc;
+    loc << location;
+    return loc.str();
+}
+
+void Lint::emit(Formatter& out) const {
+    if (mLevel == WARNING) {
+        out << setColor(YELLOW, true) << "WARNING: " << setColor(DEFAULT);
     } else {
-        CHECK(lint.getLevel() == ERROR);
-        os << setColor(RED, true) << "ERROR: " << setColor(DEFAULT);
+        CHECK(mLevel == ERROR);
+        out << setColor(RED, true) << "ERROR: " << setColor(DEFAULT);
     }
 
-    return os << setColor(DEFAULT, true) << lint.getLocation() << setColor(DEFAULT) << ": "
-              << lint.getMessage() << std::endl;
+    out << setColor(DEFAULT, true) << getLocationString(mLocation) << setColor(DEFAULT) << ": "
+        << mMessage << "\n";
+}
+
+void Lint::emitMachineReadable(Formatter& out) const {
+    out << "<lint>\n";
+    out.indent([&] {
+        out << "<level>";
+
+        if (mLevel == WARNING) {
+            out << "warning";
+        } else {
+            CHECK(mLevel == ERROR);
+            out << "error";
+        }
+
+        out << "</level>\n";
+        out << "<location>" << getLocationString(mLocation) << "</location>\n";
+        out << "<message>" << mMessage << "</message>\n";
+    });
+    out << "</lint>\n";
 }
 }  // namespace android

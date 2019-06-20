@@ -23,6 +23,7 @@
 
 namespace android {
 struct AST;
+struct Formatter;
 
 enum LintLevel { WARNING = 0, ERROR = 1 };
 
@@ -41,6 +42,8 @@ struct Lint {
     const Location& getLocation() const;
     const std::string& getMessage() const;
 
+    void emit(Formatter& out) const;
+    void emitMachineReadable(Formatter& out) const;
     bool operator<(const Lint& other) const;
 
   private:
@@ -48,6 +51,4 @@ struct Lint {
     Location mLocation;
     std::string mMessage;
 };
-
-std::ostream& operator<<(std::ostream& os, const Lint&);
 }  // namespace android
