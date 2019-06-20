@@ -17,6 +17,7 @@
 #include "Lint.h"
 
 #include <android-base/logging.h>
+#include <json/json.h>
 #include <iostream>
 #include <tuple>
 
@@ -47,6 +48,27 @@ Lint&& Lint::operator<<(const std::string& in) {
     mMessage += in;
 
     return std::move(*this);
+}
+
+Json::Value Lint::asJson() const {
+    Json::Value lint;
+
+    lint["message"] = mMessage;
+    if (mLevel == WARNING) {
+        lint["level"] = "warning";
+    } else {
+        CHECK(mLevel == ERROR);
+        lint["level"] = "error";
+    }
+
+    // Begin and end should be in the same file
+    lint["location"]["filename"] = mLocation.begin().filename();
+    lint["location"]["begin"]["line"] = (Json::UInt)mLocation.begin().line();
+    lint["location"]["begin"]["column"] = (Json::UInt)mLocation.begin().column();
+    lint["location"]["end"]["line"] = (Json::UInt)mLocation.end().line();
+    lint["location"]["end"]["column"] = (Json::UInt)mLocation.end().column();
+
+    return lint;
 }
 
 enum Color { DEFAULT = 0, RED = 31, YELLOW = 33 };

@@ -22,6 +22,7 @@ cc_test_host {
         "libhidl-gen-ast",
         "libhidl-gen-utils",
         "libhidl-lint",
+        "libjsoncpp",
     ],
     static_libs: ["libgmock"],
     srcs: ["main.cpp"],
