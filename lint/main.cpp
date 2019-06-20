@@ -15,6 +15,8 @@
  */
 
 #include <hidl-util/FQName.h>
+#include <hidl-util/Formatter.h>
+#include <json/json.h>
 
 #include <algorithm>
 #include <iostream>
@@ -41,6 +43,7 @@ static void usage(const char* me) {
     out.indent();
 
     out << "-h: Prints this menu.\n";
+    out << "-m: Prints output in machine readable format.\n";
     Coordinator::emitOptionsDetailString(out);
 
     out.unindent();
@@ -55,10 +58,14 @@ int main(int argc, char** argv) {
         exit(1);
     }
 
-    Coordinator coordinator;
+    bool machineReadable = false;
 
-    coordinator.parseOptions(argc, argv, "h", [&](int res, char* /* arg */) {
+    Coordinator coordinator;
+    coordinator.parseOptions(argc, argv, "hm", [&](int res, char* /* arg */) {
         switch (res) {
+            case 'm':
+                machineReadable = true;
+                break;
             case 'h':
             case '?':
             default: {
@@ -78,6 +85,7 @@ int main(int argc, char** argv) {
         exit(1);
     }
 
+    Json::Value lintJsonArray(Json::arrayValue);
     for (int i = 0; i < argc; ++i) {
         const char* arg = argv[i];
 
@@ -111,13 +119,24 @@ int main(int argc, char** argv) {
             LintRegistry::get()->runAllLintFunctions(*ast, &errors);
         }
 
-        if (!errors.empty())
+        if (!errors.empty() && !machineReadable) {
             std::cerr << "Lints for: " << fqName.string() << std::endl << std::endl;
+        }
 
         std::sort(errors.begin(), errors.end());
         for (const Lint& error : errors) {
-            std::cerr << error;
+            if (machineReadable) {
+                lintJsonArray.append(error.asJson());
+            } else {
+                std::cerr << error;
+            }
         }
+    }
+
+    if (machineReadable) {
+        // Output
+        Json::StyledStreamWriter writer;
+        writer.write(std::cerr, lintJsonArray);
     }
 
     return 0;

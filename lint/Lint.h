@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <string>
 #include <vector>
 
@@ -41,6 +43,7 @@ struct Lint {
     const Location& getLocation() const;
     const std::string& getMessage() const;
 
+    Json::Value asJson() const;
     bool operator<(const Lint& other) const;
 
   private:
