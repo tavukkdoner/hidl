@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc04b141_e3100438",
+        "filename": "build/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-20T22:13:20Z",
+      "side": 1,
+      "message": "should be $(SOONG_ZIP)\n\n@Dan, we still allow zip from host?",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b6c84f_ee7f61d1",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-20T22:13:20Z",
+      "side": 1,
+      "message": "I wonder if there is a way we could abstract out the rules for getting dependencies for the hidl interfaces used and the root? Like a common mixin interface? (since there is a lot shared with hidlGenRule). Colin/Dan, do you have a suggestion? Also many of the things in GenerateAndroidBuildActions are duplicated.\n\nNeel, what would it look like if hidlLintRule was just another \u0027lang\u0027 on hidlGenRule?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 1
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1736fa34_c27d9002",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-20T22:13:20Z",
+      "side": 1,
+      "message": "You can simply delete \u0027Output\u0027 here and from the struct since hidlLintRule always knows what it will be",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 41
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
