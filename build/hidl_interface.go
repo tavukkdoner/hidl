@@ -414,6 +414,13 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 
 	interfaces, types, _ := processSources(mctx, i.properties.Srcs)
 
+	interfaceList := interfaceList(mctx.AConfig())
+	interfaceListMutex.Lock()
+	for _, intf := range interfaces {
+		*interfaceList = append(*interfaceList, name.string() + "::I" + intf)
+	}
+	interfaceListMutex.Unlock()
+
 	if len(interfaces) == 0 && len(types) == 0 {
 		mctx.PropertyErrorf("srcs", "No sources provided.")
 	}
@@ -807,9 +814,25 @@ func vtsList(config android.Config) *android.Paths {
 
 var vtsListMutex sync.Mutex
 
+var interfaceListKey = android.NewOnceKey("interfaceList")
+
+func interfaceList(config android.Config) *[]string {
+	return config.Once(interfaceListKey, func() interface{} {
+		return &[]string{}
+	}).(*[]string)
+}
+
+var interfaceListMutex sync.Mutex
+
 func makeVarsProvider(ctx android.MakeVarsContext) {
 	vtsList := vtsList(ctx.Config()).Strings()
 	sort.Strings(vtsList)
 
 	ctx.Strict("VTS_SPEC_FILE_LIST", strings.Join(vtsList, " "))
+
+	interfaceList := *interfaceList(ctx.Config())
+	sort.Strings(interfaceList)
+
+	ctx.Strict("HIDL_INTERFACE_LIST", strings.Join(interfaceList, " "))
 }
+
