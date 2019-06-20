@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d119af03_f48702be",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-20T21:42:42Z",
+      "side": 1,
+      "message": "Type declarations can now take imports too, which could be confusing. Would it be simpler to create a `commentable_import` rule and use that instead of `import_stmt`? That also helps because then the if check to ensure imports are after type defs is not needed.",
+      "revId": "aa2401cc7087b528067298b383f861435b19a93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
