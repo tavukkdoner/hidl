@@ -16,6 +16,24 @@
       "revId": "aa2401cc7087b528067298b383f861435b19a93d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c383e080_b063346f",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T03:43:20Z",
+      "side": 1,
+      "message": "Unfortunately, For instance, this patch instead:\ndiff --git a/hidl-gen_y.yy b/hidl-gen_y.yy\nindex d0127d3..062174d 100644\n--- a/hidl-gen_y.yy\n+++ b/hidl-gen_y.yy\n@@ -555,6 +555,10 @@ package\n     }\n     ;\n \n+commentable_import_stmt\n+    : ignore_doc_comments import_stmt\n+    ;\n+\n import_stmt\n     : IMPORT FQNAME require_semicolon\n       {\n@@ -578,7 +582,7 @@ import_stmt\n \n imports\n     : /* empty */\n-    | imports import_stmt\n+    | imports commentable_import_stmt\n     ;\n \n opt_extends\n\n\nGives you:\nsystem/tools/hidl/hidl-gen_y.yy: conflicts: 2 shift/reduce\nsystem/tools/hidl/hidl-gen_y.yy: error: expected 0 shift/reduce conflicts\n\n\nA couple of key points:\n- comments should have been handled from the beginning so that this entire mess could be avoided.\n- in general when writing a compiler, it\u0027s nice to have things very sweeping/all-encompassing in the grammar. For instance, right now in the hidl-gen grammar, interface scope is treated differently than global scope and global scope is treated differently depending on where you are at. This is kind of bad for two reasons: (1) people tend to understand scopes as all the same, and if they put an interface inside of an interface, they will get a really unclear error compared to if we could parse this case and then apply rules on top of it later, and (2) having custom things in all the different places in the grammar makes things really complicated when it doesn\u0027t need to be. Another example of this (albeit at the lex stage) is FQNAME, defined as \"({COMPONENT}|{VERSION})(({DOT}|\":\"+){COMPONENT}|{VERSION})*\". This means any string, even android::foo@2.0::IFoo will get parsed as an FQName. This is nice because the user likely meant to type an fqname, and our error message will reflect a failure to parse the entirety of the fqname. As opposed to if we only lexed well-formed fqnames, the error would be that it didn\u0027t expect the \u0027:\u0027 character after \u0027android\u0027.\n\nThere might be an easier way to resolve this shift/reduce conflict, but I don\u0027t quite see it.",
+      "parentUuid": "d119af03_f48702be",
+      "revId": "aa2401cc7087b528067298b383f861435b19a93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
