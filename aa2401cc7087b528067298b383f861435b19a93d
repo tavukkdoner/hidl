@@ -34,6 +34,24 @@
       "revId": "aa2401cc7087b528067298b383f861435b19a93d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d2ee273_37f28da6",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T17:30:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c383e080_b063346f",
+      "revId": "aa2401cc7087b528067298b383f861435b19a93d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
