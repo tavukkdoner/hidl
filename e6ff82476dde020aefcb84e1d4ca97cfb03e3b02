@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "508d7b48_fc3dd449",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T17:18:04Z",
+      "side": 1,
+      "message": "@ccross/dwillemsen, is there a way to see if these are in a soong_namespace that is currently loaded? This will give us slightly better error detection",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 2
+      },
+      "revId": "e6ff82476dde020aefcb84e1d4ca97cfb03e3b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
