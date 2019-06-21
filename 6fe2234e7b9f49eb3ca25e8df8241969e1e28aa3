@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6640cdb_e0803bf6",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-21T23:10:57Z",
+      "side": 1,
+      "message": "nit: put this in operator\u003c\u003c(ostream, LintLevel) or some stringify function\nnit: use switch case (so that it looks better)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "079d576a_750e9b3c",
+        "filename": "lint/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-21T23:10:57Z",
+      "side": 1,
+      "message": "nit: just say e.g. \"-j, --json: prints output in JSON\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b86cc10d_77acb449",
+        "filename": "lint/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-21T23:10:57Z",
+      "side": 1,
+      "message": "nit:\n\nsort(errors);\nif (machineReadable) {\n   ...\n} else {\n   ...\n}",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
