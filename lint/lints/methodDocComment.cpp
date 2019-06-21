@@ -72,6 +72,7 @@ static void methodDocComments(const AST& ast, std::vector<Lint>* errors) {
         if (docComment == nullptr) continue;
 
         std::vector<std::string> lines = base::Split(docComment->string(), "\n");
+        bool returnRefFound = false;
 
         // want a copy so that it can be mutated
         for (const std::string& line : lines) {
@@ -85,6 +86,7 @@ static void methodDocComments(const AST& ast, std::vector<Lint>* errors) {
                     continue;
                 }
 
+                returnRefFound = true;
                 if (!isNameInList(returnName, method->results())) {
                     errors->push_back(Lint(WARNING, docComment->location())
                                       << "@return " << returnName
@@ -101,6 +103,13 @@ static void methodDocComments(const AST& ast, std::vector<Lint>* errors) {
                     errors->push_back(Lint(WARNING, docComment->location())
                                       << "@param should be followed by a parameter name.\n");
                     continue;
+                }
+
+                if (returnRefFound) {
+                    errors->push_back(Lint(WARNING, docComment->location())
+                                      << "Found @param " << returnName
+                                      << " after a @return declaration. All @param references "
+                                      << "should come before @return references.\n");
                 }
 
                 if (!isNameInList(returnName, method->args())) {
