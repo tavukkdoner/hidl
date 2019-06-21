@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4769d794_f0725dc8",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-06-21T23:14:04Z",
+      "side": 1,
+      "message": "BTW here\u0027s what I did:\n\nhttps://android.googlesource.com/platform/system/libvintf/+/master/include/vintf/Transport.h\nhttps://android.googlesource.com/platform/system/libvintf/+/efe0af0d6f028a38e2e1de0bc636fac1be854ce2/parse_string.cpp#106",
+      "parentUuid": "c6640cdb_e0803bf6",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "079d576a_750e9b3c",
         "filename": "lint/main.cpp",
         "patchSetId": 4
