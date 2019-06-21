@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be14f5f4_f6c817f8",
+        "filename": "build/Android.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T00:44:26Z",
+      "side": 1,
+      "message": "Ah, I couldn\u0027t run soong_zip directly so I tried this. build/soong/ui/build/paths/config.go mentioned it was allowed so I ran zip.",
+      "parentUuid": "fc04b141_e3100438",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3b6c84f_ee7f61d1",
         "filename": "build/hidl_interface.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "07bbb92a_8d9369ba",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T00:44:26Z",
+      "side": 1,
+      "message": "I removed the hidlLintRule and put it all on hidlInterface the way @Colin recommended on PS1.",
+      "parentUuid": "c3b6c84f_ee7f61d1",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 1
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1736fa34_c27d9002",
         "filename": "build/hidl_interface.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "9c82a899121984784c68dc8a76f850792e05a663",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1212ce29_81ff7925",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T00:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1736fa34_c27d9002",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 41
+      },
+      "revId": "9c82a899121984784c68dc8a76f850792e05a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
