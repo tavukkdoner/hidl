@@ -193,6 +193,10 @@ TEST_F(HidlLintTest, DocCommentRefTest) {
 
     // Incorrectly marked as @param should lint as a param
     EXPECT_LINT("lint_test.doc_comments@1.0::ISwitched", "is not an argument");
+
+    // Incorrectly marked as @param should lint as a param
+    EXPECT_LINT("lint_test.doc_comments@1.0::IParamAfterReturn",
+                "@param references should come before @return");
 }
 
 TEST_F(HidlLintTest, MethodVersionsTest) {
