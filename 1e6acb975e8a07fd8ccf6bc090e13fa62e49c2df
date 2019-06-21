@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad0c326_2aa90eab",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T23:06:18Z",
+      "side": 1,
+      "message": "nit: what do you think about having filename/begin/end as top level keys to avoid extra nesting/space? I\u0027m not sure what the theory/experts say on this, but I think it would make it easier to deal with.",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae411bd_5e0f1474",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T23:06:18Z",
+      "side": 1,
+      "message": "use c++ style cast, but is this needed?",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370291c6_16e0a8e3",
+        "filename": "lint/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T23:06:18Z",
+      "side": 1,
+      "message": "explicitly specify json here? maybe also the layout?",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8616d31_d8c3db39",
+        "filename": "lint/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T23:06:18Z",
+      "side": 1,
+      "message": "delete?",
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb7f3fe5_3be315a2",
+        "filename": "lint/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T23:06:18Z",
+      "side": 1,
+      "message": "More preferred options are:\n- export_shared_lib_headers on libhidl-lint so that this automatically gets the headers\n- remove libjsoncpp includes from header files in libhidl-lint",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
