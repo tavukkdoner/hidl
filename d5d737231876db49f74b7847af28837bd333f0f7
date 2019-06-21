@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "435749c3_7ac1675d",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T21:42:37Z",
+      "side": 1,
+      "message": "Because I was using this with Formatter and that doesn\u0027t have a operator\u003c\u003c(location) method on it.\n\nRemoved since this was an unrelated change.",
+      "parentUuid": "33aebb2c_87ef6361",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66393894_95811d1a",
         "filename": "lint/Lint.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34a7c58_f1df861f",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T21:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66393894_95811d1a",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e6af36bd_4e59d635",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T21:42:37Z",
+      "side": 1,
+      "message": "Removed this param since this is an unrelated change.",
+      "parentUuid": "c57999ec_1e39b762",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d240c2e1_4a6fc58e",
         "filename": "lint/main.cpp",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccc6de7_5cca5bca",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-21T21:42:37Z",
+      "side": 1,
+      "message": "A lot of this is just the wrapper around the lint. The machine readable stuff that Lint will output is still consistent, but since it doesn\u0027t know what the rest of the lints are, it cannot print the surrounding bits.",
+      "parentUuid": "d240c2e1_4a6fc58e",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
