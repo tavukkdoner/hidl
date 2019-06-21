@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33aebb2c_87ef6361",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T00:26:12Z",
+      "side": 1,
+      "message": "Why not \"\u003c\u003c mLocation\" where this is used instead?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66393894_95811d1a",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T00:26:12Z",
+      "side": 1,
+      "message": "You want to use an XML library that will properly quote this",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57999ec_1e39b762",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T00:26:12Z",
+      "side": 1,
+      "message": "nit: move parameter to be first? (Formatter is always first in hidl-gen)",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d240c2e1_4a6fc58e",
+        "filename": "lint/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-21T00:26:12Z",
+      "side": 1,
+      "message": "Consider moving this logic to some helper functions on Lint so that the output generation logic is in one place (could be tested in the future).",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "d5d737231876db49f74b7847af28837bd333f0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
