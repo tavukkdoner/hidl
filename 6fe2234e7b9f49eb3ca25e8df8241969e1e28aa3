@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0cd72973_d92a52e6",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "I added a method on Lint to get the level as a string. Ideally I don\u0027t want external code to be stringifying the lint level. ostream isn\u0027t useful here since I need the string version.",
+      "parentUuid": "4769d794_f0725dc8",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "079d576a_750e9b3c",
         "filename": "lint/main.cpp",
         "patchSetId": 4
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "88e634ab_2ab65d68",
+        "filename": "lint/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079d576a_750e9b3c",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86cc10d_77acb449",
         "filename": "lint/main.cpp",
         "patchSetId": 4
@@ -83,6 +131,30 @@
       "writtenOn": "2019-06-21T23:10:57Z",
       "side": 1,
       "message": "nit:\n\nsort(errors);\nif (machineReadable) {\n   ...\n} else {\n   ...\n}",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "6fe2234e7b9f49eb3ca25e8df8241969e1e28aa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d82e3f7_d6dae83e",
+        "filename": "lint/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86cc10d_77acb449",
       "range": {
         "startLine": 121,
         "startChar": 0,

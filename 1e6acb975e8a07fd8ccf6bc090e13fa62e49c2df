@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbe42f3a_1de0b46d",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "I think it should be fine.",
+      "parentUuid": "bad0c326_2aa90eab",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae411bd_5e0f1474",
         "filename": "lint/Lint.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d68365_b163c1ca",
+        "filename": "lint/Lint.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "Yes it is since Json::Value has various implicit ctors (that take Int, Double, Uint... as arguments). The compiler cannot decide which one to use unless you explicitly cast it like this.",
+      "parentUuid": "dae411bd_5e0f1474",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 51
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "19ea36fd_b1a9227d",
+        "filename": "lint/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370291c6_16e0a8e3",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8616d31_d8c3db39",
         "filename": "lint/main.cpp",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acf5567_e6175f31",
+        "filename": "lint/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8616d31_d8c3db39",
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f125856_7e4f3c5c",
+        "filename": "lint/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-22T01:42:41Z",
+      "side": 1,
+      "message": "I need it in the header since I don\u0027t want to forward declare a struct in a different namespace. Added export_shared_lib_headers.\n\nAlso even though technically the \"hidl-lint\" target no longer requires libjsoncpp as a library (because of the export_shared_lib_headers), I\u0027m keeping it there since main.cpp uses it.",
+      "parentUuid": "eb7f3fe5_3be315a2",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "1e6acb975e8a07fd8ccf6bc090e13fa62e49c2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
