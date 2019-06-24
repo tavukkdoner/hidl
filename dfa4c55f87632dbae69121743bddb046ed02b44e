@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90dcc463_97bccc13",
+        "filename": "build/Android.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-24T18:01:02Z",
+      "side": 1,
+      "message": "I\u0027d suggest trying to move this into a Singleton in Soong.",
+      "revId": "dfa4c55f87632dbae69121743bddb046ed02b44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7c9847_9043de6f",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-24T18:01:02Z",
+      "side": 1,
+      "message": "You must use a depfile if this rule reads any files that were not listed in inputs.",
+      "revId": "dfa4c55f87632dbae69121743bddb046ed02b44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
