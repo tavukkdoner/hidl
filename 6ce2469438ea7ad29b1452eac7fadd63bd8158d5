@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c577a016_73749b80",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T17:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb307eb_c1ea67c8",
+      "range": {
+        "startLine": 30,
+        "startChar": 71,
+        "endLine": 30,
+        "endChar": 78
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e2e28d_b4b6e041",
         "filename": "lint/lints/unhandledComments.cpp",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "1d3dcc08_9fab6b72",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T17:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4555dd42_a6cbeb5a",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8233d4c1_b0973bc3",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T17:57:58Z",
+      "side": 1,
+      "message": "I added enumerator.",
+      "parentUuid": "56e2e28d_b4b6e041",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 85
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1efd7bea_bff82f7d",
         "filename": "lint/test/interfaces/unhandled_comments/1.0/ICorrect.hal",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bfc3afd7_8a089068",
+        "filename": "lint/test/interfaces/unhandled_comments/1.0/ICorrect.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T17:57:58Z",
+      "side": 1,
+      "message": "I guess we don\u0027t. I just wanted to make it explicit so that even if other tests change/get removed this would work fine. But I\u0027ll remove it.",
+      "parentUuid": "1efd7bea_bff82f7d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d76f68e7_71c2e414",
         "filename": "lint/test/interfaces/unhandled_comments/1.0/types.hal",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a9a2d3_ba40d3bf",
+        "filename": "lint/test/interfaces/unhandled_comments/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T17:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76f68e7_71c2e414",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
