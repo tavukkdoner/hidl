@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb307eb_c1ea67c8",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T17:20:15Z",
+      "side": 1,
+      "message": "unrecognized?",
+      "range": {
+        "startLine": 30,
+        "startChar": 71,
+        "endLine": 30,
+        "endChar": 78
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e2e28d_b4b6e041",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T17:20:15Z",
+      "side": 1,
+      "message": "nit: specify specifically \"Consider adding it as a comment directly before an interface, method, type declaration, or field\". Are there any other cases?",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 85
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4555dd42_a6cbeb5a",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T17:20:15Z",
+      "side": 1,
+      "message": "nit: omit, this should be done regardless of its importance",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efd7bea_bff82f7d",
+        "filename": "lint/test/interfaces/unhandled_comments/1.0/ICorrect.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T17:20:15Z",
+      "side": 1,
+      "message": "do we need this correct cases like this since we test that only one lint gets hit on HAL files and there are doc comments in other files?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76f68e7_71c2e414",
+        "filename": "lint/test/interfaces/unhandled_comments/1.0/types.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T17:20:15Z",
+      "side": 1,
+      "message": "nit: unrecognized/misplaced. \u0027wrong\u0027 seems strange since the declaration of where to put comments is an arbitrary decision. It is fine to have a comment here, its just not what HIDL chooses to do.",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
