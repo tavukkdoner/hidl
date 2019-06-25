@@ -22,6 +22,30 @@
       "revId": "6c1e3c9997a7997eae95799e24f5eb33c2a2574c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0dfc8d_cb115c8a",
+        "filename": "lint/lints/methodDocComment.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-25T01:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d435eb77_fa90619a",
+      "range": {
+        "startLine": 111,
+        "startChar": 76,
+        "endLine": 111,
+        "endChar": 82
+      },
+      "revId": "6c1e3c9997a7997eae95799e24f5eb33c2a2574c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
