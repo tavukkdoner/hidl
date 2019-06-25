@@ -40,7 +40,8 @@
 
 using namespace android;
 
-extern int yylex(yy::parser::semantic_type*, yy::parser::location_type*, void*, Scope** const);
+extern int yylex(yy::parser::semantic_type*, yy::parser::location_type*, void*, Scope** const,
+                 AST* const);
 
 void enterScope(AST* /* ast */, Scope** scope, Scope* container) {
     CHECK(container->parent() == (*scope));
@@ -218,6 +219,7 @@ bool isValidTypeName(const std::string& identifier, std::string *errorMsg) {
 %parse-param { android::Scope** const scope }
 %lex-param { void* scanner }
 %lex-param { android::Scope** const scope }
+%lex-param { android::AST* const ast }
 %pure-parser
 %glr-parser
 %skeleton "glr.cc"

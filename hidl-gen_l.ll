@@ -63,9 +63,11 @@ using token = yy::parser::token;
     }
 
 #define YY_DECL int yylex(YYSTYPE* yylval_param, YYLTYPE* yylloc_param,  \
-    yyscan_t yyscanner, android::Scope** const scope)
+    yyscan_t yyscanner, android::Scope** const scope, android::AST* const ast)
 
 #define YY_USER_ACTION yylloc->step(); yylloc->columns(yyleng);
+
+extern ::android::Location convertYYLoc(const yy::parser::location_type& loc, const AST* ast);
 
 %}
 
@@ -94,7 +96,7 @@ using token = yy::parser::token;
                                 return token::DOC_COMMENT;
                             }
 
-"//"[^\r\n]*        { /* skip C++ style comment */ }
+"//"[^\r\n]*        { ast->addUnhandledComment(new DocComment(yytext, convertYYLoc(*yylloc, ast))); }
 
 "enum"              { return token::ENUM; }
 "extends"           { return token::EXTENDS; }
