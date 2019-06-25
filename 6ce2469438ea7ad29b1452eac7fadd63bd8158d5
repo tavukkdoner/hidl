@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d57ed033_4711e83e",
+        "filename": "lint/test/interfaces/unhandled_comments/1.0/ICorrect.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T18:40:20Z",
+      "side": 1,
+      "message": "This is about \"work to maintain all tests\" vs \"value of tests provided\". Totally qualitative and up to you.",
+      "parentUuid": "bfc3afd7_8a089068",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d76f68e7_71c2e414",
         "filename": "lint/test/interfaces/unhandled_comments/1.0/types.hal",
         "patchSetId": 1

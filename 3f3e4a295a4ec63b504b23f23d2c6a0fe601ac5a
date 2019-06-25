@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "065dcead_04da4794",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-25T18:40:20Z",
+      "side": 1,
+      "message": "nit: would make this separate change in the future",
+      "revId": "3f3e4a295a4ec63b504b23f23d2c6a0fe601ac5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
