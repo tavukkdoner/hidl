@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2848fdc7_a2d5fdea",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-25T19:15:43Z",
+      "side": 1,
+      "message": "No need for this, just store outPath in a field in allHidlLintsSingleton",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "50003d4505cfd851f3c49327a22e358562e9d23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b3488f_a5b8e017",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-25T19:15:43Z",
+      "side": 1,
+      "message": "Change this to:\n\nfunc (m *allHidlLintsSingleton) MakeVars(ctx MakeVarsContext) {\n\nto get access to m.outPath.",
+      "revId": "50003d4505cfd851f3c49327a22e358562e9d23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
