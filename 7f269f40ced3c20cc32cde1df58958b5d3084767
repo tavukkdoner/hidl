@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c240d2_aac84d5c",
+        "filename": "build/Android.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T16:59:11Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "7f269f40ced3c20cc32cde1df58958b5d3084767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d81da08_be3e2d84",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T16:59:11Z",
+      "side": 1,
+      "message": "some other module might end in \"_hidllint\". Why not just:\n\nswitch t :\u003d m.(type) {\ncase *hidlGenRule:\n    ...\ndefault:\n    // do nothing, other type of module\n}",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "7f269f40ced3c20cc32cde1df58958b5d3084767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
