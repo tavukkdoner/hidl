@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f41134e3_7ce010cf",
+        "filename": "build/Android.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-26T17:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c240d2_aac84d5c",
+      "revId": "7f269f40ced3c20cc32cde1df58958b5d3084767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d81da08_be3e2d84",
         "filename": "build/hidl_interface.go",
         "patchSetId": 13
@@ -39,6 +57,30 @@
       "revId": "7f269f40ced3c20cc32cde1df58958b5d3084767",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba96b5b4_0a236a22",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-06-26T17:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d81da08_be3e2d84",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "7f269f40ced3c20cc32cde1df58958b5d3084767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
