@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "960a440e_387d1ab0",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T17:23:42Z",
+      "side": 1,
+      "message": "actually, sorry, I don\u0027t think you need extern here, but how about creating a new header (like hidl-gen_y-helpers.h) with the additional functions so that the function declaration is checked against the definition",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "d73f5bdf97a8e5ac087eb12182a9a1ad2286057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18be19ff_2bd37e28",
+        "filename": "hidl-gen_l.ll",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T17:23:42Z",
+      "side": 1,
+      "message": "does this work !? :D",
+      "range": {
+        "startLine": 99,
+        "startChar": 84,
+        "endLine": 99,
+        "endChar": 90
+      },
+      "revId": "d73f5bdf97a8e5ac087eb12182a9a1ad2286057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2423dfa_2727929a",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T17:23:42Z",
+      "side": 1,
+      "message": "nit: use same order as parse-params",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 38
+      },
+      "revId": "d73f5bdf97a8e5ac087eb12182a9a1ad2286057f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
