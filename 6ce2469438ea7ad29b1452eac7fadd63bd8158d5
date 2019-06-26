@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "2043a1cb_80266492",
+        "filename": "lint/lints/unhandledComments.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-06-26T18:29:40Z",
+      "side": 1,
+      "message": "Yes, but I think they are actually unhandled...",
+      "parentUuid": "9705701d_ca0271c1",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 85
+      },
+      "revId": "6ce2469438ea7ad29b1452eac7fadd63bd8158d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1efd7bea_bff82f7d",
         "filename": "lint/test/interfaces/unhandled_comments/1.0/ICorrect.hal",
         "patchSetId": 1
