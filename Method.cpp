@@ -263,6 +263,35 @@ void Method::emitJavaSignature(Formatter& out) const {
     out << ")";
 }
 
+static void emitHalArgResultSignature(Formatter& out,
+                                      const std::vector<NamedReference<Type>*>& args) {
+    out.join(args.begin(), args.end(), ", ", [&](auto arg) {
+        out << arg->type().halTypeName();
+        out << " ";
+        out << arg->name();
+    });
+}
+
+void Method::emitHalDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    out.join(mAnnotations->begin(), mAnnotations->end(), "\n",
+             [&](auto annotation) { annotation->dump(out); });
+    out << "\n";
+
+    // TODO: Line lengths
+    if (isOneway()) out << "oneway ";
+    out << name() << "(";
+    emitHalArgResultSignature(out, args());
+
+    if (!results().empty()) {
+        out << ") generates (";
+        emitHalArgResultSignature(out, results());
+    }
+
+    out << ");\n";
+}
+
 void Method::dumpAnnotations(Formatter &out) const {
     if (mAnnotations->size() == 0) {
         return;

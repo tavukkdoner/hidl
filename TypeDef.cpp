@@ -50,6 +50,11 @@ std::string TypeDef::typeName() const {
     return "typedef " + localName();
 }
 
+// TODO: Fix
+std::string TypeDef::halTypeName() const {
+    return "typedef " + localName();
+}
+
 bool TypeDef::isTypeDef() const {
     return true;
 }
@@ -78,6 +83,10 @@ void TypeDef::emitTypeDeclarations(Formatter& out) const {
         << " "
         << localName()
         << ";\n\n";
+}
+
+void TypeDef::emitHalDefinition(Formatter& out) const {
+    out << "typedef " << mReferencedType.get()->halTypeName() << " " << localName() << ";";
 }
 
 }  // namespace android

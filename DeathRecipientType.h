@@ -33,6 +33,7 @@ struct DeathRecipientType : public Type {
 
     std::string getVtsType() const override;
     std::string typeName() const override;
+    std::string halTypeName() const override;
 
     void emitReaderWriter(
             Formatter &out,

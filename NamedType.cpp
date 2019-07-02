@@ -46,6 +46,10 @@ const Location &NamedType::location() const {
     return mLocation;
 }
 
+std::string NamedType::halTypeName() const {
+    return localName();
+};
+
 void NamedType::emitDump(
         Formatter &out,
         const std::string &streamName,

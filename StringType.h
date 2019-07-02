@@ -30,6 +30,7 @@ struct StringType : public Type {
     bool deepCanCheckEquality(std::unordered_set<const Type*>* visited) const override;
 
     std::string typeName() const override;
+    std::string halTypeName() const override;
 
     std::string getCppType(
             StorageMode mode,

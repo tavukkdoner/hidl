@@ -103,6 +103,8 @@ struct Method : DocCommentable {
     void emitJavaResultSignature(Formatter &out) const;
     void emitJavaSignature(Formatter& out) const;
 
+    void emitHalDefinition(Formatter& out) const;
+
     const NamedReference<Type>* canElideCallback() const;
 
     void dumpAnnotations(Formatter &out) const;

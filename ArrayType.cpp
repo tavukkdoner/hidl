@@ -57,6 +57,11 @@ std::string ArrayType::typeName() const {
     return std::to_string(dimension()) + "d array of " + mElementType->typeName();
 }
 
+std::string ArrayType::halTypeName() const {
+    // TODO: Fix
+    return "array";
+}
+
 std::vector<const Reference<Type>*> ArrayType::getReferences() const {
     return {&mElementType};
 }
