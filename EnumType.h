@@ -96,6 +96,7 @@ struct EnumType : public Scope {
             const std::string &offset,
             bool isReader) const override;
 
+    void emitHalDefinition(Formatter& out) const override;
     void emitTypeDeclarations(Formatter& out) const override;
     void emitTypeForwardDeclaration(Formatter& out) const override;
     void emitGlobalTypeDeclarations(Formatter& out) const override;
@@ -172,6 +173,7 @@ struct BitFieldType : public TemplatedType {
     BitFieldType(Scope* parent);
 
     std::string templatedTypeName() const override;
+    std::string halTypeName(const FQName& relativeTo) const override;
 
     const EnumType* getElementEnumType() const;
 

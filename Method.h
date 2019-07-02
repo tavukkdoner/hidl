@@ -40,6 +40,7 @@ struct Formatter;
 struct ScalarType;
 struct Type;
 struct TypedVarVector;
+struct FQName;
 
 enum MethodImplType {
     IMPL_INTERFACE,
@@ -102,6 +103,8 @@ struct Method : DocCommentable {
     void emitJavaArgSignature(Formatter &out) const;
     void emitJavaResultSignature(Formatter &out) const;
     void emitJavaSignature(Formatter& out) const;
+
+    void emitHalDefinition(Formatter& out, const FQName& scope) const;
 
     const NamedReference<Type>* canElideCallback() const;
 

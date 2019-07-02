@@ -822,6 +822,28 @@ void Interface::emitReaderWriter(
     }
 }
 
+void Interface::emitHalDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+    out << typeName() << " ";
+
+    const Interface* super = superType();
+    if (super != nullptr && !super->isIBase()) {
+        out << "extends " << super->fqName().getRelativeFQName(fqName()) << " ";
+    }
+
+    out << "{\n";
+
+    out.indent([&] {
+        out.join(getDefinedTypes().begin(), getDefinedTypes().end(), "\n",
+                 [&](auto t) { t->emitHalDefinition(out); });
+
+        out.join(userDefinedMethods().begin(), userDefinedMethods().end(), "\n",
+                 [&](auto method) { method->emitHalDefinition(out, fqName()); });
+    });
+
+    out << "};\n";
+}
+
 void Interface::emitPackageTypeDeclarations(Formatter& out) const {
     Scope::emitPackageTypeDeclarations(out);
 

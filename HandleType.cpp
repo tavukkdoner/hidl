@@ -33,6 +33,11 @@ std::string HandleType::typeName() const {
     return "handle";
 }
 
+// TODO: fix
+std::string HandleType::halTypeName(const FQName& /* relativeTo */) const {
+    return "handle";
+}
+
 std::string HandleType::getCppType(StorageMode mode,
                                    bool specifyNamespaces) const {
     const std::string base =

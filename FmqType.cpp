@@ -36,6 +36,11 @@ std::string FmqType::fullName() const {
             mName + "<" + mElementType->getCppStackType(true) + ">";
 }
 
+// TODO: fix
+std::string FmqType::halTypeName(const FQName& /* relativeTo */) const {
+    return "fmq";
+};
+
 std::string FmqType::getCppType(
         StorageMode mode,
         bool) const {
