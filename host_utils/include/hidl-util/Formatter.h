@@ -20,8 +20,23 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 namespace android {
+
+// This should be used to output tokens that need to wrap after a certain line length is reached.
+struct WrappedOutput {
+    enum class WrapMode { NO_WRAP, WRAP };
+
+    struct OutputToken {
+        std::string token;
+        WrapMode wrapMode;
+    };
+
+    // Tokens should not contain \n since that is what the wrapping is for
+    std::vector<OutputToken> mTokens;
+    size_t mLineLength;
+};
 
 // Two styles to use a Formatter.
 // One is with .indent() calls and operator<<.
@@ -127,6 +142,9 @@ struct Formatter {
     Formatter &operator<<(float c);
     Formatter &operator<<(double c);
     Formatter &operator<<(long double c);
+
+    // This assumes that the formatter is currently on a newline
+    Formatter& operator<<(const WrappedOutput& wrappedOutput);
 
     // Puts a prefix before each line. This is useful if
     // you want to start a // comment block, for example.

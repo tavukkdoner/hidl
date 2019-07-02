@@ -25,12 +25,14 @@
 namespace android {
 
 ArrayType::ArrayType(const Reference<Type>& elementType, ConstantExpression* size, Scope* parent)
-    : Type(parent), mElementType(elementType), mSizes{size} {
+    : Type(parent, elementType.localName()), mElementType(elementType), mSizes{size} {
     CHECK(!elementType.isEmptyReference());
+    mDefinedName = mDefinedName + "[" + size->expression() + "]";
 }
 
 void ArrayType::appendDimension(ConstantExpression *size) {
     mSizes.push_back(size);
+    mDefinedName = mDefinedName + "[" + size->expression() + "]";
 }
 
 size_t ArrayType::countDimensions() const {

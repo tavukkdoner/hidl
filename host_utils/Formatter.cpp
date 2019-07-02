@@ -151,6 +151,52 @@ Formatter &Formatter::operator<<(const std::string &out) {
     return *this;
 }
 
+Formatter& Formatter::operator<<(const WrappedOutput& wrappedOutput) {
+    if (wrappedOutput.mTokens.size() == 0) return *this;
+
+    const size_t START_OF_LINE = mSpacesPerIndent * mIndentDepth;
+
+    size_t idx = 0;
+    size_t blockSize = 0;
+    size_t currentPosition = START_OF_LINE;
+    size_t startIdx = 0;
+    WrappedOutput::WrapMode currentMode = wrappedOutput.mTokens[0].wrapMode;
+    while (idx < wrappedOutput.mTokens.size()) {
+        if (wrappedOutput.mTokens[idx].wrapMode == WrappedOutput::WrapMode::NO_WRAP) {
+            blockSize += wrappedOutput.mTokens[idx].token.size();
+            idx++;
+            continue;
+        }
+
+        // WrapMode == WRAP
+        if (currentPosition != START_OF_LINE && currentMode == WrappedOutput::WrapMode::WRAP &&
+            blockSize + currentPosition > wrappedOutput.mLineLength) {
+            *this << "\n";
+            currentPosition = START_OF_LINE;
+        }
+        for (size_t i = startIdx; i < idx; i++) {
+            *this << wrappedOutput.mTokens[i].token;
+        }
+        currentPosition += blockSize;
+
+        startIdx = idx;
+        currentMode = wrappedOutput.mTokens[idx].wrapMode;
+        blockSize = wrappedOutput.mTokens[idx].token.size();
+        idx++;
+    }
+
+    // End so have to print out the remaining tokens
+    if (currentPosition != START_OF_LINE && currentMode == WrappedOutput::WrapMode::WRAP &&
+        blockSize + currentPosition > wrappedOutput.mLineLength) {
+        *this << "\n";
+    }
+    for (size_t i = startIdx; i < idx; i++) {
+        *this << wrappedOutput.mTokens[i].token;
+    }
+
+    return *this;
+}
+
 // NOLINT to suppress missing parentheses warning about __type__.
 #define FORMATTER_INPUT_INTEGER(__type__)                       \
     Formatter& Formatter::operator<<(__type__ n) { /* NOLINT */ \

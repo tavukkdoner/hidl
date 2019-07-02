@@ -254,7 +254,6 @@ void UnaryConstantExpression::evaluate() {
     CHECK(mUnary->isEvaluated());
     mIsEvaluated = true;
 
-    mExpr = std::string("(") + mOp + mUnary->mExpr + ")";
     mValueKind = mUnary->mValueKind;
 
 #define CASE_UNARY(__type__)                                          \
@@ -269,8 +268,6 @@ void BinaryConstantExpression::evaluate() {
     CHECK(mLval->isEvaluated());
     CHECK(mRval->isEvaluated());
     mIsEvaluated = true;
-
-    mExpr = std::string("(") + mLval->mExpr + " " + mOp + " " + mRval->mExpr + ")";
 
     bool isArithmeticOrBitflip = OP_IS_BIN_ARITHMETIC || OP_IS_BIN_BITFLIP;
 
@@ -329,8 +326,6 @@ void TernaryConstantExpression::evaluate() {
     CHECK(mTrueVal->isEvaluated());
     CHECK(mFalseVal->isEvaluated());
     mIsEvaluated = true;
-
-    mExpr = std::string("(") + mCond->mExpr + "?" + mTrueVal->mExpr + ":" + mFalseVal->mExpr + ")";
 
     // note: for ?:, unlike arithmetic ops, integral promotion is not processed.
     mValueKind = usualArithmeticConversion(mTrueVal->mValueKind, mFalseVal->mValueKind);
@@ -466,7 +461,6 @@ std::string ConstantExpression::javaValue(ScalarType::Kind castKind) const {
 }
 
 const std::string& ConstantExpression::expression() const {
-    CHECK(isEvaluated());
     return mExpr;
 }
 
@@ -683,7 +677,9 @@ std::vector<const ConstantExpression*> LiteralConstantExpression::getConstantExp
 }
 
 UnaryConstantExpression::UnaryConstantExpression(const std::string& op, ConstantExpression* value)
-    : mUnary(value), mOp(op) {}
+    : mUnary(value), mOp(op) {
+    mExpr = std::string("(") + mOp + mUnary->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpressions() const {
     return {mUnary};
@@ -691,7 +687,9 @@ std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpre
 
 BinaryConstantExpression::BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
                                                    ConstantExpression* rval)
-    : mLval(lval), mRval(rval), mOp(op) {}
+    : mLval(lval), mRval(rval), mOp(op) {
+    mExpr = std::string("(") + mLval->mExpr + " " + mOp + " " + mRval->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> BinaryConstantExpression::getConstantExpressions() const {
     return {mLval, mRval};
@@ -700,7 +698,9 @@ std::vector<const ConstantExpression*> BinaryConstantExpression::getConstantExpr
 TernaryConstantExpression::TernaryConstantExpression(ConstantExpression* cond,
                                                      ConstantExpression* trueVal,
                                                      ConstantExpression* falseVal)
-    : mCond(cond), mTrueVal(trueVal), mFalseVal(falseVal) {}
+    : mCond(cond), mTrueVal(trueVal), mFalseVal(falseVal) {
+    mExpr = std::string("(") + mCond->mExpr + "?" + mTrueVal->mExpr + ":" + mFalseVal->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> TernaryConstantExpression::getConstantExpressions() const {
     return {mCond, mTrueVal, mFalseVal};
