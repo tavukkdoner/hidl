@@ -31,6 +31,10 @@ std::string VectorType::templatedTypeName() const {
     return "vector";
 }
 
+std::string VectorType::halTypeName() const {
+    return "vec<" + mElementType->halTypeName() + ">";
+};
+
 bool VectorType::isCompatibleElementType(const Type* elementType) const {
     if (elementType->isScalar()) {
         return true;

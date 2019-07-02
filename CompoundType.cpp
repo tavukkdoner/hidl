@@ -632,6 +632,24 @@ void CompoundType::emitSafeUnionTypeDeclarations(Formatter& out) const {
     }
 }
 
+void CompoundType::emitHalDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+    out << typeName() << " {\n";
+
+    out.indent([&] {
+        for (const Type* t : getDefinedTypes()) {
+            t->emitHalDefinition(out);
+        }
+
+        for (const NamedReference<Type>* ref : *mFields) {
+            if (ref->getDocComment() != nullptr) ref->getDocComment()->emit(out);
+            out << ref->type().halTypeName() << " " << ref->name() << ";\n";
+        }
+    });
+
+    out << "};\n\n";
+}
+
 void CompoundType::emitTypeDeclarations(Formatter& out) const {
     if (mStyle == STYLE_SAFE_UNION) {
         emitSafeUnionTypeDeclarations(out);

@@ -132,6 +132,7 @@ struct Type : DocCommentable {
     virtual const ScalarType *resolveToScalarType() const;
 
     virtual std::string typeName() const = 0;
+    virtual std::string halTypeName() const = 0;
 
     bool isValidEnumStorageType() const;
     virtual bool isElidableType() const;
@@ -250,6 +251,8 @@ struct Type : DocCommentable {
             const std::string &fieldName,
             const std::string &offset,
             bool isReader) const;
+
+    virtual void emitHalDefinition(Formatter& out) const;
 
     virtual void emitTypeDeclarations(Formatter& out) const;
 

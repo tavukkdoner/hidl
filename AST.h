@@ -159,6 +159,8 @@ struct AST {
 
     void generateDependencies(Formatter& out) const;
 
+    void generateFormattedHal(Formatter& out) const;
+
     const std::vector<ImportStatement>& getImportStatements() const;
     void getImportedPackages(std::set<FQName> *importSet) const;
 

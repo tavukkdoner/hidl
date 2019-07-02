@@ -39,6 +39,7 @@ struct ArrayType : public Type {
     size_t countDimensions() const;
 
     std::string typeName() const override;
+    std::string halTypeName() const override;
 
     std::vector<const Reference<Type>*> getReferences() const override;
 

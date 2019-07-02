@@ -50,6 +50,11 @@ std::string TypeDef::typeName() const {
     return "typedef " + localName();
 }
 
+// TODO: Fix
+std::string TypeDef::halTypeName() const {
+    return "typedef " + localName();
+}
+
 bool TypeDef::isTypeDef() const {
     return true;
 }

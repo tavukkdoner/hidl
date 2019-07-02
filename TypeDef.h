@@ -29,6 +29,7 @@ struct TypeDef : public NamedType {
     const ScalarType *resolveToScalarType() const override;
 
     std::string typeName() const override;
+    std::string halTypeName() const override;
 
     Type* referencedType();
     const Type* referencedType() const;
