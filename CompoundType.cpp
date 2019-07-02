@@ -632,6 +632,24 @@ void CompoundType::emitSafeUnionTypeDeclarations(Formatter& out) const {
     }
 }
 
+void CompoundType::emitHidlDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+    out << typeName();
+
+    out.block([&] {
+        for (const Type* t : getDefinedTypes()) {
+            t->emitHidlDefinition(out);
+        }
+
+        for (const NamedReference<Type>* ref : *mFields) {
+            if (ref->getDocComment() != nullptr) ref->getDocComment()->emit(out);
+            out << ref->type().hidlTypeName(fqName()) << " " << ref->name() << ";\n";
+        }
+    });
+
+    out << ";\n";
+}
+
 void CompoundType::emitTypeDeclarations(Formatter& out) const {
     if (mStyle == STYLE_SAFE_UNION) {
         emitSafeUnionTypeDeclarations(out);

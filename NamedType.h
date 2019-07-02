@@ -43,6 +43,8 @@ struct NamedType : public Type {
 
     const Location& location() const;
 
+    std::string hidlTypeName(const FQName& relativeTo) const override;
+
     void emitDump(
             Formatter &out,
             const std::string &streamName,

@@ -69,6 +69,8 @@ struct Scope : public NamedType {
     void emitPackageTypeHeaderDefinitions(Formatter& out) const override;
     void emitPackageHwDeclarations(Formatter& out) const override;
 
+    void emitHidlDefinition(Formatter& out) const override;
+
     void emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const override;
 
     void emitTypeDefinitions(Formatter& out, const std::string& prefix) const override;

@@ -46,6 +46,10 @@ const Location &NamedType::location() const {
     return mLocation;
 }
 
+std::string NamedType::hidlTypeName(const FQName& relativeTo) const {
+    return fqName().getRelativeFQName(relativeTo);
+};
+
 void NamedType::emitDump(
         Formatter &out,
         const std::string &streamName,

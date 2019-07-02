@@ -146,6 +146,10 @@ void Scope::topologicalReorder(const std::unordered_map<const Type*, size_t>& re
     }
 }
 
+void Scope::emitHidlDefinition(Formatter& out) const {
+    out.join(mTypes.begin(), mTypes.end(), "\n", [&](auto t) { t->emitHidlDefinition(out); });
+}
+
 void Scope::emitTypeDeclarations(Formatter& out) const {
     if (mTypes.empty()) return;
 

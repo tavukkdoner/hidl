@@ -36,6 +36,10 @@ std::string StringType::typeName() const {
     return "string";
 }
 
+std::string StringType::hidlTypeName(const FQName& /* relativeTo */) const {
+    return "string";
+}
+
 std::string StringType::getCppType(StorageMode mode,
                                    bool specifyNamespaces) const {
     const std::string base =
