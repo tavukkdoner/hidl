@@ -26,6 +26,7 @@ struct MemoryType : public Type {
     MemoryType(Scope* parent);
 
     std::string typeName() const override;
+    std::string halTypeName(const FQName& relativeTo) const override;
 
     std::string getCppType(
             StorageMode mode,

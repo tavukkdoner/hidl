@@ -47,6 +47,10 @@ std::string ScalarType::typeName() const {
     return getCppStackType();
 }
 
+std::string ScalarType::halTypeName(const FQName& /* relativeTo */) const {
+    return getCppStackType();
+}
+
 std::string ScalarType::getCppType(StorageMode, bool) const {
     static const char *const kName[] = {
         "bool",

@@ -251,6 +251,31 @@ void EnumType::emitJavaFieldReaderWriter(
             out, depth, parcelName, blobName, fieldName, offset, isReader);
 }
 
+void EnumType::emitHalDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    if (annotations().size() != 0) {
+        out.join(annotations().begin(), annotations().end(), " ",
+                 [&](auto annotation) { annotation->dump(out); });
+        out << "\n";
+    }
+
+    out << typeName() << " : " << storageType()->halTypeName(fqName()) << " {\n";
+
+    out.indent([&] {
+        for (const EnumValue* val : mValues) {
+            if (val->getDocComment() != nullptr) val->getDocComment()->emit(out);
+            out << val->name();
+            if (!val->isAutoFill()) {
+                out << " = " << val->constExpr()->expression();
+            }
+            out << ",\n";
+        }
+    });
+
+    out << "};\n";
+}
+
 void EnumType::emitTypeDeclarations(Formatter& out) const {
     const ScalarType *scalarType = mStorageType->resolveToScalarType();
     CHECK(scalarType != nullptr);
@@ -816,6 +841,10 @@ const EnumType* BitFieldType::getElementEnumType() const {
 std::string BitFieldType::templatedTypeName() const {
     return "mask";
 }
+
+std::string BitFieldType::halTypeName(const FQName& relativeTo) const {
+    return "bitfield<" + mElementType->halTypeName(relativeTo) + ">";
+};
 
 bool BitFieldType::isCompatibleElementType(const Type* elementType) const {
     return elementType->isEnum();

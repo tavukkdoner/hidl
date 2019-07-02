@@ -22,6 +22,7 @@
 #include "Type.h"
 
 #include <android-base/logging.h>
+#include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 #include <algorithm>
 
@@ -261,6 +262,36 @@ void Method::emitJavaSignature(Formatter& out) const {
     }
 
     out << ")";
+}
+
+static void emitHalArgResultSignature(Formatter& out,
+                                      const std::vector<NamedReference<Type>*>& args,
+                                      const FQName& scope) {
+    out.join(args.begin(), args.end(), ", ", [&](auto arg) {
+        out << arg->type().halTypeName(scope);
+        out << " ";
+        out << arg->name();
+    });
+}
+
+void Method::emitHalDefinition(Formatter& out, const FQName& scope) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    out.join(mAnnotations->begin(), mAnnotations->end(), "\n",
+             [&](auto annotation) { annotation->dump(out); });
+    out << "\n";
+
+    // TODO: Line lengths
+    if (isOneway()) out << "oneway ";
+    out << name() << "(";
+    emitHalArgResultSignature(out, args(), scope);
+
+    if (!results().empty()) {
+        out << ") generates (";
+        emitHalArgResultSignature(out, results(), scope);
+    }
+
+    out << ");\n";
 }
 
 void Method::dumpAnnotations(Formatter &out) const {
