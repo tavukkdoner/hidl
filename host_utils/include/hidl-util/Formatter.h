@@ -20,8 +20,40 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 namespace android {
+
+struct Formatter;
+
+struct WrappedOutput {
+    WrappedOutput(size_t lineLength);
+
+    void group(const std::function<void(void)>& block);
+    WrappedOutput& operator<<(const std::string& str);
+
+  private:
+    struct Block {
+        Block(const std::string& content);
+
+        bool populated = false;
+
+        // Only one of mContent or mBlocks can have content.
+        std::string mContent;
+        std::vector<Block> mBlocks;
+
+        size_t getSize() const;
+        void print(Formatter& out) const;
+    };
+
+    std::vector<Block>* getCurrentBlockVec();
+
+    size_t mLineLength;
+    size_t mCurrentDepth;
+    std::vector<Block> mBlocks;
+
+    friend struct Formatter;
+};
 
 // Two styles to use a Formatter.
 // One is with .indent() calls and operator<<.
@@ -127,6 +159,9 @@ struct Formatter {
     Formatter &operator<<(float c);
     Formatter &operator<<(double c);
     Formatter &operator<<(long double c);
+
+    // This assumes that the formatter is currently on a newline
+    Formatter& operator<<(const WrappedOutput& wrappedOutput);
 
     // Puts a prefix before each line. This is useful if
     // you want to start a // comment block, for example.

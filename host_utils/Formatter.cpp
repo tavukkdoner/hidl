@@ -19,6 +19,7 @@
 #include <assert.h>
 
 #include <android-base/logging.h>
+#include <vector>
 
 namespace android {
 
@@ -151,6 +152,51 @@ Formatter &Formatter::operator<<(const std::string &out) {
     return *this;
 }
 
+Formatter& Formatter::operator<<(const WrappedOutput& wrappedOutput) {
+    CHECK(mAtStartOfLine) << "This function should only be called at the start of a new line";
+
+    const size_t START_OF_LINE = mSpacesPerIndent * mIndentDepth;
+    size_t currentPosition = START_OF_LINE;
+
+    std::function<void(Formatter&, const WrappedOutput::Block&)> recursiveFun =
+            [&](Formatter& out, const WrappedOutput::Block& block) {
+                size_t blockSize = block.getSize();
+                if (blockSize + currentPosition < wrappedOutput.mLineLength) {
+                    block.print(out);
+                    currentPosition += blockSize;
+                    return;
+                }
+
+                // Everything will not fit on this line. Try to fit it on the next line.
+                if (blockSize + START_OF_LINE < wrappedOutput.mLineLength) {
+                    out << "\n";
+                    block.print(out);
+                    currentPosition = START_OF_LINE + blockSize;
+                    return;
+                }
+
+                if (!block.mContent.empty()) {
+                    // Doesn't have subblocks. This means that the block itself is too big.
+                    // Have to print it out.
+                    out << "\n";
+                    block.print(out);
+                    currentPosition = START_OF_LINE + blockSize;
+                    return;
+                }
+
+                // Everything will not fit on this line. Go through all the children
+                for (const WrappedOutput::Block& subBlock : block.mBlocks) {
+                    recursiveFun(out, subBlock);
+                }
+            };
+
+    for (const WrappedOutput::Block& subBlock : wrappedOutput.mBlocks) {
+        recursiveFun(*this, subBlock);
+    }
+
+    return *this;
+}
+
 // NOLINT to suppress missing parentheses warning about __type__.
 #define FORMATTER_INPUT_INTEGER(__type__)                       \
     Formatter& Formatter::operator<<(__type__ n) { /* NOLINT */ \
@@ -191,6 +237,81 @@ void Formatter::output(const std::string &text) const {
     CHECK(isValid());
 
     fprintf(mFile, "%s", text.c_str());
+}
+
+WrappedOutput::Block::Block(const std::string& content) : mContent(content) {}
+
+size_t WrappedOutput::Block::getSize() const {
+    CHECK(mContent.empty() || mBlocks.empty()) << mContent;
+
+    size_t size = mContent.size();
+    for (const Block& block : mBlocks) {
+        size += block.getSize();
+    }
+
+    return size;
+}
+
+void WrappedOutput::Block::print(Formatter& out) const {
+    CHECK(mContent.empty() || mBlocks.empty());
+
+    out << mContent;
+    for (const Block& block : mBlocks) {
+        block.print(out);
+    }
+}
+
+WrappedOutput::WrappedOutput(size_t lineLength) : mLineLength(lineLength), mCurrentDepth(0) {}
+
+std::vector<WrappedOutput::Block>* WrappedOutput::getCurrentBlockVec() {
+    std::vector<Block>* blockVec = &mBlocks;
+    for (size_t i = 0; i < mCurrentDepth; i++) {
+        // if empty or last one is populated, add a unpopulated block
+        if (blockVec->empty()) {
+            blockVec->push_back(Block(""));
+        } else if (blockVec->at(blockVec->size() - 1).populated ||
+                   !blockVec->at(blockVec->size() - 1).mContent.empty()) {
+            blockVec->at(blockVec->size() - 1).populated = true;
+            blockVec->push_back(Block(""));
+        }
+
+        blockVec = &blockVec->at(blockVec->size() - 1).mBlocks;
+    }
+
+    return blockVec;
+}
+
+WrappedOutput& WrappedOutput::operator<<(const std::string& str) {
+    std::vector<Block>* blockVec = getCurrentBlockVec();
+    if (!blockVec->empty()) {
+        size_t last = blockVec->size() - 1;
+        if (!blockVec->at(last).populated && blockVec->at(last).mBlocks.empty()) {
+            blockVec->at(last).mContent += str;
+
+            return *this;
+        }
+    }
+
+    blockVec->push_back(Block(str));
+    return *this;
+}
+
+void WrappedOutput::group(const std::function<void(void)>& block) {
+    std::vector<Block>* blockVec = getCurrentBlockVec();
+    if (!blockVec->empty()) {
+        blockVec->at(blockVec->size() - 1).populated = true;
+    }
+
+    mCurrentDepth++;
+    block();
+
+    // Something must have populated at that level
+    blockVec = getCurrentBlockVec();
+    if (!blockVec->empty()) {
+        blockVec->at(blockVec->size() - 1).populated = true;
+    }
+
+    mCurrentDepth--;
 }
 
 }  // namespace android
