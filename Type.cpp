@@ -597,6 +597,10 @@ void Type::emitReaderWriterEmbeddedForTypeName(
     handleError(out, mode);
 }
 
+void Type::emitHalDefinition(Formatter&) const {
+    CHECK(!"Should not be here.") << typeName();
+}
+
 void Type::emitTypeDeclarations(Formatter&) const {}
 
 void Type::emitTypeForwardDeclaration(Formatter&) const {}

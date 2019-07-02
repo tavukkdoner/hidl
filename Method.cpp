@@ -263,6 +263,14 @@ void Method::emitJavaSignature(Formatter& out) const {
     out << ")";
 }
 
+void Method::emitHalDefinition(Formatter& out) const {
+    // TODO: Deal with annotations
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    if (isOneway()) out << "oneway ";
+    out << name() << "(";
+}
+
 void Method::dumpAnnotations(Formatter &out) const {
     if (mAnnotations->size() == 0) {
         return;

@@ -58,10 +58,27 @@ void DocComment::merge(const DocComment* comment) {
     mLocation.setLocation(mLocation.begin(), comment->mLocation.end());
 }
 
-void DocComment::emit(Formatter& out) const {
-    out << "/**\n";
-    out.setLinePrefix(" * ");
-    out << mComment;
+void DocComment::emit(Formatter& out, CommentType type) const {
+    switch (type) {
+        case CommentType::DEFAULT:
+            out << "/**\n";
+            break;
+        case CommentType::MULTILINE:
+            out << "/*\n";
+            break;
+    }
+
+    out.setLinePrefix(" *");
+
+    std::vector<std::string> lines = base::Split(base::Trim(mComment), "\n");
+    for (const std::string& line : lines) {
+        if (!base::Trim(line).empty()) {
+            out << " ";
+        }
+
+        out << line << "\n";
+    }
+
     out.unsetLinePrefix();
     out << " */\n";
 }
