@@ -27,12 +27,16 @@
 
 namespace android {
 
+// DOC_MULTILINE is a multiline comment that begins with /**
+// MUTLILINE begins with /* (used for headers)
+enum class CommentType { DOC_MULTILINE, MULTILINE };
+
 struct DocComment {
     DocComment(const std::string& comment, const Location& location);
 
     void merge(const DocComment* comment);
 
-    void emit(Formatter& out) const;
+    void emit(Formatter& out, CommentType type = CommentType::DOC_MULTILINE) const;
 
     const std::vector<std::string>& lines() const { return mLines; }
 
