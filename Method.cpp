@@ -22,8 +22,10 @@
 #include "Type.h"
 
 #include <android-base/logging.h>
+#include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 #include <algorithm>
+#include <vector>
 
 namespace android {
 
@@ -261,6 +263,68 @@ void Method::emitJavaSignature(Formatter& out) const {
     }
 
     out << ")";
+}
+
+// static void emitHidlArgResultSignature(Formatter& out,
+//                                        const std::vector<NamedReference<Type>*>& args) {
+//     out.join(args.begin(), args.end(), ", ", [&](auto arg) {
+//         out << arg->localName();
+//         out << " ";
+//         out << arg->name();
+//     });
+// }
+
+static void fillHidlArgResultTokens(const std::vector<NamedReference<Type>*>& args,
+                                    std::vector<WrappedOutput::OutputToken>* tokens) {
+    for (auto iter = args.begin(); iter != args.end(); ++iter) {
+        auto arg = *iter;
+        std::string out = arg->localName() + " " + arg->name();
+        if (iter == args.begin()) {
+            tokens->push_back({out, WrappedOutput::WrapMode::WRAP});
+        } else {
+            tokens->push_back({",", WrappedOutput::WrapMode::NO_WRAP});
+            tokens->push_back({" " + out, WrappedOutput::WrapMode::WRAP});
+        }
+    }
+}
+
+void Method::emitHidlDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    out.join(mAnnotations->begin(), mAnnotations->end(), "\n",
+             [&](auto annotation) { annotation->dump(out); });
+    if (!mAnnotations->empty()) out << "\n";
+
+    std::vector<WrappedOutput::OutputToken> tokens;
+    if (isOneway()) tokens.push_back({"oneway ", WrappedOutput::WrapMode::WRAP});
+
+    tokens.push_back({name(), WrappedOutput::WrapMode::WRAP});
+    tokens.push_back({"(", WrappedOutput::WrapMode::NO_WRAP});
+
+    fillHidlArgResultTokens(args(), &tokens);
+
+    tokens.push_back({")", WrappedOutput::WrapMode::NO_WRAP});
+
+    if (!results().empty()) {
+        tokens.push_back({" generates (", WrappedOutput::WrapMode::WRAP});
+        fillHidlArgResultTokens(results(), &tokens);
+        tokens.push_back({")", WrappedOutput::WrapMode::NO_WRAP});
+    }
+
+    tokens.push_back({";\n", WrappedOutput::WrapMode::NO_WRAP});
+
+    out << WrappedOutput{tokens, 80};
+
+    // if (isOneway()) out << "oneway ";
+    // out << name() << "(";
+    // emitHidlArgResultSignature(out, args());
+
+    // if (!results().empty()) {
+    //     out << ") generates (";
+    //     emitHidlArgResultSignature(out, results());
+    // }
+
+    // out << ");\n";
 }
 
 bool Method::deepIsJavaCompatible(std::unordered_set<const Type*>* visited) const {
