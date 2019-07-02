@@ -1228,6 +1228,21 @@ static const std::vector<OutputHandler> kFormats = {
             },
         },
     },
+    {
+        "format",
+        "Reformats the .hal files",
+        OutputMode::NEEDS_DIR,
+        Coordinator::Location::DIRECT,
+        GenerationGranularity::PER_FILE,
+        validateForSource,
+        {
+            {
+                FileGenerator::alwaysGenerate,
+                [](const FQName& fqName) { return fqName.name() + ".hal"; },
+                astGenerationFunction(&AST::generateFormattedHal),
+            },
+        }
+    },
 };
 // clang-format on
 

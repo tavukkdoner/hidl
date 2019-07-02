@@ -30,6 +30,7 @@ struct PointerType : public Type {
     bool isElidableType() const override;
 
     std::string typeName() const override;
+    std::string hidlTypeName(const FQName& relativeTo) const override;
 
     std::string getCppType(
             StorageMode mode,

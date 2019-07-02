@@ -40,6 +40,11 @@ std::string PointerType::typeName() const {
     return "local pointer";
 }
 
+// TODO: Fix
+std::string PointerType::hidlTypeName(const FQName& /* relativeTo */) const {
+    return "local pointer";
+}
+
 std::string PointerType::getVtsType() const {
     return "TYPE_POINTER";
 }

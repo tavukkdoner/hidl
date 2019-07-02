@@ -133,6 +133,11 @@ struct Type : DocCommentable {
 
     virtual std::string typeName() const = 0;
 
+    // This returns the name of the type as it should appear in a hidl file
+    // relativeTo is the FQName relative to which this name will be computed
+    // eg. for struct Foo{}; in package 1.0, hidlTypeName(version 1.1) == @1.0::Foo
+    virtual std::string hidlTypeName(const FQName& relativeTo) const = 0;
+
     bool isValidEnumStorageType() const;
     virtual bool isElidableType() const;
 
@@ -250,6 +255,8 @@ struct Type : DocCommentable {
             const std::string &fieldName,
             const std::string &offset,
             bool isReader) const;
+
+    virtual void emitHidlDefinition(Formatter& out) const;
 
     virtual void emitTypeDeclarations(Formatter& out) const;
 

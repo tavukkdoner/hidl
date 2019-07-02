@@ -29,6 +29,7 @@ struct TypeDef : public NamedType {
     const ScalarType *resolveToScalarType() const override;
 
     std::string typeName() const override;
+    std::string hidlTypeName(const FQName& relativeTo) const override;
 
     Type* referencedType();
     const Type* referencedType() const;
@@ -44,8 +45,9 @@ struct TypeDef : public NamedType {
     std::vector<const Reference<Type>*> getReferences() const override;
 
     void emitTypeDeclarations(Formatter& out) const override;
+    void emitHidlDefinition(Formatter& out) const override;
 
-   private:
+  private:
     Reference<Type> mReferencedType;
 
     DISALLOW_COPY_AND_ASSIGN(TypeDef);

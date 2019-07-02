@@ -110,6 +110,7 @@ cc_library_host_shared {
         "generateCppAdapter.cpp",
         "generateCppImpl.cpp",
         "generateDependencies.cpp",
+        "generateFormattedHal.cpp",
         "generateJava.cpp",
         "generateJavaImpl.cpp",
         "generateVts.cpp",

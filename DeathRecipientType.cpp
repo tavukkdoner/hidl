@@ -27,6 +27,11 @@ std::string DeathRecipientType::typeName() const {
     return "death recipient";
 }
 
+// TODO: fix
+std::string DeathRecipientType::hidlTypeName(const FQName& /* relativeTo */) const {
+    return "death recipient";
+}
+
 std::string DeathRecipientType::getCppType(StorageMode mode,
                                    bool specifyNamespaces) const {
     const std::string base =

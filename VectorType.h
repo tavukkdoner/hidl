@@ -32,6 +32,7 @@ struct VectorType : public TemplatedType {
     bool isVectorOfBinders() const;
 
     std::string templatedTypeName() const override;
+    std::string hidlTypeName(const FQName& relativeTo) const override;
     bool isCompatibleElementType(const Type* elementType) const override;
 
     std::vector<const Reference<Type>*> getStrongReferences() const override;
