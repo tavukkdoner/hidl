@@ -22,6 +22,7 @@
 #include "Type.h"
 
 #include <android-base/logging.h>
+#include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 #include <algorithm>
 
@@ -261,6 +262,35 @@ void Method::emitJavaSignature(Formatter& out) const {
     }
 
     out << ")";
+}
+
+static void emitHidlArgResultSignature(Formatter& out,
+                                       const std::vector<NamedReference<Type>*>& args) {
+    out.join(args.begin(), args.end(), ", ", [&](auto arg) {
+        out << arg->localName();
+        out << " ";
+        out << arg->name();
+    });
+}
+
+void Method::emitHidlDefinition(Formatter& out) const {
+    if (getDocComment() != nullptr) getDocComment()->emit(out);
+
+    out.join(mAnnotations->begin(), mAnnotations->end(), "\n",
+             [&](auto annotation) { annotation->dump(out); });
+    if (!mAnnotations->empty()) out << "\n";
+
+    // TODO: Line lengths
+    if (isOneway()) out << "oneway ";
+    out << name() << "(";
+    emitHidlArgResultSignature(out, args());
+
+    if (!results().empty()) {
+        out << ") generates (";
+        emitHidlArgResultSignature(out, results());
+    }
+
+    out << ");\n";
 }
 
 bool Method::deepIsJavaCompatible(std::unordered_set<const Type*>* visited) const {
