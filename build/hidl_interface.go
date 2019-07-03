@@ -75,6 +75,12 @@ var (
 		CommandDeps: []string{"${soong_zip}"},
 		Description: "Zipping hidl-lints into ${output}",
 	}, "output", "files")
+
+	inheritanceHierarchyRule = pctx.StaticRule("inheritanceHierarchyRule", blueprint.RuleParams{
+		Command:     "rm -f ${output} && ${hidl} -L inheritance-hierarchy ${fqName} > ${output}",
+		CommandDeps: []string{"${hidl}"},
+		Description: "HIDL inheritance hierarchy: ${fqName} => ${out}",
+	}, "output", "fqName")
 )
 
 func init() {
@@ -181,9 +187,12 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 		g.genInputs = append(g.genInputs, android.PathForModuleSrc(ctx, input))
 	}
 
-	if g.properties.Language == "lint" {
+	switch lang := g.properties.Language; lang {
+	case "lint":
 		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, "lint.json"))
-	} else {
+	case "inheritance-hierarchy":
+		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, "inheritance_hierarchy.txt"))
+	default:
 		for _, output := range g.properties.Outputs {
 			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
 		}
@@ -234,6 +243,20 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 				"output": g.genOutputs[0].String(),
 				"fqName": g.properties.FqName,
 				"roots":  strings.Join(fullRootOptions, " "),
+			},
+		})
+
+		return
+	}
+
+	if g.properties.Language == "inheritance-hierarchy" {
+		ctx.Build(pctx, android.BuildParams{
+			Rule:   inheritanceHierarchyRule,
+			Inputs: inputs,
+			Output: g.genOutputs[0],
+			Args: map[string]string{
+				"output": g.genOutputs[0].String(),
+				"fqName": g.properties.FqName,
 			},
 		})
 
@@ -823,6 +846,16 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		Name: proptools.StringPtr(name.lintName()),
 	}, &hidlGenProperties{
 		Language:   "lint",
+		FqName:     name.string(),
+		Root:       i.properties.Root,
+		Interfaces: i.properties.Interfaces,
+		Inputs:     i.properties.Srcs,
+	}, &i.inheritCommonProperties)
+
+	mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+		Name: proptools.StringPtr(name.inheritanceHierarchyName()),
+	}, &hidlGenProperties{
+		Language:   "inheritance-hierarchy",
 		FqName:     name.string(),
 		Root:       i.properties.Root,
 		Interfaces: i.properties.Interfaces,
