@@ -75,6 +75,17 @@ var (
 		CommandDeps: []string{"${soong_zip}"},
 		Description: "Zipping hidl-lints into ${output}",
 	}, "output", "files")
+
+	inheritanceHierarchyRule = pctx.StaticRule("inheritanceHierarchyRule", blueprint.RuleParams{
+		Command:     "rm -f ${output} && ${hidl} -L inheritance-hierarchy ${roots} ${fqInterface} > ${output}",
+		CommandDeps: []string{"${hidl}"},
+		Description: "HIDL inheritance hierarchy: ${fqInterface} => ${out}",
+	}, "output", "roots", "fqInterface")
+
+	catRule = pctx.StaticRule("catRule", blueprint.RuleParams{
+		Command:     "cat ${files} > ${output}",
+		Description: "Concatenating files into ${output}",
+	}, "output", "files")
 )
 
 func init() {
@@ -90,7 +101,8 @@ func knownHidlInterfacesSingletonFactory() android.Singleton {
 }
 
 type knownHidlInterfacesSingleton struct {
-	outPath android.OutputPath
+	outPath                  android.OutputPath
+	inheritanceHierarchyPath android.OutputPath
 }
 
 func (m *knownHidlInterfacesSingleton) GenerateBuildActions(ctx android.SingletonContext) {
@@ -105,10 +117,33 @@ func (m *knownHidlInterfacesSingleton) GenerateBuildActions(ctx android.Singleto
 			"content": strings.Join(interfaceList, " "),
 		},
 	})
+
+	var inheritanceHierarchyOutputs android.Paths
+	ctx.VisitAllModules(func(m android.Module) {
+		switch t := m.(type) {
+		case *hidlGenRule:
+			if t.properties.Language == "inheritance-hierarchy" {
+				inheritanceHierarchyOutputs = append(inheritanceHierarchyOutputs, t.genOutputs.Paths()...)
+			}
+		}
+	})
+
+	m.inheritanceHierarchyPath = android.PathForIntermediates(ctx, "hidl_inheritance_hierarchy.txt")
+
+	ctx.Build(pctx, android.BuildParams{
+		Rule:   catRule,
+		Inputs: inheritanceHierarchyOutputs,
+		Output: m.inheritanceHierarchyPath,
+		Args: map[string]string{
+			"output": m.inheritanceHierarchyPath.String(),
+			"files":  strings.Join(inheritanceHierarchyOutputs.Strings(), " "),
+		},
+	})
 }
 
 func (m *knownHidlInterfacesSingleton) MakeVars(ctx android.MakeVarsContext) {
 	ctx.Strict("KNOWN_HIDL_INTERFACES", m.outPath.String())
+	ctx.Strict("HIDL_INHERITANCE_HIERARCHY", m.inheritanceHierarchyPath.String())
 }
 
 func allHidlLintsFactory() android.Singleton {
@@ -181,9 +216,21 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 		g.genInputs = append(g.genInputs, android.PathForModuleSrc(ctx, input))
 	}
 
-	if g.properties.Language == "lint" {
+	var interfaces []string
+	for _, src := range g.properties.Inputs {
+		if strings.HasSuffix(src, ".hal") && strings.HasPrefix(src, "I") {
+			interfaces = append(interfaces, strings.TrimSuffix(src, ".hal"))
+		}
+	}
+
+	switch lang := g.properties.Language; lang {
+	case "lint":
 		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, "lint.json"))
-	} else {
+	case "inheritance-hierarchy":
+		for _, intf := range interfaces {
+			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, intf+"_inheritance_hierarchy.txt"))
+		}
+	default:
 		for _, output := range g.properties.Outputs {
 			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
 		}
@@ -236,6 +283,23 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 				"roots":  strings.Join(fullRootOptions, " "),
 			},
 		})
+
+		return
+	}
+
+	if g.properties.Language == "inheritance-hierarchy" {
+		for i, intf := range interfaces {
+			ctx.Build(pctx, android.BuildParams{
+				Rule:   inheritanceHierarchyRule,
+				Inputs: inputs,
+				Output: g.genOutputs[i],
+				Args: map[string]string{
+					"output":      g.genOutputs[i].String(),
+					"fqInterface": g.properties.FqName + "::" + intf,
+					"roots":       strings.Join(fullRootOptions, " "),
+				},
+			})
+		}
 
 		return
 	}
@@ -828,6 +892,18 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		Interfaces: i.properties.Interfaces,
 		Inputs:     i.properties.Srcs,
 	}, &i.inheritCommonProperties)
+
+	if i.ModuleBase.ExportedToMake() {
+		mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+			Name: proptools.StringPtr(name.inheritanceHierarchyName()),
+		}, &hidlGenProperties{
+			Language:   "inheritance-hierarchy",
+			FqName:     name.string(),
+			Root:       i.properties.Root,
+			Interfaces: i.properties.Interfaces,
+			Inputs:     i.properties.Srcs,
+		}, &i.inheritCommonProperties)
+	}
 }
 
 func (h *hidlInterface) Name() string {
