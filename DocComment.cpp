@@ -47,7 +47,7 @@ DocComment::DocComment(const std::string& comment, const Location& location) : m
         foundFirstLine = foundFirstLine || !isEmptyLine;
         if (!foundFirstLine) continue;
 
-        is << line.substr(idx) << "\n";
+        is << StringHelper::RTrimAll(line.substr(idx), " ") << "\n";
     }
 
     mComment = is.str();
@@ -60,8 +60,17 @@ void DocComment::merge(const DocComment* comment) {
 
 void DocComment::emit(Formatter& out) const {
     out << "/**\n";
-    out.setLinePrefix(" * ");
-    out << mComment;
+    out.setLinePrefix(" *");
+
+    std::vector<std::string> lines = base::Split(base::Trim(mComment), "\n");
+    for (const std::string& line : lines) {
+        if (line.empty()) {
+            out << "\n";
+        } else {
+            out << " " << line << "\n";
+        }
+    }
+
     out.unsetLinePrefix();
     out << " */\n";
 }
