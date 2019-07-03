@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b6b503b_fa9f22dc",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-03T22:44:40Z",
+      "side": 1,
+      "message": "consider computing this off of sanitized line",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "fb5a6f0886f1a4847e9313e376d6ee8446c6226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb6beb3_a074dfb4",
+        "filename": "DocComment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-03T22:44:40Z",
+      "side": 1,
+      "message": "not in scope?",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "fb5a6f0886f1a4847e9313e376d6ee8446c6226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
