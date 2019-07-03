@@ -60,8 +60,17 @@ void DocComment::merge(const DocComment* comment) {
 
 void DocComment::emit(Formatter& out) const {
     out << "/**\n";
-    out.setLinePrefix(" * ");
-    out << mComment;
+    out.setLinePrefix(" *");
+
+    std::vector<std::string> lines = base::Split(base::Trim(mComment), "\n");
+    for (const std::string& line : lines) {
+        if (!base::Trim(line).empty()) {
+            out << " ";
+        }
+
+        out << line << "\n";
+    }
+
     out.unsetLinePrefix();
     out << " */\n";
 }
