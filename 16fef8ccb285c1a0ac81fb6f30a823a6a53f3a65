@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13d9c91_808bf137",
+        "filename": "DocComment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-03T19:51:02Z",
+      "side": 1,
+      "message": "Consider deleting whitespace from the end of lines in the constructor instead (since it will get rid of lines that are only whitespace as well as lines that end in whitespace)? Or, not trimming here at all since if a line is just whitespace, it doesn\u0027t hurt to copy it over",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "16fef8ccb285c1a0ac81fb6f30a823a6a53f3a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
