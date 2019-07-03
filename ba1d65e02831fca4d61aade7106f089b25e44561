@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10377e26_def34f4e",
+        "filename": "DocComment.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-03T20:58:52Z",
+      "side": 1,
+      "message": "we probably want to trim based on isspace (see line 40)\n\nDoing it before isEmptyLine would also help if we have:\n\n/**\n * \u003cimagine first line is all whitespace\u003e\n * foo\n */",
+      "range": {
+        "startLine": 50,
+        "startChar": 56,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "ba1d65e02831fca4d61aade7106f089b25e44561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
