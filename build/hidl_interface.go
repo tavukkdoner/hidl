@@ -75,40 +75,67 @@ var (
 		CommandDeps: []string{"${soong_zip}"},
 		Description: "Zipping hidl-lints into ${output}",
 	}, "output", "files")
+
+	inheritanceHierarchyRule = pctx.StaticRule("inheritanceHierarchyRule", blueprint.RuleParams{
+		Command:     "rm -f ${output} && ${hidl} -L inheritance-hierarchy ${roots} ${fqInterface} > ${output}",
+		CommandDeps: []string{"${hidl}"},
+		Description: "HIDL inheritance hierarchy: ${fqInterface} => ${out}",
+	}, "output", "roots", "fqInterface")
+
+	joinJsonObjectsToArrayRule = pctx.StaticRule("joinJsonObjectsToArrayRule", blueprint.RuleParams{
+		Command: "rm -rf ${output} && " +
+			// Start the output array with an opening bracket.
+			"echo '[' >> ${output} && " +
+			// Append each input file and a comma to the output.
+			"for file in ${files}; do cat $$file >> ${output}; echo ',' >> ${output}; done && " +
+			// Remove the last comma, replacing it with the closing bracket.
+			"sed -i '$$d' ${output} && echo ']' >> ${output}",
+		Description: "Joining JSON objects into array ${output}",
+	}, "output", "files")
 )
 
 func init() {
 	android.RegisterModuleType("hidl_interface", hidlInterfaceFactory)
 	android.RegisterSingletonType("all_hidl_lints", allHidlLintsFactory)
 	android.RegisterMakeVarsProvider(pctx, makeVarsProvider)
-	android.RegisterSingletonType("known_hidl_interfaces", knownHidlInterfacesSingletonFactory)
+	android.RegisterSingletonType("hidl_interfaces_metadata", hidlInterfacesMetadataSingletonFactory)
 	pctx.Import("android/soong/android")
 }
 
-func knownHidlInterfacesSingletonFactory() android.Singleton {
-	return &knownHidlInterfacesSingleton{}
+func hidlInterfacesMetadataSingletonFactory() android.Singleton {
+	return &hidlInterfacesMetadataSingleton{}
 }
 
-type knownHidlInterfacesSingleton struct {
-	outPath android.OutputPath
+type hidlInterfacesMetadataSingleton struct {
+	inheritanceHierarchyPath android.OutputPath
 }
 
-func (m *knownHidlInterfacesSingleton) GenerateBuildActions(ctx android.SingletonContext) {
-	m.outPath = android.PathForIntermediates(ctx, "known_hidl_interfaces.txt")
-	interfaceList := *interfaceList(ctx.Config())
-	sort.Strings(interfaceList)
+func (m *hidlInterfacesMetadataSingleton) GenerateBuildActions(ctx android.SingletonContext) {
+	var inheritanceHierarchyOutputs android.Paths
+	ctx.VisitAllModules(func(m android.Module) {
+		switch t := m.(type) {
+		case *hidlGenRule:
+			if t.properties.Language == "inheritance-hierarchy" {
+				inheritanceHierarchyOutputs = append(inheritanceHierarchyOutputs, t.genOutputs.Paths()...)
+			}
+		}
+	})
+
+	m.inheritanceHierarchyPath = android.PathForIntermediates(ctx, "hidl_inheritance_hierarchy.json")
 
 	ctx.Build(pctx, android.BuildParams{
-		Rule:   android.WriteFile,
-		Output: m.outPath,
+		Rule:   joinJsonObjectsToArrayRule,
+		Inputs: inheritanceHierarchyOutputs,
+		Output: m.inheritanceHierarchyPath,
 		Args: map[string]string{
-			"content": strings.Join(interfaceList, " "),
+			"output": m.inheritanceHierarchyPath.String(),
+			"files":  strings.Join(inheritanceHierarchyOutputs.Strings(), " "),
 		},
 	})
 }
 
-func (m *knownHidlInterfacesSingleton) MakeVars(ctx android.MakeVarsContext) {
-	ctx.Strict("KNOWN_HIDL_INTERFACES", m.outPath.String())
+func (m *hidlInterfacesMetadataSingleton) MakeVars(ctx android.MakeVarsContext) {
+	ctx.Strict("HIDL_INHERITANCE_HIERARCHY", m.inheritanceHierarchyPath.String())
 }
 
 func allHidlLintsFactory() android.Singleton {
@@ -181,9 +208,21 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 		g.genInputs = append(g.genInputs, android.PathForModuleSrc(ctx, input))
 	}
 
-	if g.properties.Language == "lint" {
+	var interfaces []string
+	for _, src := range g.properties.Inputs {
+		if strings.HasSuffix(src, ".hal") && strings.HasPrefix(src, "I") {
+			interfaces = append(interfaces, strings.TrimSuffix(src, ".hal"))
+		}
+	}
+
+	switch g.properties.Language {
+	case "lint":
 		g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, "lint.json"))
-	} else {
+	case "inheritance-hierarchy":
+		for _, intf := range interfaces {
+			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, intf+"_inheritance_hierarchy.json"))
+		}
+	default:
 		for _, output := range g.properties.Outputs {
 			g.genOutputs = append(g.genOutputs, android.PathForModuleGen(ctx, output))
 		}
@@ -236,6 +275,23 @@ func (g *hidlGenRule) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 				"roots":  strings.Join(fullRootOptions, " "),
 			},
 		})
+
+		return
+	}
+
+	if g.properties.Language == "inheritance-hierarchy" {
+		for i, intf := range interfaces {
+			ctx.Build(pctx, android.BuildParams{
+				Rule:   inheritanceHierarchyRule,
+				Inputs: inputs,
+				Output: g.genOutputs[i],
+				Args: map[string]string{
+					"output":      g.genOutputs[i].String(),
+					"fqInterface": g.properties.FqName + "::" + intf,
+					"roots":       strings.Join(fullRootOptions, " "),
+				},
+			})
+		}
 
 		return
 	}
@@ -516,15 +572,6 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	}
 
 	interfaces, types, _ := processSources(mctx, i.properties.Srcs)
-
-	if i.ModuleBase.ExportedToMake() {
-		interfaceList := interfaceList(mctx.AConfig())
-		interfaceListMutex.Lock()
-		for _, intf := range interfaces {
-			*interfaceList = append(*interfaceList, name.string()+"::I"+intf)
-		}
-		interfaceListMutex.Unlock()
-	}
 
 	if len(interfaces) == 0 && len(types) == 0 {
 		mctx.PropertyErrorf("srcs", "No sources provided.")
@@ -828,6 +875,18 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		Interfaces: i.properties.Interfaces,
 		Inputs:     i.properties.Srcs,
 	}, &i.inheritCommonProperties)
+
+	if i.ModuleBase.ExportedToMake() {
+		mctx.CreateModule(android.ModuleFactoryAdaptor(hidlGenFactory), &nameProperties{
+			Name: proptools.StringPtr(name.inheritanceHierarchyName()),
+		}, &hidlGenProperties{
+			Language:   "inheritance-hierarchy",
+			FqName:     name.string(),
+			Root:       i.properties.Root,
+			Interfaces: i.properties.Interfaces,
+			Inputs:     i.properties.Srcs,
+		}, &i.inheritCommonProperties)
+	}
 }
 
 func (h *hidlInterface) Name() string {
@@ -928,16 +987,6 @@ func vtsList(config android.Config) *android.Paths {
 }
 
 var vtsListMutex sync.Mutex
-
-var interfaceListKey = android.NewOnceKey("interfaceList")
-
-func interfaceList(config android.Config) *[]string {
-	return config.Once(interfaceListKey, func() interface{} {
-		return &[]string{}
-	}).(*[]string)
-}
-
-var interfaceListMutex sync.Mutex
 
 func makeVarsProvider(ctx android.MakeVarsContext) {
 	vtsList := vtsList(ctx.Config()).Strings()
