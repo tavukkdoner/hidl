@@ -20,9 +20,12 @@ cc_defaults {
     ],
     target: {
         host: {
-            cflags: ["-O0", "-g"],
-        }
-    }
+            cflags: [
+                "-O0",
+                "-g",
+            ],
+        },
+    },
 }
 
 // This configuration is inherited by all hidl-gen-generated modules.
@@ -39,7 +42,7 @@ cc_defaults {
     ],
     product_variables: {
         debuggable: {
-            cflags: ["-D__ANDROID_DEBUGGABLE__"]
+            cflags: ["-D__ANDROID_DEBUGGABLE__"],
         },
     },
 }
@@ -106,6 +109,7 @@ cc_library_host_shared {
         "generateCppAdapter.cpp",
         "generateCppImpl.cpp",
         "generateDependencies.cpp",
+        "generateInheritanceHierarchy.cpp",
         "generateJava.cpp",
         "generateJavaImpl.cpp",
         "generateVts.cpp",
@@ -115,11 +119,11 @@ cc_library_host_shared {
     ],
     shared_libs: [
         "libbase",
-        "liblog",
         "libhidl-gen",
         "libhidl-gen-hash",
         "libhidl-gen-host-utils",
         "libhidl-gen-utils",
+        "libjsoncpp",
     ],
     export_shared_lib_headers: [
         "libbase",
@@ -130,7 +134,7 @@ cc_library_host_shared {
     yacc: {
         gen_location_hh: true,
         gen_position_hh: true,
-    }
+    },
 }
 
 cc_binary_host {
