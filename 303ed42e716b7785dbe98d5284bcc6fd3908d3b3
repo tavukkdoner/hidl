@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1def3b9_0b0bbf74",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-08T21:53:41Z",
+      "side": 1,
+      "message": "if sanitizedLine.size() \u003d\u003d 0, i shouldn\u0027t be decremented, right?\n\nConsider a separate end_idx or moving this into a function which trims ending whitespace (so that so many variables don\u0027t have to interact)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23caa83b_813b23e5",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-08T21:53:41Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t think of this before, why don\u0027t we store std::vector\u003cstring\u003e mLines so that this doesn\u0027t have to be re-split?\n\nThis should also simplify the lint you added, right?",
+      "range": {
+        "startLine": 75,
+        "startChar": 60,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
