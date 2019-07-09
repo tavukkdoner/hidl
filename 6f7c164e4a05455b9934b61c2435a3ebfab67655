@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f36ae18_89b0f1cd",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:48:29Z",
+      "side": 1,
+      "message": "spaces, also can consider bpformat -w if the delta isn\u0027t so big",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "6f7c164e4a05455b9934b61c2435a3ebfab67655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb60ab2_e2d7641b",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:48:29Z",
+      "side": 1,
+      "message": "remove? is this needed? (libbase android-base/logging.h should be preferred here)",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "6f7c164e4a05455b9934b61c2435a3ebfab67655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
