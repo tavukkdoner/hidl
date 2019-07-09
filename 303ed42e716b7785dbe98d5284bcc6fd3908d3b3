@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29ab34e2_2bbf60e3",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-09T18:57:36Z",
+      "side": 1,
+      "message": "Actually this is a mistake. Since the condition on the loop is i \u003e 0, `bool isEmptyLine \u003d i \u003d\u003d 0` not -1. \n\nWith that in mind I think this makes sense.",
+      "parentUuid": "d1def3b9_0b0bbf74",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d8cd24d_35aaff58",
         "filename": "DocComment.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ef6a2f_07609af5",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-09T18:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8cd24d_35aaff58",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "95e4edb2_fbe7836b",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-09T18:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23caa83b_813b23e5",
+      "range": {
+        "startLine": 75,
+        "startChar": 60,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62f9d33c_727dbbba",
         "filename": "DocComment.cpp",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb942d5_f6e6d6b8",
+        "filename": "DocComment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-09T18:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f9d33c_727dbbba",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "303ed42e716b7785dbe98d5284bcc6fd3908d3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
