@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e66b8346_1f48bfb9",
+        "filename": "build/fqName.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:46:27Z",
+      "side": 1,
+      "message": "nit: any thoughts on \"info\" or \"json\" or similar so that it isn\u0027t specific?",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5fb57f_4f23ea44",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:46:27Z",
+      "side": 1,
+      "message": "nit: output data for types.hal files for future-proofing/simplicity?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 3
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b4f806_4e90a111",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:46:27Z",
+      "side": 1,
+      "message": "can you just do:\n\nswitch g.properties.Lanaguage {",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 218,
+        "endChar": 43
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6270e46_829d9394",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-09T21:46:27Z",
+      "side": 1,
+      "message": "json?",
+      "range": {
+        "startLine": 223,
+        "startChar": 98,
+        "endLine": 223,
+        "endChar": 101
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
