@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27b69bfb_fe478021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "what does this mean?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e7a1da_bb8a8023",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "format in separate CL to reduce delta and since that can be merged immediately?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c964f3_1a7c220e",
+        "filename": "Annotation.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "It would probably also be safe to delete the other usage of this (dumpAnnotations in CPP).",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7a66b4a_12190121",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "could we replace this function with halTypeName? This is only used for error messages now I believe.",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44183b2e_ad853cf7",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "comment on semantics",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d16fac9_5f391b09",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "nit: use HIDL when referring to the language everywhere? I think there may already be some cases to this",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e623ea_593118e7",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "nit: you could use out.block here",
+      "range": {
+        "startLine": 639,
+        "startChar": 8,
+        "endLine": 639,
+        "endChar": 14
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba69487_37fc22ab",
+        "filename": "DocComment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "comment, maybe DOC_MULTILINE/MULTILINE instead as well?",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c13a29e_624c337e",
+        "filename": "Method.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "This probably goes overall.\n\nIt might be okay to simply always put generates on the next line, but that only solves part of the problem",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12add57_86f82d29",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "make pure virtual (hidl doesn\u0027t do this a lot, but it is trading compiler checks for runtime failures)",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 1
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94e5e3c_02dfce25",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "nit: consider out.join over boolean",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3b7110_61d64772",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "should the knowledge of how to print this be in ImportStatement?",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230eacb2_d2d2c0cf",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "Why not just mRootScope.emitHalDefinition?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c282a9_10ef71b3",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "nit: newline after",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d004fcdf_bffaf79b",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T21:10:22Z",
+      "side": 1,
+      "message": "Is it ever possible that this changes the type that is being referred to?\n\ne.g. if we have:\n\nimport @1.0::Foo;\nimport @1.1::Foo;\n\n...\n\n    @1.1::Foo; // fully specified to avoid ambiguity, but relativeFQName will be \u0027Foo\u0027 only?",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
