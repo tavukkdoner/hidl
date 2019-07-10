@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "aeee3047_b318b751",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-07-10T00:04:05Z",
+      "side": 1,
+      "message": "That\u0027s simpler! Thanks.",
+      "parentUuid": "65b4f806_4e90a111",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 218,
+        "endChar": 43
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6270e46_829d9394",
         "filename": "build/hidl_interface.go",
         "patchSetId": 7
@@ -91,6 +115,30 @@
       "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2b8f6d_368894ad",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-07-10T00:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6270e46_829d9394",
+      "range": {
+        "startLine": 223,
+        "startChar": 98,
+        "endLine": 223,
+        "endChar": 101
+      },
+      "revId": "8bd717ace6d001ff41b000e7f99ffa56ae0f1e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
