@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19f06da9_ea847fbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Oh, I was talking about the method line length conventions.",
+      "parentUuid": "27b69bfb_fe478021",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78e7a1da_bb8a8023",
         "filename": "Android.bp",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0894028b_ad8aae6f",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "aosp/1013898",
+      "parentUuid": "78e7a1da_bb8a8023",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "965ce7ae_9d8ffe9e",
+        "filename": "Annotation.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Wait should I just delete this function?",
+      "parentUuid": "46c964f3_1a7c220e",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7a66b4a_12190121",
         "filename": "ArrayType.h",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-10T21:10:22Z",
       "side": 1,
       "message": "could we replace this function with halTypeName? This is only used for error messages now I believe.",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d0f8b38_0c237bb0",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "maybe? I don\u0027t know if we want to since halTypeName is more targetted towards how the type would show up in a hidl file, which is not the most useful for debug messages and such. It also needs the relativeTo parameter, which is not ideal. \n\neg. struct A {} -\u003e typeName() \u003d\u003d struct A -\u003e halTypeName() \u003d\u003d @1.0::A (or similar).",
+      "parentUuid": "a7a66b4a_12190121",
       "range": {
         "startLine": 41,
         "startChar": 16,
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "176ced27_5d350da2",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44183b2e_ad853cf7",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24854719_7cf514bb",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d16fac9_5f391b09",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90e623ea_593118e7",
         "filename": "CompoundType.cpp",
         "patchSetId": 5
@@ -151,6 +295,30 @@
       "writtenOn": "2019-07-10T21:10:22Z",
       "side": 1,
       "message": "nit: you could use out.block here",
+      "range": {
+        "startLine": 639,
+        "startChar": 8,
+        "endLine": 639,
+        "endChar": 14
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a183fec0_f7c4224d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e623ea_593118e7",
       "range": {
         "startLine": 639,
         "startChar": 8,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d017ebd3_40b75ebc",
+        "filename": "DocComment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba69487_37fc22ab",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c13a29e_624c337e",
         "filename": "Method.cpp",
         "patchSetId": 5
@@ -197,6 +389,30 @@
       "writtenOn": "2019-07-10T21:10:22Z",
       "side": 1,
       "message": "This probably goes overall.\n\nIt might be okay to simply always put generates on the next line, but that only solves part of the problem",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7fe42d_c25a9fd3",
+        "filename": "Method.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "That\u0027s not great for short method names either. I\u0027ll take a look at how clang-format/other formatting tools deal with line length and go from there.",
+      "parentUuid": "3c13a29e_624c337e",
       "range": {
         "startLine": 284,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "08607998_2b3d0e39",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "The reason I prefer this is that not every type needs to implement emitHalDefinition. There are many cases in which we don\u0027t call emitHalDefinition. \n\nFor instance ScalarType::emitHalDefiniton is never called since we just care about the backing type itself (cppStackType i think). For this reason, it is easier to have the method in one place and override it as and when necessary.",
+      "parentUuid": "e12add57_86f82d29",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 1
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f94e5e3c_02dfce25",
         "filename": "generateFormattedHal.cpp",
         "patchSetId": 5
@@ -249,6 +489,24 @@
     },
     {
       "key": {
+        "uuid": "dc8e29d0_b708d8a6",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "The boolean is more to print the last \\n. I changed this to join, however, if someone imports IBase then it will print an additional newline (due to how join works). Also if IBase is the only import then there will be two newlines there. \n\nThis can be problematic since all interfaces implicitly import IBase and we put it in the same array (there is a tracking bug for this). I can either revert this change or fix that bug.",
+      "parentUuid": "f94e5e3c_02dfce25",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b3b7110_61d64772",
         "filename": "generateFormattedHal.cpp",
         "patchSetId": 5
@@ -260,6 +518,30 @@
       "writtenOn": "2019-07-10T21:10:22Z",
       "side": 1,
       "message": "should the knowledge of how to print this be in ImportStatement?",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ffc4290_651a34ee",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "I don\u0027t think so since ImportStatement just holds location and the FQName of the import. Printing it at the AST level should be fine.",
+      "parentUuid": "3b3b7110_61d64772",
       "range": {
         "startLine": 39,
         "startChar": 20,
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "c285119e_865e931a",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230eacb2_d2d2c0cf",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89c282a9_10ef71b3",
         "filename": "generateFormattedHal.cpp",
         "patchSetId": 5
@@ -312,6 +618,24 @@
     },
     {
       "key": {
+        "uuid": "74988092_cdd292af",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "After the end of the block? Done.",
+      "parentUuid": "89c282a9_10ef71b3",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d004fcdf_bffaf79b",
         "filename": "utils/include/hidl-util/FQName.h",
         "patchSetId": 5
@@ -323,6 +647,24 @@
       "writtenOn": "2019-07-10T21:10:22Z",
       "side": 1,
       "message": "Is it ever possible that this changes the type that is being referred to?\n\ne.g. if we have:\n\nimport @1.0::Foo;\nimport @1.1::Foo;\n\n...\n\n    @1.1::Foo; // fully specified to avoid ambiguity, but relativeFQName will be \u0027Foo\u0027 only?",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9a06a7_031764d8",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-10T23:11:10Z",
+      "side": 1,
+      "message": "What do you recommend I do?",
+      "parentUuid": "d004fcdf_bffaf79b",
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
