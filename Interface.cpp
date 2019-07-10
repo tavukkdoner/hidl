@@ -385,14 +385,24 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
             {IMPL_INTERFACE,
                 [](auto &out) {
                     // getDebugInfo returns N/A for local objects.
+<<<<<<< HEAD   (c091d8 Rename product_services to system_ext)
                     out << "_hidl_cb({ -1 /* pid */, 0 /* ptr */, \n"
                         << sArch
                         << "});\n"
                         << "return ::android::hardware::Void();\n";
+=======
+                    out << "::android::hidl::base::V1_0::DebugInfo info = {};\n";
+                    out << "info.pid = -1;\n";
+                    out << "info.ptr = 0;\n";
+                    out << "info.arch = \n" << sArch << ";\n";
+                    out << "_hidl_cb(info);\n";
+                    out << "return ::android::hardware::Void();\n";
+>>>>>>> BRANCH (a5f113 Snap for 5622519 from 71f3191f2c88f9cb4ad9e232d2bdb7b8208c40)
                 }
             },
             {IMPL_STUB_IMPL,
                 [](auto &out) {
+<<<<<<< HEAD   (c091d8 Rename product_services to system_ext)
                     out << "_hidl_cb(";
                     out.block([&] {
                         out << "::android::hardware::details::getPidIfSharable(),\n"
@@ -402,6 +412,15 @@ bool Interface::fillGetDebugInfoMethod(Method *method) const {
                     });
                     out << ");\n"
                         << "return ::android::hardware::Void();\n";
+=======
+                    out << "::android::hidl::base::V1_0::DebugInfo info = {};\n";
+                    out << "info.pid = ::android::hardware::details::getPidIfSharable();\n";
+                    out << "info.ptr = ::android::hardware::details::debuggable()"
+                        << "? reinterpret_cast<uint64_t>(this) : 0;\n";
+                    out << "info.arch = \n" << sArch << ";\n";
+                    out << "_hidl_cb(info);\n";
+                    out << "return ::android::hardware::Void();\n";
+>>>>>>> BRANCH (a5f113 Snap for 5622519 from 71f3191f2c88f9cb4ad9e232d2bdb7b8208c40)
                 }
             }
         }, /* cppImpl */
