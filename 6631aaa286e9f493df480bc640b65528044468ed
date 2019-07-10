@@ -22,6 +22,30 @@
       "revId": "6631aaa286e9f493df480bc640b65528044468ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66780c16_72578d12",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-10T20:10:03Z",
+      "side": 1,
+      "message": "Does it cost anything more than 2 LOC?",
+      "parentUuid": "9a38295a_8596a4ca",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "6631aaa286e9f493df480bc640b65528044468ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
