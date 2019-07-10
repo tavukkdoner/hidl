@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a38295a_8596a4ca",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-07-10T19:56:28Z",
+      "side": 1,
+      "message": "A type switch is overkill if you are looking for a single type, use:\n\nif t, ok :\u003d m.(*hidlGenRule); ok {",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "6631aaa286e9f493df480bc640b65528044468ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
