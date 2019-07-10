@@ -46,6 +46,30 @@
       "revId": "6631aaa286e9f493df480bc640b65528044468ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06afe5b5_bd1a762d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-07-10T21:39:31Z",
+      "side": 1,
+      "message": "I find it misleading, it suggests this block is going to deal with multiple types of modules, but then there is only one case statement.  The if statement is more idiomatic in Soong for visiting all modules of a specific type.",
+      "parentUuid": "66780c16_72578d12",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "6631aaa286e9f493df480bc640b65528044468ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
