@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe81ceea_6037312f",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-07-10T00:03:13Z",
+      "side": 1,
+      "message": "Done. Ran bpfmt -w.",
+      "parentUuid": "5f36ae18_89b0f1cd",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "6f7c164e4a05455b9934b61c2435a3ebfab67655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb60ab2_e2d7641b",
         "filename": "Android.bp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6f7c164e4a05455b9934b61c2435a3ebfab67655",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49250633_b8f5c450",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-07-10T00:03:13Z",
+      "side": 1,
+      "message": "Nope, wasn\u0027t needed to build. Removed it.",
+      "parentUuid": "0fb60ab2_e2d7641b",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "6f7c164e4a05455b9934b61c2435a3ebfab67655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
