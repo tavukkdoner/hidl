@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "25f0cebb_8b49d969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "Ah, I see.",
+      "parentUuid": "19f06da9_ea847fbc",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78e7a1da_bb8a8023",
         "filename": "Android.bp",
         "patchSetId": 5
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "c58e1721_c651533c",
+        "filename": "Annotation.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "I mean, we need it for formatting, but we probably don\u0027t need to call it in generateCpp",
+      "parentUuid": "965ce7ae_9d8ffe9e",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7a66b4a_12190121",
         "filename": "ArrayType.h",
         "patchSetId": 5
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "maybe? I don\u0027t know if we want to since halTypeName is more targetted towards how the type would show up in a hidl file, which is not the most useful for debug messages and such. It also needs the relativeTo parameter, which is not ideal. \n\neg. struct A {} -\u003e typeName() \u003d\u003d struct A -\u003e halTypeName() \u003d\u003d @1.0::A (or similar).",
       "parentUuid": "a7a66b4a_12190121",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9688dd5_1d7653a4",
+        "filename": "ArrayType.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "I think relativeTo maybe should be computed by the caller of halTypeName (in order to fix the ambiguity problem).\n\nHowever, typeName right now is kind of made up. An FQName might be more understandable. I\u0027m not sure.",
+      "parentUuid": "7d0f8b38_0c237bb0",
       "range": {
         "startLine": 41,
         "startChar": 16,
@@ -472,6 +544,30 @@
     },
     {
       "key": {
+        "uuid": "90bd826a_ab5256d6",
+        "filename": "Type.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "OO :\u0027(\n\nmaybe we should have \u0027DefinedType\u0027 as a separate mix-in for a couple things here, but it would be a big refactor :(",
+      "parentUuid": "08607998_2b3d0e39",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 1
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94e5e3c_02dfce25",
         "filename": "generateFormattedHal.cpp",
         "patchSetId": 5
@@ -501,6 +597,24 @@
       "side": 1,
       "message": "The boolean is more to print the last \\n. I changed this to join, however, if someone imports IBase then it will print an additional newline (due to how join works). Also if IBase is the only import then there will be two newlines there. \n\nThis can be problematic since all interfaces implicitly import IBase and we put it in the same array (there is a tracking bug for this). I can either revert this change or fix that bug.",
       "parentUuid": "f94e5e3c_02dfce25",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfdb439c_2b131981",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "Maybe mImportStatements.empty() instead of the boolean then?",
+      "parentUuid": "dc8e29d0_b708d8a6",
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -551,6 +665,30 @@
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b26f27_39769e73",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ffc4290_651a34ee",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -665,6 +803,24 @@
       "side": 1,
       "message": "What do you recommend I do?",
       "parentUuid": "d004fcdf_bffaf79b",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5107ee_7a68bc77",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-11T17:28:24Z",
+      "side": 1,
+      "message": "Two ways:\n\n1). store name as originally typed by user in the data structure\n2). (maybe this would be better in a \u0027-Lfix\u0027 output)\n def get_pretty_name(fqname, scope):\n   # iterate over Baz, Bar.Baz, IFoo.Bar.Baz,\n   #    @1.0::IFoo.Bar.Baz, a.h.f@1.0::IFoo.Bar.Baz\n   for i in increasingly_ugly_names(fqname):\n       if lookup(i, scope) \u003d\u003d lookup(fqname, scope):\n           return i\n   abort",
+      "parentUuid": "4a9a06a7_031764d8",
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
