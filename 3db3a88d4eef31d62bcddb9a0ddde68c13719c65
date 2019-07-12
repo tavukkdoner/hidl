@@ -70,6 +70,30 @@
       "revId": "3db3a88d4eef31d62bcddb9a0ddde68c13719c65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885e40af_7192d255",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-12T21:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c69da5e_54f2854c",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "3db3a88d4eef31d62bcddb9a0ddde68c13719c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
