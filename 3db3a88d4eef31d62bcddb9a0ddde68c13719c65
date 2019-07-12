@@ -22,6 +22,30 @@
       "revId": "3db3a88d4eef31d62bcddb9a0ddde68c13719c65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19b78a6_1a73de38",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-12T19:42:03Z",
+      "side": 1,
+      "message": "Because Coordinator does its own thing to parse types. I wanted to keep that functionality the way it was so I added the boolean.",
+      "parentUuid": "6e759a2e_f419d40d",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "3db3a88d4eef31d62bcddb9a0ddde68c13719c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
