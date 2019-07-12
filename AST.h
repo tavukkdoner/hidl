@@ -56,6 +56,11 @@ struct AST {
     bool setPackage(const char *package);
     bool addImport(const char* import, const Location& location);
 
+    // If haveAST is true then addImplicitImport will not parse
+    // the AST specified by import. This means the AST will have to be parsed
+    // manually and added using addImportedAST.
+    bool addImplicitImport(const char* import, bool haveAST = false);
+
     // package and version really.
     FQName package() const;
     bool isInterface() const;
@@ -239,6 +244,9 @@ struct AST {
     // A list of the FQNames present in the import statements
     std::vector<ImportStatement> mImportStatements;
 
+    // A list of FQNames that are imported implicitly
+    std::vector<FQName> mImplicitImports;
+
     // A set of all external interfaces/types that are _actually_ referenced
     // in this AST, this is a subset of those specified in import statements.
     // Note that this set only resolves to the granularity of either an
@@ -270,6 +278,9 @@ struct AST {
     size_t mSyntaxErrors = 0;
 
     std::set<FQName> mReferencedTypeNames;
+
+    // Internal helper method for addImport and addImplicitImport
+    bool importFQName(const FQName& fqName);
 
     // Helper functions for lookupType.
     Type* lookupTypeLocally(const FQName& fqName, Scope* scope);

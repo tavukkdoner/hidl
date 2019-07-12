@@ -266,6 +266,7 @@ status_t Coordinator::parseOptional(const FQName& fqName, AST** ast, std::set<AS
     if (typesAST != nullptr) {
         // If types.hal for this AST's package existed, make it's defined
         // types available to the (about to be parsed) AST right away.
+        (*ast)->addImplicitImport("types", true);
         (*ast)->addImportedAST(typesAST);
     }
 
