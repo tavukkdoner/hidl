@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "943b08c4_cd6b6a08",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-12T21:51:10Z",
+      "side": 1,
+      "message": "how was it handled before if someone said \"import ....::types\" in their HAL file?",
+      "range": {
+        "startLine": 402,
+        "startChar": 15,
+        "endLine": 402,
+        "endChar": 39
+      },
+      "revId": "9d53e4cfa1e68a56c2ee3d631c620479196fcd7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac698fc9_5e3db3ab",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-12T21:51:10Z",
+      "side": 1,
+      "message": "only add to mImplicitImports if this succeeds? (same below for mImportStatements)",
+      "range": {
+        "startLine": 478,
+        "startChar": 11,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "9d53e4cfa1e68a56c2ee3d631c620479196fcd7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdc1432_498e391c",
+        "filename": "AST.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-12T21:51:10Z",
+      "side": 1,
+      "message": "nit: explain what it does or remove comment, it seems like these might easily get out of date",
+      "range": {
+        "startLine": 279,
+        "startChar": 34,
+        "endLine": 279,
+        "endChar": 65
+      },
+      "revId": "9d53e4cfa1e68a56c2ee3d631c620479196fcd7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
