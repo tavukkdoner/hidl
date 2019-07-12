@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e759a2e_f419d40d",
+        "filename": "AST.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-12T19:30:14Z",
+      "side": 1,
+      "message": "this is complicated. Why not always parse the AST (they are cached and will need to be parsed anyway)?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "3db3a88d4eef31d62bcddb9a0ddde68c13719c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
