@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "55adeab9_6441853c",
+        "filename": "Annotation.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-12T00:37:14Z",
+      "side": 1,
+      "message": "aosp/1015009",
+      "parentUuid": "c58e1721_c651533c",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7a66b4a_12190121",
         "filename": "ArrayType.h",
         "patchSetId": 5
@@ -618,6 +642,24 @@
       "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78edae89_627b050f",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-12T00:37:14Z",
+      "side": 1,
+      "message": "I did that, but as I mentioned, with IBase it becomes a little weird. Once that bug is fixed this should be fine.",
+      "parentUuid": "bfdb439c_2b131981",
+      "revId": "1f5881cb3a4e716c9e35cc27fab0367d5e621350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
