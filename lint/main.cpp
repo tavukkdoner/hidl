@@ -43,6 +43,7 @@ static void usage(const char* me) {
     out.indent();
 
     out << "-h: Prints this menu.\n";
+    out << "-e: The script only errors if there are interface problems.\n";
     out << "-j: Prints output in JSON.\n";
     out.indent([&] {
         out << "{\n";
@@ -71,12 +72,16 @@ int main(int argc, char** argv) {
     }
 
     bool machineReadable = false;
+    bool alwaysError = true;
 
     Coordinator coordinator;
-    coordinator.parseOptions(argc, argv, "hj", [&](int res, char* /* arg */) {
+    coordinator.parseOptions(argc, argv, "hje", [&](int res, char* /* arg */) {
         switch (res) {
             case 'j':
                 machineReadable = true;
+                break;
+            case 'e':
+                alwaysError = false;
                 break;
             case 'h':
             case '?':
@@ -97,6 +102,7 @@ int main(int argc, char** argv) {
         exit(1);
     }
 
+    bool haveLints = false;
     Json::Value lintJsonArray(Json::arrayValue);
     for (int i = 0; i < argc; ++i) {
         const char* arg = argv[i];
@@ -131,6 +137,8 @@ int main(int argc, char** argv) {
             LintRegistry::get()->runAllLintFunctions(*ast, &errors);
         }
 
+        haveLints = haveLints || !errors.empty();
+
         std::sort(errors.begin(), errors.end());
         if (machineReadable) {
             for (const Lint& error : errors) {
@@ -152,5 +160,5 @@ int main(int argc, char** argv) {
         writer.write(std::cerr, lintJsonArray);
     }
 
-    return 0;
+    return alwaysError && haveLints;
 }
