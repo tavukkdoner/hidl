@@ -374,31 +374,19 @@ status_t AST::checkForwardReferenceRestrictions() const {
                                     &visited);
 }
 
-bool AST::addImport(const char* import, const Location& location) {
-    FQName fqName;
-    if (!FQName::parse(import, &fqName)) {
-        std::cerr << "ERROR: '" << import << "' is an invalid fully-qualified name." << std::endl;
-        return false;
-    }
-
-    fqName.applyDefaults(mPackage.package(), mPackage.version());
-
-    mImportStatements.push_back({fqName, location});
-
+bool AST::importFQName(const FQName& fqName) {
     if (fqName.name().empty()) {
         // import a package
 
         std::vector<FQName> packageInterfaces;
 
-        status_t err =
-            mCoordinator->appendPackageInterfacesToVector(fqName,
-                                                          &packageInterfaces);
+        status_t err = mCoordinator->appendPackageInterfacesToVector(fqName, &packageInterfaces);
 
         if (err != OK) {
             return false;
         }
 
-        for (const auto &subFQName : packageInterfaces) {
+        for (const auto& subFQName : packageInterfaces) {
             addToImportedNamesGranular(subFQName);
 
             // Do not enforce restrictions on imports.
@@ -409,6 +397,16 @@ bool AST::addImport(const char* import, const Location& location) {
             // all previous single type imports are ignored.
             mImportedTypes.erase(ast);
         }
+
+        return true;
+    } else if (fqName.name() == "types") {
+        AST* typesAST;
+        // Do not enforce on imports. Do not add imports' imports to this AST.
+        status_t err =
+                mCoordinator->parseOptional(fqName, &typesAST, nullptr, Coordinator::Enforce::NONE);
+        if (err != OK) return err;
+
+        if (typesAST != nullptr) addImportedAST(typesAST);
 
         return true;
     }
@@ -442,7 +440,7 @@ bool AST::addImport(const char* import, const Location& location) {
         // import a single type from this file
         // cases like android.hardware.foo@1.0::IFoo.Internal
         FQName matchingName;
-        Type *match = importAST->findDefinedType(fqName, &matchingName);
+        Type* match = importAST->findDefinedType(fqName, &matchingName);
         if (match == nullptr) {
             return false;
         }
@@ -460,7 +458,7 @@ bool AST::addImport(const char* import, const Location& location) {
     if (importAST != nullptr) {
         // Attempt to find Abc.Internal in types.
         FQName matchingName;
-        Type *match = importAST->findDefinedType(fqName, &matchingName);
+        Type* match = importAST->findDefinedType(fqName, &matchingName);
         if (match == nullptr) {
             return false;
         }
@@ -471,6 +469,27 @@ bool AST::addImport(const char* import, const Location& location) {
 
     // can't find an appropriate AST for fqName.
     return false;
+}
+
+bool AST::addImplicitImport(const FQName& fqName) {
+    CHECK(fqName.isFullyQualified());
+
+    mImplicitImports.push_back(fqName);
+    return importFQName(fqName);
+}
+
+bool AST::addImport(const char* import, const Location& location) {
+    FQName fqName;
+    if (!FQName::parse(import, &fqName)) {
+        std::cerr << "ERROR: '" << import << "' is an invalid fully-qualified name." << std::endl;
+        return false;
+    }
+
+    fqName.applyDefaults(mPackage.package(), mPackage.version());
+
+    mImportStatements.push_back({fqName, location});
+
+    return importFQName(fqName);
 }
 
 void AST::addImportedAST(AST *ast) {
