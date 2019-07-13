@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "56183ac0_817dd5b7",
+        "filename": "AST.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-13T00:02:24Z",
+      "side": 1,
+      "message": "Oh yeah, I suppose it does. I didn\u0027t realize it would update mImportedASTs since it was passed along. Deleted the block :)",
+      "parentUuid": "b30f3f6b_f3bbe4d6",
+      "range": {
+        "startLine": 402,
+        "startChar": 15,
+        "endLine": 402,
+        "endChar": 39
+      },
+      "revId": "9d53e4cfa1e68a56c2ee3d631c620479196fcd7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac698fc9_5e3db3ab",
         "filename": "AST.cpp",
         "patchSetId": 3
