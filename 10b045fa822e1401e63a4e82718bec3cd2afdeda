@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11c1f0bb_0a977603",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-16T22:36:59Z",
+      "side": 1,
+      "message": "shouldn\u0027t the rest of the code do this? any reason for a special case?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 56
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f591e22_f22782e2",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-16T22:36:59Z",
+      "side": 1,
+      "message": "Should this CHECK mSpace is empty?",
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7b1547_e8a25bc3",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-16T22:36:59Z",
+      "side": 1,
+      "message": "should we CHECK mAtStartOfLine or something like this?",
+      "range": {
+        "startLine": 161,
+        "startChar": 29,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca606d4_2b51b019",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-16T22:36:59Z",
+      "side": 1,
+      "message": "can we drop the \u0027continue\u0027 above/rearrange things so that we don\u0027t need duplicated code?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18400ce0_167b2866",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-16T22:36:59Z",
+      "side": 1,
+      "message": "what is the semantic meaning of these? Does it indicate a wrap before or after a token?",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
