@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b44290c4_0e178d65",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-17T17:42:13Z",
+      "side": 1,
+      "message": "Changed impl.",
+      "parentUuid": "11c1f0bb_0a977603",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 56
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f591e22_f22782e2",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96e7185_1a7057a3",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-17T17:42:13Z",
+      "side": 1,
+      "message": "Changed impl.",
+      "parentUuid": "7f591e22_f22782e2",
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "820776e6_545da546",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-17T17:42:13Z",
+      "side": 1,
+      "message": "Changed impl.",
+      "parentUuid": "8a7b1547_e8a25bc3",
+      "range": {
+        "startLine": 161,
+        "startChar": 29,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ca606d4_2b51b019",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 9
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "d989af08_3fbf2850",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-17T17:42:13Z",
+      "side": 1,
+      "message": "Changed impl.",
+      "parentUuid": "6ca606d4_2b51b019",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18400ce0_167b2866",
         "filename": "host_utils/include/hidl-util/Formatter.h",
         "patchSetId": 9
@@ -108,6 +198,30 @@
       "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54514a7b_89d642c4",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-17T17:42:13Z",
+      "side": 1,
+      "message": "Before. Added a comment.",
+      "parentUuid": "18400ce0_167b2866",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "10b045fa822e1401e63a4e82718bec3cd2afdeda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
