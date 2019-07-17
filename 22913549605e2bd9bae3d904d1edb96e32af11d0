@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912782ea_bc26bc3d",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "startOfLine?",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8580430f_db81d815",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "can you retrieve this value from Formatter? (same on lines like 173) rather than having to keep track of it here?",
+      "range": {
+        "startLine": 158,
+        "startChar": 27,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5e9ebf_e6713459",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "Also retrieve this from Formatter? (this would also remove the need for CHECK(mAtStartOfLine) above)",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab08a67_b471a897",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "printBlock?",
+      "range": {
+        "startLine": 160,
+        "startChar": 65,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0345005_f2d94869",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "nit: computeSize to reflect expense",
+      "range": {
+        "startLine": 255,
+        "startChar": 29,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abde58ca_26c767e5",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "would it be easier to store the current block vec as a local?",
+      "range": {
+        "startLine": 277,
+        "startChar": 50,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb85e66a_b80d0f0e",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "what are these for?",
+      "range": {
+        "startLine": 282,
+        "startChar": 32,
+        "endLine": 282,
+        "endChar": 41
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57b445e_dd3b4fcb",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "nit: store in local",
+      "range": {
+        "startLine": 283,
+        "startChar": 19,
+        "endLine": 283,
+        "endChar": 53
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81397f6e_03d6c434",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "nit: store in local",
+      "range": {
+        "startLine": 299,
+        "startChar": 13,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d40dc8_6c4dce00",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "what is this supposed to indicate?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3199e98_7f8f9f1c",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-17T20:53:12Z",
+      "side": 1,
+      "message": "content/blocks for data struct",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
