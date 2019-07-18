@@ -679,7 +679,11 @@ std::vector<const ConstantExpression*> LiteralConstantExpression::getConstantExp
 }
 
 UnaryConstantExpression::UnaryConstantExpression(const std::string& op, ConstantExpression* value)
-    : ConstantExpression(std::string("(") + op + value->mExpr + ")"), mUnary(value), mOp(op) {}
+    : ConstantExpression(op + value->mExpr), mUnary(value), mOp(op) {}
+
+void UnaryConstantExpression::surroundWithParens() {
+    mExpr = std::string("(") + mOp + mUnary->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpressions() const {
     return {mUnary};
@@ -687,10 +691,14 @@ std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpre
 
 BinaryConstantExpression::BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
                                                    ConstantExpression* rval)
-    : ConstantExpression(std::string("(") + lval->mExpr + " " + op + " " + rval->mExpr + ")"),
+    : ConstantExpression(lval->mExpr + " " + op + " " + rval->mExpr),
       mLval(lval),
       mRval(rval),
       mOp(op) {}
+
+void BinaryConstantExpression::surroundWithParens() {
+    mExpr = std::string("(") + mLval->mExpr + " " + mOp + " " + mRval->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> BinaryConstantExpression::getConstantExpressions() const {
     return {mLval, mRval};
@@ -699,11 +707,14 @@ std::vector<const ConstantExpression*> BinaryConstantExpression::getConstantExpr
 TernaryConstantExpression::TernaryConstantExpression(ConstantExpression* cond,
                                                      ConstantExpression* trueVal,
                                                      ConstantExpression* falseVal)
-    : ConstantExpression(std::string("(") + cond->mExpr + "?" + trueVal->mExpr + ":" +
-                         falseVal->mExpr + ")"),
+    : ConstantExpression(cond->mExpr + "?" + trueVal->mExpr + ":" + falseVal->mExpr),
       mCond(cond),
       mTrueVal(trueVal),
       mFalseVal(falseVal) {}
+
+void TernaryConstantExpression::surroundWithParens() {
+    mExpr = std::string("(") + mCond->mExpr + "?" + mTrueVal->mExpr + ":" + mFalseVal->mExpr + ")";
+}
 
 std::vector<const ConstantExpression*> TernaryConstantExpression::getConstantExpressions() const {
     return {mCond, mTrueVal, mFalseVal};

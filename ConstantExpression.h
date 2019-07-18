@@ -51,6 +51,8 @@ struct ConstantExpression {
 
     virtual bool isReferenceConstantExpression() const;
 
+    virtual void surroundWithParens() {}
+
     // Proceeds recursive pass
     // Makes sure to visit each node only once
     // Used to provide lookup and lazy evaluation
@@ -137,7 +139,7 @@ struct ConstantExpression {
     /* If the result value has been evaluated. */
     bool mIsEvaluated = false;
     /* The formatted expression. */
-    const std::string mExpr;
+    std::string mExpr;
     /* The kind of the result value. */
     ScalarType::Kind mValueKind;
     /* The stored result value. */
@@ -180,6 +182,7 @@ struct LiteralConstantExpression : public ConstantExpression {
 struct UnaryConstantExpression : public ConstantExpression {
     UnaryConstantExpression(const std::string& mOp, ConstantExpression* value);
     void evaluate() override;
+    void surroundWithParens() override;
     std::vector<const ConstantExpression*> getConstantExpressions() const override;
 
    private:
@@ -191,6 +194,7 @@ struct BinaryConstantExpression : public ConstantExpression {
     BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
                              ConstantExpression* rval);
     void evaluate() override;
+    void surroundWithParens() override;
     std::vector<const ConstantExpression*> getConstantExpressions() const override;
 
    private:
@@ -203,6 +207,7 @@ struct TernaryConstantExpression : public ConstantExpression {
     TernaryConstantExpression(ConstantExpression* cond, ConstantExpression* trueVal,
                               ConstantExpression* falseVal);
     void evaluate() override;
+    void surroundWithParens() override;
     std::vector<const ConstantExpression*> getConstantExpressions() const override;
 
    private:
