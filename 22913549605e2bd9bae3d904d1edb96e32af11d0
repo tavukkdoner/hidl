@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "7f54ca22_9f210cc4",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912782ea_bc26bc3d",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca50f055_1ae11833",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Did you mean add a method to the formatter?",
+      "parentUuid": "8580430f_db81d815",
+      "range": {
+        "startLine": 158,
+        "startChar": 27,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb5e9ebf_e6713459",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-17T20:53:12Z",
       "side": 1,
       "message": "Also retrieve this from Formatter? (this would also remove the need for CHECK(mAtStartOfLine) above)",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055da52d_22abcf5e",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "as far as I can tell, the formatter doesn\u0027t store this location. Did you mean I should add this to the Formatter and then read it from there?",
+      "parentUuid": "eb5e9ebf_e6713459",
       "range": {
         "startLine": 159,
         "startChar": 11,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2e816236_97c6c021",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab08a67_b471a897",
+      "range": {
+        "startLine": 160,
+        "startChar": 65,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0345005_f2d94869",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -114,6 +210,30 @@
       "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43d710c_e4175f3a",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0345005_f2d94869",
+      "range": {
+        "startLine": 255,
+        "startChar": 29,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ab06974a_743bc45c",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abde58ca_26c767e5",
+      "range": {
+        "startLine": 277,
+        "startChar": 50,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb85e66a_b80d0f0e",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -160,6 +304,30 @@
       "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5278bec_024461e9",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "This function was deleted.",
+      "parentUuid": "fb85e66a_b80d0f0e",
+      "range": {
+        "startLine": 282,
+        "startChar": 32,
+        "endLine": 282,
+        "endChar": 41
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "7e7c666d_2efbac88",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "This function was deleted.",
+      "parentUuid": "b57b445e_dd3b4fcb",
+      "range": {
+        "startLine": 283,
+        "startChar": 19,
+        "endLine": 283,
+        "endChar": 53
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81397f6e_03d6c434",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2ba87fdf_6ba364e2",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81397f6e_03d6c434",
+      "range": {
+        "startLine": 299,
+        "startChar": 13,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d40dc8_6c4dce00",
         "filename": "host_utils/include/hidl-util/Formatter.h",
         "patchSetId": 12
@@ -220,6 +436,30 @@
       "writtenOn": "2019-07-17T20:53:12Z",
       "side": 1,
       "message": "what is this supposed to indicate?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb4113b_613ae832",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "This is supposed to indicate if we\u0027re done filling up the block. Helps in cases like \n out \u003c\u003c \"something\";\n out \u003c\u003c \"still the same block\";\n out.group({ /* old block is now populated. make a new block */ out \u003c\u003c \"something in new block\"; })",
+      "parentUuid": "57d40dc8_6c4dce00",
       "range": {
         "startLine": 39,
         "startChar": 13,
@@ -252,6 +492,30 @@
       "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68144b02_6ac5c865",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-18T20:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3199e98_7f8f9f1c",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
