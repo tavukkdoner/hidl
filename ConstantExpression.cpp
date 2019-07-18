@@ -62,6 +62,10 @@ static inline bool isSupported(ScalarType::Kind kind) {
     return SK(BOOL) == kind || ScalarType(kind, nullptr /* parent */).isValidEnumStorageType();
 }
 
+void ConstantExpression::surroundWithParens() {
+    mSurroundedByParens = true;
+}
+
 /* See docs at the end for details on integral promotion. */
 ScalarType::Kind integralPromotion(ScalarType::Kind in) {
     return SK(INT32) < in ? in : SK(INT32); // note that KIND_INT32 < KIND_UINT32
@@ -678,7 +682,8 @@ std::vector<const ConstantExpression*> LiteralConstantExpression::getConstantExp
 
 UnaryConstantExpression::UnaryConstantExpression(const std::string& op, ConstantExpression* value)
     : mUnary(value), mOp(op) {
-    mExpr = std::string("(") + mOp + mUnary->mExpr + ")";
+    mExpr = mSurroundedByParens ? std::string("(") + mOp + mUnary->mExpr + ")"
+                                : mOp + mUnary->mExpr;
 }
 
 std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpressions() const {
@@ -688,7 +693,9 @@ std::vector<const ConstantExpression*> UnaryConstantExpression::getConstantExpre
 BinaryConstantExpression::BinaryConstantExpression(ConstantExpression* lval, const std::string& op,
                                                    ConstantExpression* rval)
     : mLval(lval), mRval(rval), mOp(op) {
-    mExpr = std::string("(") + mLval->mExpr + " " + mOp + " " + mRval->mExpr + ")";
+    mExpr = mSurroundedByParens
+                    ? std::string("(") + mLval->mExpr + " " + mOp + " " + mRval->mExpr + ")"
+                    : mLval->mExpr + " " + mOp + " " + mRval->mExpr;
 }
 
 std::vector<const ConstantExpression*> BinaryConstantExpression::getConstantExpressions() const {
@@ -699,7 +706,9 @@ TernaryConstantExpression::TernaryConstantExpression(ConstantExpression* cond,
                                                      ConstantExpression* trueVal,
                                                      ConstantExpression* falseVal)
     : mCond(cond), mTrueVal(trueVal), mFalseVal(falseVal) {
-    mExpr = std::string("(") + mCond->mExpr + "?" + mTrueVal->mExpr + ":" + mFalseVal->mExpr + ")";
+    mExpr = mSurroundedByParens ? std::string("(") + mCond->mExpr + "?" + mTrueVal->mExpr + ":" +
+                                          mFalseVal->mExpr + ")"
+                                : mCond->mExpr + "?" + mTrueVal->mExpr + ":" + mFalseVal->mExpr;
 }
 
 std::vector<const ConstantExpression*> TernaryConstantExpression::getConstantExpressions() const {
