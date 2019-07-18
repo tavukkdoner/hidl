@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "da246182_54daa6a5",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-18T22:58:04Z",
+      "side": 1,
+      "message": "It seems like it would make this much simpler. What do you think? (same below)",
+      "parentUuid": "ca50f055_1ae11833",
+      "range": {
+        "startLine": 158,
+        "startChar": 27,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb5e9ebf_e6713459",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
