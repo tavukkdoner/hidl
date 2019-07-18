@@ -50,6 +50,8 @@ struct ConstantExpression {
 
     virtual bool isReferenceConstantExpression() const;
 
+    void surroundWithParens();
+
     // Proceeds recursive pass
     // Makes sure to visit each node only once
     // Used to provide lookup and lazy evaluation
@@ -145,6 +147,8 @@ struct ConstantExpression {
     bool mTrivialDescription = false;
 
     bool mIsPostParseCompleted = false;
+
+    bool mSurroundedByParens = false;
 
     /*
      * Helper function, gives suffix comment to add to value/cppValue/javaValue
