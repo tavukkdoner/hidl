@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688eb1b9_a5490e3e",
+        "filename": "Method.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-19T00:09:34Z",
+      "side": 1,
+      "message": "Define constants in some centralized place. Usually you do this on top of the file, but I think this \"80\" would be useful somewhere else as well, since it is a \"global attribute\" of the formatter? So maybe define a new [cC]onstants.h header file?",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2f12254_eeb32f3d",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-19T00:09:34Z",
+      "side": 1,
+      "message": "nit:\nIt\u0027s kinda weird to see (essentially) function definitions inside function definitions, but okay...\n\nCould you just create mPrintBlockStartOfLine, mPrintBlockCurrentPosition (as a member of Formatter) and Formatter::printBlock()? (rename them if necessary)",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7de09895_76ba1577",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-19T00:09:34Z",
+      "side": 1,
+      "message": "std::variant?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
