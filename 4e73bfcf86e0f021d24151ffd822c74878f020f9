@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "790b2f98_7e7ed288",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "I agree: it would be better to construct a new type. This is fine now though.",
+      "parentUuid": "96aa9904_55e63592",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7de09895_76ba1577",
         "filename": "host_utils/include/hidl-util/Formatter.h",
         "patchSetId": 17

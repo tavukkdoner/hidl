@@ -638,6 +638,30 @@
     },
     {
       "key": {
+        "uuid": "5eee5815_0fc24e19",
+        "filename": "Reference.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a864c7a3_c72dee4d",
+      "range": {
+        "startLine": 124,
+        "startChar": 16,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5080319_dfc8345e",
         "filename": "ScalarType.cpp",
         "patchSetId": 16
@@ -732,6 +756,30 @@
     },
     {
       "key": {
+        "uuid": "7360810f_924a3345",
+        "filename": "Scope.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t those other two things work even if these aren\u0027t topologically sorted? (find to follow-up)",
+      "parentUuid": "3f24c111_ccbd7cde",
+      "range": {
+        "startLine": 125,
+        "startChar": 37,
+        "endLine": 125,
+        "endChar": 58
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e50f687f_43eb7a58",
         "filename": "Type.h",
         "patchSetId": 16
@@ -779,6 +827,30 @@
     },
     {
       "key": {
+        "uuid": "fe994e51_360858d7",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "938244df_97e6401d",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2213dab8_14f9be3a",
         "filename": "Type.h",
         "patchSetId": 16
@@ -808,6 +880,24 @@
       "side": 1,
       "message": "needs to be protected for it to be used in ArrayType.",
       "parentUuid": "2213dab8_14f9be3a",
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041c5d9b_290dbb29",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "I think a setter would be more consistent w/ the style of hidl-gen, but protected is also fine.",
+      "parentUuid": "606de289_08cb42f9",
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -849,6 +939,30 @@
       "side": 1,
       "message": "mLocalName often comes from mDefinedName. They serve the same purpose.",
       "parentUuid": "d1c5d07a_dcca6f9b",
+      "range": {
+        "startLine": 352,
+        "startChar": 16,
+        "endLine": 352,
+        "endChar": 28
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b578486_91d56ace",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T18:14:38Z",
+      "side": 1,
+      "message": "Why not name them the same thing then?",
+      "parentUuid": "3614bc5a_2a2d4508",
       "range": {
         "startLine": 352,
         "startChar": 16,
