@@ -16,6 +16,24 @@
       "revId": "3b414a8de5643fdf7ff0e1aa6d162830f081c4e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78053d7_cd7ec51b",
+        "filename": "Type.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:23:09Z",
+      "side": 1,
+      "message": "it is protected right now.",
+      "parentUuid": "66a590e8_9007f7ed",
+      "revId": "3b414a8de5643fdf7ff0e1aa6d162830f081c4e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

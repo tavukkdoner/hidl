@@ -780,6 +780,30 @@
     },
     {
       "key": {
+        "uuid": "17b2c8f4_05d2518c",
+        "filename": "Scope.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:23:09Z",
+      "side": 1,
+      "message": "They don\u0027t. I\u0027ll make a note an investigate.",
+      "parentUuid": "7360810f_924a3345",
+      "range": {
+        "startLine": 125,
+        "startChar": 37,
+        "endLine": 125,
+        "endChar": 58
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e50f687f_43eb7a58",
         "filename": "Type.h",
         "patchSetId": 16
@@ -851,6 +875,30 @@
     },
     {
       "key": {
+        "uuid": "124aad4b_46d634fd",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:23:09Z",
+      "side": 1,
+      "message": "I made a bug for this.",
+      "parentUuid": "fe994e51_360858d7",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2213dab8_14f9be3a",
         "filename": "Type.h",
         "patchSetId": 16
@@ -901,6 +949,24 @@
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea855375_b16d596f",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:23:09Z",
+      "side": 1,
+      "message": "Keeping protected for ease of use for now.",
+      "parentUuid": "041c5d9b_290dbb29",
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -963,6 +1029,30 @@
       "side": 1,
       "message": "Why not name them the same thing then?",
       "parentUuid": "3614bc5a_2a2d4508",
+      "range": {
+        "startLine": 352,
+        "startChar": 16,
+        "endLine": 352,
+        "endChar": 28
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2978993b_c6189a24",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:23:09Z",
+      "side": 1,
+      "message": "Because it then becomes confusing since reference\"-\u003e\"mDefinedName would then actually be talking about the type. It just became messy. Since references are not \"defined\" I think it\u0027s fine to call that a local name.",
+      "parentUuid": "1b578486_91d56ace",
       "range": {
         "startLine": 352,
         "startChar": 16,
