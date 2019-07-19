@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fd708260_190e1c20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T16:26:59Z",
+      "side": 1,
+      "message": "LGTM (provided all the formatted interfaces compile)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bae8da19_58359251",
         "filename": "/COMMIT_MSG",
         "patchSetId": 16
@@ -31,6 +54,24 @@
       "side": 1,
       "message": "Shouldn\u0027t presubmit on this topic ensure that?",
       "parentUuid": "bae8da19_58359251",
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d21579_1023b445",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T16:26:59Z",
+      "side": 1,
+      "message": "It will now, but it\u0027s still good to write this.\n\nIt\u0027s probably much faster to run \u0027hidl-gen -Lcheck\u0027 on all of these interfaces.",
+      "parentUuid": "d1bda964_90a3fc69",
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -906,6 +947,30 @@
       "side": 1,
       "message": "Yes. Since this code calculates line lengths with the assumption that we are at the beginning. This can\u0027t change till I get currentPosition right in Formatter, which I don\u0027t think I should do as part of this.",
       "parentUuid": "f43943a5_75815e8a",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 94
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6c9101_d6fd99ea",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T16:26:59Z",
+      "side": 1,
+      "message": "Ack. Add note on bug?",
+      "parentUuid": "b4988f95_04419782",
       "range": {
         "startLine": 156,
         "startChar": 0,
