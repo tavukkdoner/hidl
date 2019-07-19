@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9a24c6a_db35a4a0",
+        "filename": "Method.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688eb1b9_a5490e3e",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2f12254_eeb32f3d",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96aa9904_55e63592",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "I don\u0027t know if that is good design though. Like having variables for a single method.",
+      "parentUuid": "a2f12254_eeb32f3d",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {

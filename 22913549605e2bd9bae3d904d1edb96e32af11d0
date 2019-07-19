@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3af128d7_bb5815d9",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Added this as a function.",
+      "parentUuid": "da246182_54daa6a5",
+      "range": {
+        "startLine": 158,
+        "startChar": 27,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5e9ebf_e6713459",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "as far as I can tell, the formatter doesn\u0027t store this location. Did you mean I should add this to the Formatter and then read it from there?",
       "parentUuid": "eb5e9ebf_e6713459",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffbb6a7_bf6c6501",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "This potentially becomes pretty hard to manage. Since here it is used for the single usecase I can modify it as I see fit. When this is made to be a part of the Formatter interface it becomes a lot more tricky to get right. Some things that could be kinda hard to do \n- Making sure it stays in sync with all the fprintf\u0027s in operator\u003c\u003c\n- When indentation changes, making sure this stays in sync with that\n\nIt\u0027s much easier to keep it here.",
+      "parentUuid": "055da52d_22abcf5e",
       "range": {
         "startLine": 159,
         "startChar": 11,

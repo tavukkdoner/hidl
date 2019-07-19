@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d1bda964_90a3fc69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t presubmit on this topic ensure that?",
+      "parentUuid": "bae8da19_58359251",
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9398f1ea_26fa0bad",
         "filename": "AST.h",
         "patchSetId": 16
@@ -30,6 +48,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "nit: Hidl",
+      "range": {
+        "startLine": 164,
+        "startChar": 26,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c303453_2d343603",
+        "filename": "AST.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9398f1ea_26fa0bad",
       "range": {
         "startLine": 164,
         "startChar": 26,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "42564b6d_bc7bea1c",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Calling appendDimension instead.",
+      "parentUuid": "c0f0c254_4f2757b3",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "652cb7eb_8e56c6c1",
         "filename": "ArrayType.cpp",
         "patchSetId": 16
@@ -85,6 +151,30 @@
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73f2add_71600fd4",
+        "filename": "ArrayType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652cb7eb_8e56c6c1",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 65
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "437e0809_d969ddbe",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2111711e_148cde14",
+      "range": {
+        "startLine": 680,
+        "startChar": 28,
+        "endLine": 680,
+        "endChar": 30
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72b9616a_d76ed99c",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 16
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "dd5f0f20_b9741aff",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Honestly, I don\u0027t know. I went through all the usages of mExpr and didn\u0027t find any reason.",
+      "parentUuid": "72b9616a_d76ed99c",
+      "range": {
+        "startLine": 681,
+        "startChar": 37,
+        "endLine": 681,
+        "endChar": 43
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "833d46e9_dccbf4e3",
         "filename": "DeathRecipientType.cpp",
         "patchSetId": 16
@@ -145,6 +283,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "separately, we should probably delete these and use mDefinedName instead",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b22a3a_babfd929",
+        "filename": "DeathRecipientType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "when you say these, do you mean the typeName functions?",
+      "parentUuid": "833d46e9_dccbf4e3",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "469a57c3_3b789832",
+        "filename": "DocComment.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be992e62_874de3bf",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b77ee9_b6cc0212",
         "filename": "Method.cpp",
         "patchSetId": 16
@@ -200,6 +386,30 @@
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57268f1_0eb1813a",
+        "filename": "Method.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "I was following https://source.android.com/devices/architecture/hidl/code-style#formatting. Maybe we should update that.",
+      "parentUuid": "a5b77ee9_b6cc0212",
+      "range": {
+        "startLine": 292,
+        "startChar": 32,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "88acd33e_8ffe3648",
+        "filename": "Method.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5022eae2_835fabe7",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 14
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009a5134_86c406d3",
         "filename": "Reference.h",
         "patchSetId": 16
@@ -237,6 +471,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "how does this differ from mFqName?",
+      "range": {
+        "startLine": 124,
+        "startChar": 16,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a864c7a3_c72dee4d",
+        "filename": "Reference.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "mFqName is fully qualified while this is exactly how it shows up in the .hal file. So like struct Foo would remain Foo and not get package version and stuff added to it (which seems like a usecase for mFqName).",
+      "parentUuid": "009a5134_86c406d3",
       "range": {
         "startLine": 124,
         "startChar": 16,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "f87689d8_a0a57f37",
+        "filename": "ScalarType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "It is just a wrapper around this and I don\u0027t think it is necessary. It wouldn\u0027t be matching either since those are instance methods.",
+      "parentUuid": "e5080319_dfc8345e",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d1e256_b76807f9",
         "filename": "Scope.cpp",
         "patchSetId": 16
@@ -283,6 +565,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "did you ever look at removing the topological sort and only sorting them topologically when outputting them in C++?",
+      "range": {
+        "startLine": 125,
+        "startChar": 37,
+        "endLine": 125,
+        "endChar": 58
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f24c111_ccbd7cde",
+        "filename": "Scope.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Yes, that wouldn\u0027t work since the topological sort is also used for other things. It is used for resolvingInheritance and checking for cycles. It also wouldn\u0027t make sense to just call it from there since that seems like a separation of concerns thing.",
+      "parentUuid": "56d1e256_b76807f9",
       "range": {
         "startLine": 125,
         "startChar": 37,
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "938244df_97e6401d",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Did you mean in other type constructors?",
+      "parentUuid": "e50f687f_43eb7a58",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2213dab8_14f9be3a",
         "filename": "Type.h",
         "patchSetId": 16
@@ -335,6 +665,24 @@
     },
     {
       "key": {
+        "uuid": "606de289_08cb42f9",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "needs to be protected for it to be used in ArrayType.",
+      "parentUuid": "2213dab8_14f9be3a",
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1c5d07a_dcca6f9b",
         "filename": "Type.h",
         "patchSetId": 16
@@ -346,6 +694,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "why different than mLocalName in Reference?",
+      "range": {
+        "startLine": 352,
+        "startChar": 16,
+        "endLine": 352,
+        "endChar": 28
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3614bc5a_2a2d4508",
+        "filename": "Type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "mLocalName often comes from mDefinedName. They serve the same purpose.",
+      "parentUuid": "d1c5d07a_dcca6f9b",
       "range": {
         "startLine": 352,
         "startChar": 16,
@@ -381,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "aeaa6de9_552c6891",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f88ead1b_0ff64638",
+      "range": {
+        "startLine": 32,
+        "startChar": 75,
+        "endLine": 32,
+        "endChar": 79
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17b02eb6_1a7488ea",
         "filename": "generateFormattedHal.cpp",
         "patchSetId": 16
@@ -401,6 +797,30 @@
       "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d663b31d_e8aa33b4",
+        "filename": "generateFormattedHal.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "This predated that, so I forgot. Done.",
+      "parentUuid": "17b02eb6_1a7488ea",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -427,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "ec565437_937c8fbb",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 16
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter here, but yeah should do that.",
+      "parentUuid": "c347fdd4_58854ec3",
+      "range": {
+        "startLine": 716,
+        "startChar": 50,
+        "endLine": 716,
+        "endChar": 52
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f43943a5_75815e8a",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 16
@@ -438,6 +882,30 @@
       "writtenOn": "2019-07-18T22:58:04Z",
       "side": 1,
       "message": "is this requirement still necessary?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 94
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4988f95_04419782",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T03:06:32Z",
+      "side": 1,
+      "message": "Yes. Since this code calculates line lengths with the assumption that we are at the beginning. This can\u0027t change till I get currentPosition right in Formatter, which I don\u0027t think I should do as part of this.",
+      "parentUuid": "f43943a5_75815e8a",
       "range": {
         "startLine": 156,
         "startChar": 0,
