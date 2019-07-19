@@ -614,6 +614,30 @@
     },
     {
       "key": {
+        "uuid": "ac7d5483_268dcb58",
+        "filename": "NamedType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T20:07:37Z",
+      "side": 1,
+      "message": "Making another CL.",
+      "parentUuid": "4b2a5f25_be52d8c9",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009a5134_86c406d3",
         "filename": "Reference.h",
         "patchSetId": 16
