@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "f377d28f_6d1e8db3",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T17:47:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ffbb6a7_bf6c6501",
+      "range": {
+        "startLine": 159,
+        "startChar": 11,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ab08a67_b471a897",
         "filename": "host_utils/Formatter.cpp",
         "patchSetId": 12
@@ -532,6 +556,30 @@
       "side": 1,
       "message": "This is supposed to indicate if we\u0027re done filling up the block. Helps in cases like \n out \u003c\u003c \"something\";\n out \u003c\u003c \"still the same block\";\n out.group({ /* old block is now populated. make a new block */ out \u003c\u003c \"something in new block\"; })",
       "parentUuid": "57d40dc8_6c4dce00",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "22913549605e2bd9bae3d904d1edb96e32af11d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cc1644_f6425daf",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T17:47:14Z",
+      "side": 1,
+      "message": "Ack. Can you comment this? It might make it easier to understand the code.",
+      "parentUuid": "2cb4113b_613ae832",
       "range": {
         "startLine": 39,
         "startChar": 13,

@@ -360,6 +360,30 @@
     },
     {
       "key": {
+        "uuid": "bf8eca74_36f24b36",
+        "filename": "DeathRecipientType.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-19T17:47:14Z",
+      "side": 1,
+      "message": "Yes, why not delete all of the typeName functions? (separately)",
+      "parentUuid": "51b22a3a_babfd929",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "a43c79d2688ca2f2e2c5c7cecc55f261694be4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be992e62_874de3bf",
         "filename": "DocComment.h",
         "patchSetId": 16
