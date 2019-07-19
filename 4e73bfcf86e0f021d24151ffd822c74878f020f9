@@ -116,6 +116,30 @@
       "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562f6711_cb5e1fd9",
+        "filename": "host_utils/include/hidl-util/Formatter.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-19T18:00:25Z",
+      "side": 1,
+      "message": "Talked to smoreland@ offline and not sure if we need this + unnamed types can be tricky to deal with.",
+      "parentUuid": "7de09895_76ba1577",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "4e73bfcf86e0f021d24151ffd822c74878f020f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
