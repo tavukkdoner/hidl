@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf00d884_4980d319",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-22T00:24:15Z",
+      "side": 1,
+      "message": "why not a single non-virtual method which always does: mExpr \u003d \"(\" + mExpr + \")\"",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 1
+      },
+      "revId": "4d7c3f7e699ce2ef2ed21f3bf7d5681de8576f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
