@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "371ab600_3dd0f44c",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-22T22:55:46Z",
+      "side": 1,
+      "message": "discussed offline and will not be making this change.",
+      "parentUuid": "a1d90242_6753ed3f",
+      "range": {
+        "startLine": 499,
+        "startChar": 40,
+        "endLine": 499,
+        "endChar": 51
+      },
+      "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3946aefd_1195eea3",
         "filename": "NamedType.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be66924b_17af198e",
+        "filename": "NamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-22T22:55:46Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "3946aefd_1195eea3",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
