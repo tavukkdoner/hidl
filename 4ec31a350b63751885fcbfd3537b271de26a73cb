@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efb509bf_1ae3e799",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-22T00:27:19Z",
+      "side": 1,
+      "message": "is there a plan to restore these to the original order as well?",
+      "range": {
+        "startLine": 644,
+        "startChar": 12,
+        "endLine": 651,
+        "endChar": 13
+      },
+      "revId": "4ec31a350b63751885fcbfd3537b271de26a73cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
