@@ -22,6 +22,29 @@
       "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3946aefd_1195eea3",
+        "filename": "NamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-22T22:53:08Z",
+      "side": 1,
+      "message": "will you change this in the std::string bug?",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
