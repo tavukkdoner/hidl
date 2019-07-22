@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1d90242_6753ed3f",
+        "filename": "AST.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-22T00:29:49Z",
+      "side": 1,
+      "message": "would it be best to use localName everywhere for definedName? It seems this would also be a smaller CL? and the name is not so much defined as declared? maybe?",
+      "range": {
+        "startLine": 499,
+        "startChar": 40,
+        "endLine": 499,
+        "endChar": 51
+      },
+      "revId": "7ab090b06e4e6525781c39bc38791785541fd042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
