@@ -22,6 +22,30 @@
       "revId": "4ec31a350b63751885fcbfd3537b271de26a73cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c421fd32_77195cab",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-22T20:39:38Z",
+      "side": 1,
+      "message": "I could add a bug, but I feel like definitions should appear before fields. We have to decide on what we want here. Merging this in for now.",
+      "parentUuid": "efb509bf_1ae3e799",
+      "range": {
+        "startLine": 644,
+        "startChar": 12,
+        "endLine": 651,
+        "endChar": 13
+      },
+      "revId": "4ec31a350b63751885fcbfd3537b271de26a73cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
