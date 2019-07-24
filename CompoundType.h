@@ -40,6 +40,7 @@ struct CompoundType : public Scope {
 
     std::vector<const NamedReference<Type>*> getFields() const;
     void setFields(std::vector<NamedReference<Type>*>* fields);
+    std::vector<const NamedReference<Type>*> getFields() const;
 
     bool isCompoundType() const override;
 
