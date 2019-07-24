@@ -17,6 +17,7 @@
 #include "CompoundType.h"
 
 #include "ArrayType.h"
+#include "Reference.h"
 #include "ScalarType.h"
 #include "VectorType.h"
 
@@ -38,6 +39,12 @@ CompoundType::Style CompoundType::style() const {
 
 void CompoundType::setFields(std::vector<NamedReference<Type>*>* fields) {
     mFields = fields;
+}
+
+std::vector<const NamedReference<Type>*> CompoundType::getFields() const {
+    std::vector<const NamedReference<Type>*> ret;
+    ret.insert(ret.begin(), mFields->begin(), mFields->end());
+    return ret;
 }
 
 std::vector<const Reference<Type>*> CompoundType::getReferences() const {
