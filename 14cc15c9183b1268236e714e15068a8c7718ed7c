@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "536db0dd_6c0f9871",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05f8675_2c2bc5d6",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "507c9f03_a3a6be1a",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-25T20:27:25Z",
       "side": 1,
       "message": "one thing you might add to a TODO list later is not being explicit on in parameters unless we need to be. idk, what do you think? explicit better?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f960e8d6_dab55901",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "I prefer explicit personally. Especially if migrating from hidl to aidl since hidl is pretty explicit on what is in and out.",
+      "parentUuid": "507c9f03_a3a6be1a",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b510305c_449eaf00",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd86fea_dae555ee",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58b12bf5_4ef02495",
         "filename": "hidl2aidl/AidlType.cpp",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2343c5b_b30cb5ff",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "This is more since templated types in Java need classes. `List\u003cboolean\u003e` is invalid, `List\u003cBoolean\u003e` is valid. \n\nAnyway, this isn\u0027t used anymore.",
+      "parentUuid": "58b12bf5_4ef02495",
+      "range": {
+        "startLine": 38,
+        "startChar": 66,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7953d39a_97197be0",
+        "filename": "hidl2aidl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "I was only replicating from hidl-gen. Moving everything into the single binary.",
+      "parentUuid": "ea3c5ba2_ad326543",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7e41a10_b6828d60",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f1cab70b_36e97fd5",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e41a10_b6828d60",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f246660_983e9c15",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2019-07-25T20:27:25Z",
       "side": 1,
       "message": "should we move this comment into the generic code?",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cfd872_cd7f070e",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "This is specific to the binary being built. Here is it \"converting ... to an aidl equivalent\", so don\u0027t know if we need to/can move into generic code.",
+      "parentUuid": "3f246660_983e9c15",
       "range": {
         "startLine": 37,
         "startChar": 12,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "7da1edc8_9817df23",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "Maybe? I mean nobody should run `$ hidl2aidl` and this ensures that.",
+      "parentUuid": "1846b517_99230efe",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf1c946_c6facc08",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -197,6 +389,30 @@
       "writtenOn": "2019-07-25T20:27:25Z",
       "side": 1,
       "message": "should we move this to setOutputPath?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015d986b_3e676ab7",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "no because hidl-gen uses this for filePath sometimes. (OutputMode::NEEDS_FILE)",
+      "parentUuid": "4cf1c946_c6facc08",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "430eb397_b2025d96",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "We might want this since users could compile @1.0 and @2.0 and they should be distinguished. Also this helps making sure that the interface compiles out of the box. \n\nMaybe we should emit a warning saying \"You may want to package this differently. Version numbers are not needed\"",
+      "parentUuid": "d9e70e0f_0c3cad13",
+      "range": {
+        "startLine": 124,
+        "startChar": 59,
+        "endLine": 124,
+        "endChar": 95
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac927738_4bddab5b",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -243,6 +483,30 @@
       "writtenOn": "2019-07-25T20:27:25Z",
       "side": 1,
       "message": "so we\u0027ll want to remove the version here as well. Maybe after you merge this, I will add a bunch of comments to the output? Or we can talk about some of the advice to give?",
+      "range": {
+        "startLine": 126,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 59
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9008b70_63309979",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T21:30:51Z",
+      "side": 1,
+      "message": "We should discuss some of the advice so we can put it in now",
+      "parentUuid": "ac927738_4bddab5b",
       "range": {
         "startLine": 126,
         "startChar": 48,
