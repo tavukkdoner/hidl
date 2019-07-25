@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a05f8675_2c2bc5d6",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "should these be references?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507c9f03_a3a6be1a",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "one thing you might add to a TODO list later is not being explicit on in parameters unless we need to be. idk, what do you think? explicit better?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd86fea_dae555ee",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "you will want to prefer [] for all types maybe (C++, NDK AIDL backends don\u0027t support List right now)",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b12bf5_4ef02495",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "should you be able to always call this?",
+      "range": {
+        "startLine": 38,
+        "startChar": 66,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3c5ba2_ad326543",
+        "filename": "hidl2aidl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "not sure if we do this for the other HIDL stuff, but this should be static ideally so that hidl2aidl is self-contained\n\nYou can also consider making a single binary (no shared library)",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e41a10_b6828d60",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "missing space?",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f246660_983e9c15",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "should we move this comment into the generic code?",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1846b517_99230efe",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "is this required?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf1c946_c6facc08",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "should we move this to setOutputPath?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e70e0f_0c3cad13",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "we\u0027ll probably want to recommend people to move their package names. It might be easiest to put things directly in the output directory though instead of making nested directories.\n\nFor instance, if an interface is in AIDL, it shouldn\u0027t have the version strings, e.g. \u0027V2_0\u0027, etc...",
+      "range": {
+        "startLine": 124,
+        "startChar": 59,
+        "endLine": 124,
+        "endChar": 95
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac927738_4bddab5b",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T20:27:25Z",
+      "side": 1,
+      "message": "so we\u0027ll want to remove the version here as well. Maybe after you merge this, I will add a bunch of comments to the output? Or we can talk about some of the advice to give?",
+      "range": {
+        "startLine": 126,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 59
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
