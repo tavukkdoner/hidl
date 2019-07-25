@@ -16,6 +16,24 @@
       "revId": "07b553c251171d9c37c703ebb852572593ac4d5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "979716c0_4f7421de",
+        "filename": "scripts/hal-queries.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-25T21:09:52Z",
+      "side": 1,
+      "message": "I guess because this function was originally supposed to be used for generating documentation for released interfaces.\n\nDone",
+      "parentUuid": "117bfc96_f570cb88",
+      "revId": "07b553c251171d9c37c703ebb852572593ac4d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
