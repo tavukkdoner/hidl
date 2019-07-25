@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "117bfc96_f570cb88",
+        "filename": "scripts/hal-queries.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-25T20:41:47Z",
+      "side": 1,
+      "message": "Why not use all-interfaces instead?",
+      "revId": "07b553c251171d9c37c703ebb852572593ac4d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
