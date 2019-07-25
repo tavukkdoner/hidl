@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-# TODO: use the build system to generate docs once we can
-
 # e.x. convertFqName "android.hardware.foo@1.0::foo::IFoo" "\5" -> IFoo
 function convertFqName() {
     # android.hardware.foo@1.0::foo::IFoo
@@ -35,6 +33,23 @@ function hidl-gen-output() {
     done
 }
 
+# for a package root path + package, get unreleased interfaces
+function all-interfaces() {
+    [ $# = 2 ] || { echo "usage: all-interfaces <package root directory> <package root path>" && return 1; }
+
+    local package_root="$1"
+    [ -d "$package_root" ] || { echo "all-interfaces: directory $package_root does not exist" && return 1; }
+
+    local package="$2"
+
+    find $package_root -name '*.hal' -printf '%P\n' \
+        | sed "s,^,$package.,g" \
+        | sed s,/,.,g \
+        | sed "s/\.\([0-9]\+\.[0-9]\+\)\.\([a-zA-Z0-9]\+\)\.hal$/@\1::\2/g" \
+        | sort # should be unique
+}
+
+# for a package root path, get released interface names
 function current-interfaces() {
     [ $# = 1 ] || { echo "usage: current-interfaces <package root directory>" && return 1; }
 
@@ -47,7 +62,35 @@ function current-interfaces() {
     cat "$current_file" | cut -d '#' -f1 | awk '{print $2}' | sed "/^ *$/d" | sort | uniq
 }
 
-function google-interfaces() {
+# for a package root path + package, get interfaces in tree but not in current.txt
+function changed-interfaces() {
+    [ $# = 2 ] || { echo "usage: changed-interfaces <package root directory> <package root path>" && return 1; }
+
+    local package_root="$1"
+    [ -d "$package_root" ] || { echo "current-interfaces: directory $package_root does not exist" && return 1; }
+
+    local package="$2"
+
+    echo "CHANGES FOR $2: ($1)"
+
+    # not excluding '2' since 2 should be a subset of 1, but it might help catch some errors
+    comm -3 <(all-interfaces "$package_root" "$package") <(current-interfaces "$package_root")
+}
+
+# see all of the interfaces which are unreleased
+function aosp-changes-report() {
+    echo "Warning: ignoring test/automotive interfaces."
+    echo
+
+    changed-interfaces $ANDROID_BUILD_TOP/hardware/interfaces android.hardware \
+        | grep -v "android.hardware.tests" \
+        | grep -v "android.hardware.automotive"
+    changed-interfaces $ANDROID_BUILD_TOP/frameworks/hardware/interfaces android.frameworks
+    changed-interfaces $ANDROID_BUILD_TOP/system/hardware/interfaces android.system
+    changed-interfaces $ANDROID_BUILD_TOP/system/libhidl/transport android.hidl
+}
+
+function aosp-interfaces() {
     local roots=(
         hardware/interfaces
         system/hardware/interfaces
@@ -60,8 +103,8 @@ function google-interfaces() {
     done | sort | uniq
 }
 
-function google-interface-packages() {
-    google-interfaces | cut -d ':' -f1 | sort | uniq
+function aosp-interface-packages() {
+    aosp-interfaces | cut -d ':' -f1 | sort | uniq
 }
 
 function hidl-doc-generate-sources() {
