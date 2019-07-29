@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db31966c_27f7f913",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "The only reason I did a copy was to make sure I return `const NamedReference\u003cT\u003e`. This is a const method so it should not be allowed to make changes. (Also copied from getReferences below)",
+      "parentUuid": "5ec19f98_1a640c58",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90c76739_d2e74754",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "782b869e_cf4f5449",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c76739_d2e74754",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78e0aa2c_21615422",
         "filename": "CompoundType.cpp",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-29T19:58:33Z",
       "side": 1,
       "message": "oh....",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b17d7a_ef2c8593",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Should I find all usages and fix them?",
+      "parentUuid": "78e0aa2c_21615422",
       "range": {
         "startLine": 52,
         "startChar": 35,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "87f37f8b_f46d711b",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Should wait till we figure out versioning for hidl2aidl. This would also require changing the directories it is written to and how `AidlHelper::getAidlName` works.",
+      "parentUuid": "d782acd7_b99bea7c",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11689573_d955ac4c",
         "filename": "hidl2aidl/AidlHelper.h",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2019-07-29T19:58:33Z",
       "side": 1,
       "message": "any reason to add this?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b15eadc_0ac3b2e4",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Yes, so that I can get the AidlNames for interfaces/structs without having to call fqName on them. It is common enough that I think this is justified.",
+      "parentUuid": "11689573_d955ac4c",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4e568e6b_cd42f463",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "- What is getExt?\n- Should the tool be opinionated about this? Also could this potentially be hard since the interface could be extended in v1.x (with x unknown).\n\nThis tool also generates every method from root, which means this case\n```\n// 1.0/IFoo\ninterface IFoo { void foo(); }\n\n// 1.1/IFoo\ninterface IFoo extends @1.0::IFoo { void foo_1_1(Bar bar); }\n```\nwould generate a interface with both `void foo` and `void foo_1_1`. Should we eliminate the old version?",
+      "parentUuid": "5e946396_a36dda43",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 69
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8159bd97_bbb71981",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 8
@@ -151,6 +295,30 @@
       "writtenOn": "2019-07-29T19:58:33Z",
       "side": 1,
       "message": "or error, etc..\n\nThis does get confusing. There are some (PortStatus) that we may still want, but others (WeaverReadStatus) that we might not.. :(",
+      "range": {
+        "startLine": 85,
+        "startChar": 61,
+        "endLine": 85,
+        "endChar": 67
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321b94eb_bed7cf99",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Added error. Should this be a partial match (string.contains) instead of an exact match?",
+      "parentUuid": "8159bd97_bbb71981",
       "range": {
         "startLine": 85,
         "startChar": 61,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "2f38b3ad_c9e2587f",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Earlier it just made it easier to abstract the functionality into wrapper classes. I feel like AidlHelper would do the job too.\n\nDone.",
+      "parentUuid": "f738ba45_5c42108a",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3416cc3_f7cc7ec8",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 8
@@ -197,6 +389,30 @@
       "writtenOn": "2019-07-29T19:58:33Z",
       "side": 1,
       "message": "why not always print out the root scope?",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37072bd_046bc9a2",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-29T21:12:15Z",
+      "side": 1,
+      "message": "Scope emits the data differently to how an interface would. I wanted to avoid an if case everywhere in the emitting code that checks for isInterface. I would like to keep this since it would make it clear as to which emitAidl method is being used.",
+      "parentUuid": "f3416cc3_f7cc7ec8",
       "range": {
         "startLine": 129,
         "startChar": 41,
