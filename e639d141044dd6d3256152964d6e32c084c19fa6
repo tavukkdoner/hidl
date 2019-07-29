@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ec19f98_1a640c58",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "would returning a reference to this be better? I\u0027m surprised we allow copies of NamedReference/Reference.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c76739_d2e74754",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "may be null",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e0aa2c_21615422",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "oh....",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d782acd7_b99bea7c",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "exclude version from this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11689573_d955ac4c",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "any reason to add this?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e946396_a36dda43",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "we should also include something like:\n- AIDL should use getExt (not implemented yet)\n- detect if there are other minor versions, and if there are, don\u0027t generate (e.g. refuse to generate 1.0 by default if 1.1 exists)\n\n(maybe move some of these heuristics/follow-ups into a second doc for consideration)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 69
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8159bd97_bbb71981",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "or error, etc..\n\nThis does get confusing. There are some (PortStatus) that we may still want, but others (WeaverReadStatus) that we might not.. :(",
+      "range": {
+        "startLine": 85,
+        "startChar": 61,
+        "endLine": 85,
+        "endChar": 67
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f738ba45_5c42108a",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "this applies in several places, but any reason to have all these objects? Why not have a method taking Interface (e.g. \u0027AidlHelper::toAidl(const Interface\u0026 iface)\u0027)",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3416cc3_f7cc7ec8",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T19:58:33Z",
+      "side": 1,
+      "message": "why not always print out the root scope?",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
