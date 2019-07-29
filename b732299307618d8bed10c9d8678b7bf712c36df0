@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53586b42_5a3e4450",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-29T23:13:54Z",
+      "side": 1,
+      "message": "If we are converting all our released HAL files, we\u0027ll need a command line option to write a license file on top of each emitted AIDL files to save human labor.\n\nI am fine with doing it later though.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75855631_fb6d3ecb",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-29T23:13:54Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d5950e7_ae462b78",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-29T23:13:54Z",
+      "side": 1,
+      "message": "nit: maybe write the base type in the comment as well for reference",
+      "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
