@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "f2b4fe20_ba6a4454",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T20:00:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68cfd872_cd7f070e",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1846b517_99230efe",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -375,6 +399,30 @@
       "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902e8f17_16e5504a",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T20:00:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7da1edc8_9817df23",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -425,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "2d7ce48a_9d510f35",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T20:00:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "015d986b_3e676ab7",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9e70e0f_0c3cad13",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -460,6 +532,30 @@
       "side": 1,
       "message": "We might want this since users could compile @1.0 and @2.0 and they should be distinguished. Also this helps making sure that the interface compiles out of the box. \n\nMaybe we should emit a warning saying \"You may want to package this differently. Version numbers are not needed\"",
       "parentUuid": "d9e70e0f_0c3cad13",
+      "range": {
+        "startLine": 124,
+        "startChar": 59,
+        "endLine": 124,
+        "endChar": 95
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543638cd_92a58036",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T20:00:05Z",
+      "side": 1,
+      "message": "Minor versions are always wrong in the AIDL world. Perhaps we can have a method like hidlToAidlPackage where we can do a standard transformation?",
+      "parentUuid": "430eb397_b2025d96",
       "range": {
         "startLine": 124,
         "startChar": 59,
@@ -516,6 +612,30 @@
       "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5e2366_f8990eb2",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-29T20:00:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9008b70_63309979",
+      "range": {
+        "startLine": 126,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 59
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
