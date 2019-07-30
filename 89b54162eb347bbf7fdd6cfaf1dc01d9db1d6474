@@ -110,6 +110,30 @@
       "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c79712c_2aa05d23",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-30T01:33:31Z",
+      "side": 1,
+      "message": "I see. What about\n\n    return mFields ? {mFields-\u003ebegin(), mFields-\u003eend()} : {}\n\n?",
+      "parentUuid": "2db5a601_a498619b",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
