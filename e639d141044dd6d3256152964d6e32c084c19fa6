@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "6d42d563_7f92ea1c",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-30T22:53:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c76d3a2_debdd9c4",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 69
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8159bd97_bbb71981",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 8
@@ -518,6 +542,30 @@
       "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27685572_230b2949",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-30T22:53:03Z",
+      "side": 1,
+      "message": "I always disliked how these were distinguished in HIDL, but yes, it will never matter. :)",
+      "parentUuid": "e37072bd_046bc9a2",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
