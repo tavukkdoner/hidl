@@ -1,0 +1,23 @@
+{
+  "presubmit": [
+    {
+      "name": "hidl-lint_test",
+      "host": true
+    },
+    {
+      "name": "hidl-gen-host_test",
+      "host": true
+    },
+    {
+      "name": "libhidl-gen-host-utils_test",
+      "host": true
+    },
+    {
+      "name": "libhidl-gen-utils_test",
+      "host": true
+    },
+    {
+      "name": "libhidl-gen-utils_test"
+    }
+  ]
+}
