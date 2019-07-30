@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef463c72_e0e66282",
+        "filename": "test/host_utils_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T22:04:26Z",
+      "side": 1,
+      "message": "I am not sure how I feel about this case. When put into camel case this will look correct `some3DText`.\n\nThe problem here is that fixing this case means breaking the `Ipv4Addr` case. That would then become `IPV_4_ADDR`.",
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
