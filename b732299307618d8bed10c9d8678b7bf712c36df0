@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0a984ec6_25b6bf2c",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T02:54:15Z",
+      "side": 1,
+      "message": "I was going to add imports in this CL, but per my conversation with smoreland@, we can do this in a follow up CL. \n\nRemoved the comment.",
+      "parentUuid": "75855631_fb6d3ecb",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d5950e7_ae462b78",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 9
@@ -107,6 +131,24 @@
       "writtenOn": "2019-07-29T23:13:54Z",
       "side": 1,
       "message": "nit: maybe write the base type in the comment as well for reference",
+      "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de4e7bcf_8ea9ae10",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T02:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d5950e7_ae462b78",
       "revId": "b732299307618d8bed10c9d8678b7bf712c36df0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
