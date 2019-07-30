@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3cf356_5d2c6a92",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-30T00:32:36Z",
+      "side": 1,
+      "message": "nit:\n\n    if (mFields \u003d\u003d nullptr) return {};\n    return *mFields; \n    // this should invoke the copy constructor, but you can call it explicitly: return std::vector\u003cconst NamedReference\u003cType\u003e*\u003e(mFields);",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
