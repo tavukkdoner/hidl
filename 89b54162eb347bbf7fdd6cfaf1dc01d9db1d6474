@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95c52865_64913826",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T02:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36dcda1_76ac02ad",
+      "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c115c49a_2dca26a0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5b0399_26136313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T02:32:01Z",
+      "side": 1,
+      "message": "aosp/1092517",
+      "parentUuid": "c115c49a_2dca26a0",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
