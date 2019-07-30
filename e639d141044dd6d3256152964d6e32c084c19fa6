@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "a9df5864_31093ad7",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T22:20:20Z",
+      "side": 1,
+      "message": "Will make a followup CL formalizing this mapping.",
+      "parentUuid": "87f37f8b_f46d711b",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11689573_d955ac4c",
         "filename": "hidl2aidl/AidlHelper.h",
         "patchSetId": 8
@@ -281,6 +305,30 @@
       "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c76d3a2_debdd9c4",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T22:20:20Z",
+      "side": 1,
+      "message": "Only foo with the signature of foo_1_1 will be added. To be done in a followup CL.",
+      "parentUuid": "4e568e6b_cd42f463",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 69
+      },
+      "revId": "e639d141044dd6d3256152964d6e32c084c19fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

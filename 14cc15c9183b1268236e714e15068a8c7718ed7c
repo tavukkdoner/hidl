@@ -592,6 +592,30 @@
     },
     {
       "key": {
+        "uuid": "004bf372_a3c59439",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T22:20:20Z",
+      "side": 1,
+      "message": "Will be done in a followup CL where the hidl package -\u003e aidl package mapping is formalized.",
+      "parentUuid": "63511528_fea6554f",
+      "range": {
+        "startLine": 124,
+        "startChar": 59,
+        "endLine": 124,
+        "endChar": 95
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac927738_4bddab5b",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
