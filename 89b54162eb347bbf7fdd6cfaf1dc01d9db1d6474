@@ -46,6 +46,30 @@
       "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db5a601_a498619b",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T00:40:29Z",
+      "side": 1,
+      "message": "I cannot actually do this since `typeof(mFields) \u003d\u003d vec\u003cNamedReference\u003cType\u003e\u003e`, whereas we want to return `vec\u003cconst NamedRef\u003c...\u003e\u003e`. Is there a way around this?",
+      "parentUuid": "499431a9_e4cf0993",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "89b54162eb347bbf7fdd6cfaf1dc01d9db1d6474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
