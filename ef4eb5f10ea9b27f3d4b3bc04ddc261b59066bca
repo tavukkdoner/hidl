@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba407c75_af9e9c9b",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-30T23:06:43Z",
+      "side": 1,
+      "message": "nit: please put a doc comment. What does this function do? Example input / output? (esp the Ipv4Addr case)\n\nAlso, rename function to be something more descriptive (CombineSingleCharTokens etc.?)",
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a5af10_ae97288d",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-30T23:06:43Z",
+      "side": 1,
+      "message": "nit: btw this is locale specific. (not sure if it matters.) maybe just write your own isupper / isdigit:\n\n    (\u0027A\u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u0027Z\u0027) || (\u00270\u0027 \u003c\u003d c \u0026\u0026 c \u003c\u003d \u00279\u0027)",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304b24a5_e8fe614f",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-07-30T23:06:43Z",
+      "side": 1,
+      "message": "nit: This line should be before L87",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef463c72_e0e66282",
         "filename": "test/host_utils_test/main.cpp",
         "patchSetId": 1
