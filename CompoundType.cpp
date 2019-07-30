@@ -40,6 +40,13 @@ void CompoundType::setFields(std::vector<NamedReference<Type>*>* fields) {
     mFields = fields;
 }
 
+std::vector<const NamedReference<Type>*> CompoundType::getFields() const {
+    std::vector<const NamedReference<Type>*> ret;
+    if (mFields == nullptr) return ret;
+    ret.insert(ret.begin(), mFields->begin(), mFields->end());
+    return ret;
+}
+
 std::vector<const Reference<Type>*> CompoundType::getReferences() const {
     std::vector<const Reference<Type>*> ret;
     ret.insert(ret.begin(), mFields->begin(), mFields->end());
