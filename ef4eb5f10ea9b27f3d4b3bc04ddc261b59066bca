@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2510a1a8_708a7bb8",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T23:16:43Z",
+      "side": 1,
+      "message": "The Ipv4 case is more about Tokenize than it is about this function, but I\u0027ll make a note of that too.",
+      "parentUuid": "ba407c75_af9e9c9b",
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14a5af10_ae97288d",
         "filename": "host_utils/StringHelper.cpp",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2fdd58fa_0439db13",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T23:16:43Z",
+      "side": 1,
+      "message": "smoreland@ what do you think?",
+      "parentUuid": "14a5af10_ae97288d",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "304b24a5_e8fe614f",
         "filename": "host_utils/StringHelper.cpp",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2019-07-30T23:06:43Z",
       "side": 1,
       "message": "nit: This line should be before L87",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed889963_8614d73b",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304b24a5_e8fe614f",
       "range": {
         "startLine": 100,
         "startChar": 0,
@@ -94,6 +160,24 @@
       "side": 1,
       "message": "I know we do have Ipv4Addr. Do we have cases like Some3DText here? If not, this is good enough.\n\nAlthough, since this is not exactly an \"expected behavior\", I think you can drop this line in the test.",
       "parentUuid": "ef463c72_e0e66282",
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82b51ae_a38b5cbe",
+        "filename": "test/host_utils_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-30T23:16:43Z",
+      "side": 1,
+      "message": "android.hardware.renderscript@1.0::IContext has a allocation3DRead method for instance",
+      "parentUuid": "fbf1c723_1e1e2106",
       "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
