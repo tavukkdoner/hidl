@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fecfa4d3_1eeaa89b",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-31T00:19:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should be enforcing this, but I\u0027ll change it. Can always be changed back later if needed.",
+      "parentUuid": "71834db7_611856aa",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "38380684d6bbdafb7fa79e68ec8b50a34e1b6e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bbffed2_254b77d2",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "38380684d6bbdafb7fa79e68ec8b50a34e1b6e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90920942_afd8cc53",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-07-31T00:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbffed2_254b77d2",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "38380684d6bbdafb7fa79e68ec8b50a34e1b6e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
