@@ -37,6 +37,16 @@ static void emitAidlMethodParams(Formatter& out, const std::vector<NamedReferenc
     });
 }
 
+std::vector<const Method*> AidlHelper::getAllMethods(const Interface& interface) {
+    std::vector<const Method*> methods;
+    for (const Interface* iface : interface.typeChain()) {
+        const std::vector<Method*> userDefined = iface->userDefinedMethods();
+        methods.insert(methods.end(), userDefined.begin(), userDefined.end());
+    }
+
+    return methods;
+}
+
 void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordinator) {
     Formatter out = getFileWithHeader(interface, coordinator);
 
@@ -46,18 +56,14 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
             << " but AIDL does not support interface inheritance.\n";
     }
 
+    // TODO: Add a comment about the inheritance heirarchy?
     out << "interface " << getAidlName(interface.fqName()) << " ";
     out.block([&] {
         for (const NamedType* type : interface.getSubTypes()) {
             emitAidl(*type, coordinator);
         }
 
-        std::vector<const Method*> methods;
-        for (const Interface* iface : interface.typeChain()) {
-            const std::vector<Method*> userDefined = iface->userDefinedMethods();
-            methods.insert(methods.end(), userDefined.begin(), userDefined.end());
-        }
-
+        const std::vector<const Method*>& methods = getAllMethods(interface);
         out.join(methods.begin(), methods.end(), "\n", [&](const Method* method) {
             method->emitDocComment(out);
 

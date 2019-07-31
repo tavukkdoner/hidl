@@ -40,7 +40,7 @@ static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& c
     }
 
     compoundType.emitDocComment(out);
-    out << "parcelable " << compoundType.definedName() << " ";
+    out << "parcelable " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     if (compoundType.style() == CompoundType::STYLE_STRUCT) {
         out.block([&] {
             for (const NamedReference<Type>* field : compoundType.getFields()) {
