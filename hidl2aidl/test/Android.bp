@@ -24,14 +24,22 @@ genrule {
         "-rhidl2aidl:system/tools/hidl/hidl2aidl/test " +
         "hidl2aidl@1.0 hidl2aidl@2.0" + " && " +
         "$(location aidl) --lang=java -o $(genDir)/aidl " +
-        "$(genDir)/hidl2aidl/hidl2aidl/IFoo.aidl " +
-        "$(genDir)/hidl2aidl/hidl2aidl2/IFoo.aidl",
+        "--include=$(genDir)/hidl2aidl " +
+        "$(genDir)/hidl2aidl/hidl2aidl/* " +
+        "$(genDir)/hidl2aidl/hidl2aidl2/*",
     srcs: [
+        "1.0/IBar.hal",
         "1.0/IFoo.hal",
+        "1.0/types.hal",
         "2.0/IFoo.hal",
     ],
     out: [
+        "aidl/hidl2aidl/IBar.java",
+        "aidl/hidl2aidl/IBarInner.java",
         "aidl/hidl2aidl/IFoo.java",
+        "aidl/hidl2aidl/IFooBigStruct.java",
+        "aidl/hidl2aidl/Outer.java",
+        "aidl/hidl2aidl/OuterInner.java",
         "aidl/hidl2aidl2/IFoo.java",
     ],
 }
