@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af52bda8_8157a163",
+        "filename": "hidl2aidl/test/1.0/IFoo.hal",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-07-31T20:13:19Z",
+      "side": 1,
+      "message": "this could potentially map to:\n\nString someBar(String a, char b, out int[2] bar)\n\nright?",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "5ceda743af85fea3f15464b62adee66155b37fd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
