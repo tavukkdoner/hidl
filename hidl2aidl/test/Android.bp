@@ -22,13 +22,16 @@ genrule {
     ],
     cmd: "$(location hidl2aidl) -o $(genDir)/hidl2aidl/ " +
         "-rhidl2aidl:system/tools/hidl/hidl2aidl/test " +
-        "hidl2aidl@1.0" + " && " +
-        "$(location aidl) -o $(genDir)/aidl " +
-        "$(genDir)/hidl2aidl/hidl2aidl/V1_0/IFoo.aidl",
+        "hidl2aidl@1.0 hidl2aidl@2.0" + " && " +
+        "$(location aidl) --lang=java -o $(genDir)/aidl " +
+        "$(genDir)/hidl2aidl/hidl2aidl/IFoo.aidl " +
+        "$(genDir)/hidl2aidl/hidl2aidl2/IFoo.aidl",
     srcs: [
         "1.0/IFoo.hal",
+        "2.0/IFoo.hal",
     ],
     out: [
-        "aidl/hidl2aidl/V1_0/IFoo.java",
+        "aidl/hidl2aidl/IFoo.java",
+        "aidl/hidl2aidl2/IFoo.java",
     ],
 }

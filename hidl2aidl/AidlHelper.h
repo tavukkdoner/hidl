@@ -32,7 +32,10 @@ struct AidlHelper {
     static std::string getAidlName(const FQName& fqName);
     static std::string getAidlName(const NamedType& type);
 
+    static std::string getAidlPackage(const FQName& fqName);
+
     static void emitFileHeader(Formatter& out, const NamedType& type);
+    static Formatter getFileWithHeader(const NamedType& namedType, const Coordinator& coordinator);
 
     /* Methods for Type */
     static std::string getAidlType(const Type& type);
