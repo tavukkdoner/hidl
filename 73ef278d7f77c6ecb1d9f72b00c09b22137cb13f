@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "574d418d_3289e65e",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T17:15:05Z",
+      "side": 1,
+      "message": "if you make this cc_genrule, I think you can have only one module and use it for generated_headers/generated_sources.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "73ef278d7f77c6ecb1d9f72b00c09b22137cb13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f252c26f_70a4a4c4",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T17:15:05Z",
+      "side": 1,
+      "message": "add this to HIDL\u0027s run host tests script?",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "73ef278d7f77c6ecb1d9f72b00c09b22137cb13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
