@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c279d28e_6ced1316",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T01:56:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f960e8d6_dab55901",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "14cc15c9183b1268236e714e15068a8c7718ed7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acd86fea_dae555ee",
         "filename": "hidl2aidl/AidlType.cpp",
         "patchSetId": 2
