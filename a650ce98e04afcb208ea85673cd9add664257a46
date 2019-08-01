@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e46dbdb_855f131b",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-01T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ef11ac_295d4dd3",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c913a75_3dd9f1ce",
         "filename": "hidl2aidl/AidlHelper.cpp",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b75616b_33b65bf9",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-01T03:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284b1867_4f318a37",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
