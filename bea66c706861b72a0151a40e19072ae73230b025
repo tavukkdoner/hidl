@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b97668_be02bfbc",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T01:41:49Z",
+      "side": 1,
+      "message": "commented on later CL, but I see this isn\u0027t merged yet. We should also compile this output code (maybe test both C++ and Java as well).",
+      "revId": "bea66c706861b72a0151a40e19072ae73230b025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
