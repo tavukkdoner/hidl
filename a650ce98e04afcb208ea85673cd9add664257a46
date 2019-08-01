@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ef11ac_295d4dd3",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T01:40:33Z",
+      "side": 1,
+      "message": "simply delete all these helper functions?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c913a75_3dd9f1ce",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T01:40:33Z",
+      "side": 1,
+      "message": "I think this is more explicit/better anyway :D",
+      "range": {
+        "startLine": 65,
+        "startChar": 45,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284b1867_4f318a37",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-01T01:40:33Z",
+      "side": 1,
+      "message": "we should also use this as the input into a C++ module so that it gets compiled (sorry that I missed this before)",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "a650ce98e04afcb208ea85673cd9add664257a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
