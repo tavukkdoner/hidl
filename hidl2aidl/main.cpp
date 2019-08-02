@@ -14,9 +14,11 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
 #include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 
+#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -45,6 +47,37 @@ static void usage(const char* me) {
 
     out.unindent();
     out.unindent();
+}
+
+// assumption lhs.name() == rhs.name() && lhs.package() == rhs.package()
+static const FQName& getNewerFQName(const FQName& lhs, const FQName& rhs) {
+    CHECK(lhs.package() == rhs.package());
+    CHECK(lhs.name() == rhs.name());
+
+    if (lhs.getPackageMajorVersion() > rhs.getPackageMajorVersion()) return lhs;
+    if (lhs.getPackageMajorVersion() < rhs.getPackageMajorVersion()) return rhs;
+
+    if (lhs.getPackageMinorVersion() > rhs.getPackageMinorVersion()) return lhs;
+    return rhs;
+}
+
+// This is inefficient.
+// If similar FQName is not found, the same one is returned
+static FQName getLatestMinorVersionFQNameFromList(const FQName& fqName,
+                                                  const std::vector<FQName>& list) {
+    FQName currentCandidate = fqName;
+    bool found = false;
+    for (const FQName& current : list) {
+        if (current.package() == currentCandidate.package() &&
+            current.name() == currentCandidate.name() &&
+            current.getPackageMajorVersion() == currentCandidate.getPackageMajorVersion()) {
+            // Prioritize elements in the list over the provided fqName
+            currentCandidate = found ? getNewerFQName(current, currentCandidate) : current;
+            found = true;
+        }
+    }
+
+    return currentCandidate;
 }
 
 int main(int argc, char** argv) {
@@ -101,14 +134,50 @@ int main(int argc, char** argv) {
             exit(1);
         }
 
+        if (!coordinator.packageExists(fqName)) {
+            std::cerr << "ERROR: Could not get sources for: " << arg << "." << std::endl;
+            exit(1);
+        }
+
+        FQName currentFqName(fqName);
+        while (currentFqName.getPackageMinorVersion() != 0) {
+            if (!coordinator.packageExists(currentFqName.downRev())) break;
+
+            currentFqName = currentFqName.downRev();
+        }
+
         std::vector<FQName> targets;
+        while (coordinator.packageExists(currentFqName)) {
+            std::vector<FQName> newTargets;
+            status_t err = coordinator.appendPackageInterfacesToVector(currentFqName, &newTargets);
+            if (err != OK) break;
+
+            targets.insert(targets.end(), newTargets.begin(), newTargets.end());
+
+            currentFqName = currentFqName.upRev();
+        }
+
+        // targets should not contain duplicates since appendPackageInterfaces is only called once
+        // per version. now remove all the elements that are not the "newest"
+        const auto& newEnd =
+                std::remove_if(targets.begin(), targets.end(), [&](const FQName& fqName) -> bool {
+                    if (fqName.name() == "types") return false;
+
+                    return getLatestMinorVersionFQNameFromList(fqName, targets) != fqName;
+                });
+        targets.erase(newEnd, targets.end());
+
         if (fqName.isFullyQualified()) {
-            targets.push_back(fqName);
-        } else {
-            status_t err = coordinator.appendPackageInterfacesToVector(fqName, &targets);
-            if (err != OK) {
-                std::cerr << "ERROR: Could not get sources for: " << arg << "." << std::endl;
+            // Ensure that this fqName exists in the list.
+            // If not then there is a more recent version
+            if (std::find(targets.begin(), targets.end(), fqName) == targets.end()) {
+                // Not found. Error.
+                std::cerr << "ERROR: A newer minor version of " << fqName.string()
+                          << " exists. Compile that instead." << std::endl;
                 exit(1);
+            } else {
+                targets.clear();
+                targets.push_back(fqName);
             }
         }
 
@@ -124,6 +193,8 @@ int main(int argc, char** argv) {
             if (iface) {
                 AidlHelper::emitAidl(*iface, coordinator);
             } else {
+                // Since the types are added from the lowest version up, the oldest types will be
+                // emitted first. The newer types will be emitted after, overwriting the old ones.
                 AidlHelper::emitAidl(ast->getRootScope(), coordinator);
             }
         }
