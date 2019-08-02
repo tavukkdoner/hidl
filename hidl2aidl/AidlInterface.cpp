@@ -15,9 +15,11 @@
  */
 
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 #include <hidl-util/StringHelper.h>
+#include <cstddef>
 #include <vector>
 
 #include "AidlHelper.h"
@@ -37,7 +39,50 @@ static void emitAidlMethodParams(Formatter& out, const std::vector<NamedReferenc
     });
 }
 
+struct MethodWithVersion {
+    size_t major;
+    size_t minor;
+    const Method* method;
+    std::string name;
+};
+
+// TODO: maybe emit a warning when methods are ignored since there are alternatives
+static void pushVersionedMethodOntoMap(MethodWithVersion versionedMethod,
+                                       std::map<std::string, MethodWithVersion>* map) {
+    const Method* method = versionedMethod.method;
+    std::string name = method->name();
+    size_t underscore = name.find("_");
+    if (underscore != std::string::npos) {
+        std::string version = name.substr(underscore + 1);  // don't include _
+        std::string nameWithoutVersion = name.substr(0, underscore);
+        underscore = version.find("_");
+
+        size_t major, minor;
+        if (underscore != std::string::npos &&
+            base::ParseUint(version.substr(0, underscore), &major) &&
+            base::ParseUint(version.substr(underscore + 1), &minor)) {
+            // contains major and minor version. consider it's nameWithoutVersion now.
+            name = nameWithoutVersion;
+            versionedMethod.name = nameWithoutVersion;
+        }
+    }
+
+    // push name onto map
+    const MethodWithVersion& current = (*map)[name];
+
+    // Method in the list is more recent
+    if (current.major > versionedMethod.major) return;
+    if (current.major == versionedMethod.major && current.minor > versionedMethod.minor) return;
+
+    // Either current.major < versioned.major OR versioned.minor >= current.minor
+    map->insert_or_assign(name, versionedMethod);
+}
+
 void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordinator) {
+    for (const NamedType* type : interface.getSubTypes()) {
+        emitAidl(*type, coordinator);
+    }
+
     Formatter out = getFileWithHeader(interface, coordinator);
 
     interface.emitDocComment(out);
@@ -48,17 +93,20 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
 
     out << "interface " << getAidlName(interface.fqName()) << " ";
     out.block([&] {
-        for (const NamedType* type : interface.getSubTypes()) {
-            emitAidl(*type, coordinator);
-        }
-
         std::vector<const Method*> methods;
+        std::map<std::string, MethodWithVersion> methodMap;
         for (const Interface* iface : interface.typeChain()) {
             const std::vector<Method*> userDefined = iface->userDefinedMethods();
-            methods.insert(methods.end(), userDefined.begin(), userDefined.end());
+            for (const Method* method : iface->userDefinedMethods()) {
+                pushVersionedMethodOntoMap(
+                        {iface->fqName().getPackageMajorVersion(),
+                         iface->fqName().getPackageMinorVersion(), method, method->name()},
+                        &methodMap);
+            }
         }
 
-        out.join(methods.begin(), methods.end(), "\n", [&](const Method* method) {
+        out.join(methodMap.begin(), methodMap.end(), "\n", [&](const auto& pair) {
+            const Method* method = pair.second.method;
             method->emitDocComment(out);
 
             std::vector<NamedReference<Type>*> results;
@@ -72,6 +120,11 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
                 }
             }
 
+            if (method->name() != pair.second.name) {
+                out << "// Changing method name from " << method->name() << " to "
+                    << pair.second.name << "\n";
+            }
+
             std::string returnType = "void";
             if (results.size() == 1) {
                 returnType = getAidlType(*results[0]->get());
@@ -83,7 +136,7 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
             }
 
             if (method->isOneway()) out << "oneway ";
-            out << returnType << " " << method->name() << "(";
+            out << returnType << " " << pair.second.name << "(";
             emitAidlMethodParams(out, method->args(), "in ");
 
             // Join these
