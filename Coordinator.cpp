@@ -23,6 +23,7 @@
 #include <iterator>
 
 #include <android-base/logging.h>
+#include <android-base/result.h>
 #include <hidl-hash/Hash.h>
 #include <hidl-util/Formatter.h>
 #include <hidl-util/StringHelper.h>
@@ -653,6 +654,19 @@ status_t Coordinator::enforceRestrictionsOnPackage(const FQName& fqName,
     return OK;
 }
 
+base::Result<bool> Coordinator::packageExists(const FQName& package) const {
+    std::string packagePath;
+    status_t err =
+            getPackagePath(package, false /* relative */, false /* sanitized */, &packagePath);
+    if (err != OK) return base::Error(err);
+
+    if (existdir(makeAbsolute(packagePath).c_str())) {
+        return true;
+    }
+
+    return false;
+}
+
 status_t Coordinator::enforceMinorVersionUprevs(const FQName& currentPackage,
                                                 Enforce enforcement) const {
     if(!currentPackage.hasVersion()) {
@@ -670,12 +684,10 @@ status_t Coordinator::enforceMinorVersionUprevs(const FQName& currentPackage,
     while (prevPackage.getPackageMinorVersion() > 0) {
         prevPackage = prevPackage.downRev();
 
-        std::string prevPackagePath;
-        status_t err = getPackagePath(prevPackage, false /* relative */, false /* sanitized */,
-                                      &prevPackagePath);
-        if (err != OK) return err;
+        const auto& out = packageExists(prevPackage);
+        if (!out) return out.error().code();
 
-        if (existdir(makeAbsolute(prevPackagePath).c_str())) {
+        if (*out) {
             hasPrevPackage = true;
             break;
         }

@@ -19,6 +19,7 @@
 #define COORDINATOR_H_
 
 #include <android-base/macros.h>
+#include <android-base/result.h>
 #include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 #include <utils/Errors.h>
@@ -113,6 +114,9 @@ struct Coordinator {
     status_t getPackageInterfaceFiles(
             const FQName &package,
             std::vector<std::string> *fileNames) const;
+
+    // Returns true if the package points to a directory that exists
+    base::Result<bool> packageExists(const FQName& package) const;
 
     status_t appendPackageInterfacesToVector(
             const FQName &package,
