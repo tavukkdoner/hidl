@@ -22,10 +22,16 @@ genrule {
         "hidl2aidl@1.0 hidl2aidl@2.0",
     srcs: [
         "1.0/IFoo.hal",
+        "1.0/types.hal",
+        "1.1/IFoo.hal",
+        "1.1/types.hal",
         "2.0/IFoo.hal",
     ],
     out: [
         "hidl2aidl/IFoo.aidl",
+        "hidl2aidl/OnlyIn10.aidl",
+        "hidl2aidl/OnlyIn11.aidl",
+        "hidl2aidl/OverrideMe.aidl",
         "hidl2aidl2/IFoo.aidl",
     ],
 }
@@ -37,6 +43,9 @@ genrule {
     srcs: [":hidl2aidl_test_gen_aidl"],
     out: [
         "hidl2aidl/IFoo.java",
+        "hidl2aidl/OnlyIn10.java",
+        "hidl2aidl/OnlyIn11.java",
+        "hidl2aidl/OverrideMe.java",
         "hidl2aidl2/IFoo.java",
     ],
 }
@@ -48,6 +57,9 @@ genrule {
     srcs: [":hidl2aidl_test_gen_aidl"],
     out: [
         "hidl2aidl/IFoo.cpp",
+        "hidl2aidl/OnlyIn10.cpp",
+        "hidl2aidl/OnlyIn11.cpp",
+        "hidl2aidl/OverrideMe.cpp",
         "hidl2aidl2/IFoo.cpp",
     ],
 }
@@ -59,8 +71,17 @@ genrule {
     srcs: [":hidl2aidl_test_gen_aidl"],
     out: [
         "hidl2aidl/BnFoo.h",
+        "hidl2aidl/BnOnlyIn10.h",
+        "hidl2aidl/BnOnlyIn11.h",
+        "hidl2aidl/BnOverrideMe.h",
         "hidl2aidl/BpFoo.h",
+        "hidl2aidl/BpOnlyIn10.h",
+        "hidl2aidl/BpOnlyIn11.h",
+        "hidl2aidl/BpOverrideMe.h",
         "hidl2aidl/IFoo.h",
+        "hidl2aidl/OnlyIn10.h",
+        "hidl2aidl/OnlyIn11.h",
+        "hidl2aidl/OverrideMe.h",
         "hidl2aidl2/BnFoo.h",
         "hidl2aidl2/BpFoo.h",
         "hidl2aidl2/IFoo.h",

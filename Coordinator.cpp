@@ -653,6 +653,19 @@ status_t Coordinator::enforceRestrictionsOnPackage(const FQName& fqName,
     return OK;
 }
 
+bool Coordinator::packageExists(const FQName& package) const {
+    std::string packagePath;
+    status_t err =
+            getPackagePath(package, false /* relative */, false /* sanitized */, &packagePath);
+    if (err != OK) return false;
+
+    if (existdir(makeAbsolute(packagePath).c_str())) {
+        return true;
+    }
+
+    return false;
+}
+
 status_t Coordinator::enforceMinorVersionUprevs(const FQName& currentPackage,
                                                 Enforce enforcement) const {
     if(!currentPackage.hasVersion()) {

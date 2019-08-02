@@ -14,9 +14,11 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
 #include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
 
+#include <algorithm>
 #include <iostream>
 #include <vector>
 
@@ -45,6 +47,35 @@ static void usage(const char* me) {
 
     out.unindent();
     out.unindent();
+}
+
+// assumption lhs.name() == rhs.name() && lhs.package() == rhs.package()
+static const FQName& getNewerFQName(const FQName& lhs, const FQName& rhs) {
+    CHECK(lhs.package() == rhs.package());
+    CHECK(lhs.name() == rhs.name());
+
+    if (lhs.getPackageMajorVersion() > rhs.getPackageMajorVersion()) return lhs;
+    if (lhs.getPackageMajorVersion() < rhs.getPackageMajorVersion()) return rhs;
+
+    if (lhs.getPackageMinorVersion() > rhs.getPackageMinorVersion()) return lhs;
+    return rhs;
+}
+
+// This is inefficient.
+// If similar FQName is not found, the same one is returned
+static FQName getSimilarFQNameFromList(const FQName& fqName, const std::vector<FQName>& list) {
+    FQName currentCandidate = fqName;
+    bool found = false;
+    for (const FQName& current : list) {
+        if (current.package() == currentCandidate.package() &&
+            current.name() == currentCandidate.name()) {
+            // Prioritize elements in the list over the provided fqName
+            currentCandidate = found ? getNewerFQName(current, currentCandidate) : current;
+            found = true;
+        }
+    }
+
+    return currentCandidate;
 }
 
 int main(int argc, char** argv) {
@@ -102,13 +133,65 @@ int main(int argc, char** argv) {
         }
 
         std::vector<FQName> targets;
-        if (fqName.isFullyQualified()) {
-            targets.push_back(fqName);
-        } else {
-            status_t err = coordinator.appendPackageInterfacesToVector(fqName, &targets);
+        FQName currentFqName(fqName);
+        while (true) {
+            if (!coordinator.packageExists(currentFqName)) {
+                if (currentFqName == fqName) {
+                    std::cerr << "ERROR: Could not get sources for: " << arg << "." << std::endl;
+                    exit(1);
+                }
+
+                break;
+            }
+
+            std::vector<FQName> newTargets;
+            status_t err = coordinator.appendPackageInterfacesToVector(currentFqName, &newTargets);
             if (err != OK) {
-                std::cerr << "ERROR: Could not get sources for: " << arg << "." << std::endl;
+                break;
+            }
+
+            for (const FQName& target : newTargets) {
+                if (target.name() == "types") {
+                    // always push types.hal since they can have types used in any interface
+                    // there
+                    targets.push_back(target);
+                    continue;
+                }
+
+                const FQName& present = getSimilarFQNameFromList(target, targets);
+                if (present == target) {
+                    // Either there is a interface with the same name/version in targets or it
+                    // doesn't exist
+                    if (std::find(targets.begin(), targets.end(), target) == targets.end()) {
+                        // doesn't exist
+                        targets.push_back(target);
+                    }
+
+                    continue;
+                }
+
+                // Another interface with the same name found
+                if (target == getNewerFQName(target, present)) {
+                    // target is newer
+                    targets.erase(std::find(targets.begin(), targets.end(), present));
+                    targets.push_back(target);
+                }
+            }
+
+            currentFqName = currentFqName.upRev();
+        }
+
+        if (fqName.isFullyQualified()) {
+            // Ensure that this fqName exists in the list.
+            // If not then there is a more recent version
+            if (std::find(targets.begin(), targets.end(), fqName) == targets.end()) {
+                // Not found. Error.
+                std::cerr << "ERROR: A newer minor version of " << fqName.string()
+                          << " exists. Compile that instead." << std::endl;
                 exit(1);
+            } else {
+                targets.clear();
+                targets.push_back(fqName);
             }
         }
 
@@ -124,6 +207,8 @@ int main(int argc, char** argv) {
             if (iface) {
                 AidlHelper::emitAidl(*iface, coordinator);
             } else {
+                // Since the types are added from the lowest version up, the oldest types will be
+                // emitted first. The newer types will be emitted after, overwriting the old ones.
                 AidlHelper::emitAidl(ast->getRootScope(), coordinator);
             }
         }
