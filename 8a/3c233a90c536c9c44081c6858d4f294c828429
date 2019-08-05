@@ -1,0 +1,8 @@
+Autosubmit+1: Neel Mehta <mneel@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 05 Aug 2019 23:59:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1093499
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
