@@ -205,6 +205,24 @@
       "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829f9725_e1d139df",
+        "filename": "test/host_utils_test/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-05T21:49:28Z",
+      "side": 1,
+      "message": "Resolved with PS3.",
+      "parentUuid": "a82b51ae_a38b5cbe",
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
