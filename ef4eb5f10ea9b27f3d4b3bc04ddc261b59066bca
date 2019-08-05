@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "36f313e3_1e05f581",
+        "filename": "host_utils/StringHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-05T17:14:56Z",
+      "side": 1,
+      "message": "Since hidl-gen lexer is not locale specific, it won\u0027t matter.\n\nHere I don\u0027t care so much though. A generic solution for handling these cases may even want to be locale specific.",
+      "parentUuid": "2fdd58fa_0439db13",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "ef4eb5f10ea9b27f3d4b3bc04ddc261b59066bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "304b24a5_e8fe614f",
         "filename": "host_utils/StringHelper.cpp",
         "patchSetId": 1
