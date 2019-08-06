@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c96c66e7_2ab860a7",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-08-06T00:54:33Z",
+      "side": 1,
+      "message": "nit: emplace(std::move(name), std::move(versionedMethod))\n\n(since you already know this is an insert)\n\nemplace also returns whether the insertion is successful, so you can replace the whole section to be:\n\nauto [it, inserted] \u003d map-\u003eemplace(std::move(name), std::move(versionedMethod));\nif (!inserted) {\n    auto* current \u003d \u0026it-\u003esecond;\n    if (current-\u003emajor...) { ignored-\u003epush_back(...); return;\n    ignored-\u003epush_back(...);\n    *current \u003d std::move(versionedMethod)\n}",
+      "range": {
+        "startLine": 83,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c15389a8_95dc423f",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-08-06T00:54:33Z",
+      "side": 1,
+      "message": "nit: same; use `MethodWithVersion* current` and just `*current \u003d std::move(versionedMethod)`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4475b137_76d51a99",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-08-06T00:54:33Z",
+      "side": 1,
+      "message": "nit: CHECK(ret.mMinor !\u003d 0) after incrementing\n\nI don\u0027t think any useful code will use UINT64_MAX as minor version numbers though, but just for sanity...",
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
