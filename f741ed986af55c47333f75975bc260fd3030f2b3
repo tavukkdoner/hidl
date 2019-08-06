@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f6e0352a_e2be46f3",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-08-06T01:03:11Z",
+      "side": 1,
+      "message": "There really should be a StatusOr\u003cT\u003e or ErrorOr\u003cT\u003e...",
+      "parentUuid": "daa62269_ea818398",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcf52be_97b18c63",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
