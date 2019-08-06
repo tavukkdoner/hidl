@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "86f13aa8_50c0383f",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T20:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ca4a25_05b136aa",
+      "range": {
+        "startLine": 83,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c15389a8_95dc423f",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "20e3069b_dfcc7ab8",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T20:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15389a8_95dc423f",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 29
+      },
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4475b137_76d51a99",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -83,6 +131,24 @@
       "writtenOn": "2019-08-06T00:54:33Z",
       "side": 1,
       "message": "nit: CHECK(ret.mMinor !\u003d 0) after incrementing\n\nI don\u0027t think any useful code will use UINT64_MAX as minor version numbers though, but just for sanity...",
+      "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43c24a28_51633a11",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T20:38:32Z",
+      "side": 1,
+      "message": "did CHECK(ret.mMinor \u003e 0) to mirror downRev.",
+      "parentUuid": "4475b137_76d51a99",
       "revId": "ed61285bd8e19f90f3acb75d179a8f33743c7b02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
