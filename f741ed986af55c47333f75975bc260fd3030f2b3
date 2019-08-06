@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42a2be52_be50406d",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "I wanted to, but I don\u0027t know if I can since this has the `if (err !\u003d OK) return err;` line. The function just returns false in that case.",
+      "parentUuid": "02cc1016_81048245",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcf52be_97b18c63",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-02T23:50:37Z",
       "side": 1,
       "message": "should this be rfind? Do we want to handle V*_* etc?",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ff8e92_1fd4a1e4",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "Should not be rfind since then we would only get the minor version below and we want both. \n\nI made assumptions here that the method naming conventions are followed. If not it will emit the method and it can be fixed manually.",
+      "parentUuid": "8bcf52be_97b18c63",
       "range": {
         "startLine": 54,
         "startChar": 29,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "1fba1362_381f09ed",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so because of the ParseUints below. If it cannot parse the version then it errs on the side of caution and emits the method.",
+      "parentUuid": "47efaf7c_20cbb533",
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb51b4a0_81455919",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2019-08-02T23:50:37Z",
       "side": 1,
       "message": "should these be checked to be the same as what is already in versionedMethod?",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e45fac_bff717aa",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t think that is necessary?\n\nWould it be better if we just emitted the full method name if the version doesn\u0027t match?",
+      "parentUuid": "fb51b4a0_81455919",
       "range": {
         "startLine": 60,
         "startChar": 7,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "cdb1c860_25d74326",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c5f6b_8e3dc05a",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a0f34da_e5d7a3ab",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2019-08-02T23:50:37Z",
       "side": 1,
       "message": "Would FQName::operator\u003c work?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ff6c10_dbb11005",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t think so. `FQName(\"package@2.0\") \u003e FQName(\"package@11.0\")` since it just does a string comparison.",
+      "parentUuid": "9a0f34da_e5d7a3ab",
       "range": {
         "startLine": 57,
         "startChar": 4,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "f225ccf0_b4dd855d",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ff4486_87a25f23",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7cb180_7f617248",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -168,6 +330,30 @@
       "writtenOn": "2019-08-02T23:50:37Z",
       "side": 1,
       "message": "will this logic get @1.0::IBar if @1.1::IFoo is here?",
+      "range": {
+        "startLine": 174,
+        "startChar": 30,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4250d396_e7dfe5f0",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "(present !\u003d target) \u003c\u003d\u003e (present.name() \u003d\u003d target.name()) so you would only be here if you had say @1.0::IFoo and @1.1::IFoo.",
+      "parentUuid": "4b7cb180_7f617248",
       "range": {
         "startLine": 174,
         "startChar": 30,
@@ -200,6 +386,30 @@
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99395fc6_6cbb1ff2",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-06T00:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818692eb_99e7dacc",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
