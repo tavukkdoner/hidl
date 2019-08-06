@@ -145,6 +145,9 @@ private:
     Style mStyle;
     std::vector<NamedReference<Type>*>* mFields;
 
+    // if emitEnd == false, the definition doesn't emit the last ";\n" from the definition
+    void emitHidlDefinition(Formatter& out, bool emitEnd) const;
+
     void emitLayoutAsserts(Formatter& out, const Layout& localLayout,
                            const std::string& localLayoutName) const;
 
