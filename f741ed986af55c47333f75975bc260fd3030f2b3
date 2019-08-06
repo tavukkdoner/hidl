@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "daa62269_ea818398",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-06T00:56:17Z",
+      "side": 1,
+      "message": "Ah, I see. Coordinator::packageExists probably should be:\nstatus_t Coordinator::packageExists(..., bool* exists);\n\nIf there is an error in getPackagePath, then it is an indeterminate result (looks like this happens when the package path isn\u0027t known).",
+      "parentUuid": "42a2be52_be50406d",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcf52be_97b18c63",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
