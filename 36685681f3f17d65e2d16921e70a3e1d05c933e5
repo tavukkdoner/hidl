@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b6e8db4a_09da3baa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T21:20:10Z",
+      "side": 1,
+      "message": "Added it to the same topic.",
+      "parentUuid": "32598c25_743e6955",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8de1e50f_f6c9ad70",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "This feels a bit weird, but maybe it is okay?",
       "parentUuid": "e9001719_6ed14641",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 37
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ca6dc50_9626b38e",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T21:20:10Z",
+      "side": 1,
+      "message": "I think this is personal preference, and I personally prefer defining all the types upfront. (Also makes the implementation easier). \n\nDo you think it is better to have them in the order that they are defined in?",
+      "parentUuid": "148e5cca_7a031ac6",
       "range": {
         "startLine": 645,
         "startChar": 19,
