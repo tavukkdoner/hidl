@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32598c25_743e6955",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T18:41:53Z",
+      "side": 1,
+      "message": "Both great ideas, I\u0027ll add them in a followup CL.",
+      "parentUuid": "20a3d99c_a444eec7",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8de1e50f_f6c9ad70",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-07T16:53:56Z",
       "side": 1,
       "message": "how does this work with the order? What will this emit:\n\nstruct Foo {\n    int32_t a;\n    struct Bar { int32_t value; } b;\n    struct Foo { int32_t value; };\n    int32_t b;\n    Foo f;\n};",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 37
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9001719_6ed14641",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T18:41:53Z",
+      "side": 1,
+      "message": "Well it emits the struct definitions first and then the fields. Since the inner Foo doesn\u0027t have a field attached to it, \n struct Foo {\n     struct Foo {\n         int32_t value;\n     };\n\n     int32_t a;\n     struct Bar {\n         int32_t value;\n     } b;\n     int32_t b2;\n     Foo f;\n };",
+      "parentUuid": "8de1e50f_f6c9ad70",
       "range": {
         "startLine": 645,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d35267b1_1a6a9b01",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T18:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5dd3c12_832c74e5",
+      "range": {
+        "startLine": 691,
+        "startChar": 4,
+        "endLine": 691,
+        "endChar": 30
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfd0a7ba_2ad612c6",
         "filename": "Reference.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0576a38_4fe7282c",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T18:41:53Z",
+      "side": 1,
+      "message": "There is a comment on the field that explains what this is. Renamed to definedLocally. \"here\" could be ambiguous, whereas locally means in the same scope (maybe?)",
+      "parentUuid": "cfd0a7ba_2ad612c6",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
