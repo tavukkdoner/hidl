@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "148e5cca_7a031ac6",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T20:29:56Z",
+      "side": 1,
+      "message": "This feels a bit weird, but maybe it is okay?",
+      "parentUuid": "e9001719_6ed14641",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 37
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5dd3c12_832c74e5",
         "filename": "CompoundType.cpp",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "There is a comment on the field that explains what this is. Renamed to definedLocally. \"here\" could be ambiguous, whereas locally means in the same scope (maybe?)",
       "parentUuid": "cfd0a7ba_2ad612c6",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1161b52e_0baa957b",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T20:29:56Z",
+      "side": 1,
+      "message": "locally is still a bit confusing to me since this is also \u0027local in the same scope\u0027:\n\nstruct Foo {};\nFoo f;",
+      "parentUuid": "d0576a38_4fe7282c",
       "range": {
         "startLine": 40,
         "startChar": 19,

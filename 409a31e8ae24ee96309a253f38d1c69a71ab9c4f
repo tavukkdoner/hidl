@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db42d3b9_3b9b8cf1",
+        "filename": "Reference.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T20:29:56Z",
+      "side": 1,
+      "message": "is defined where it is referenced",
+      "range": {
+        "startLine": 135,
+        "startChar": 49,
+        "endLine": 135,
+        "endChar": 66
+      },
+      "revId": "409a31e8ae24ee96309a253f38d1c69a71ab9c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
