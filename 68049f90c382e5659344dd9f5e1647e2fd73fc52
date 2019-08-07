@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78bb120_7b558126",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T16:57:37Z",
+      "side": 0,
+      "message": "I\u0027m quite confused by this. It should be returning constant expressions inside enums inside the scope, right? Do you know how that works?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "68049f90c382e5659344dd9f5e1647e2fd73fc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
