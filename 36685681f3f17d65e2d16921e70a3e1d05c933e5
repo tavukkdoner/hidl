@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20a3d99c_a444eec7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T16:53:56Z",
+      "side": 1,
+      "message": "do we have a test anywhere that the format remains the same or that the formatted version of an interface compiles?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de1e50f_f6c9ad70",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T16:53:56Z",
+      "side": 1,
+      "message": "how does this work with the order? What will this emit:\n\nstruct Foo {\n    int32_t a;\n    struct Bar { int32_t value; } b;\n    struct Foo { int32_t value; };\n    int32_t b;\n    Foo f;\n};",
+      "range": {
+        "startLine": 645,
+        "startChar": 19,
+        "endLine": 645,
+        "endChar": 37
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5dd3c12_832c74e5",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T16:53:56Z",
+      "side": 1,
+      "message": "can the (only) caller do this instead of adding a boolean?",
+      "range": {
+        "startLine": 691,
+        "startChar": 4,
+        "endLine": 691,
+        "endChar": 30
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd0a7ba_2ad612c6",
+        "filename": "Reference.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-07T16:53:56Z",
+      "side": 1,
+      "message": "can you comment what this indicates? maybe nit: s/locallyDeclared/definedHere/. It means that this type is defined where this reference is, right?",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "36685681f3f17d65e2d16921e70a3e1d05c933e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
