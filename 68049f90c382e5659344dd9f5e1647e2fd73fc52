@@ -22,6 +22,30 @@
       "revId": "68049f90c382e5659344dd9f5e1647e2fd73fc52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b31ed1c_fc11dd13",
+        "filename": "Scope.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T17:09:16Z",
+      "side": 0,
+      "message": "It only needs to provide the constant expressions at that level. AST.cpp has `constantExpressionRecursivePass`, which is meant to go through all the constant expressions. This is just a wrapper around type.recursivePass() where it calls type.getConstantExpressions internally.  This means we only need the constant expressions for that given type and not necessarily its nested types. \n\nThat being said EnumType overrides getConstantExpressions and so everything would still work correctly.",
+      "parentUuid": "a78bb120_7b558126",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "68049f90c382e5659344dd9f5e1647e2fd73fc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
