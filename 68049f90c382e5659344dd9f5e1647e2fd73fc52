@@ -22,6 +22,30 @@
       "revId": "68049f90c382e5659344dd9f5e1647e2fd73fc52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c55e93d_a6a6ef24",
+        "filename": "lint/test/interfaces/enum_max_all/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-07T18:00:16Z",
+      "side": 0,
+      "message": "Updated CL so that this format works.",
+      "parentUuid": "a0ec101b_3750f70d",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "68049f90c382e5659344dd9f5e1647e2fd73fc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
