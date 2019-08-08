@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6867d613_8d75a42d",
+        "filename": "test/format_test/1.0/IBar.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-08T22:31:07Z",
+      "side": 1,
+      "message": "will follow up",
+      "parentUuid": "25409b4f_122a1c75",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1340e8b1_7b8ef41c",
         "filename": "test/format_test/1.0/IFoo.hal",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b86c9c4e_22f4204d",
+        "filename": "test/format_test/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-08T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1340e8b1_7b8ef41c",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62b72e73_10dd3e17",
         "filename": "test/format_test/1.0/IFoo.hal",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-08T16:50:06Z",
       "side": 1,
       "message": "try cases with many arguments as well?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eaafd69_dfc7e562",
+        "filename": "test/format_test/1.0/IFoo.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-08T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b72e73_10dd3e17",
       "range": {
         "startLine": 44,
         "startChar": 4,
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "902fad0b_a13352ee",
+        "filename": "test/format_test/1.0/types.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-08T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59420c5_36b53e49",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "110d9b5d_fe6bc244",
         "filename": "test/format_test/Android.bp",
         "patchSetId": 2
@@ -138,6 +234,30 @@
       "revId": "04a239729d85896e599a6b434ace827f502c9b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83f729a_d4685917",
+        "filename": "test/format_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-08T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110d9b5d_fe6bc244",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
