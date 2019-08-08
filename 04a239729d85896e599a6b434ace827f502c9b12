@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "d59420c5_36b53e49",
+        "filename": "test/format_test/1.0/types.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-08T16:50:24Z",
+      "side": 1,
+      "message": "*more parens. One parent enum is plenty :)",
+      "parentUuid": "1ff262ec_d7339818",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "04a239729d85896e599a6b434ace827f502c9b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "110d9b5d_fe6bc244",
         "filename": "test/format_test/Android.bp",
         "patchSetId": 2
