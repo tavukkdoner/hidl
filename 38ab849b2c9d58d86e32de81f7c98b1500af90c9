@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c2ed162_df5205df",
+        "filename": "test/format_test/1.0/IFoo.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-08T23:03:12Z",
+      "side": 1,
+      "message": "nit: maybe this is also a follow-up. Will the whole generates clause here get pushed to a new line as well?",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "38ab849b2c9d58d86e32de81f7c98b1500af90c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f367581_1fe74093",
+        "filename": "test/format_test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-08T23:03:12Z",
+      "side": 1,
+      "message": "nit: also make sure these compile as C++",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "38ab849b2c9d58d86e32de81f7c98b1500af90c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
