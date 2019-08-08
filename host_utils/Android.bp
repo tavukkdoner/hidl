@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-cc_library_host_shared {
+cc_library_host_static {
     name: "libhidl-gen-host-utils",
     defaults: ["hidl-gen-defaults"],
     srcs: [
