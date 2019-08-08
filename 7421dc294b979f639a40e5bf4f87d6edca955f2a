@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "256fdf34_e68a82c0",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-08T17:34:03Z",
+      "side": 1,
+      "message": "nit: unneeded comment, this is explicitly stated on l54/l55",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "7421dc294b979f639a40e5bf4f87d6edca955f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffba9b9a_a8fff662",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-08T17:34:03Z",
+      "side": 1,
+      "message": "this is a lot of wasted work and may lead to confusing intermediate results. Can you prune them in advance?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 98
+      },
+      "revId": "7421dc294b979f639a40e5bf4f87d6edca955f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
