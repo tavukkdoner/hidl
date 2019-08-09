@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "288de7fc_3550a180",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:58:08Z",
+      "side": 1,
+      "message": "Correctness \u003e code looks pretty\n\nre yifan, there is libbase Result now for that",
+      "parentUuid": "8e9ec207_7e737d52",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bcf52be_97b18c63",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -168,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "a0790afe_f4914859",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:58:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56ff8e92_1fd4a1e4",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47efaf7c_20cbb533",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -197,6 +245,24 @@
       "side": 1,
       "message": "I don\u0027t think so because of the ParseUints below. If it cannot parse the version then it errs on the side of caution and emits the method.",
       "parentUuid": "47efaf7c_20cbb533",
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4688ef_1b8b5833",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:58:08Z",
+      "side": 1,
+      "message": "Specifically, I\u0027m thinking about substr(underscore+1)\n\u003e If this is greater than the string length, it throws out_of_range.",
+      "parentUuid": "1fba1362_381f09ed",
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -247,6 +313,30 @@
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b14bfb_168656d5",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:58:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91e45fac_bff717aa",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -332,6 +422,30 @@
       "side": 1,
       "message": "Unfortunately, I don\u0027t think so. `FQName(\"package@2.0\") \u003e FQName(\"package@11.0\")` since it just does a string comparison.",
       "parentUuid": "9a0f34da_e5d7a3ab",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08de215_7d128732",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:58:08Z",
+      "side": 1,
+      "message": "If possible, we might want to fix that operation instead. I can\u0027t imagine when we would want that behavior.",
+      "parentUuid": "f9ff6c10_dbb11005",
       "range": {
         "startLine": 57,
         "startChar": 4,
