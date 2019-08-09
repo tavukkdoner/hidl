@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a5849b3_dd159cc0",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T00:25:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256fdf34_e68a82c0",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "7421dc294b979f639a40e5bf4f87d6edca955f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffba9b9a_a8fff662",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7421dc294b979f639a40e5bf4f87d6edca955f2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae52503_0cdac031",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T00:25:50Z",
+      "side": 1,
+      "message": "Did that. Adds some code so let me know what you think.",
+      "parentUuid": "ffba9b9a_a8fff662",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 98
+      },
+      "revId": "7421dc294b979f639a40e5bf4f87d6edca955f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
