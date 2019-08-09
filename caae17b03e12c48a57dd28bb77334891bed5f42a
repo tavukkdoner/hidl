@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae7c778b_90d7a5b1",
+        "filename": "test/format_test/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:25:48Z",
+      "side": 1,
+      "message": "golden test for the Android.bp format? It feels a bit weird having it in the same test, but sure.",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "caae17b03e12c48a57dd28bb77334891bed5f42a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d021b01_5a7d8964",
+        "filename": "test/format_test/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-09T00:25:48Z",
+      "side": 1,
+      "message": "nit: also add this to the hidl host test script?",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "caae17b03e12c48a57dd28bb77334891bed5f42a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
