@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "6de9ff3c_19c2d808",
+        "filename": "Coordinator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T17:58:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288de7fc_3550a180",
+      "range": {
+        "startLine": 686,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 9
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bcf52be_97b18c63",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -263,6 +287,24 @@
       "side": 1,
       "message": "Specifically, I\u0027m thinking about substr(underscore+1)\n\u003e If this is greater than the string length, it throws out_of_range.",
       "parentUuid": "1fba1362_381f09ed",
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be616205_244663ca",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T17:58:11Z",
+      "side": 1,
+      "message": "Still won\u0027t because it finds the first `_`. Now if the name was \"version_`, it would still be okay as `underscore + 1 \u003d\u003d name.size()` and `string::substr(size)` does not throw.",
+      "parentUuid": "0c4688ef_1b8b5833",
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -458,6 +500,30 @@
     },
     {
       "key": {
+        "uuid": "ca86f019_575bf709",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T17:58:11Z",
+      "side": 1,
+      "message": "This becomes a complicated function. Do we do a string comparison for package before we check version and then another string comparison on name?",
+      "parentUuid": "b08de215_7d128732",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04ff4486_87a25f23",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -549,6 +615,30 @@
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3588faba_4ff2f7c5",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-09T17:58:11Z",
+      "side": 1,
+      "message": "Resolving because this logic is gone",
+      "parentUuid": "4250d396_e7dfe5f0",
+      "range": {
+        "startLine": 174,
+        "startChar": 30,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
