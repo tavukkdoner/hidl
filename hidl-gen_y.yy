@@ -957,22 +957,25 @@ commentable_field_declaration
       $$ = $2;
     }
     | field_declaration { $$ = $1; }
-
-field_declaration
-    : error_stmt { $$ = nullptr; }
-    | type_or_inplace_compound_declaration valid_identifier require_semicolon
+    | doc_comments annotated_compound_declaration ';'
       {
           CHECK((*scope)->isCompoundType());
 
           std::string errorMsg;
           auto style = static_cast<CompoundType *>(*scope)->style();
 
-          if (!isValidCompoundTypeField(style, $2, &errorMsg)) {
+          if ($2 != nullptr && $2->isNamedType() &&
+              !isValidCompoundTypeField(style, static_cast<NamedType*>(
+                        $2)->definedName().c_str(), &errorMsg)) {
               std::cerr << "ERROR: " << errorMsg << " at "
-                        << @2 << "\n";
+                        << @3 << "\n";
               YYERROR;
           }
-          $$ = new NamedReference<Type>($2, *$1, convertYYLoc(@2, ast));
+
+          if ($2 != nullptr) $2->setDocComment($1);
+
+          // Returns fields only
+          $$ = nullptr;
       }
     | annotated_compound_declaration ';'
       {
@@ -990,6 +993,24 @@ field_declaration
           }
           // Returns fields only
           $$ = nullptr;
+      }
+    ;
+
+field_declaration
+    : error_stmt { $$ = nullptr; }
+    | type_or_inplace_compound_declaration valid_identifier require_semicolon
+      {
+          CHECK((*scope)->isCompoundType());
+
+          std::string errorMsg;
+          auto style = static_cast<CompoundType *>(*scope)->style();
+
+          if (!isValidCompoundTypeField(style, $2, &errorMsg)) {
+              std::cerr << "ERROR: " << errorMsg << " at "
+                        << @2 << "\n";
+              YYERROR;
+          }
+          $$ = new NamedReference<Type>($2, *$1, convertYYLoc(@2, ast));
       }
     ;
 

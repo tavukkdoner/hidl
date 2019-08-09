@@ -664,30 +664,46 @@ void CompoundType::emitInlineHidlDefinition(Formatter& out) const {
         }
     }
 
-    if (preDeclaredTypes.empty() && mFields->empty()) {
-        out << "{}";
-    } else {
-        out.block([&] {
-            for (const Type* t : preDeclaredTypes) {
-                t->emitHidlDefinition(out);
-            }
+    out << "{";
+    out.indent([&] {
+        size_t preDeclaredTypesIdx = 0;
+        size_t fieldIdx = 0;
+        while (preDeclaredTypesIdx < preDeclaredTypes.size() || fieldIdx < mFields->size()) {
+            out << "\n";
 
-            if (!preDeclaredTypes.empty() && !mFields->empty()) out << "\n";
-
-            for (const NamedReference<Type>* ref : *mFields) {
-                if (ref->getDocComment() != nullptr) ref->getDocComment()->emit(out);
-
-                if (ref->definedInline()) {
-                    // Same check as above, this is for sanity
-                    CHECK(ref->get()->isCompoundType());
-                    static_cast<const CompoundType*>(ref->get())->emitInlineHidlDefinition(out);
-                    out << " " << ref->name() << ";\n";
-                } else {
-                    out << ref->localName() << " " << ref->name() << ";\n";
+            if (preDeclaredTypesIdx < preDeclaredTypes.size() && fieldIdx < mFields->size()) {
+                // Pick the one that is earlier in the file
+                if (preDeclaredTypes.at(preDeclaredTypesIdx)->location() <
+                    mFields->at(fieldIdx)->location()) {
+                    preDeclaredTypes.at(preDeclaredTypesIdx)->emitHidlDefinition(out);
+                    preDeclaredTypesIdx++;
+                    continue;
                 }
+            } else if (preDeclaredTypesIdx < preDeclaredTypes.size()) {
+                // Emit the predeclared one
+                preDeclaredTypes.at(preDeclaredTypesIdx)->emitHidlDefinition(out);
+                preDeclaredTypesIdx++;
+                continue;
             }
-        });
-    }
+
+            CHECK(fieldIdx < mFields->size());
+
+            const NamedReference<Type>* ref = mFields->at(fieldIdx);
+            fieldIdx++;
+
+            if (ref->getDocComment() != nullptr) ref->getDocComment()->emit(out);
+
+            if (ref->definedInline()) {
+                // Same check as above, this is for sanity
+                CHECK(ref->get()->isCompoundType());
+                static_cast<const CompoundType*>(ref->get())->emitInlineHidlDefinition(out);
+                out << " " << ref->name() << ";\n";
+            } else {
+                out << ref->localName() << " " << ref->name() << ";\n";
+            }
+        }
+    });
+    out << "}";
 }
 
 void CompoundType::emitTypeDeclarations(Formatter& out) const {
