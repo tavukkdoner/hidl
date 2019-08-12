@@ -39,6 +39,24 @@
       "revId": "0c55e28453bf4d0398e6d83e779a258e245dc8e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbedf6d1_e6285636",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-12T19:38:18Z",
+      "side": 1,
+      "message": "Talked offline, I see it is to not drop the doc comment on L956 when L978 (before L922) returns nullptr. Consider in another CL, but maybe we could remove the return type from field_declaration/commentable_field_declaration altogether and use push_back on the scope itself (that is, use the same way to build field and type declarations)? Since it does feel weird to split the grammar under commentable_field_declaration to use something that is not a field_declaration? What do you think?",
+      "parentUuid": "71e71ebc_5f59e3da",
+      "revId": "0c55e28453bf4d0398e6d83e779a258e245dc8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
