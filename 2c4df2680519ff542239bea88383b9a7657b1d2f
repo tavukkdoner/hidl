@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48169dfb_570e8c00",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-12T18:23:36Z",
+      "side": 1,
+      "message": "If there is an FS error, we should exit(1)/throw an error rather than considering that the package doesn\u0027t exist.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 1
+      },
+      "revId": "2c4df2680519ff542239bea88383b9a7657b1d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
