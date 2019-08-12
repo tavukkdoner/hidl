@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d74c09_1e16db96",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-12T18:20:10Z",
+      "side": 1,
+      "message": "nit: you could consider moving this into a function\n\nSo that you can do the somewhat more common pattern:\n\ni \u003d 0\nj \u003d 0\nwhile i \u003c len(a) and j \u003c len(b):\n    if a[i] \u003c\u003d b[j]: a[i++]-\u003eemit\n    else: b[j++]-\u003eemit\nwhile i \u003c len(a): a[i++]-\u003eemit\nwhile j \u003c len(b): b[j++]-\u003eemit\n\nI had a hard time reading this w/ the \u0027||\u0027 condition above. Maybe it is okay, but could be more readable w/o repeating \"preDeclaredTypesIdx \u003c preDeclaredTypes.size()\". Also, the fact that it falls through at L681 is clever but a bit hard to read. If you do decide to keep it, you might consider commenting there.",
+      "range": {
+        "startLine": 689,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 13
+      },
+      "revId": "0c55e28453bf4d0398e6d83e779a258e245dc8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e71ebc_5f59e3da",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-12T18:20:10Z",
+      "side": 1,
+      "message": "hmm, I can\u0027t quite figure out why this file is changed. What is this doing?",
+      "revId": "0c55e28453bf4d0398e6d83e779a258e245dc8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
