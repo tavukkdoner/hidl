@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da5e8b76_c7107c92",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-17T02:42:56Z",
+      "side": 1,
+      "message": "@smoreland - Continuing from aosp/1100132. This implementation does mirror the one for type declarations in Scopes. The problem is that there we are guaranteed to be returned a type that is not nullptr so we can attach the DocComment at the `commentable` level. In this case we need to differentiate between the fields and the structs so we use nullptr to do so. Because of this we cannot replicate the same thing from the type declarations in Scope as you mentioned in your previous CL.",
+      "revId": "0e92661cf39ed901e6e3abd75bc8e0a1c6b5ed80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
