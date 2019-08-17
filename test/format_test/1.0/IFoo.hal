@@ -21,6 +21,9 @@ package hidl_format_test_pkg@1.0;
  */
 interface IFoo {
     struct BigStruct {
+        /**
+         * This doc comment should show up
+         */
         struct Foo {};
 
         uint8_t type;
