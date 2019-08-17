@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47827164_3658fdd3",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-17T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d74c09_1e16db96",
+      "range": {
+        "startLine": 689,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 13
+      },
+      "revId": "0c55e28453bf4d0398e6d83e779a258e245dc8e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e71ebc_5f59e3da",
         "filename": "hidl-gen_y.yy",
         "patchSetId": 1
