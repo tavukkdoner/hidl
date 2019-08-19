@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0ecda9e_4b01f916",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-19T18:21:57Z",
+      "side": 1,
+      "message": "Most of the changes in this file are due to clang-format. I had to change all the usages of mFields since I changed it to be stack allocated. Due to this clang-format edited a bunch of things.",
+      "revId": "8cf4fa98988cd282feac72902562a4dc4f204a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
