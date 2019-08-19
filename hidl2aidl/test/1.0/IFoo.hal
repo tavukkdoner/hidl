@@ -28,6 +28,8 @@ interface IFoo {
     useStruct() generates (BigStruct type);
     useImportedStruct(Outer outer);
 
+    useMemory(memory mem);
+
     // This case fails since string cannot be an out param in aidl.
     // someBar(string a, int8_t b) generates (string foo, int8_t[2] bar);
 };

@@ -17,6 +17,7 @@
 #include <string>
 
 #include "AidlHelper.h"
+#include "FmqType.h"
 #include "NamedType.h"
 #include "Type.h"
 #include "VectorType.h"
@@ -29,10 +30,18 @@ std::string AidlHelper::getAidlType(const Type& type) {
         const Type* elementType = vec.getElementType();
 
         // Aidl doesn't support List<*> for C++ and NDK backends
-        return AidlHelper::getAidlType(*elementType) + "[]";
+        return getAidlType(*elementType) + "[]";
     } else if (type.isNamedType()) {
         const NamedType& namedType = static_cast<const NamedType&>(type);
-        return AidlHelper::getAidlFQName(namedType.fqName());
+        return getAidlFQName(namedType.fqName());
+    } else if (type.isMemory()) {
+        return "IBinder /* FIXME memory */";
+    } else if (type.isFmq()) {
+        const FmqType& fmq = static_cast<const FmqType&>(type);
+        return "IBinder /* FIXME " + fmq.templatedTypeName() + "<" +
+               getAidlType(*fmq.getElementType()) + ">";
+    } else if (type.isPointer()) {
+        return "IBinder /* FIXME pointer */";
     } else {
         return type.getJavaType();
     }
