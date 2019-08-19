@@ -359,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "81504429_0be21c6c",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:56:33Z",
+      "side": 1,
+      "message": "Ack, adding this to your test interface might also be nice",
+      "parentUuid": "be616205_244663ca",
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb51b4a0_81455919",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 2
@@ -569,6 +587,30 @@
       "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bcfd53_b19cfc7d",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:56:33Z",
+      "side": 1,
+      "message": "nvm then",
+      "parentUuid": "ca86f019_575bf709",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "f741ed986af55c47333f75975bc260fd3030f2b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
