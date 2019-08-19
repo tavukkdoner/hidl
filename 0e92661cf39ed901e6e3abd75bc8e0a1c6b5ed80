@@ -16,6 +16,24 @@
       "revId": "0e92661cf39ed901e6e3abd75bc8e0a1c6b5ed80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2060b9_b9ad60dc",
+        "filename": "hidl-gen_y.yy",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:02:06Z",
+      "side": 1,
+      "message": "I meant, for instance, add both types to Scope the same way and return DocCommentable*\n\nWould this be cleaner?",
+      "parentUuid": "da5e8b76_c7107c92",
+      "revId": "0e92661cf39ed901e6e3abd75bc8e0a1c6b5ed80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
