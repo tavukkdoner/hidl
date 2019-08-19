@@ -17,9 +17,19 @@ package hidl
 import (
 	"sync"
 
+	"github.com/google/blueprint"
 	"github.com/google/blueprint/proptools"
 
 	"android/soong/android"
+	"android/soong/genrule"
+)
+
+
+var (
+	currentTxtRule = pctx.StaticRule("currentTxtRule", blueprint.RuleParams{
+		Command:     "cp -f $(in) $(genDir)/$(output)",
+		Description: "copy current.txt: ${in} => $(genDir)/${output}",
+	},"genDir", "output")
 )
 
 func init() {
@@ -41,7 +51,10 @@ type hidlPackageRoot struct {
 	}
 
 	currentPath android.OptionalPath
+	genOutputDir android.Path
 }
+
+var _ genrule.SourceFileGenerator = (*hidlPackageRoot)(nil)
 
 func (r *hidlPackageRoot) getFullPackageRoot() string {
 	return "-r" + r.Name() + ":" + *r.properties.Path
@@ -52,6 +65,8 @@ func (r *hidlPackageRoot) getCurrentPath() android.OptionalPath {
 }
 
 func (r *hidlPackageRoot) GenerateAndroidBuildActions(ctx android.ModuleContext) {
+	r.genOutputDir = android.PathForModuleGen(ctx)
+
 	if r.properties.Path == nil {
 		r.properties.Path = proptools.StringPtr(ctx.ModuleDir())
 	}
@@ -69,6 +84,21 @@ func (r *hidlPackageRoot) GenerateAndroidBuildActions(ctx android.ModuleContext)
 	} else {
 		r.currentPath = android.ExistentPathForSource(ctx, ctx.ModuleDir(), "current.txt")
 	}
+
+	//current.txt
+	inputs := r.currentPath
+	//hidl_package_root.name.current.txt
+	output := r.properties.Path+".current.txt"
+	ctx.ModuleBuild(pctx, android.ModuleBuildParams{
+		Rule:            currentTxtRule,
+		Inputs:          inputs,
+		Output:          output,
+		Args: map[string]string{
+			"genDir":   r.genOutputDir.String(),
+			"output":   output,
+		},
+	})
+
 }
 func (r *hidlPackageRoot) DepsMutator(ctx android.BottomUpMutatorContext) {
 }
