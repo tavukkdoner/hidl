@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02408fd_f86f1e4c",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "only used as local, should be able to delete",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be40e80_dd2a508d",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "you\u0027ll want to add all of the new code in this branch (when use_current is true). Otherwise, we aren\u0027t sure the current.txt file exists.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba451d9e_602114ea",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "no need for these",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa266ef_fa0eb56c",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "Input",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 8
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f846eb9_d8846c15",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "you\u0027ll want this to be filepath.Join(*r.properties.Path, \"current.txt\")",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2494231c_a4d5b383",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "The output file directly, e.g. PathForModuleGen(ctx, \"current.txt\")",
+      "range": {
+        "startLine": 95,
+        "startChar": 19,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd524500_e39d54a5",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-19T17:44:23Z",
+      "side": 1,
+      "message": "shouldn\u0027t need this (since the output is the full path)",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 39
+      },
+      "revId": "463e78dc234973c07688f4d3a94966976cd58fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
