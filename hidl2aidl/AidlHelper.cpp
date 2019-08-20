@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <hidl-util/FQName.h>
 #include <hidl-util/Formatter.h>
@@ -31,6 +32,18 @@
 #include "Scope.h"
 
 namespace android {
+
+Formatter* AidlHelper::errFormatter = nullptr;
+
+Formatter& AidlHelper::err() {
+    CHECK(errFormatter != nullptr);
+    return *errFormatter;
+}
+
+void AidlHelper::setErr(Formatter* formatter) {
+    CHECK(formatter != nullptr);
+    errFormatter = formatter;
+}
 
 std::string AidlHelper::getAidlName(const FQName& fqName) {
     std::vector<std::string> names;

@@ -60,6 +60,13 @@ struct AidlHelper {
     static void emitAidl(const Interface& interface, const Coordinator& coordinator);
     // Returns all methods that would exist in an AIDL equivalent interface
     static std::vector<const Method*> getUserDefinedMethods(const Interface& interface);
+
+    static Formatter& err();
+    static void setErr(Formatter* formatter);
+
+  private:
+    // This is the formatter to use for error output
+    static Formatter* errFormatter;
 };
 
 }  // namespace android
