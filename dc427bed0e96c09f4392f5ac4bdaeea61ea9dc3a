@@ -22,6 +22,30 @@
       "revId": "dc427bed0e96c09f4392f5ac4bdaeea61ea9dc3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4184fa_56628a50",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b633a86_25d52daa",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "dc427bed0e96c09f4392f5ac4bdaeea61ea9dc3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
