@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b633a86_25d52daa",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-20T22:19:37Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "dc427bed0e96c09f4392f5ac4bdaeea61ea9dc3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
