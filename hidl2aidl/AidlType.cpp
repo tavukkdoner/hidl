@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <hidl-util/FQName.h>
 #include <string>
 
 #include "AidlHelper.h"
@@ -24,15 +25,24 @@
 namespace android {
 
 std::string AidlHelper::getAidlType(const Type& type) {
+    return getAidlType(type, FQName());
+}
+
+std::string AidlHelper::getAidlType(const Type& type, const FQName& relativeTo) {
     if (type.isVector()) {
         const VectorType& vec = static_cast<const VectorType&>(type);
         const Type* elementType = vec.getElementType();
 
         // Aidl doesn't support List<*> for C++ and NDK backends
-        return AidlHelper::getAidlType(*elementType) + "[]";
+        return getAidlType(*elementType, relativeTo) + "[]";
     } else if (type.isNamedType()) {
         const NamedType& namedType = static_cast<const NamedType&>(type);
-        return AidlHelper::getAidlFQName(namedType.fqName());
+
+        if (getAidlPackage(relativeTo) == getAidlPackage(namedType.fqName())) {
+            return getAidlName(namedType.fqName());
+        } else {
+            return getAidlFQName(namedType.fqName());
+        }
     } else {
         return type.getJavaType();
     }

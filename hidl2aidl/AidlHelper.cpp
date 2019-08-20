@@ -42,7 +42,7 @@ std::string AidlHelper::getAidlName(const FQName& fqName) {
 
 std::string AidlHelper::getAidlPackage(const FQName& fqName) {
     std::string aidlPackage = fqName.package();
-    if (fqName.getPackageMajorVersion() != 1) {
+    if (fqName.hasVersion() && fqName.getPackageMajorVersion() != 1) {
         aidlPackage += std::to_string(fqName.getPackageMajorVersion());
     }
 
