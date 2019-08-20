@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f8c142a_f8af7803",
+        "filename": "lint/lints/oneway.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-20T22:04:25Z",
+      "side": 1,
+      "message": "you checked to make sure this doesn\u0027t include any additional methods on subinterfaces, right?",
+      "revId": "cb600d8b196110494208dfd96cbfc3ef0699235b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
