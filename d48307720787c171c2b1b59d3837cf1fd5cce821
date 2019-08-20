@@ -22,6 +22,30 @@
       "revId": "d48307720787c171c2b1b59d3837cf1fd5cce821",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed20c0d_24f3285b",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:17:39Z",
+      "side": 1,
+      "message": "This only happens because\n-\u003e AidlType.cpp - call to AidlHelper::getAidlType(Type)\n    - constructs empty FQName\n    - calls the relative version of getAidlType\n    - in turn calls getAidlFQName which in turn calls this.\n\nDoesn\u0027t happen anywhere else. In fact the only way you can have an FQName without a version is if you construct an empty one.",
+      "parentUuid": "446d1698_b1fda25e",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "d48307720787c171c2b1b59d3837cf1fd5cce821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
