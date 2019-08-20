@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cc1c665f_449519c5",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0aa5dc8_ba32d4ad",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc823565_cfabdd6d",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-20T22:03:39Z",
       "side": 1,
       "message": "If we are going to do this, why not emit it in the file itself?",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4904f854_ae24600d",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:13:37Z",
+      "side": 1,
+      "message": "That\u0027s because the file is a .aidl file. There is no nice way to emit the definition in a way that the .aidl file compiles. Cannot even put it in a comment because the `emitHidlDefinition` code emits DocComments which mess everything up.",
+      "parentUuid": "bc823565_cfabdd6d",
       "range": {
         "startLine": 27,
         "startChar": 61,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0f9fb154_f1ce140e",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:13:37Z",
+      "side": 1,
+      "message": "Changed it to \"definition\" since these are not necessarily interfaces.",
+      "parentUuid": "2ab5d061_f8f5a2d4",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "336b569d_1345be51",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-20T22:03:39Z",
       "side": 1,
       "message": "does coordinator not have a way to split this file?",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 68
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5069d76_146d34c8",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:13:37Z",
+      "side": 1,
+      "message": "No because it uses fqName to do it\u0027s splitting. With AIDL we have changed package names (eg. minor versions don\u0027t matter) and so Coordinator doesn\u0027t know how to deal with that. I do not want to add code in Coordinator to handle this because Coordinator should not know about AIDL.",
+      "parentUuid": "336b569d_1345be51",
       "range": {
         "startLine": 238,
         "startChar": 16,
@@ -123,6 +219,24 @@
       "side": 1,
       "message": "You can just add a comment on the file like \"// dropping intermediate unneeded for compilation\". Genrules are happy if there are extra files, and since we don\u0027t need it elsewhere, I think you\u0027re doing the right thing.",
       "parentUuid": "66fcdd78_56f62dc3",
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc7405e_f908fce5",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:13:37Z",
+      "side": 1,
+      "message": "No the problem is to compile AIDL the command used is \"$(location aidl) --lang\u003djava -o $(genDir) $(in)\" (L49). The $(in) contains the extra file which aidl doesn\u0027t like.",
+      "parentUuid": "e37bf624_4f85a862",
       "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
