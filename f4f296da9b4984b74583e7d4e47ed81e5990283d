@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50338f73_340c6cce",
+        "filename": "test/error_test/line_number_doc_comments/1.0/required_error",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-20T21:45:11Z",
+      "side": 1,
+      "message": "maybe add filename + \u0027.\u0027 as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "f4f296da9b4984b74583e7d4e47ed81e5990283d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
