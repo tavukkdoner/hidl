@@ -34,6 +34,24 @@
       "revId": "f6deece8ab92fe5c4a7e93f56d0ac821986fe9da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5927d24e_fc6319ca",
+        "filename": "lint/lints/enumMaxAndAll.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T00:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0d4bb7_deef5d21",
+      "revId": "f6deece8ab92fe5c4a7e93f56d0ac821986fe9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
