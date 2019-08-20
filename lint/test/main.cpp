@@ -250,10 +250,14 @@ TEST_F(HidlLintTest, EnumMaxAllTest) {
     // Lint since MAX and ALL are enum values
     EXPECT_LINT("lint_test.enum_max_all@1.0::IMax", "\"MAX\" enum values are considered harmful");
     EXPECT_LINT("lint_test.enum_max_all@1.0::IAll", "\"ALL\" enum values are considered harmful");
+    EXPECT_LINT("lint_test.enum_max_all@1.0::ICount",
+                "\"COUNT\" enum values are considered harmful");
 
     // Lint since MAX and ALL are parts of the enum values
     EXPECT_LINT("lint_test.enum_max_all@1.0::IMax2", "\"MAX\" enum values are considered harmful");
     EXPECT_LINT("lint_test.enum_max_all@1.0::IAll2", "\"ALL\" enum values are considered harmful");
+    EXPECT_LINT("lint_test.enum_max_all@1.0::ICount2",
+                "\"COUNT\" enum values are considered harmful");
 }
 
 TEST_F(HidlLintTest, UnhandledDocCommentTest) {

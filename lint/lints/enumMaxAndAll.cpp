@@ -54,6 +54,14 @@ static void enumValueNames(const AST& ast, std::vector<Lint>* errors) {
                             break;
                         }
 
+                        if (token == "COUNT") {
+                            errorString =
+                                    "\"COUNT\" enum values are considered harmful since they make "
+                                    "it hard to change constraints in the interface in the future. "
+                                    "Consider changing this to an API.\n";
+                            break;
+                        }
+
                         if (token == "MAX") {
                             errorString =
                                     "\"MAX\" enum values are considered harmful since they make it "
