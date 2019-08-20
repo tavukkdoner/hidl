@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "446d1698_b1fda25e",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-20T22:07:12Z",
+      "side": 1,
+      "message": "wait, are we hitting this? It seems like if there is a package which is missing a version, we would be in a bad state because it may be the case that it should be 2.0 etc?",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "d48307720787c171c2b1b59d3837cf1fd5cce821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
