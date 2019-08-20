@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66fcdd78_56f62dc3",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T21:07:21Z",
+      "side": 1,
+      "message": "If I uncomment this, the AIDL step fails because the \"$(in)\" contains the .log file. I wasn\u0027t sure how I would filter \"$(in)\" to not contain the .log file.",
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
