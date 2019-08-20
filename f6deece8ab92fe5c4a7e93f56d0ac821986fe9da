@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d4ab86_c8e91241",
+        "filename": "lint/lints/enumMaxAndAll.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T00:42:50Z",
+      "side": 1,
+      "message": "smoreland@, you mentioned changing the message here. What kind of info should I add?",
+      "revId": "f6deece8ab92fe5c4a7e93f56d0ac821986fe9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
