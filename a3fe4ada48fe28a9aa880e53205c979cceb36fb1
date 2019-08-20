@@ -22,6 +22,30 @@
       "revId": "a3fe4ada48fe28a9aa880e53205c979cceb36fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdd2de4_6c70cedc",
+        "filename": "hidl2aidl/test/1.1/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-20T22:21:12Z",
+      "side": 1,
+      "message": "You mentioned we might want these on https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1096409/2/hidl2aidl/AidlInterface.cpp#55",
+      "parentUuid": "877942d0_5b587a08",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "a3fe4ada48fe28a9aa880e53205c979cceb36fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
