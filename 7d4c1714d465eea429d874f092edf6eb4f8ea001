@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "67ae3b61_af9b4f1c",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T17:10:00Z",
+      "side": 1,
+      "message": "It should be pushLinePrefix and popLinePrefix.",
+      "parentUuid": "efbca849_10fbd722",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ab5d061_f8f5a2d4",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
