@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5633ed09_6ca71106",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T00:53:50Z",
+      "side": 1,
+      "message": "Wait. Why does emitting a comment mess things up? It should be fine to add one?",
+      "parentUuid": "4904f854_ae24600d",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ab5d061_f8f5a2d4",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
@@ -190,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "048275f4_efdc2f08",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T00:53:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5069d76_146d34c8",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 68
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66fcdd78_56f62dc3",
         "filename": "hidl2aidl/test/Android.bp",
         "patchSetId": 1
@@ -237,6 +285,24 @@
       "side": 1,
       "message": "No the problem is to compile AIDL the command used is \"$(location aidl) --lang\u003djava -o $(genDir) $(in)\" (L49). The $(in) contains the extra file which aidl doesn\u0027t like.",
       "parentUuid": "e37bf624_4f85a862",
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde6a5af_9427b1db",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T00:53:50Z",
+      "side": 1,
+      "message": "Yes, I understand. I think the simplest solution is to not include this file as an output file here (and commenting it is nice). Adding extra genrules or switching to something else in order to prune this file out seems too complicated.",
+      "parentUuid": "dcc7405e_f908fce5",
       "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
