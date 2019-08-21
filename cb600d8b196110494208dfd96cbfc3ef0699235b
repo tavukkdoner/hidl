@@ -16,6 +16,24 @@
       "revId": "cb600d8b196110494208dfd96cbfc3ef0699235b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ee99c9_ac198409",
+        "filename": "lint/lints/oneway.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-21T16:36:13Z",
+      "side": 1,
+      "message": "Yes, the number of lints did not change.",
+      "parentUuid": "1f8c142a_f8af7803",
+      "revId": "cb600d8b196110494208dfd96cbfc3ef0699235b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
