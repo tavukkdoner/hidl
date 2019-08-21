@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac328902_3b2f4ac3",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T20:25:01Z",
+      "side": 1,
+      "message": "this is only used on some paths, and it is relatively expensive to calculate",
+      "range": {
+        "startLine": 125,
+        "startChar": 38,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "19150382429294bb41c7c4680b3b28d0b5ccebc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5938965_08ea3ffc",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T20:25:01Z",
+      "side": 1,
+      "message": "nit: you only need the total length",
+      "range": {
+        "startLine": 163,
+        "startChar": 43,
+        "endLine": 163,
+        "endChar": 54
+      },
+      "revId": "19150382429294bb41c7c4680b3b28d0b5ccebc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
