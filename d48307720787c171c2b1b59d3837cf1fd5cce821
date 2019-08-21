@@ -94,6 +94,30 @@
       "revId": "d48307720787c171c2b1b59d3837cf1fd5cce821",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828966fd_ec233782",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-21T00:54:44Z",
+      "side": 1,
+      "message": "+1, sg",
+      "parentUuid": "a2fdebcf_2e2eb54d",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "d48307720787c171c2b1b59d3837cf1fd5cce821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
