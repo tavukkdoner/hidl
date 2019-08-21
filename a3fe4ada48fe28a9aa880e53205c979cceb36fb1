@@ -46,6 +46,30 @@
       "revId": "a3fe4ada48fe28a9aa880e53205c979cceb36fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd253a3_251908f0",
+        "filename": "hidl2aidl/test/1.1/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-21T16:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bdd2de4_6c70cedc",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "a3fe4ada48fe28a9aa880e53205c979cceb36fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
