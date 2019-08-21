@@ -216,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "01d65d08_496e736e",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-21T18:15:46Z",
+      "side": 1,
+      "message": "will make a followup based off of this CL.",
+      "parentUuid": "45eab5f5_33252a7f",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ab5d061_f8f5a2d4",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
