@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "efbca849_10fbd722",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-21T16:17:33Z",
+      "side": 1,
+      "message": "Consider enum.aidl\n```\n// Cannot emit enums. Here is the enum HIDL def\n/* // begin commented out HIDL enum\n/**\n * enum doc comment\n */ // outer comment ends here, next line is a syntax error. \n*/\n```\n\nIf we want to comment out each line individually, it doesn\u0027t work either because of how formatter.setLinePrefix works.\n```\n// set prefix to \"//\" so that the def is all commented out\n// enum Foo {\n// /**\n    * // here the doc comment code sets the prefix to \"*\" or similar which makes this line not a comment. \n```\n\n\nI guess we could change the formatter setLinePrefix impl to add to the prefix instead of replacing the prefix but then you run into the issues of what should you do in unsetLinePrefix. I just don\u0027t know if it is worth the mess.",
+      "parentUuid": "5633ed09_6ca71106",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ab5d061_f8f5a2d4",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
@@ -306,6 +330,24 @@
       "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fadbb843_2b1de02e",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-21T16:17:33Z",
+      "side": 1,
+      "message": "sg. I only wanted this to be a part of the output to guarantee this file is generated. But I guess it\u0027s not the biggest issue.",
+      "parentUuid": "bde6a5af_9427b1db",
+      "revId": "7d4c1714d465eea429d874f092edf6eb4f8ea001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
