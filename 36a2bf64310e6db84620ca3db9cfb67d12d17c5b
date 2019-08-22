@@ -22,6 +22,30 @@
       "revId": "36a2bf64310e6db84620ca3db9cfb67d12d17c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7942b94_5f2851a9",
+        "filename": "host_utils/Formatter.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-22T17:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e378fe_66fea4f0",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "36a2bf64310e6db84620ca3db9cfb67d12d17c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
