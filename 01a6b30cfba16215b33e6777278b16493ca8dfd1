@@ -22,6 +22,30 @@
       "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d110ec_a43f4dc4",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-22T20:01:18Z",
+      "side": 1,
+      "message": "I thought about this, but I couldn\u0027t combine it because the logic here is pretty lax whereas in the lint we want to know more things like are they missing the param name or not and stuff like that. Furthermore, I need the token array anyway to reconstruct the line so it\u0027s just easier to do this here in a small if.",
+      "parentUuid": "aaaecfc3_b7ef50c0",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
