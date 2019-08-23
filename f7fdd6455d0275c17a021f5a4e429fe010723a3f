@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a071873_08b2cf68",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-23T16:18:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dac17aa2_c34eca29",
+      "revId": "f7fdd6455d0275c17a021f5a4e429fe010723a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a85a107a_5df6bba5",
         "filename": "hidl2aidl/AidlType.cpp",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "f7fdd6455d0275c17a021f5a4e429fe010723a3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb496e7_d26025ce",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-23T16:18:43Z",
+      "side": 1,
+      "message": "There was a merge conflict on this file which was resolved incorrectly, unfortunately. +1ed your CL.",
+      "parentUuid": "a85a107a_5df6bba5",
+      "revId": "f7fdd6455d0275c17a021f5a4e429fe010723a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
