@@ -70,6 +70,30 @@
       "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f917c8_e4828253",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-23T16:55:35Z",
+      "side": 1,
+      "message": "The other problem with this is that the doc comment lint needs to go line by line since it uses that to gain knowledge of whether the @param comes after the @return or not. Separating this into two individual methods would make detecting that hard. \n\nNow, say we returned every line with either a @return or a @param (DocComment::iterateReferences, for instance), then we run into the issue of having to check whether the provided line is a @return or a @param. \n\nContinuing on, this code here, in hidl2aidl also needs to iterate over all the lines anyway, since it uses that to reconstruct the doc comment. Which means it would have to iterate over the lines while also iterating over the returns. The code would just become very complicated (in my opinion).",
+      "parentUuid": "7a2aaf28_f61bd194",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
