@@ -166,6 +166,30 @@
       "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c423f3_ef11af43",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-23T19:54:10Z",
+      "side": 1,
+      "message": "aosp/1108793",
+      "parentUuid": "9168f895_a15d11f8",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
