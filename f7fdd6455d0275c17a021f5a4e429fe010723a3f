@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dac17aa2_c34eca29",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-08-23T14:23:34Z",
+      "side": 1,
+      "message": "Here we\u0027re checking for \u0027type.isNamedType()\u0027, and returning from the function if that\u0027s true...",
+      "revId": "f7fdd6455d0275c17a021f5a4e429fe010723a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85a107a_5df6bba5",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2019-08-23T14:23:34Z",
+      "side": 1,
+      "message": "...so I don\u0027t think we\u0027re ever going to get to this code?  It looks like this is dead code (unless some of the type.isXXX() calls change state).\n\nI\u0027ve put up a follow-up CL which I think will fix this: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1108495",
+      "revId": "f7fdd6455d0275c17a021f5a4e429fe010723a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
