@@ -94,6 +94,30 @@
       "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0964a362_7fd0dca7",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-08-23T18:20:38Z",
+      "side": 1,
+      "message": "It could be simply iterateTags with type (param/return), name, Location, comments until the next tag. Two functions was only meant as an example.",
+      "parentUuid": "23f917c8_e4828253",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
