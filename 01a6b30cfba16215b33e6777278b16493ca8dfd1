@@ -118,6 +118,30 @@
       "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d51a1a_63a3df6a",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1494267
+      },
+      "writtenOn": "2019-08-23T18:30:06Z",
+      "side": 1,
+      "message": "Yeah but the problem with that is\n1. Pretty complicated interface which doesn\u0027t afford the flexibility that the lint might need. If we add that flexibility then the code here has to do more work. \n2. No real reduction in code b/c the same checks that we are doing now would have to be done. The only difference would be that instead of doing string comparisons, we would be checking a bool on a struct. \n3. Code like the code in hidl2aidl wouldn\u0027t necessarily be better for it, since it still needs to iterate over the lines to construct the output. Doing that with the added iteration over the tags seems like too much work for 5 lines of de-duplicated code.\n\nAlso, rule of 3s.",
+      "parentUuid": "0964a362_7fd0dca7",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "01a6b30cfba16215b33e6777278b16493ca8dfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
