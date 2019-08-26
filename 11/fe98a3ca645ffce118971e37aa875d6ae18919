@@ -1,0 +1,8 @@
+Code-Review+2: Kiyoung Kim <kiyoungkim@google.com>
+Autosubmit+1: Kiyoung Kim <kiyoungkim@google.com>
+Build-Cop-Override+1: Kiyoung Kim <kiyoungkim@google.com>
+Submitted-by: Kiyoung Kim <kiyoungkim@google.com>
+Submitted-at: Mon, 26 Aug 2019 01:45:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1108356
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
