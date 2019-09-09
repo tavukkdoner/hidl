@@ -105,22 +105,22 @@ static std::vector<size_t> waitTimes(size_t numTimes, size_t maxWait) {
 
 static void testWithTimes(const std::vector<size_t>& waitTimes) {
     std::cout << "Note runtime expected from sleeps: "
-              << std::accumulate(waitTimes.begin(), waitTimes.end(), 0) << " second(s)."
+              << std::accumulate(waitTimes.begin(), waitTimes.end(), 0) << " microsecond(s)."
               << std::endl;
 
     for (size_t sleepTime : waitTimes) {
         IPCThreadState::self()->flushCommands();
         std::cout << "Thread waiting " << sleepTime << " while not holding HAL." << std::endl;
-        sleep(sleepTime);
+        usleep(sleepTime);
         sp<IBase> hal = getHal();
         ASSERT_NE(hal.get(), nullptr);
         ASSERT_TRUE(hal->ping().isOk());
     }
 }
 
-static constexpr size_t NUM_TIMES_GET_UNGET = 5;
-static constexpr size_t MAX_WAITING_DURATION = 10;
-static constexpr size_t NUM_CONCURRENT_THREADS = 5;
+static constexpr size_t NUM_TIMES_GET_UNGET = 1000;
+static constexpr size_t MAX_WAITING_DURATION = 1000000;
+static constexpr size_t NUM_CONCURRENT_THREADS = 1;
 TEST_F(HidlLazyTest, GetWithWaitConcurrent) {
     std::vector<std::vector<size_t>> threadWaitTimes(NUM_CONCURRENT_THREADS);
 
