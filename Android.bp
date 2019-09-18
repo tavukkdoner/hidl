@@ -58,6 +58,14 @@ java_defaults {
     },
 }
 
+java_binary {
+    name: "int-def-test",
+    srcs: [
+        "pkg/Test.java",
+        "pkg/Values.java",
+    ],
+}
+
 cc_library_host_static {
     name: "libhidl-gen",
     defaults: ["hidl-gen-defaults"],
