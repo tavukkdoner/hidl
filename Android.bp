@@ -58,6 +58,17 @@ java_defaults {
     },
 }
 
+java_binary {
+    name: "int-def-test",
+    srcs: [
+        "android/pkg/*.java",
+    ],
+    libs: [
+        "annotation.stubs",
+    ],
+    sdk_version: "core_current",
+}
+
 cc_library_host_static {
     name: "libhidl-gen",
     defaults: ["hidl-gen-defaults"],
