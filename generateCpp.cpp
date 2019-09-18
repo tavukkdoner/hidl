@@ -1658,6 +1658,7 @@ void AST::generatePassthroughHeader(Formatter& out) const {
     out << "#include <android-base/macros.h>\n";
     out << "#include <cutils/trace.h>\n";
     out << "#include <future>\n";
+    out << "#include <linux/sched.h>\n";
 
     generateCppPackageInclude(out, mPackage, iface->definedName());
     out << "\n";
