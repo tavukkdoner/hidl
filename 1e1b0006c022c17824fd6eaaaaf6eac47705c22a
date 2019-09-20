@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "318a2485_e31e507f",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-09-20T18:16:17Z",
+      "side": 1,
+      "message": "OutputFileProducer might be a better fit here",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "1e1b0006c022c17824fd6eaaaaf6eac47705c22a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
