@@ -46,6 +46,30 @@
       "revId": "1e1b0006c022c17824fd6eaaaaf6eac47705c22a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eff02c3_e36e69ed",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-09-20T22:20:49Z",
+      "side": 1,
+      "message": "SourceFileProducer is the old style, it doesn\u0027t support new features like module tags, and it is a bit of a misnomer since it is used for files that are not really source files.  Its used in plenty of other places in this project because I didn\u0027t clean up uses outside build/soong when I introduced OutputFileProducer, so no need to fix here.",
+      "parentUuid": "0deccded_5123dc64",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "1e1b0006c022c17824fd6eaaaaf6eac47705c22a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
