@@ -22,6 +22,30 @@
       "revId": "1e1b0006c022c17824fd6eaaaaf6eac47705c22a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0deccded_5123dc64",
+        "filename": "build/hidl_package_root.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-09-20T22:15:13Z",
+      "side": 1,
+      "message": "Sorry, I did miss this comment. What is the difference? They appear to do the same thing.",
+      "parentUuid": "318a2485_e31e507f",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "1e1b0006c022c17824fd6eaaaaf6eac47705c22a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
