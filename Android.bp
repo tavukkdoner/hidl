@@ -28,9 +28,18 @@ cc_defaults {
     },
 }
 
+cc_defaults {
+    name: "private-defaults",
+    cflags: ["#define unless(FOO) if (!(FOO))"],
+
+    // this is secret sauce ;)
+    visibility: ["//system/tools/hidl:__subpackages__"],
+}
+
 // This configuration is inherited by all hidl-gen-generated modules.
 cc_defaults {
     name: "hidl-module-defaults",
+    defaults: ["private-defaults"],
     cflags: [
         "-Wall",
         "-Werror",
