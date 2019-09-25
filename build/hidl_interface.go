@@ -500,7 +500,7 @@ func processDependencies(mctx android.LoadHookContext, interfaces []string) ([]s
 	return dependencies, javaDependencies, !hasError
 }
 
-func removeCoreDependencies(mctx android.LoadHookContext, dependencies []string) []string {
+func removeCoreDependencies(dependencies []string) []string {
 	var ret []string
 
 	for _, i := range dependencies {
@@ -544,7 +544,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	}
 
 	dependencies, javaDependencies, _ := processDependencies(mctx, i.properties.Interfaces)
-	cppDependencies := removeCoreDependencies(mctx, dependencies)
+	cppDependencies := removeCoreDependencies(dependencies)
 
 	if mctx.Failed() {
 		return
@@ -595,26 +595,54 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	})
 
 	if shouldGenerateLibrary {
+		genSources := []string{}
+		genHeaders := []string{}
+		calcDeps := append([]string{}, cppDependencies...)
+
+		downRevName := name.withMinor(name.minorInt() - 1)
+		isLowestRev := lookupInterface(downRevName.string()) == nil
+
+		if isLowestRev {
+			i := name.minorInt()
+			remDeps := []string{}
+			for true {
+				revName := name.withMinor(i)
+				iface := lookupInterface(revName.string())
+
+				if iface == nil {
+					break
+				}
+
+				i += 1
+				genSources = append(genSources, revName.sourcesName())
+				genHeaders = append(genHeaders, revName.headersName())
+				calcDeps = append(calcDeps, iface.properties.Interfaces...)
+				remDeps = append(remDeps, revName.string())
+			}
+			calcDeps = android.FirstUniqueStrings(removeCoreDependencies(calcDeps))
+			calcDeps = android.RemoveListFromList(calcDeps, remDeps)
+		}
+
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
-			Name:               proptools.StringPtr(name.string()),
-			Host_supported:     proptools.BoolPtr(true),
-			Recovery_available: proptools.BoolPtr(true),
-			Vendor_available:   proptools.BoolPtr(true),
-			Double_loadable:    proptools.BoolPtr(isDoubleLoadable(name.string())),
-			Defaults:           []string{"hidl-module-defaults"},
-			Generated_sources:  []string{name.sourcesName()},
-			Generated_headers:  []string{name.headersName()},
-			Shared_libs: concat(cppDependencies, []string{
+			Name:                     proptools.StringPtr(name.string()),
+			Host_supported:           proptools.BoolPtr(true),
+			Recovery_available:       proptools.BoolPtr(true),
+			Vendor_available:         proptools.BoolPtr(true),
+			Double_loadable:          proptools.BoolPtr(isDoubleLoadable(name.string())),
+			Defaults:                 []string{"hidl-module-defaults"},
+			Generated_sources:        genSources,
+			Generated_headers:        genHeaders,
+			Export_generated_headers: genHeaders,
+			Shared_libs: concat(calcDeps, []string{
 				"libhidlbase",
 				"liblog",
 				"libutils",
 				"libcutils",
 			}),
-			Export_shared_lib_headers: concat(cppDependencies, []string{
+			Export_shared_lib_headers: concat(calcDeps, []string{
 				"libhidlbase",
 				"libutils",
 			}),
-			Export_generated_headers: []string{name.headersName()},
 		}, &i.properties.VndkProperties)
 	}
 
@@ -868,11 +896,31 @@ func (h *hidlInterface) DepsMutator(ctx android.BottomUpMutatorContext) {
 	ctx.AddDependency(ctx.Module(), nil, h.properties.Root)
 }
 
+func lookupInterface(name string) *hidlInterface {
+	interfaceMutex.Lock()
+	defer interfaceMutex.Unlock()
+
+	for _, v := range interfaces {
+		isExportedToMake := strings.Contains(fmt.Sprintf("%v", v.GetProperties()[2]), "true []")
+		if isExportedToMake && v.Name() == name+hidlInterfaceSuffix {
+			return v
+		}
+	}
+	return nil
+}
+
+var interfaceMutex sync.Mutex
+var interfaces []*hidlInterface
+
 func hidlInterfaceFactory() android.Module {
 	i := &hidlInterface{}
 	i.AddProperties(&i.properties)
 	android.InitAndroidModule(i)
 	android.AddLoadHook(i, func(ctx android.LoadHookContext) { hidlInterfaceMutator(ctx, i) })
+
+	interfaceMutex.Lock()
+	interfaces = append(interfaces, i)
+	interfaceMutex.Unlock()
 
 	return i
 }
