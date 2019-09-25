@@ -18,6 +18,7 @@ import (
 	"errors"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -63,6 +64,22 @@ func (f *fqName) inPackage(pkg string) bool {
 	}
 
 	return true
+}
+
+func (f *fqName) withMinor(minor int) *fqName {
+	return &fqName{
+		packageComponents: f.packageComponents,
+		major:             f.major,
+		minor:             strconv.Itoa(minor),
+	}
+}
+
+func (f *fqName) minorInt() int {
+	i, err := strconv.Atoi(f.minor)
+	if err != nil {
+		panic(err)
+	}
+	return i
 }
 
 func (f *fqName) pkg() string {

@@ -1,0 +1,10 @@
+hidl_interface {
+    name: "hidl.test.root@1.0",
+    root: "hidl.test.root",
+    srcs: [
+        "IFoo.hal",
+    ],
+    interfaces: [
+        "android.hidl.base@1.0",
+    ],
+}
