@@ -35,6 +35,7 @@ cc_defaults {
         "-Wall",
         "-Werror",
         "-Wextra-semi",
+        "-Wno-c++98-compat-extra-semi",
     ],
     tidy_checks: [
         // _hidl_cb and addOnewayTask are stuck because of the legacy ABI
