@@ -22,6 +22,30 @@
       "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f358537f_66815ee8",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2019-09-26T21:57:58Z",
+      "side": 1,
+      "message": "There are all sorts of errors, one example is:\nIn file included from out/soong/.intermediates/vendor/google/interfaces/radioext/1.1/vendor.google.radioext@1.1_genc++/gen/vendor/google/radioext/1.1/RadioEx\ntAll.cpp:5:                                                                                                                                                  \nIn file included from system/libhidl/transport/include/hidl/HidlTransportSupport.h:21:                                                                       \nIn file included from system/libhidl/transport/include/hidl/HidlBinderSupport.h:22:                                                                          \nIn file included from out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++_headers/gen/android/hidl/base/1.0/BnHwBase.h:4:\nIn file included from out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++_headers/gen/android/hidl/base/1.0/IHwBase.h:6: \nIn file included from out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++_headers/gen/android/hidl/base/1.0/hwtypes.h:9: \nIn file included from system/libhwbinder/include/hwbinder/Parcel.h:28:                                                                                       \nIn file included from system/libhwbinder/include/hwbinder/IInterface.h:21:                                                                                   \nsystem/libhwbinder/include/hwbinder/Binder.h:112:2: error: extra \u0027;\u0027 outside of a function is incompatible with C++98 [-Werror,-Wc++98-compat-extra-semi]    \n}; // namespace hardware                                                                                                                                     \n ^                                                                                                                                                           \nsystem/libhwbinder/include/hwbinder/Binder.h:113:2: error: extra \u0027;\u0027 outside of a function is incompatible with C++98 [-Werror,-Wc++98-compat-extra-semi]    \n}; // namespace android",
+      "parentUuid": "62ae600c_6f9aa64c",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
