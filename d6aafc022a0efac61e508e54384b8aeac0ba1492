@@ -46,6 +46,30 @@
       "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2ac7dc_0568fe60",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-09-26T22:30:47Z",
+      "side": 1,
+      "message": "why don\u0027t we delete the extraneous semicolons anyway? I think I enabled -Wextra-semi here because some people downstream were using it and accidentally adding it upstream was causing them to break.",
+      "parentUuid": "f358537f_66815ee8",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
