@@ -70,6 +70,30 @@
       "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b56b8dfe_36ec446b",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2019-09-26T22:35:42Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with hidl generated sources. Can you please fix these warnings? You can apply https://r.android.com/1129654 to re-enable the warning globally.",
+      "parentUuid": "0c2ac7dc_0568fe60",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d6aafc022a0efac61e508e54384b8aeac0ba1492",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
