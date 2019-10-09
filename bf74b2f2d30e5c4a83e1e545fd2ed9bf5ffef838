@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bf15a4c5_1771454d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-09T23:18:42Z",
+      "side": 1,
+      "message": "Yeah, I think I\u0027ll do that. Especially since it seems it\u0027ll take a large effort to get this working in make (right now, this is failing since the variable isn\u0027t set early enough, although it seems like it was working on incremental builds I had locally)",
+      "parentUuid": "2c45debb_e2fa747c",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 4
+      },
+      "revId": "bf74b2f2d30e5c4a83e1e545fd2ed9bf5ffef838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdfb6b47_127dd017",
         "filename": "metadata/include/hidl/metadata.h",
         "patchSetId": 1
