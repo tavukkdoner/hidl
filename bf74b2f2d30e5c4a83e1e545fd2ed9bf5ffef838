@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2c45debb_e2fa747c",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-10-09T23:16:27Z",
+      "side": 1,
+      "message": "Since host init verifier is the only consumer of this var, thoughts on including the change to init to use this new lib in a topic together with this change?",
+      "parentUuid": "5dca06c0_5123c741",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 4
+      },
+      "revId": "bf74b2f2d30e5c4a83e1e545fd2ed9bf5ffef838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdfb6b47_127dd017",
         "filename": "metadata/include/hidl/metadata.h",
         "patchSetId": 1
@@ -68,6 +92,29 @@
       "revId": "bf74b2f2d30e5c4a83e1e545fd2ed9bf5ffef838",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81cb84dd_83b2cbef",
+        "filename": "metadata/parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-10-09T23:16:27Z",
+      "side": 1,
+      "message": "Should these error cases return from main() early? Or does the presence of any std::err message cause the genrule to fail?\n\n(if argc\u003c2, will that argv[1] cause it to crash?)",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "bf74b2f2d30e5c4a83e1e545fd2ed9bf5ffef838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
