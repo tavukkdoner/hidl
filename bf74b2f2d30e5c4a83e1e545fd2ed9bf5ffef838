@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "dea678b7_4d46a171",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-15T22:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf15a4c5_1771454d",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 4
+      },
+      "revId": "bf74b2f2d30e5c4a83e1e545fd2ed9bf5ffef838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdfb6b47_127dd017",
         "filename": "metadata/include/hidl/metadata.h",
         "patchSetId": 1
