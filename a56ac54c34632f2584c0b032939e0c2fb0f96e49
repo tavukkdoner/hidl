@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fac38370_bab6c488",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-17T22:29:26Z",
+      "side": 1,
+      "message": "It\u0027s interesting to do this because one of the C++ recommendations at Google I\u0027ve seen is to never refer to the global namespace \u0027::\u0027 because namespaces with the same name as commonly used namespaces can be problematic in other ways. That is, prefer \u0027android\u0027 over \u0027::android\u0027 since a sub-namespace with the name \u0027android\u0027 would be frowned upon.\n\nI\u0027m happy to take this CL (more happy w/ a test), but do you really need \u0027android\u0027 in a package?",
+      "revId": "a56ac54c34632f2584c0b032939e0c2fb0f96e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
