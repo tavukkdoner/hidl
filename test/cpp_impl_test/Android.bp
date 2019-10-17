@@ -5,14 +5,18 @@ genrule {
     ],
     required: [
         "android.hardware.tests.foo@1.0",
+        "hidl.tests.vendor.android@1.0",
     ],
-    cmd: "$(location hidl-gen) -o $(genDir) -Lc++-impl-headers android.hardware.tests.foo@1.0",
+    cmd: "$(location hidl-gen) -o $(genDir) -Lc++-impl-headers android.hardware.tests.foo@1.0 && " +
+      "$(location hidl-gen) -o $(genDir) -r hidl.tests:system/tools/hidl/test/ " +
+      "-Lc++-impl-headers hidl.tests.vendor.android@1.0",
     out: [
         "FooCallback.h",
         "Foo.h",
         "MyTypes.h",
         "Simple.h",
         "TheirTypes.h",
+        "Vendor.h",
     ],
 }
 genrule {
@@ -22,14 +26,18 @@ genrule {
     ],
     required: [
         "android.hardware.tests.foo@1.0",
+        "hidl.tests.vendor.android@1.0",
     ],
-    cmd: "$(location hidl-gen) -o $(genDir) -Lc++-impl-sources android.hardware.tests.foo@1.0",
+    cmd: "$(location hidl-gen) -o $(genDir) -Lc++-impl-sources android.hardware.tests.foo@1.0 && " +
+      "$(location hidl-gen) -o $(genDir) -r hidl.tests:system/tools/hidl/test/ " +
+      "-Lc++-impl-sources hidl.tests.vendor.android@1.0",
     out: [
         "FooCallback.cpp",
         "Foo.cpp",
         "MyTypes.cpp",
         "Simple.cpp",
         "TheirTypes.cpp",
+        "Vendor.cpp",
     ],
 }
 cc_test_library {
@@ -40,6 +48,7 @@ cc_test_library {
         "libhidlbase",
         "libutils",
         "android.hardware.tests.foo@1.0",
+        "hidl.tests.vendor.android@1.0",
     ],
     cflags: [
         "-Wall",
