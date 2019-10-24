@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43590060_f7da2444",
+        "filename": "hidl2aidl/test/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-10-24T23:44:25Z",
+      "side": 1,
+      "message": "Are these test types verified in a test somewhere? Or is it just manual right now?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
