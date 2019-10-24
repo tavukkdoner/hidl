@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b166f7f_c55f3cb7",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-24T00:11:17Z",
+      "side": 1,
+      "message": "note, not moving this into setOutputPath and removing additional similar logic from ../main.cpp since output path can be a file sometimes",
+      "range": {
+        "startLine": 171,
+        "startChar": 16,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "revId": "e553238581a885b96cf588400889a8dfc2b4488a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
