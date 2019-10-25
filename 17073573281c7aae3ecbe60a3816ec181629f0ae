@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "95e9839d_b0a89eae",
+        "filename": "metadata/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-10-25T23:58:23Z",
+      "side": 1,
+      "message": "Is libhidlmetadata used on device?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "17073573281c7aae3ecbe60a3816ec181629f0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a90b787_822d0c33",
         "filename": "metadata/parser.cpp",
         "patchSetId": 1
