@@ -46,6 +46,30 @@
       "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "947684a5_e5d7acda",
+        "filename": "hidl2aidl/test/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-10-25T00:31:22Z",
+      "side": 1,
+      "message": "Is there a test to ensure the width is the same?",
+      "parentUuid": "b4c34467_2d184af6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
