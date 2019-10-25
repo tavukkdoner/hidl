@@ -70,6 +70,30 @@
       "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd8a4be3_fd26548d",
+        "filename": "hidl2aidl/test/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2019-10-25T00:43:20Z",
+      "side": 1,
+      "message": "To Yifan\u0027s point, what about another enum that is type int64 with enumerator values \u003e INT32_MAX that, when auto converted, will only compile if the backing type is copied over as well?",
+      "parentUuid": "947684a5_e5d7acda",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
