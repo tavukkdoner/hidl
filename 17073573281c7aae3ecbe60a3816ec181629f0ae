@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e2258d1a_c8af70d2",
+        "filename": "metadata/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-26T00:02:38Z",
+      "side": 1,
+      "message": "only for tests",
+      "parentUuid": "95e9839d_b0a89eae",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "17073573281c7aae3ecbe60a3816ec181629f0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a90b787_822d0c33",
         "filename": "metadata/parser.cpp",
         "patchSetId": 1
