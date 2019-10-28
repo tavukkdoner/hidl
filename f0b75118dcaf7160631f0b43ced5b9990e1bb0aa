@@ -118,6 +118,30 @@
       "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbbc5826_64f51c04",
+        "filename": "hidl2aidl/test/1.0/types.hal",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-28T23:36:11Z",
+      "side": 1,
+      "message": "-\u003e https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1152045",
+      "parentUuid": "16ff5216_3be70b32",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "f0b75118dcaf7160631f0b43ced5b9990e1bb0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
