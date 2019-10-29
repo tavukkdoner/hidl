@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2b8b55d_f5883166",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-29T00:23:29Z",
+      "side": 1,
+      "message": "nit: might be easier to read to reverse iterate over typeChain",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "df7251134543548dd69e5e03c4dabb24405d7311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc608fe_4b344cc5",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-29T00:23:29Z",
+      "side": 1,
+      "message": "nit: CHECK ignored?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "df7251134543548dd69e5e03c4dabb24405d7311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
