@@ -106,7 +106,15 @@ void AidlHelper::emitFileHeader(Formatter& out, const NamedType& type) {
     } else {
         for (const Reference<Type>* ref : type.getReferences()) {
             if (ref->get()->isNamedType()) {
-                importNamedType(out, *static_cast<const NamedType*>(ref->get()), imports);
+                const NamedType* namedRef = static_cast<const NamedType*>(ref->get());
+                if (ref->get()->isEnum() &&
+                    type.fqName().withVersion(type.fqName().getPackageMajorVersion(), 0) ==
+                            namedRef->fqName().withVersion(
+                                    namedRef->fqName().getPackageMajorVersion(), 0)) {
+                    // Skipping import of inherited enum type.
+                } else {
+                    importNamedType(out, *namedRef, imports);
+                }
             }
         }
     }
