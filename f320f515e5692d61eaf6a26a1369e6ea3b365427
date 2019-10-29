@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94a5f74b_3091d8cb",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-29T23:59:15Z",
+      "side": 1,
+      "message": "You might add a function which is just \u0027withMinorVersion\u0027, in case the major versions are different here, it seems it would collide?\n\nPotentially better, this information is already encoded in getAidlType. How about if the corresponding aidl type of these two interfaces are the same, we should avoid the import?\n\nOr potentially even better:\n- L83, insert the type of the current file\n- L123, update to avoid my \u00271\u0027 hack there",
+      "range": {
+        "startLine": 111,
+        "startChar": 34,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "f320f515e5692d61eaf6a26a1369e6ea3b365427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
