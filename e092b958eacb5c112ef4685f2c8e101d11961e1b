@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a735f7dc_5513365f",
+        "filename": "AST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-04T23:28:32Z",
+      "side": 1,
+      "message": "I\u0027d like to make these functions const as well, for safety, but they use things like this, mImportedNames, and mImportedNamesGranular. Additional entries into these fields shouldn\u0027t cause any problems, and actually rewriting all of this import logic to avoid having so many different types/ways/etc.. of importing is far beyond the scope of this change. Simply making sure Scope can be const is a small improvement.",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 24
+      },
+      "revId": "e092b958eacb5c112ef4685f2c8e101d11961e1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
