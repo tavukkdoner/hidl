@@ -779,6 +779,8 @@ void CompoundType::emitPackageTypeDeclarations(Formatter& out) const {
 
     out << "static inline std::string toString(" << getCppArgumentType()
         << (mFields.empty() ? "" : " o") << ");\n";
+    out << "static inline void PrintTo(" << getCppArgumentType() << (mFields.empty() ? "" : " o")
+        << ", ::std::ostream*);\n";
 
     if (canCheckEquality()) {
         out << "static inline bool operator==("
@@ -850,6 +852,9 @@ void CompoundType::emitPackageTypeHeaderDefinitions(Formatter& out) const {
         }
         out << "os += \"}\"; return os;\n";
     }).endl().endl();
+
+    out << "static inline void PrintTo(" << getCppArgumentType() << " o, ::std::ostream* os) ";
+    out.block([&] { out << "*os << toString(o);\n"; }).endl().endl();
 
     if (canCheckEquality()) {
         out << "static inline bool operator==(" << getCppArgumentType() << " "
