@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e98206dc_b397e29f",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-18T22:35:11Z",
+      "side": 1,
+      "message": "no const\u0026 to primitive, right? is this necessary for gtest?",
+      "range": {
+        "startLine": 425,
+        "startChar": 39,
+        "endLine": 425,
+        "endChar": 44
+      },
+      "revId": "e4f3a849db9125be960a1442ac12eeafe6caacc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507fe0b4_62537121",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-18T22:35:11Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 492,
+        "startChar": 39,
+        "endLine": 492,
+        "endChar": 44
+      },
+      "revId": "e4f3a849db9125be960a1442ac12eeafe6caacc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
