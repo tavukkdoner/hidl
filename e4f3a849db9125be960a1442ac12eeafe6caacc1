@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48d7973c_288ccaa5",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1086703
+      },
+      "writtenOn": "2019-11-18T23:39:15Z",
+      "side": 1,
+      "message": "No. Removed \"const\" and \"\u0026\".",
+      "parentUuid": "e98206dc_b397e29f",
+      "range": {
+        "startLine": 425,
+        "startChar": 39,
+        "endLine": 425,
+        "endChar": 44
+      },
+      "revId": "e4f3a849db9125be960a1442ac12eeafe6caacc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "507fe0b4_62537121",
         "filename": "EnumType.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e4f3a849db9125be960a1442ac12eeafe6caacc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590eea7f_5e4952ca",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1086703
+      },
+      "writtenOn": "2019-11-18T23:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507fe0b4_62537121",
+      "range": {
+        "startLine": 492,
+        "startChar": 39,
+        "endLine": 492,
+        "endChar": 44
+      },
+      "revId": "e4f3a849db9125be960a1442ac12eeafe6caacc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
