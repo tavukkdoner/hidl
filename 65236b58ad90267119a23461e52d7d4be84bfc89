@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2cc3ce1_a9919e00",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-19T03:52:07Z",
+      "side": 1,
+      "message": "meh, I guess it\u0027d be simpler if we always printed \" o\" here, same elsewhere",
+      "range": {
+        "startLine": 781,
+        "startChar": 11,
+        "endLine": 781,
+        "endChar": 40
+      },
+      "revId": "65236b58ad90267119a23461e52d7d4be84bfc89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
