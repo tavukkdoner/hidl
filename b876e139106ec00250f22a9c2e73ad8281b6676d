@@ -16,6 +16,24 @@
       "revId": "b876e139106ec00250f22a9c2e73ad8281b6676d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaea1954_edf7ecac",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-20T22:36:02Z",
+      "side": 1,
+      "message": "I strongly prefer the way you have done it. Thanks!",
+      "parentUuid": "b2acefdf_788ddcaa",
+      "revId": "b876e139106ec00250f22a9c2e73ad8281b6676d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
