@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c510464_a93710e1",
+        "filename": "AST.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-20T21:40:35Z",
+      "side": 1,
+      "message": "fwiw, I\u0027ve never particularly liked this code, but it\u0027s a bit fragile. rewrite is tempting. Too many types of imports.",
+      "range": {
+        "startLine": 377,
+        "startChar": 10,
+        "endLine": 377,
+        "endChar": 22
+      },
+      "revId": "b7c47473b4c8271dbe361b18afb0de7408d0286d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
