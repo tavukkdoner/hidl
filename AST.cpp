@@ -387,21 +387,19 @@ bool AST::importFQName(const FQName& fqName) {
         }
 
         for (const auto& subFQName : packageInterfaces) {
-            addToImportedNamesGranular(subFQName);
-
             // Do not enforce restrictions on imports.
             AST* ast = mCoordinator->parse(subFQName, &mImportedASTs, Coordinator::Enforce::NONE);
             if (ast == nullptr) {
                 return false;
             }
+            addToImportedNamesGranular(subFQName);
+
             // all previous single type imports are ignored.
             mImportedTypes.erase(ast);
         }
 
         return true;
     }
-
-    addToImportedNamesGranular(fqName);
 
     // cases like android.hardware.foo@1.0::IFoo.Internal
     //            android.hardware.foo@1.0::Abc.Internal
@@ -413,9 +411,12 @@ bool AST::importFQName(const FQName& fqName) {
     status_t err = mCoordinator->parseOptional(interfaceName, &importAST, &mImportedASTs,
                                                Coordinator::Enforce::NONE);
     if (err != OK) return false;
+
     // importAST nullptr == file doesn't exist
 
     if (importAST != nullptr) {
+        addToImportedNamesGranular(fqName);
+
         // cases like android.hardware.foo@1.0::IFoo.Internal
         //        and android.hardware.foo@1.0::IFoo
         if (fqName == interfaceName) {
@@ -446,6 +447,8 @@ bool AST::importFQName(const FQName& fqName) {
     importAST = mCoordinator->parse(typesFQName, &mImportedASTs, Coordinator::Enforce::NONE);
 
     if (importAST != nullptr) {
+        addToImportedNamesGranular(fqName);
+
         // Attempt to find Abc.Internal in types.
         FQName matchingName;
         Type* match = importAST->findDefinedType(fqName, &matchingName);
@@ -825,6 +828,9 @@ void AST::getAllImportedNamesGranular(std::set<FQName> *allImportNames) const {
             // re-export anything it itself imported.
             AST* ast = mCoordinator->parse(
                     fqName, nullptr /* imported */, Coordinator::Enforce::NONE);
+
+            // imported names must have already been validated
+            CHECK(ast != nullptr) << fqName.string();
 
             ast->addDefinedTypes(allImportNames);
         } else {
