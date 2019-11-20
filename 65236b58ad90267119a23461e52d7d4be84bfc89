@@ -22,6 +22,30 @@
       "revId": "65236b58ad90267119a23461e52d7d4be84bfc89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe336a0_96061e0d",
+        "filename": "CompoundType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1086703
+      },
+      "writtenOn": "2019-11-20T00:02:23Z",
+      "side": 1,
+      "message": "Done -- here and in a few other nearby lines.\n\nI saw it, and wondered why it was being omitted for the declarations, but decided to just continue the pattern.",
+      "parentUuid": "c2cc3ce1_a9919e00",
+      "range": {
+        "startLine": 781,
+        "startChar": 11,
+        "endLine": 781,
+        "endChar": 40
+      },
+      "revId": "65236b58ad90267119a23461e52d7d4be84bfc89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

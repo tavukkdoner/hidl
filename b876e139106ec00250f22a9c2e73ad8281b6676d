@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2acefdf_788ddcaa",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1086703
+      },
+      "writtenOn": "2019-11-20T00:02:23Z",
+      "side": 1,
+      "message": "I also took the liberty of adding tests.\n\nIt looks like the intent from ToStringTest above was that we shouldn\u0027t expect any specific string, but I thought checking for the existence of a substring should be safe. Let me know if you\u0027d like me to remove those specific checks though, leaving just the LOG(INFO) calls.",
+      "revId": "b876e139106ec00250f22a9c2e73ad8281b6676d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
