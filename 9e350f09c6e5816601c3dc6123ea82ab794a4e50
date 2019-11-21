@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa575038_7daa7554",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1105338
+      },
+      "writtenOn": "2019-11-21T19:51:50Z",
+      "side": 1,
+      "message": "Ugh. Sorry. I missed this part. I don\u0027t think this is useful.",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 34
+      },
+      "revId": "9e350f09c6e5816601c3dc6123ea82ab794a4e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
