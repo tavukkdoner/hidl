@@ -128,6 +128,23 @@ struct ResultTransformation {
     TransformType type;
 };
 
+static const std::vector<std::string> kUppercaseIgnoreStatusTypes = {"ERROR", "STATUS"};
+
+static bool shouldIgnoreStatusType(const std::string& typeName) {
+    const std::string uppercase = StringHelper::Uppercase(typeName);
+    for (const std::string& ignore : kUppercaseIgnoreStatusTypes) {
+        if (uppercase == ignore) return true;
+    }
+    return false;
+}
+static bool shouldWarnStatusType(const std::string& typeName) {
+    const std::string uppercase = StringHelper::Uppercase(typeName);
+    for (const std::string& ignore : kUppercaseIgnoreStatusTypes) {
+        if (uppercase.find(ignore) != std::string::npos) return true;
+    }
+    return false;
+}
+
 void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordinator) {
     for (const NamedType* type : interface.getSubTypes()) {
         emitAidl(*type, coordinator);
@@ -184,13 +201,16 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
             for (NamedReference<Type>* res : method->results()) {
                 const std::string aidlType = getAidlType(*res->get(), interface.fqName());
 
-                if (StringHelper::EndsWith(StringHelper::Uppercase(aidlType), "STATUS") ||
-                    StringHelper::EndsWith(StringHelper::Uppercase(aidlType), "ERROR")) {
+                if (shouldIgnoreStatusType(aidlType)) {
                     out << "// Ignoring result " << aidlType << " " << res->name()
                         << " since AIDL has built in status types.\n";
                     transformations.emplace_back(ResultTransformation{
                             res->name(), ResultTransformation::TransformType::REMOVED});
                 } else {
+                    if (shouldWarnStatusType(aidlType)) {
+                        out << "// FIXME: AIDL has built-in status types. Do we need the status "
+                               "type here?\n";
+                    }
                     results.push_back(res);
                 }
             }
