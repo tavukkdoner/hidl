@@ -795,7 +795,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Outputs:     wrap("", vtsSpecs, ".h"),
 			PackagePath: name.dir(),
 		})
-		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
+		mctx.CreateModule(cc.TestLibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsDriverName()),
 			Defaults:                  []string{"VtsHalDriverDefaults"},
 			Generated_sources:         []string{name.vtsDriverSourcesName()},
@@ -827,7 +827,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Outputs:     wrap("", vtsSpecs, ".h"),
 			PackagePath: name.dir(),
 		})
-		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
+		mctx.CreateModule(cc.TestLibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsProfilerName()),
 			Defaults:                  []string{"VtsHalProfilerDefaults"},
 			Generated_sources:         []string{name.vtsProfilerSourcesName()},
