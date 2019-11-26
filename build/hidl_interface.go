@@ -840,6 +840,12 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			// TODO(b/126244142)
 			Cflags: []string{"-Wno-unused-variable"},
 		})
+		mctx.CreateModule(cc.FuzzFactory, &ccProperties{
+			Name:        proptools.StringPtr(name.vtsFuzzerName()),
+			Defaults:    []string{"vts_proto_fuzzer_default"},
+			Shared_libs: []string{name.vtsDriverName()},
+			Cflags:      []string{"-DSTATIC_TARGET_FQ_NAME=" + name.string()},
+		})
 	}
 
 	mctx.CreateModule(hidlGenFactory, &nameProperties{
