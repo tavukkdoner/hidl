@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "b8b9c73f_c3289998",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1453063
+      },
+      "writtenOn": "2019-11-27T17:04:56Z",
+      "side": 1,
+      "message": "Right now, you could use the `corpus` attribute to ensure that the HIDL interfaces are installed to /data/fuzz... They would be present and automatically-installed under /data/fuzz/\u003carch\u003e/vts-fuzzer/corpus/. \n\nIt\u0027s not perhaps idiomatic to what \"corpus\" should mean, but it may work for your purposes.",
+      "parentUuid": "0453324a_b79d8bc4",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d4ef2_976cea72",
         "filename": "build/hidl_interface.go",
         "patchSetId": 1
