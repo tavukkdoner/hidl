@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "62b5b9ef_f67a4918",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-11-27T00:56:07Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like it. It sounds reasonable to add \"data\". There is another problem with vts specs though. They can\u0027t be depended on and are not installable from soong right now.",
+      "parentUuid": "91e062ad_37bf13a4",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d4ef2_976cea72",
         "filename": "build/hidl_interface.go",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "you can statically include it and then dlopen(null) w/ slight modifications to linker config. we do this to make hidl_tests static",
       "parentUuid": "60ca6984_d8fb1e2a",
+      "range": {
+        "startLine": 846,
+        "startChar": 3,
+        "endLine": 846,
+        "endChar": 14
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb24533_96498c60",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-11-27T00:56:07Z",
+      "side": 1,
+      "message": "Should we though? cc_fuzz and fuzz infra already handles shared libs correctly",
+      "parentUuid": "4c4eb745_1861f772",
       "range": {
         "startLine": 846,
         "startChar": 3,
