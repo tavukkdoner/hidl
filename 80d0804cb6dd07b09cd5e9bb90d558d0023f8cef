@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "91e062ad_37bf13a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-27T00:23:03Z",
+      "side": 1,
+      "message": "can you use \u0027data\u0027 soong variable w/ cc_fuzz infra?",
+      "parentUuid": "42cc30ba_aaa33181",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d4ef2_976cea72",
         "filename": "build/hidl_interface.go",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I didn\u0027t change the underlying fuzzer code. It still dlsym/dlopens the lib :)\nI don\u0027t think we can change that behavior without actual code generation, which would make things somewhat complicated.",
       "parentUuid": "244d4ef2_976cea72",
+      "range": {
+        "startLine": 846,
+        "startChar": 3,
+        "endLine": 846,
+        "endChar": 14
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4eb745_1861f772",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-11-27T00:23:03Z",
+      "side": 1,
+      "message": "you can statically include it and then dlopen(null) w/ slight modifications to linker config. we do this to make hidl_tests static",
+      "parentUuid": "60ca6984_d8fb1e2a",
       "range": {
         "startLine": 846,
         "startChar": 3,
