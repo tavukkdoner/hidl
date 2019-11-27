@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0453324a_b79d8bc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-11-27T01:12:22Z",
+      "side": 1,
+      "message": "A simple, but not very soong-idiomatic solution: add a singleton that installs all vts specs into /data/fuzz if any of the vts fuzzers is being built. Thoughts?",
+      "parentUuid": "62b5b9ef_f67a4918",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d4ef2_976cea72",
         "filename": "build/hidl_interface.go",
         "patchSetId": 1
