@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42cc30ba_aaa33181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-11-27T00:09:00Z",
+      "side": 1,
+      "message": "--vts_spec_dir is TODO. It will need to go away. To do that we need to build/install the specs as dependencies of cc_fuzz. I\u0027m not yet sure how to approach that.\n\n-max_len and -max_total_time are standard libfuzzer flags. I think we should delegate them to fuzz infra. I specify them to test that they are still passed to libfuzzer code correctly.",
+      "parentUuid": "38c01d2d_78551877",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d4ef2_976cea72",
         "filename": "build/hidl_interface.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-26T23:28:11Z",
       "side": 1,
       "message": "static_libs?",
+      "range": {
+        "startLine": 846,
+        "startChar": 3,
+        "endLine": 846,
+        "endChar": 14
+      },
+      "revId": "80d0804cb6dd07b09cd5e9bb90d558d0023f8cef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ca6984_d8fb1e2a",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-11-27T00:09:00Z",
+      "side": 1,
+      "message": "I didn\u0027t change the underlying fuzzer code. It still dlsym/dlopens the lib :)\nI don\u0027t think we can change that behavior without actual code generation, which would make things somewhat complicated.",
+      "parentUuid": "244d4ef2_976cea72",
       "range": {
         "startLine": 846,
         "startChar": 3,
