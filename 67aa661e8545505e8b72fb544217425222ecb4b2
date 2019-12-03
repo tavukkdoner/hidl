@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f688af5_6cae66de",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-03T00:03:50Z",
+      "side": 1,
+      "message": "you want cppDependencies right, and not dependencies? do you need the specs for the core libs (removed with removeCoreDependencies above)?",
+      "range": {
+        "startLine": 849,
+        "startChar": 30,
+        "endLine": 849,
+        "endChar": 45
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cef0d451_6f3a62ac",
         "filename": "build/hidl_interface.go",
         "patchSetId": 2
@@ -13,6 +36,30 @@
       "writtenOn": "2019-12-02T22:49:28Z",
       "side": 1,
       "message": "I messed up. I should have left this as shared lib in previous change.",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94c6cf8_e6b7d693",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-03T00:03:50Z",
+      "side": 1,
+      "message": "Wait. What? These need to be static for the infrastructure, right? If it\u0027s still complicated to refactor, can you use the trick we use in hidl_test for this (dlopen(nullptr) w/ -rdynamic).",
+      "parentUuid": "cef0d451_6f3a62ac",
       "range": {
         "startLine": 853,
         "startChar": 4,
