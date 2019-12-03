@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8f5672b_6f9480f4",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-12-03T21:27:52Z",
+      "side": 1,
+      "message": "fuzzer doesn\u0027t need specs for core libs (and we also don\u0027t have them)",
+      "parentUuid": "1f688af5_6cae66de",
+      "range": {
+        "startLine": 849,
+        "startChar": 30,
+        "endLine": 849,
+        "endChar": 45
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cef0d451_6f3a62ac",
         "filename": "build/hidl_interface.go",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Wait. What? These need to be static for the infrastructure, right? If it\u0027s still complicated to refactor, can you use the trick we use in hidl_test for this (dlopen(nullptr) w/ -rdynamic).",
       "parentUuid": "cef0d451_6f3a62ac",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84097c67_c0d78ff6",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-12-03T21:27:52Z",
+      "side": 1,
+      "message": "\u003e These need to be static for the infrastructure, right?\n\nNope, everything works out of the box. This lib dependency is no different from other lib dependencies that come from vts_proto_fuzzer_default. Infra tracks/pushes the dependencies. So I\u0027m not sure it\u0027s worth the effort to change things given that shared lib dependencies work as is.",
+      "parentUuid": "a94c6cf8_e6b7d693",
       "range": {
         "startLine": 853,
         "startChar": 4,
