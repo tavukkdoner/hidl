@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d729e883_faca1137",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-05T02:54:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8f5672b_6f9480f4",
+      "range": {
+        "startLine": 849,
+        "startChar": 30,
+        "endLine": 849,
+        "endChar": 45
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef0d451_6f3a62ac",
         "filename": "build/hidl_interface.go",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "\u003e These need to be static for the infrastructure, right?\n\nNope, everything works out of the box. This lib dependency is no different from other lib dependencies that come from vts_proto_fuzzer_default. Infra tracks/pushes the dependencies. So I\u0027m not sure it\u0027s worth the effort to change things given that shared lib dependencies work as is.",
       "parentUuid": "a94c6cf8_e6b7d693",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae1ef14_aa8c0e69",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-05T02:54:36Z",
+      "side": 1,
+      "message": "I thought we discussed in a meeting that shared libs were a no-go due to infrastructure limitations and the sheer number of these? Did I miss something?",
+      "parentUuid": "84097c67_c0d78ff6",
       "range": {
         "startLine": 853,
         "startChar": 4,
