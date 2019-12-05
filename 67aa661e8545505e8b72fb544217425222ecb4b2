@@ -165,6 +165,30 @@
       "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9ecf63_b8ab9792",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-12-05T03:57:31Z",
+      "side": 1,
+      "message": "Yes, the problem is that fuzz infra packages shared lib dependency tree per fuzz target, which results in a lot of duplicated copies of shared libs. Shared vs static in this case shouldn\u0027t make much difference w.r.t. disk space, since either way it\u0027s getting included and potentially duplicated.",
+      "parentUuid": "bae1ef14_aa8c0e69",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
