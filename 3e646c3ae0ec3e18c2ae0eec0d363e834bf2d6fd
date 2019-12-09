@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "673ccbf4_7bd9507b",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-09T22:51:35Z",
+      "side": 1,
+      "message": "only behavioral change, but this function is only used on host by hidl-gen, so if it is producing any logs, we want to know",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 9
+      },
+      "revId": "3e646c3ae0ec3e18c2ae0eec0d363e834bf2d6fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0f7f44f_6c408d13",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-09T22:51:35Z",
+      "side": 1,
+      "message": "maybe I should have s/cppCompatible/sanitized/, assuming this is from before hidl-gen had Java support. Hmm. Actually, yeah, I\u0027ll do that.",
+      "range": {
+        "startLine": 223,
+        "startChar": 65,
+        "endLine": 223,
+        "endChar": 78
+      },
+      "revId": "3e646c3ae0ec3e18c2ae0eec0d363e834bf2d6fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
