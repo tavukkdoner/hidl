@@ -45,6 +45,30 @@
       "revId": "3e646c3ae0ec3e18c2ae0eec0d363e834bf2d6fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0d4555_fea1db8f",
+        "filename": "utils/include/hidl-util/FQName.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-09T22:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f7f44f_6c408d13",
+      "range": {
+        "startLine": 223,
+        "startChar": 65,
+        "endLine": 223,
+        "endChar": 78
+      },
+      "revId": "3e646c3ae0ec3e18c2ae0eec0d363e834bf2d6fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
