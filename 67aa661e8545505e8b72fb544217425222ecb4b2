@@ -285,6 +285,30 @@
       "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6513959c_573caaa9",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-09T19:11:02Z",
+      "side": 1,
+      "message": "Oh, fantastic. What was it then that had to be packed in every fuzzer\u0027s zip? Was that just for clusterfuzz? or?",
+      "parentUuid": "f2e5a83e_e772b2dc",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
