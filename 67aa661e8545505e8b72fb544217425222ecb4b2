@@ -213,6 +213,30 @@
       "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a706bd_ff4ff66d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-12-09T19:01:21Z",
+      "side": 1,
+      "message": "Not exactly, shared libs will be shipped only with fuzzers that depend on it (directly or transitively). For static case, a fuzzer package will carry (1) a static copy if fuzzer directly depends on the lib OR (2) a shared copy if fuzzer depends on the lib transitively.",
+      "parentUuid": "dd9c2867_d5edb4a9",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
