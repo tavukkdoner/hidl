@@ -189,6 +189,30 @@
       "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9c2867_d5edb4a9",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-09T18:34:16Z",
+      "side": 1,
+      "message": "So isn\u0027t it the case that, if a shared lib is used, then a copy of it will be shipped with every fuzzer, but if it is static, it will only be shared with one fuzzer? I don\u0027t see how it doesn\u0027t make a difference.",
+      "parentUuid": "ca9ecf63_b8ab9792",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 15
+      },
+      "revId": "67aa661e8545505e8b72fb544217425222ecb4b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
