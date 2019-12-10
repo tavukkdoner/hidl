@@ -440,7 +440,9 @@ public final class HidlTestJava {
                 ExpectFalse(safeUnion.c().get(i).hasSingleFileDescriptor());
             }
         }
-        {
+        // # ulimit -Hn
+        // 32768
+        for (int j = 0; j < 100000; j++) {
             // SafeUnionNativeHandleWithFdTest
             final String testFileName = "/data/local/tmp/SafeUnionNativeHandleWithFdTest";
             final String[] testStrings = {"This ", "is ", "so ", "much ", "data!\n"};
