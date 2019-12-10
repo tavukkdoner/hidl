@@ -79,8 +79,6 @@ void MemoryType::emitJavaFieldReaderWriter(Formatter& out,
                                            const std::string& offset,
                                            bool isReader) const {
     if (isReader) {
-        out << "try {\n";
-        out.indent();
         out << fieldName
             << " = "
             << parcelName
@@ -88,15 +86,7 @@ void MemoryType::emitJavaFieldReaderWriter(Formatter& out,
 
         out << blobName << ".getFieldHandle(" << offset << "),\n"
             << blobName << ".handle(),\n"
-            << offset
-            << ").dup();\n";
-        out.unindent();
-        out << "} catch (java.io.IOException e) {\n";
-        out.indent();
-        out << "throw new RuntimeException(e);\n";
-        out.unindent();
-        out << "}\n";
-
+            << offset << ");\n";
         return;
     }
 
