@@ -22,6 +22,30 @@
       "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04410644_cd401b12",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-12-13T22:57:59Z",
+      "side": 1,
+      "message": "These should always be dependencies, a depfile only adds additional dependencies.",
+      "parentUuid": "5564ce62_91ce3b20",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
