@@ -94,6 +94,30 @@
       "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b88af4_6b529f7b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-13T23:32:34Z",
+      "side": 1,
+      "message": "I see. I\u0027ll take this change then. Thanks",
+      "parentUuid": "60b3c8bb_9502b844",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
