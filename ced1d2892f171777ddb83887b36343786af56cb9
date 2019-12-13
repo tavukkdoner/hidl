@@ -46,6 +46,30 @@
       "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf6ed56_0c0d7beb",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-13T23:06:36Z",
+      "side": 1,
+      "message": "You can see L746 hidl_interface \u0027srcs\u0027, L224, L276 passing that to here. If something is removed from this list (a source in this case), would you expect the rule to be rerun then?",
+      "parentUuid": "04410644_cd401b12",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "ced1d2892f171777ddb83887b36343786af56cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
