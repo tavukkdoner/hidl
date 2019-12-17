@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "915a843a_5ad6a989",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-12-17T17:31:57Z",
+      "side": 1,
+      "message": "Why isn\u0027t this just a filegroup?",
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5e4d76d_d2ab0ec2",
         "filename": "build/xsd_config_root.go",
         "patchSetId": 1
@@ -18,6 +35,46 @@
         "startChar": 17,
         "endLine": 1,
         "endChar": 21
+      },
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46cb21f_d0967d9c",
+        "filename": "build/xsd_config_root.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-12-17T17:31:57Z",
+      "side": 1,
+      "message": "Use android.Cp instead of writing your own copy rule",
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d992ee_5c0b67ea",
+        "filename": "build/xsd_config_root.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-12-17T17:31:57Z",
+      "side": 1,
+      "message": "This seems extremely hardcoded",
+      "range": {
+        "startLine": 70,
+        "startChar": 69,
+        "endLine": 70,
+        "endChar": 94
       },
       "revId": "47507990f60fdad188296870d11446d1738ffe55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
