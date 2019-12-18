@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "27eec1f3_af655580",
+        "filename": "build/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-18T18:34:41Z",
+      "side": 1,
+      "message": "this should be attached to the existing module type for xsdc module type added in system/tools/xsdc/build/xsdc.go.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5e4d76d_d2ab0ec2",
         "filename": "build/xsd_config_root.go",
         "patchSetId": 1
