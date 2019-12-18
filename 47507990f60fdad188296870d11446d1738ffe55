@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68cb0e5d_9618d674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2019-12-18T03:00:58Z",
+      "side": 1,
+      "message": "Because we have to rename the files when we copy it.\ne.g. copy\nV2.0/audio_effects_conf.xsd --\u003e data/audio_effects_conf_V2_0.xsd\nV4.0/audio_effects_conf.xsd --\u003e data/audio_effects_conf_V4_0.xsd\nV5.0/audio_effects_conf.xsd --\u003e data/audio_effects_conf_V5_0.xsd\nV6.0/audio_effects_conf.xsd --\u003e data/audio_effects_conf_V6_0.xsd",
+      "parentUuid": "915a843a_5ad6a989",
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5e4d76d_d2ab0ec2",
         "filename": "build/xsd_config_root.go",
         "patchSetId": 1
@@ -53,6 +71,24 @@
       "writtenOn": "2019-12-17T17:31:57Z",
       "side": 1,
       "message": "Use android.Cp instead of writing your own copy rule",
+      "revId": "47507990f60fdad188296870d11446d1738ffe55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a725a8e_19888756",
+        "filename": "build/xsd_config_root.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2019-12-18T03:00:58Z",
+      "side": 1,
+      "message": "Yes, we added some genrules in Android.bp to copy them.\ne.g. \nhttps://android-review.googlesource.com/c/platform/hardware/interfaces/+/1186184/5/audio/effect/5.0/xml/Android.bp#8\n\nBut we want to add the copy rules to let us getting xsd_config to give us this for free.\nI think I should move the genrule to the right place.\nhttps://android.googlesource.com/platform/system/tools/xsdc/+/refs/heads/master/build/xsdc.go",
+      "parentUuid": "d46cb21f_d0967d9c",
       "revId": "47507990f60fdad188296870d11446d1738ffe55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
