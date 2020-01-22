@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d637d4_04b0af6b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-01-22T17:28:04Z",
+      "side": 1,
+      "message": "needs to have keymaster right? for deleteAllKeys?",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 43
+      },
+      "revId": "a3cccfe6d15e9eba3f070da7b0d4e13dd79e1436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
