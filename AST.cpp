@@ -376,6 +376,12 @@ status_t AST::checkForwardReferenceRestrictions() const {
 }
 
 bool AST::importFQName(const FQName& fqName) {
+    if (!fqName.valueName().empty()) {
+        std::cerr << "ERROR: must import type, but importing value: " << fqName.string()
+                  << ". Did you mean to use '::' instead of ':'?" << std::endl;
+        return false;
+    }
+
     if (fqName.name().empty()) {
         // import a package
 
