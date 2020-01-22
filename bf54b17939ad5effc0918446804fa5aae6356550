@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f012b4_0025581e",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-01-22T23:23:28Z",
+      "side": 1,
+      "message": "This may have problems since it\u0027s not using the namespace lookup rules, but probably no different than today assuming that all the versions are in the same namespace.",
+      "revId": "bf54b17939ad5effc0918446804fa5aae6356550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1c023c_950c06d2",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-01-22T23:23:28Z",
+      "side": 1,
+      "message": "Instead of using a global, please use a Once() call on the config:\n\nhttps://cs.android.com/android/platform/superproject/+/master:art/build/art.go;l\u003d257",
+      "revId": "bf54b17939ad5effc0918446804fa5aae6356550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
