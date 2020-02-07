@@ -1,0 +1,11 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: Edwin Wong <edwinwong@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Robert Shih <robertshih@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 07 Feb 2020 03:55:06 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1229042
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
