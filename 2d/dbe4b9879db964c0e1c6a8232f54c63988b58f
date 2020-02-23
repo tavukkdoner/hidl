@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Autosubmit+1: Yifan Hong <elsk@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Yifan Hong <elsk@google.com>
+Submitted-at: Sun, 23 Feb 2020 19:25:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1242067
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
