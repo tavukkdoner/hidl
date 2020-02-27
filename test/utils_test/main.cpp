@@ -73,7 +73,7 @@ TEST_F(LibHidlGenUtilsTest, FqInstanceFqNameOnly) {
          {"android.hardware.foo@1.0::IFoo.Type", "@1.0::IFoo.Type", "android.hardware.foo@1.0",
           "IFoo.Type", "Type", "android.hardware.foo@1.0::IFoo.Type:MY_ENUM_VALUE",
           "@1.0::IFoo.Type:MY_ENUM_VALUE", "IFoo.Type:MY_ENUM_VALUE"}) {
-        ASSERT_TRUE(e.setTo(testString));
+        ASSERT_TRUE(e.setTo(testString)) << testString;
         EXPECT_EQ(testString, e.string());
         ASSERT_FALSE(e.hasInstance());
     };
