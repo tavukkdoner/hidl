@@ -20,8 +20,9 @@
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <iostream>
-#include <regex>
+#include <regex>  // FIXME
 #include <sstream>
+#include <stdexcept>
 
 #define RE_COMPONENT    "[a-zA-Z_][a-zA-Z_0-9]*"
 #define RE_PATH         RE_COMPONENT "(?:[.]" RE_COMPONENT ")*"
@@ -83,81 +84,120 @@ bool FQName::isInterfaceName() const {
     return !mName.empty() && mName[0] == 'I' && mName.find('.') == std::string::npos;
 }
 
+static inline bool isAlpha(char a) {
+    return ('a' <= a && a <= 'z') || ('A' <= a && a <= 'Z') || a == '_';
+}
+static inline bool isNumba(char a) {
+    return '0' <= a && a <= '9';
+}
+static inline bool isAlnum(char a) {
+    return isAlpha(a) || isNumba(a);
+}
+
+static bool isIdent(const char* l, const char* end) {
+    if (!(l < end && isAlpha(*l++))) return false;
+    while (l < end && isAlnum(*l)) l++;
+    return l == end;
+}
+
+static bool isPackage(const char* l, const char* end) {
+    if (!(l < end && isAlpha(*l++))) return false;
+    while (l < end && isAlnum(*l)) l++;
+
+    while (l < end) {
+        if (!(l < end && *l++ == '.')) return false;
+        if (!(l < end && isAlpha(*l++))) return false;
+        while (l < end && isAlnum(*l)) l++;
+    }
+    return true;
+}
+
 bool FQName::setTo(const std::string &s) {
-    // android.hardware.foo@1.0::IFoo.Type
-    static const std::regex kRE1("(" RE_PATH ")@(" RE_MAJOR ")[.](" RE_MINOR ")::(" RE_PATH ")");
-    // @1.0::IFoo.Type
-    static const std::regex kRE2("@(" RE_MAJOR ")[.](" RE_MINOR ")::(" RE_PATH ")");
-    // android.hardware.foo@1.0 (for package declaration and whole package import)
-    static const std::regex kRE3("(" RE_PATH ")@(" RE_MAJOR ")[.](" RE_MINOR ")");
-    // IFoo.Type
-    static const std::regex kRE4("(" RE_COMPONENT ")([.]" RE_COMPONENT ")+");
-    // Type (a plain identifier)
-    static const std::regex kRE5("(" RE_COMPONENT ")");
-
-    // android.hardware.foo@1.0::IFoo.Type:MY_ENUM_VALUE
-    static const std::regex kRE6("(" RE_PATH ")@(" RE_MAJOR ")[.](" RE_MINOR ")::(" RE_PATH
-                                 "):(" RE_COMPONENT ")");
-    // @1.0::IFoo.Type:MY_ENUM_VALUE
-    static const std::regex kRE7("@(" RE_MAJOR ")[.](" RE_MINOR ")::(" RE_PATH "):(" RE_COMPONENT
-                                 ")");
-    // IFoo.Type:MY_ENUM_VALUE
-    static const std::regex kRE8("(" RE_PATH "):(" RE_COMPONENT ")");
-
-    bool invalid = false;
     clear();
 
-    std::smatch match;
-    if (std::regex_match(s, match, kRE1)) {
-        CHECK_EQ(match.size(), 5u);
+    const char* l = s.c_str();
+    const char* end = l + s.size();
+    // android.hardware.foo@10.12::IFoo.Type:MY_ENUM_VALUE
+    // S                   ES ES E S        ES            E
+    //
+    // S - start pointer
+    // E - end pointer
 
-        mPackage = match.str(1);
-        invalid |= !parseVersion(match.str(2), match.str(3));
-        mName = match.str(4);
-    } else if (std::regex_match(s, match, kRE2)) {
-        CHECK_EQ(match.size(), 4u);
+    struct StartEnd {
+        const char* start = nullptr;
+        const char* end = nullptr;
 
-        invalid |= !parseVersion(match.str(1), match.str(2));
-        mName = match.str(3);
-    } else if (std::regex_match(s, match, kRE3)) {
-        CHECK_EQ(match.size(), 4u);
+        std::string string() {
+            if (start == nullptr) return std::string();
+            return std::string(start, end - start);
+        }
+    };
+    StartEnd package, major, minor, name, type;
 
-        mPackage = match.str(1);
-        invalid |= !parseVersion(match.str(2), match.str(3));
-    } else if (std::regex_match(s, match, kRE4)) {
-        mName = match.str(0);
-    } else if (std::regex_match(s, match, kRE5)) {
-        mIsIdentifier = true;
-        mName = match.str(0);
-    } else if (std::regex_match(s, match, kRE6)) {
-        CHECK_EQ(match.size(), 6u);
-
-        mPackage = match.str(1);
-        invalid |= !parseVersion(match.str(2), match.str(3));
-        mName = match.str(4);
-        mValueName = match.str(5);
-    } else if (std::regex_match(s, match, kRE7)) {
-        CHECK_EQ(match.size(), 5u);
-
-        invalid |= !parseVersion(match.str(1), match.str(2));
-        mName = match.str(3);
-        mValueName = match.str(4);
-    } else if (std::regex_match(s, match, kRE8)) {
-        CHECK_EQ(match.size(), 3u);
-
-        mName = match.str(1);
-        mValueName = match.str(2);
-    } else {
-        invalid = true;
+    if (l < end && isAlnum(*l)) {
+        package.start = l;
+        while (l < end && (isAlnum(*l) || *l == '.')) l++;
+        package.end = l;
+    }
+    if (l < end && *l == '@') {
+        l++;
+        major.start = l;
+        if (!(l < end && isNumba(*l++))) return false;
+        while (l < end && isNumba(*l)) l++;
+        major.end = l;
+        if (!(l < end && *l++ == '.')) return false;
+        minor.start = l;
+        if (!(l < end && isNumba(*l++))) return false;
+        while (l < end && isNumba(*l)) l++;
+        minor.end = l;
+    }
+    if (l < end && *l == ':') {
+        l++;
+        if (l < end && *l == ':') {
+            l++;
+            name.start = l;
+            while (l < end && (isAlnum(*l) || *l == '.')) l++;
+            name.end = l;
+            if (l < end && *l++ == ':') {
+                type.start = l;
+                while (l < end && isAlnum(*l)) l++;
+                type.end = l;
+            }
+        } else {
+            type.start = l;
+            while (l < end && isAlnum(*l)) l++;
+            type.end = l;
+        }
     }
 
-    // mValueName must go with mName.
+    if (l < end) return false;
+
+    CHECK((major.start == nullptr) == (minor.start == nullptr));
+
+    if (name.start == nullptr && major.start == nullptr) {
+        name.start = package.start;
+        name.end = package.end;
+        package.start = package.end = nullptr;
+    }
+
+    if (package.start != nullptr && !isPackage(package.start, package.end)) return false;
+    if (name.start != nullptr && !isPackage(name.start, name.end)) return false;
+    if (type.start != nullptr && !isIdent(type.start, type.end)) return false;
+
+    mName = name.string();
+    mPackage = package.string();
+    mValueName = type.string();
+
+    if (major.start != nullptr) {
+        CHECK(parseVersion(major.string(), minor.string(), &mMajor, &mMinor));
+    } else if (mPackage.empty() && mValueName.empty() && mName.empty()) {
+        mIsIdentifier = true;
+    }
+
     CHECK(mValueName.empty() || !mName.empty());
+    CHECK(mPackage.empty() || !version().empty());
 
-    // package without version is not allowed.
-    CHECK(invalid || mPackage.empty() || !version().empty());
-
-    return !invalid;
+    return true;
 }
 
 std::string FQName::getRelativeFQName(const FQName& relativeTo) const {
