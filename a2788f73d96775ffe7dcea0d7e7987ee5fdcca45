@@ -22,6 +22,178 @@
       "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eabc759e_f6fafeae",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "bad name; this is \"alpha or underscore\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edbc52fa_7e49672f",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Numba? LOL",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ae0e0cd_e9439dfa",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Can you comment what this function does? It is not very clear to me at the first sight.",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9296c86_be15627e",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Although I appreciate the efficiency of this, it would be much easier to read if it is re-written as:\n\nbool isIdent(string_view s) {\n    return s.size() \u003e 0 \u0026\u0026 isAlpha(s[0]) \u0026\u0026\n           std::all_of(l, end, isAlnum)\n}",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f81dba2_7aa1cfda",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Although I appreciate the efficiency of this, it would be much easier to read if it is re-written as:\n\n    tokens \u003d Split(s, \u0027.\u0027)\n    return std::all_of(tokens.begin(), tokens.end(), \u0026isIdent)\n\n(Assuming that isIdent and isPackage takes a string_view)",
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8132c841_f75393b9",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Isn\u0027t this just a string_view?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31bcb62d_c4716031",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "Didn\u0027t read L129-178; I am assuming it is correct because you have the fuzz tests and unit tests. Still, I think the implementation is too complicated compared to the regex\u0027es.\n\nMaybe it would be easier for a reader if android::base::Split (or re-implement one that returns vector\u003cstring_view\u003e), string::find, std::all_of, etc. are used a bit more?",
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28ab8da1_4fed143f",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-02-29T22:27:53Z",
+      "side": 1,
+      "message": "nit: change this to \"return fail()\". goto\u0027s are discouraged because it may lead to spaghetti code\n\nAlternatively, implement\n\n  std::optional\u003cFQName\u003e FQName::get(const std::string\u0026 s)\n\nand have FQName::setTo and FQName::parse call it (and deprecate setTo and parse)",
+      "range": {
+        "startLine": 180,
+        "startChar": 76,
+        "endLine": 180,
+        "endChar": 86
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
