@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25f7640a_e4314e75",
+        "filename": "test/utils_test/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Meh, the test name wouldn\u0027t be very intelligible, since it must be an identifier, we\u0027d lose \u0027@\u0027 characters etc.\n\nI suppose if it became a problem, we could avoid the assert, so that more errors could be seen from one run.",
+      "parentUuid": "23dfaf96_f97eeeb0",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eabc759e_f6fafeae",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-29T22:27:53Z",
       "side": 1,
       "message": "bad name; this is \"alpha or underscore\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fb75ede_7e321d10",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabc759e_f6fafeae",
       "range": {
         "startLine": 80,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "47cbc175_fc2c5b98",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Too bad about underscore, this beaut is no longer justifiable. :)",
+      "parentUuid": "edbc52fa_7e49672f",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae0e0cd_e9439dfa",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-29T22:27:53Z",
       "side": 1,
       "message": "Can you comment what this function does? It is not very clear to me at the first sight.",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64661638_6ab4b2a2",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae0e0cd_e9439dfa",
       "range": {
         "startLine": 90,
         "startChar": 12,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e680bb08_f1f8ff05",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "I\u0027m doing things in an idiomatic way 😊, more so in the latest patchset.",
+      "parentUuid": "b9296c86_be15627e",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f81dba2_7aa1cfda",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -128,6 +248,24 @@
       "writtenOn": "2020-02-29T22:27:53Z",
       "side": 1,
       "message": "Although I appreciate the efficiency of this, it would be much easier to read if it is re-written as:\n\n    tokens \u003d Split(s, \u0027.\u0027)\n    return std::all_of(tokens.begin(), tokens.end(), \u0026isIdent)\n\n(Assuming that isIdent and isPackage takes a string_view)",
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c408840_4fecaa20",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Rewrote things to avoid reimplementing isIdent\n\nAnyway, the point of this change is to avoid unnecessary allocations.",
+      "parentUuid": "5f81dba2_7aa1cfda",
       "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "3c4b7a73_ecee33d1",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "without the cruft",
+      "parentUuid": "8132c841_f75393b9",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31bcb62d_c4716031",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -174,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "007bf6c7_c90c2711",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "I switched it to be closer to a recursive descent parser.\n\nAnyway, the whole point of this is to avoid unnecessary allocations.",
+      "parentUuid": "31bcb62d_c4716031",
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28ab8da1_4fed143f",
         "filename": "utils/FQName.cpp",
         "patchSetId": 3
@@ -185,6 +365,30 @@
       "writtenOn": "2020-02-29T22:27:53Z",
       "side": 1,
       "message": "nit: change this to \"return fail()\". goto\u0027s are discouraged because it may lead to spaghetti code\n\nAlternatively, implement\n\n  std::optional\u003cFQName\u003e FQName::get(const std::string\u0026 s)\n\nand have FQName::setTo and FQName::parse call it (and deprecate setTo and parse)",
+      "range": {
+        "startLine": 180,
+        "startChar": 76,
+        "endLine": 180,
+        "endChar": 86
+      },
+      "revId": "a2788f73d96775ffe7dcea0d7e7987ee5fdcca45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9d4cfb0_67aebbaf",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-05T18:57:32Z",
+      "side": 1,
+      "message": "Someone could add bad goto usage regardless of whether there is okay usage here.",
+      "parentUuid": "28ab8da1_4fed143f",
       "range": {
         "startLine": 180,
         "startChar": 76,
