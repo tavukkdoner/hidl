@@ -22,6 +22,30 @@
       "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23a8a64_3c19635b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1559553
+      },
+      "writtenOn": "2020-03-11T20:19:45Z",
+      "side": 1,
+      "message": "We\u0027ve found bugs, but until we have infrastructure in place to get the stack traces from the HAL service we can\u0027t do anything with them.",
+      "parentUuid": "62b8a1db_704239ea",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
