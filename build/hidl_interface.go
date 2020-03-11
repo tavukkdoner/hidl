@@ -971,12 +971,7 @@ var fuzzerPackageNameBlacklist = []string{
 }
 
 func isFuzzerEnabled(name string) bool {
-	for _, pkgname := range fuzzerPackageNameBlacklist {
-		if strings.HasPrefix(name, pkgname) {
-			return false
-		}
-	}
-	return true
+	return false
 }
 
 // TODO(b/126383715): centralize this logic/support filtering in core VTS build
