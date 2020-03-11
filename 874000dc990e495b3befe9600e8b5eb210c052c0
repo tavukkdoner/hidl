@@ -118,6 +118,29 @@
       "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa06ef55_104d465a",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2020-03-11T22:46:16Z",
+      "side": 1,
+      "message": "Please leave a TODO + bug number.",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 13
+      },
+      "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
