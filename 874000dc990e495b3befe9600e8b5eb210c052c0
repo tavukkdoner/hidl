@@ -46,6 +46,30 @@
       "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c446853c_12821c18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-11T20:21:47Z",
+      "side": 1,
+      "message": "Aren\u0027t the stack traces in logcat, which we should be capturing and reporting anyway?",
+      "parentUuid": "c23a8a64_3c19635b",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "874000dc990e495b3befe9600e8b5eb210c052c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
