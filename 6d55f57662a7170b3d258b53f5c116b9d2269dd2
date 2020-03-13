@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07129139_e7e369c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-13T20:30:57Z",
+      "side": 1,
+      "message": "so that libvintf can use the types here, w/o using the ::all function? does it need to?",
+      "revId": "6d55f57662a7170b3d258b53f5c116b9d2269dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
