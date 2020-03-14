@@ -16,6 +16,24 @@
       "revId": "6d55f57662a7170b3d258b53f5c116b9d2269dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1b94cf_66509720",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-03-14T02:21:50Z",
+      "side": 1,
+      "message": "So that I don\u0027t have to link to libhidlmetadata at all from libvintf.\n\nI could also link to libhidlmetadata statically, but that can\u0027t prevent someone add a call to all() in the future.\n\nOnly host tools and tests link to libhidlmetadata because it is big.",
+      "parentUuid": "07129139_e7e369c6",
+      "revId": "6d55f57662a7170b3d258b53f5c116b9d2269dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
