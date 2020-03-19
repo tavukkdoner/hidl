@@ -71,16 +71,18 @@ std::vector<const Method*> AidlHelper::getUserDefinedMethods(const Interface& in
     return methods;
 }
 
+// Represents method which is overriding another method.
+// e.g. if this is 'foo_1_4'
 struct MethodWithVersion {
-    size_t major;
-    size_t minor;
-    const Method* method;
-    std::string name;
+    size_t major;          // 1
+    size_t minor;          // 4
+    const Method* method;  // HIDL method object representing foo_1_4
+    std::string name;      // foo
 };
 
 static void pushVersionedMethodOntoMap(MethodWithVersion versionedMethod,
                                        std::map<std::string, MethodWithVersion>* map,
-                                       std::vector<const MethodWithVersion*>* ignored) {
+                                       std::vector<const MethodWithVersion>* ignored) {
     const Method* method = versionedMethod.method;
     std::string name = method->name();
     size_t underscore = name.find('_');
@@ -108,12 +110,12 @@ static void pushVersionedMethodOntoMap(MethodWithVersion versionedMethod,
         if ((current->major > versionedMethod.major) ||
             (current->major == versionedMethod.major && current->minor > versionedMethod.minor)) {
             // ignoring versionedMethod
-            ignored->push_back(&versionedMethod);
+            ignored->push_back(versionedMethod);
             return;
         }
 
         // Either current.major < versioned.major OR versioned.minor >= current.minor
-        ignored->push_back(current);
+        ignored->push_back(*current);
         *current = std::move(versionedMethod);
     }
 }
@@ -158,7 +160,7 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
         }
 
         std::map<std::string, MethodWithVersion> methodMap;
-        std::vector<const MethodWithVersion*> ignoredMethods;
+        std::vector<const MethodWithVersion> ignoredMethods;
         std::vector<std::string> methodNames;
         std::vector<const Interface*> typeChain = interface.typeChain();
         for (auto iface = typeChain.rbegin(); iface != typeChain.rend(); ++iface) {
@@ -167,25 +169,27 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
                         {(*iface)->fqName().getPackageMajorVersion(),
                          (*iface)->fqName().getPackageMinorVersion(), method, method->name()},
                         &methodMap, &ignoredMethods);
-                methodNames.push_back(method->name());
             }
         }
 
         std::set<std::string> ignoredMethodNames;
         out.join(ignoredMethods.begin(), ignoredMethods.end(), "\n",
-                 [&](const MethodWithVersion* versionedMethod) {
-                     out << "// Ignoring method " << versionedMethod->method->name() << " from "
-                         << versionedMethod->major << "." << versionedMethod->minor
+                 [&](const MethodWithVersion& versionedMethod) {
+                     out << "// Ignoring method " << versionedMethod.method->name() << " from "
+                         << versionedMethod.major << "." << versionedMethod.minor
                          << "::" << getAidlName(interface.fqName())
                          << " since a newer alternative is available.";
-                     ignoredMethodNames.insert(versionedMethod->method->name());
+                     ignoredMethodNames.insert(versionedMethod.method->name());
                  });
         if (!ignoredMethods.empty()) out << "\n\n";
 
+        for (auto pair : methodMap) {
+            methodNames.push_back(pair.first);
+        }
         out.join(methodNames.begin(), methodNames.end(), "\n", [&](const std::string& name) {
             const Method* method = methodMap[name].method;
             if (method == nullptr) {
-                CHECK(ignoredMethodNames.count(name) == 1);
+                CHECK(ignoredMethodNames.count(name) == 1) << name;
                 return;
             }
 
