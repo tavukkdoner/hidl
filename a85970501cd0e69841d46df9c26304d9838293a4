@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47440854_c1059584",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T21:19:14Z",
+      "side": 1,
+      "message": "you ran this, then ran the hidl2aidl command right (or set this option when you build the test here)?",
+      "range": {
+        "startLine": 18,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 90
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e611bf_02999811",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T21:19:14Z",
+      "side": 1,
+      "message": "nit: prefer C++17:\n\nfor (const auto\u0026 [semanticName1, semanticName2] : methodMap) {...}",
+      "range": {
+        "startLine": 186,
+        "startChar": 18,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f415512d_71a6de38",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T21:19:14Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 186,
+        "startChar": 13,
+        "endLine": 186,
+        "endChar": 17
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea7e06f_adeb85a4",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T21:19:14Z",
+      "side": 1,
+      "message": "why move this? seems it was fine on L170?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 9
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
