@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b248371_5347ef50",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:49:17Z",
+      "side": 1,
+      "message": "nit: baseName (see longer comment below)",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6e86b5_ad24f223",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:49:17Z",
+      "side": 1,
+      "message": "nit: some naming suggestions as well.\n\nWe should indicate the key and value in the name, some formats are common:\n- key2value (fun, given the name of the transpiler)\n- keyToValue\n- valueForKey (please do not add value4Key)\n\nThe key is consistency.\n\nI would say \u0027acceptedMethodMap\u0027 is named teleologically, and we should avoid this in general.\n\nAlso, it\u0027s important to think in this context, there are two types of names:\n- baseName: \u0027foo\u0027 in \u0027foo_1_4\u0027\n- rawName: \u0027foo_1_4\u0027\n\nSince we have two types of names here, \u0027name\u0027 isn\u0027t clear, so we should distinguish them. Of course, I\u0027m suggesting these, but if you prefer something over base/raw, I\u0027m fine with anything.\n\nSo, curious what you think of:\nacceptedMethodMap -\u003e latestMethodForBaseName",
+      "range": {
+        "startLine": 84,
+        "startChar": 81,
+        "endLine": 84,
+        "endChar": 98
+      },
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff77d944_223e9625",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:49:17Z",
+      "side": 1,
+      "message": "nit: e.g. supersededMethods",
+      "range": {
+        "startLine": 85,
+        "startChar": 77,
+        "endLine": 85,
+        "endChar": 84
+      },
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34f2bd30_9ff8716c",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 4
@@ -46,6 +115,29 @@
       "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0fd5776d_1e1a5434",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:49:17Z",
+      "side": 1,
+      "message": "nit: e.g. baseName",
+      "range": {
+        "startLine": 186,
+        "startChar": 40,
+        "endLine": 186,
+        "endChar": 44
+      },
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
