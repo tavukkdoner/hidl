@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8593bcb1_16eb13c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-03-20T23:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efba618_6f668689",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47440854_c1059584",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0041404c_ffdd4698",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-03-20T23:27:00Z",
+      "side": 1,
+      "message": "Yes. I updated the line.",
+      "parentUuid": "47440854_c1059584",
+      "range": {
+        "startLine": 18,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 90
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "f2d889ae_0043882f",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-03-20T23:27:00Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "f415512d_71a6de38",
+      "range": {
+        "startLine": 186,
+        "startChar": 13,
+        "endLine": 186,
+        "endChar": 17
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d20ab47c_3f21eb61",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-03-20T23:27:00Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "73e611bf_02999811",
+      "range": {
+        "startLine": 186,
+        "startChar": 18,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ea7e06f_adeb85a4",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8de00e0_13a9635c",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-03-20T23:27:00Z",
+      "side": 1,
+      "message": "It was adding all the raw names with the versions(method-\u003ename()) up there, which is not what we want. It was working before because the bug was causing the wrong methods to show up as ignored.",
+      "parentUuid": "7ea7e06f_adeb85a4",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 9
+      },
+      "revId": "a85970501cd0e69841d46df9c26304d9838293a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
