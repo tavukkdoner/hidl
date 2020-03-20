@@ -22,6 +22,47 @@
       "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccf6621_9845dfe1",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:35:42Z",
+      "side": 1,
+      "message": "Yet another pitfall of internal iteration 😊",
+      "parentUuid": "34f2bd30_9ff8716c",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 186,
+        "endChar": 64
+      },
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9502f0be_1f285569",
+        "filename": "hidl2aidl/test/1.2/IFoo.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-20T23:35:42Z",
+      "side": 1,
+      "message": "prefer to add TODO or TODO(b/*) if you want to go ahead and merge this",
+      "revId": "fb80a563077b221de9df29088cd0331dedef8bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
