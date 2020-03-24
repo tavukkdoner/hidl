@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd9b83e4_3b3dc665",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-24T23:58:07Z",
+      "side": 1,
+      "message": "btw spivack, I think this is used in HIDL b/c we don\u0027t want to accidentally start the HAL. tryGetService won\u0027t work as an equivalent to checkService here (...), and this must have been why it got copied to AIDL.",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 40
+      },
+      "revId": "d26f4f8e4d0273cda4733cbb251118ae0e0ce474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaf3651d_d5ac155b",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-24T23:58:07Z",
+      "side": 1,
+      "message": "this only tests one interface. will add a second interface in another patch",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "d26f4f8e4d0273cda4733cbb251118ae0e0ce474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
