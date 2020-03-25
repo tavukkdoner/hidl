@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6d46008_f4ae84ae",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1525136
+      },
+      "writtenOn": "2020-03-25T00:26:09Z",
+      "side": 1,
+      "message": "Yeah, I remember seeing this and thinking \"That\u0027s a clever way to check on the service without accidentally starting it\" and then copying it while somehow forgetting that I had added a function that would make it unnecessary.",
+      "parentUuid": "cd9b83e4_3b3dc665",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 40
+      },
+      "revId": "d26f4f8e4d0273cda4733cbb251118ae0e0ce474",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaf3651d_d5ac155b",
         "filename": "test/lazy_test/hidl_lazy_test.cpp",
         "patchSetId": 1
