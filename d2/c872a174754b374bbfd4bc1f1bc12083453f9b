@@ -1,0 +1,8 @@
+Code-Review+2: Devin Moore <devinmoore@google.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Steven Moreland <smoreland@google.com>
+Submitted-at: Mon, 06 Apr 2020 18:37:28 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1278728
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
