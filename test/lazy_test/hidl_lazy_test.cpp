@@ -64,9 +64,9 @@ class HidlLazyTest : public ::testing::Test {
         }
     }
 
-    static constexpr size_t SHUTDOWN_WAIT_TIME = 10;
+    static constexpr size_t SHUTDOWN_WAIT_TIME = 1;
     void TearDown() override {
-        std::cout << "Waiting " << SHUTDOWN_WAIT_TIME << " seconds before checking that the "
+        std::cout << "Waiting " << SHUTDOWN_WAIT_TIME << " useconds before checking that the "
                   << "service has shut down." << std::endl;
         IPCThreadState::self()->flushCommands();
         sleep(SHUTDOWN_WAIT_TIME);
@@ -92,10 +92,36 @@ class HidlLazyTest : public ::testing::Test {
     }
 };
 
-static constexpr size_t NUM_IMMEDIATE_GET_UNGETS = 100;
+static constexpr size_t NUM_IMMEDIATE_GET_UNGETS = 1000;
 TEST_F(HidlLazyTest, GetUnget) {
     for (size_t i = 0; i < NUM_IMMEDIATE_GET_UNGETS; i++) {
+        std::cout << "Getting time " << i << std::endl;
         IPCThreadState::self()->flushCommands();
+        for (const auto& instance : gInstances) {
+            sp<IBase> hal = getHal(instance);
+            ASSERT_NE(hal.get(), nullptr);
+            EXPECT_TRUE(hal->ping().isOk());
+        }
+    }
+}
+
+TEST_F(HidlLazyTest, GetUnget2) {
+    for (size_t i = 0; i < NUM_IMMEDIATE_GET_UNGETS; i++) {
+        std::cout << "Getting time " << i << std::endl;
+        for (const auto& instance : gInstances) {
+            sp<IBase> hal = getHal(instance);
+        IPCThreadState::self()->flushCommands();
+            ASSERT_NE(hal.get(), nullptr);
+            EXPECT_TRUE(hal->ping().isOk());
+        }
+    }
+}
+
+TEST_F(HidlLazyTest, GetUnget3) {
+    for (size_t i = 0; i < NUM_IMMEDIATE_GET_UNGETS; i++) {
+        std::cout << "Getting time " << i << std::endl;
+        IPCThreadState::self()->flushCommands();
+        usleep(75000 + (size_t)(rand() % 50000)); // !!!
         for (const auto& instance : gInstances) {
             sp<IBase> hal = getHal(instance);
             ASSERT_NE(hal.get(), nullptr);
@@ -121,17 +147,18 @@ static void testWithTimes(const std::vector<size_t>& waitTimes, const FqInstance
         IPCThreadState::self()->flushCommands();
         std::cout << "Thread for " << instance.string() << " waiting " << sleepTime
                   << " while not holding HAL." << std::endl;
-        sleep(sleepTime);
+        usleep(sleepTime);
         sp<IBase> hal = getHal(instance);
         ASSERT_NE(hal.get(), nullptr);
         ASSERT_TRUE(hal->ping().isOk());
     }
 }
 
-static constexpr size_t NUM_TIMES_GET_UNGET = 5;
-static constexpr size_t MAX_WAITING_DURATION = 10;
+static constexpr size_t NUM_TIMES_GET_UNGET = 500;
+static constexpr size_t MAX_WAITING_DURATION = 50000;
 static constexpr size_t NUM_CONCURRENT_THREADS = 5;
 TEST_F(HidlLazyTest, GetWithWaitConcurrent) {
+  GTEST_SKIP()<< "TEMP";
     std::vector<std::vector<size_t>> threadWaitTimes(NUM_CONCURRENT_THREADS);
 
     for (size_t i = 0; i < threadWaitTimes.size(); i++) {
