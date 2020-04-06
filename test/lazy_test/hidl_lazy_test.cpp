@@ -64,12 +64,12 @@ class HidlLazyTest : public ::testing::Test {
         }
     }
 
-    static constexpr size_t SHUTDOWN_WAIT_TIME = 10;
+    static constexpr size_t SHUTDOWN_WAIT_TIME = 2000;
     void TearDown() override {
-        std::cout << "Waiting " << SHUTDOWN_WAIT_TIME << " seconds before checking that the "
+        std::cout << "Waiting " << SHUTDOWN_WAIT_TIME << " useconds before checking that the "
                   << "service has shut down." << std::endl;
         IPCThreadState::self()->flushCommands();
-        sleep(SHUTDOWN_WAIT_TIME);
+        usleep(SHUTDOWN_WAIT_TIME);
         for (const auto& instance : gInstances) {
             ASSERT_FALSE(isServiceRunning(instance))
                     << "Service failed to shutdown " << instance.string();
@@ -95,6 +95,7 @@ class HidlLazyTest : public ::testing::Test {
 static constexpr size_t NUM_IMMEDIATE_GET_UNGETS = 100;
 TEST_F(HidlLazyTest, GetUnget) {
     for (size_t i = 0; i < NUM_IMMEDIATE_GET_UNGETS; i++) {
+        std::cout << "Getting time " << i << std::endl;
         IPCThreadState::self()->flushCommands();
         for (const auto& instance : gInstances) {
             sp<IBase> hal = getHal(instance);
@@ -121,15 +122,15 @@ static void testWithTimes(const std::vector<size_t>& waitTimes, const FqInstance
         IPCThreadState::self()->flushCommands();
         std::cout << "Thread for " << instance.string() << " waiting " << sleepTime
                   << " while not holding HAL." << std::endl;
-        sleep(sleepTime);
+        usleep(sleepTime);
         sp<IBase> hal = getHal(instance);
         ASSERT_NE(hal.get(), nullptr);
         ASSERT_TRUE(hal->ping().isOk());
     }
 }
 
-static constexpr size_t NUM_TIMES_GET_UNGET = 5;
-static constexpr size_t MAX_WAITING_DURATION = 10;
+static constexpr size_t NUM_TIMES_GET_UNGET = 5000;
+static constexpr size_t MAX_WAITING_DURATION = 5000;
 static constexpr size_t NUM_CONCURRENT_THREADS = 5;
 TEST_F(HidlLazyTest, GetWithWaitConcurrent) {
     std::vector<std::vector<size_t>> threadWaitTimes(NUM_CONCURRENT_THREADS);
