@@ -80,6 +80,14 @@ struct MethodWithVersion {
     std::string baseName;  // foo
 };
 
+// Represents NamedType which is overriding another NamedType.
+// e.g. if this is 'BigStruct' from 1.4@IFoo
+struct NamedTypeWithVersion {
+    size_t major;           // 1
+    size_t minor;           // 4
+    const NamedType* type;  // HIDL type object representing BigStruct
+};
+
 static void pushVersionedMethodOntoMap(
         MethodWithVersion versionedMethod,
         std::map<std::string, MethodWithVersion>* latestMethodForBaseName,
@@ -120,6 +128,28 @@ static void pushVersionedMethodOntoMap(
     }
 }
 
+static void pushNamedTypeOntoMap(NamedTypeWithVersion versionedType,
+                                 std::map<std::string, NamedTypeWithVersion>* latestNamedType,
+                                 std::vector<NamedTypeWithVersion>* supersededNamedTypes) {
+    // attempt to push name onto latestNamedType
+    auto [it, inserted] = latestNamedType->emplace(
+            AidlHelper::getAidlName(versionedType.type->fqName()), versionedType);
+    if (!inserted) {
+        auto* current = &it->second;
+
+        // NamedType in latestNamedType is more recent
+        if ((current->major > versionedType.major) ||
+            (current->major == versionedType.major && current->minor > versionedType.minor)) {
+            supersededNamedTypes->push_back(versionedType);
+            return;
+        }
+
+        // Either current.major < versioned.major OR versioned.minor >= current.minor
+        supersededNamedTypes->push_back(*current);
+        *current = std::move(versionedType);
+    }
+}
+
 struct ResultTransformation {
     enum class TransformType {
         MOVED,    // Moved to the front of the method name
@@ -141,10 +171,6 @@ static bool shouldWarnStatusType(const std::string& typeName) {
 }
 
 void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordinator) {
-    for (const NamedType* type : interface.getSubTypes()) {
-        emitAidl(*type, coordinator);
-    }
-
     Formatter out = getFileWithHeader(interface, coordinator);
 
     interface.emitDocComment(out);
@@ -155,11 +181,10 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
 
     out << "interface " << getAidlName(interface.fqName()) << " ";
     out.block([&] {
-        for (const NamedType* type : interface.getSubTypes()) {
-            emitAidl(*type, coordinator);
-        }
-
+        std::map<std::string, NamedTypeWithVersion> latestTypeForBaseName;
+        std::vector<NamedTypeWithVersion> supersededNamedTypes;
         std::map<std::string, MethodWithVersion> latestMethodForBaseName;
+        // TODO Why does this work with const, but supersededNamedTypes doesn't..
         std::vector<const MethodWithVersion> supersededMethods;
         std::vector<const Interface*> typeChain = interface.typeChain();
         for (auto iface = typeChain.rbegin(); iface != typeChain.rend(); ++iface) {
@@ -169,8 +194,29 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
                          (*iface)->fqName().getPackageMinorVersion(), method, method->name()},
                         &latestMethodForBaseName, &supersededMethods);
             }
+            // Types from other interfaces will be handled while those interfaces
+            // are being emitted.
+            if ((*iface)->getBaseName() != interface.getBaseName()) {
+                continue;
+            }
+            for (const NamedType* type : (*iface)->getSubTypes()) {
+                pushNamedTypeOntoMap({(*iface)->fqName().getPackageMajorVersion(),
+                                      (*iface)->fqName().getPackageMinorVersion(), type},
+                                     &latestTypeForBaseName, &supersededNamedTypes);
+            }
         }
 
+        // Add comment for superseded types
+        out.join(supersededNamedTypes.begin(), supersededNamedTypes.end(), "\n",
+                 [&](const NamedTypeWithVersion& versionedType) {
+                     out << "// Ignoring type " << getAidlName(versionedType.type->fqName())
+                         << " from " << versionedType.major << "." << versionedType.minor
+                         << "::" << getAidlName(interface.fqName())
+                         << " since a newer alternative is available.";
+                 });
+        if (!supersededNamedTypes.empty()) out << "\n\n";
+
+        // Add comment for superseded methods
         out.join(supersededMethods.begin(), supersededMethods.end(), "\n",
                  [&](const MethodWithVersion& versionedMethod) {
                      out << "// Ignoring method " << versionedMethod.method->name() << " from "
@@ -180,6 +226,12 @@ void AidlHelper::emitAidl(const Interface& interface, const Coordinator& coordin
                  });
         if (!supersededMethods.empty()) out << "\n\n";
 
+        // Emit latest types defined for this interface only
+        for (auto const& [name, typeWithVersion] : latestTypeForBaseName) {
+            emitAidl(*typeWithVersion.type, coordinator);
+        }
+
+        // Emit latest methods defined for this interface
         out.join(latestMethodForBaseName.begin(), latestMethodForBaseName.end(), "\n",
                  [&](const std::pair<std::string, MethodWithVersion>& methodPair) {
                      const Method* method = methodPair.second.method;
