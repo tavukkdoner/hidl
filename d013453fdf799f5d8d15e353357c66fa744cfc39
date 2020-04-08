@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad25494_ea63020c",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-08T19:04:37Z",
+      "side": 1,
+      "message": "because of this, this change should be a no-op. The fact that it does something, maybe there is another problem. What were you seeing?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "d013453fdf799f5d8d15e353357c66fa744cfc39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
