@@ -22,6 +22,30 @@
       "revId": "d013453fdf799f5d8d15e353357c66fa744cfc39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7944cd2c_1ef20faa",
+        "filename": "utils/FQName.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-08T19:26:09Z",
+      "side": 1,
+      "message": "Hah, this was just me overlooking some other changes had :) Nevermind!",
+      "parentUuid": "0ad25494_ea63020c",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "d013453fdf799f5d8d15e353357c66fa744cfc39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
