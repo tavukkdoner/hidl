@@ -48,7 +48,7 @@ struct Interface : public Scope {
 
     bool isElidableType() const override;
     bool isInterface() const override;
-    bool isIBase() const { return fqName() == gIBaseFqName; }
+    bool isIBase() const { return fqName().string() == gIBaseFqName.string(); }
     std::string typeName() const override;
 
     const Interface* superType() const;
