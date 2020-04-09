@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acc5277_3252ca4e",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-09T00:35:07Z",
+      "side": 1,
+      "message": "as you mentioned offline, I like the idea of this being templatized.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac73e81d_d2071377",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-09T00:35:07Z",
+      "side": 1,
+      "message": "nit: can be Node or NODE, for instance, if you wanted",
+      "range": {
+        "startLine": 111,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1c514b5_f823060c",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-09T00:35:07Z",
+      "side": 1,
+      "message": "const T\u0026 (mistake in original?) Of course, we are not really concerned about the extra memory for this tool. The main benefit is probably consistency, and avoiding accidentally modifying this.",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91cdc759_6821b8c9",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-09T00:35:07Z",
+      "side": 1,
+      "message": "what happens if we are doing emitAidl on @1.0::IFoo and then emitAidl runs on @1.1::IFoo after? Or are we guaranteed that it runs on the latest interface?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 83
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b267052_2c3294ef",
+        "filename": "hidl2aidl/test/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-09T00:35:07Z",
+      "side": 1,
+      "message": "format",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
