@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8a202b5_5598b1df",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-09T19:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acc5277_3252ca4e",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac73e81d_d2071377",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-09T00:35:07Z",
       "side": 1,
       "message": "nit: can be Node or NODE, for instance, if you wanted",
+      "range": {
+        "startLine": 111,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16261ada_9a3c0dd5",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-09T19:12:33Z",
+      "side": 1,
+      "message": "Agreed, that\u0027s more descriptive.",
+      "parentUuid": "ac73e81d_d2071377",
       "range": {
         "startLine": 111,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4aea2479_07d567ad",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-09T19:12:33Z",
+      "side": 1,
+      "message": "Consistency and preventing accidents sounds worthwhile! Done.",
+      "parentUuid": "c1c514b5_f823060c",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91cdc759_6821b8c9",
         "filename": "hidl2aidl/AidlInterface.cpp",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "264757b7_48d488e0",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-09T19:12:33Z",
+      "side": 1,
+      "message": "We only get here with the latest interface as far as I can tell.\nWe remove the previous minor versions from the target list here: https://source.corp.google.com/android/system/tools/hidl/hidl2aidl/main.cpp;rcl\u003de553238581a885b96cf588400889a8dfc2b4488a;l\u003d217\nThen we call into emitAidl on those latest minor versions in the target list here: https://source.corp.google.com/android/system/tools/hidl/hidl2aidl/main.cpp;rcl\u003de553238581a885b96cf588400889a8dfc2b4488a;l\u003d280",
+      "parentUuid": "91cdc759_6821b8c9",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 83
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b267052_2c3294ef",
         "filename": "hidl2aidl/test/1.0/IFoo.hal",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54427456_2dea7c0d",
+        "filename": "hidl2aidl/test/1.0/IFoo.hal",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-04-09T19:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b267052_2c3294ef",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "97b22b3b777496851a7359e9a8ce67d5e6de6405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
