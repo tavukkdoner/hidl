@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec61b79c_7b33a984",
+        "filename": "test/vendor/1.0/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-14T18:54:33Z",
+      "side": 1,
+      "message": "it seems that this doesn\u0027t check dependencies, but if the library is used in an APEX, it\u0027ll fail because the dependencies of this module (android.hardware.tests.baz-V1.0-java and android.hidl.base-V1.0-java) aren\u0027t apex available.\n\nDo you know why that is?\n\nSo, I\u0027m thinking about checking this somewhere else. Any suggestion? Adding an APEX here seems to be too much work, since it requires update in system/sepolicy as well.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "32a2b4c7d336b412b25f7a45903a76feb0f3fce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
