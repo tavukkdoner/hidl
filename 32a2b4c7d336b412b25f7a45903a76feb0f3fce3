@@ -22,6 +22,30 @@
       "revId": "32a2b4c7d336b412b25f7a45903a76feb0f3fce3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e240024_235818c8",
+        "filename": "test/vendor/1.0/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-04-15T20:48:57Z",
+      "side": 1,
+      "message": "well, I won\u0027t add any other check, since base-V1.0 is already allowed in APEX where we have HIDL now, so it won\u0027t run into the same restriction that this does. -\u003e b/154149350 to continue conversation",
+      "parentUuid": "ec61b79c_7b33a984",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "32a2b4c7d336b412b25f7a45903a76feb0f3fce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
