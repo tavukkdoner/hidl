@@ -28,6 +28,14 @@ cc_defaults {
     },
 }
 
+cc_test {
+    name: "make_sure_random_numbers_are_big",
+    srcs: [
+        "make_sure_random_numbers_are_big.cpp",
+    ],
+    test_suites: ["general-tests"],
+}
+
 // This configuration is inherited by all hidl-gen-generated modules.
 cc_defaults {
     name: "hidl-module-defaults",
