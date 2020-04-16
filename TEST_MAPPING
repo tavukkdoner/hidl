@@ -17,6 +17,9 @@
     },
     {
       "name": "hidl_lazy_test"
+    },
+    {
+      "name": "make_sure_random_numbers_are_big"
     }
   ]
 }
