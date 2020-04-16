@@ -21,6 +21,9 @@
     {
       "name": "hidl_metadata_test",
       "host": true
+    },
+    {
+      "name": "make_sure_random_numbers_are_big"
     }
   ]
 }
