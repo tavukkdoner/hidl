@@ -83,6 +83,7 @@ void emitGetService(
                 "available, this will throw NoSuchElementException.",
                 HIDL_LOCATION_HERE)
                 .emit(out);
+        out << "@Deprecated\n";
     }
     out << "public static "
         << ifaceName
