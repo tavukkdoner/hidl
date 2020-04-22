@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6849f973_7931c6eb",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-04-22T22:36:32Z",
+      "side": 1,
+      "message": "Add\n\n  \"@deprecated Use ... instead.\"",
+      "revId": "a7be9f28259c95d1c6f38ffbd579bf331ce27509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5724150e_2107ac7f",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-04-22T22:36:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "a7be9f28259c95d1c6f38ffbd579bf331ce27509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07846994_1abba534",
+        "filename": "generateJava.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-04-22T22:36:32Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "a7be9f28259c95d1c6f38ffbd579bf331ce27509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
