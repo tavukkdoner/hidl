@@ -78,11 +78,12 @@ void emitGetService(
                 .emit(out);
     } else {
         DocComment(
-                "Warning: this will not wait for the interface to come up if it hasn't yet\n"
-                "started. See getService(String,boolean) instead. If this service is not\n"
-                "available, this will throw NoSuchElementException.",
+                "If this service is not available, this will throw NoSuchElementException.\n\n"
+                "@deprecated this will not wait for the interface to come up if it hasn't yet\n"
+                "    started. See getService(String,boolean) instead.\n",
                 HIDL_LOCATION_HERE)
                 .emit(out);
+        out << "@Deprecated\n";
     }
     out << "public static "
         << ifaceName
@@ -107,10 +108,12 @@ void emitGetService(
         DocComment("Calls getService(\"default\",retry).", HIDL_LOCATION_HERE).emit(out);
     } else {
         DocComment(
-                "Warning: this will not wait for the interface to come up if it hasn't yet "
-                "started. See getService(String,boolean) instead.",
+                "If this service is not available, this will throw NoSuchElementException.\n\n"
+                "@deprecated this will not wait for the interface to come up if it hasn't yet\n"
+                "    started. See getService(boolean) instead.\n",
                 HIDL_LOCATION_HERE)
                 .emit(out);
+        out << "@Deprecated\n";
     }
     out << "public static "
         << ifaceName
