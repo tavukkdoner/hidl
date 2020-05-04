@@ -24,6 +24,7 @@ struct Outer {
 
 struct OverrideMe {
     uint8_t a;
+    uint8_t b;
 };
 
 struct OnlyIn10 {
