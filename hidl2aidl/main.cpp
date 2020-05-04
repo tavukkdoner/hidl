@@ -266,6 +266,8 @@ int main(int argc, char** argv) {
         namedTypesInPackage.erase(endNamedTypes, namedTypesInPackage.end());
 
         for (const NamedType* namedType : namedTypesInPackage) {
+            // Expand the older versions of types referenced by this one.
+            AidlHelper::expandOlderTypes(*namedType, coordinator);
             AidlHelper::emitAidl(*namedType, coordinator);
         }
 
