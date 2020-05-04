@@ -23,6 +23,11 @@
 
 namespace android {
 
+struct ProcessedCompoundType {
+    std::map<const std::string, const NamedReference<Type>*> fields;
+    std::set<const NamedType*> subTypes;
+};
+
 static void emitConversionNotes(Formatter& out, const NamedType& namedType) {
     out << "// This is the HIDL definition of " << namedType.fqName().string() << "\n";
     out.pushLinePrefix("// ");
@@ -56,17 +61,69 @@ static void emitEnumAidlDefinition(Formatter& out, const EnumType& enumType) {
     });
 }
 
+void processCompoundType(const CompoundType& compoundType, ProcessedCompoundType& processedType) {
+    const NamedReference<Type>* olderVersion = nullptr;
+    // Gather all of the subtypes defined in this type
+    for (const NamedType* subType : compoundType.getSubTypes()) {
+        processedType.subTypes.insert(subType);
+    }
+    for (const NamedReference<Type>* field : compoundType.getFields()) {
+        // Check for references to an older version of itself
+        if (AidlHelper::getAidlType(*field->get(), compoundType.fqName()) ==
+            compoundType.fqName().name()) {
+            olderVersion = field;
+        } else {
+            // Duplicate names will be dropped. Only the latest will remain
+            processedType.fields.insert(
+                    std::pair<std::string, const NamedReference<Type>*>(field->name(), field));
+        }
+    }
+    if (olderVersion) {
+        processCompoundType(static_cast<const CompoundType&>(*olderVersion->get()), processedType);
+    }
+}
+
 static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& compoundType,
                                            const Coordinator& coordinator) {
-    for (const NamedType* namedType : compoundType.getSubTypes()) {
+    // Get all of the subtypes and fields from this type and any older versions
+    // that it references.
+    ProcessedCompoundType processedType;
+    processCompoundType(compoundType, processedType);
+
+    // Emit all of the subtypes
+    for (const NamedType* namedType : processedType.subTypes) {
         AidlHelper::emitAidl(*namedType, coordinator);
+    }
+
+    // Add all of the necessary imports for types that were found in older versions and missed
+    // when emitting the file header.
+    std::set<std::string> imports;
+    const std::vector<const NamedReference<Type>*>& latestFields = compoundType.getFields();
+    const std::vector<NamedType*>& latestSubTypes = compoundType.getSubTypes();
+    for (auto const& [name, field] : processedType.fields) {
+        if (std::find(latestFields.begin(), latestFields.end(), field) == latestFields.end()) {
+            AidlHelper::importLocallyReferencedType(*field->get(), &imports);
+        }
+    }
+    for (const NamedType* subType : processedType.subTypes) {
+        if (std::find(latestSubTypes.begin(), latestSubTypes.end(), subType) ==
+            latestSubTypes.end()) {
+            AidlHelper::importLocallyReferencedType(*subType, &imports);
+        }
+    }
+    for (const std::string& import : imports) {
+        out << "import " << import << ";\n";
+    }
+    if (imports.size() > 0) {
+        out << "\n";
     }
 
     compoundType.emitDocComment(out);
     out << "parcelable " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     if (compoundType.style() == CompoundType::STYLE_STRUCT) {
         out.block([&] {
-            for (const NamedReference<Type>* field : compoundType.getFields()) {
+            // Emit all of the fields from the processed type
+            for (auto const& [name, field] : processedType.fields) {
                 field->emitDocComment(out);
                 out << AidlHelper::getAidlType(*field->get(), compoundType.fqName()) << " "
                     << field->name() << ";\n";
