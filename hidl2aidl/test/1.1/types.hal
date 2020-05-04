@@ -17,13 +17,22 @@
 package hidl2aidl@1.1;
 
 import @1.0::Value;
+import @1.0::Outer;
+import @1.0::OverrideMe;
 
 struct OverrideMe {
+    @1.0::OverrideMe v1_0;
     string a;
 };
 
 struct OnlyIn11 {
     int32_t str;
+};
+
+struct Outer {
+    // This test fails because we don't have includes for it.
+    @1.0::Outer v1_0;
+    int32_t a;
 };
 
 enum Value : @1.0::Value {

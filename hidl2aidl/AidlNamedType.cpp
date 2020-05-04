@@ -56,26 +56,50 @@ static void emitEnumAidlDefinition(Formatter& out, const EnumType& enumType) {
     });
 }
 
-static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& compoundType,
-                                           const Coordinator& coordinator) {
+static void emitCompoundTypeFields(Formatter& out, const CompoundType& compoundType,
+                                   const Coordinator& coordinator) {
     for (const NamedType* namedType : compoundType.getSubTypes()) {
+        // Need to figure out how to import these...
         AidlHelper::emitAidl(*namedType, coordinator);
     }
+    for (const NamedReference<Type>* field : compoundType.getFields()) {
+        field->emitDocComment(out);
+        // If the field type is the same as the compoundType, then it is an
+        // older version and should be expanded here. This was HIDL's way of
+        // extending a type with a newer version.
+        if (AidlHelper::getAidlType(*field->get(), compoundType.fqName()) ==
+            compoundType.fqName().name()) {
+            if (field->get()->isCompoundType()) {
+                const CompoundType& fieldType = static_cast<const CompoundType&>(*field->get());
+                out << "// Including fields from " << fieldType.fullName()
+                    << ". May cause collisions, and/or require imports of old subtypes.\n";
+                emitCompoundTypeFields(out, fieldType, coordinator);
+            } else {
+                out << "// Field of type \""
+                    << AidlHelper::getAidlType(*field->get(), compoundType.fqName())
+                    << "\" cannot be declared here.\n";
+            }
+        } else {
+            out << AidlHelper::getAidlType(*field->get(), compoundType.fqName()) << " "
+                << field->name() << ";\n";
+        }
+    }
+}
 
+static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& compoundType,
+                                           const Coordinator& coordinator) {
     compoundType.emitDocComment(out);
     out << "parcelable " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     if (compoundType.style() == CompoundType::STYLE_STRUCT) {
-        out.block([&] {
-            for (const NamedReference<Type>* field : compoundType.getFields()) {
-                field->emitDocComment(out);
-                out << AidlHelper::getAidlType(*field->get(), compoundType.fqName()) << " "
-                    << field->name() << ";\n";
-            }
-        });
+        out.block([&] { emitCompoundTypeFields(out, compoundType, coordinator); });
     } else {
         out << "{}\n";
         out << "// Cannot convert unions/safe_unions since AIDL does not support them.\n";
         emitConversionNotes(out, compoundType);
+        // Can still emit any subtypes for future use.
+        for (const NamedType* namedType : compoundType.getSubTypes()) {
+            AidlHelper::emitAidl(*namedType, coordinator);
+        }
     }
     out << "\n\n";
 }
