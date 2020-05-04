@@ -52,6 +52,7 @@ struct AidlHelper {
 
     /* Methods for NamedType */
     static void emitAidl(const NamedType& namedType, const Coordinator& coordinator);
+    static void expandOlderTypes(const NamedType& namedType, const Coordinator& coordinator);
 
     /* Methods for Scope */
     static void emitAidl(const Scope& scope, const Coordinator& coordinator);

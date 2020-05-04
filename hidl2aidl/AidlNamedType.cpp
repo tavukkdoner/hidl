@@ -67,9 +67,13 @@ static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& c
     if (compoundType.style() == CompoundType::STYLE_STRUCT) {
         out.block([&] {
             for (const NamedReference<Type>* field : compoundType.getFields()) {
-                field->emitDocComment(out);
-                out << AidlHelper::getAidlType(*field->get(), compoundType.fqName()) << " "
-                    << field->name() << ";\n";
+                // Don't print the field if it's the same as the struct
+                if (AidlHelper::getAidlType(*field->get(), compoundType.fqName()) !=
+                    compoundType.fqName().name()) {
+                    field->emitDocComment(out);
+                    out << AidlHelper::getAidlType(*field->get(), compoundType.fqName()) << " "
+                        << field->name() << ";\n";
+                }
             }
         });
     } else {
@@ -78,6 +82,45 @@ static void emitCompoundTypeAidlDefinition(Formatter& out, const CompoundType& c
         emitConversionNotes(out, compoundType);
     }
     out << "\n\n";
+}
+
+void AidlHelper::expandOlderTypes(const NamedType& namedType, const Coordinator& coordinator) {
+    if (!namedType.isCompoundType()) {
+        // This is only necessary for structs.
+        return;
+    }
+    // Need a non const reference to the CompoundType to add fields to it.
+    CompoundType& compoundType =
+            const_cast<CompoundType&>(static_cast<const CompoundType&>(namedType));
+
+    // Get a set of all field names to avoid adding duplicates
+    std::set<const std::string> fieldNames;
+    for (const NamedReference<Type>* field : compoundType.getFields()) {
+        fieldNames.insert(field->name());
+    }
+
+    for (const NamedReference<Type>* field : compoundType.getFields()) {
+        // Check for references to previous versions of itself
+        if (AidlHelper::getAidlType(*field->get(), compoundType.fqName()) ==
+            compoundType.fqName().name()) {
+            if (field->get()->isCompoundType()) {
+                // Go another layer deeper to percolate the fields from the oldest
+                // version to the latest.
+                expandOlderTypes(static_cast<const NamedType&>(*field->get()), coordinator);
+                const CompoundType& fieldType = static_cast<const CompoundType&>(*field->get());
+                for (const NamedReference<Type>* field : fieldType.getFields()) {
+                    auto [it, inserted] = fieldNames.insert(field->name());
+                    if (inserted) {
+                        compoundType.addField(const_cast<NamedReference<Type>*>(field));
+                    }
+                }
+                // Emit all of the subtypes defined in this older version
+                for (const NamedType* namedFieldType : fieldType.getSubTypes()) {
+                    AidlHelper::emitAidl(*namedFieldType, coordinator);
+                }
+            }
+        }
+    }
 }
 
 // TODO: Enum/Typedef should just emit to hidl-error.log or similar
