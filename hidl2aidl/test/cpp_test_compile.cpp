@@ -48,6 +48,14 @@ void testIFoo(const sp<hidl2aidl::IFoo>& foo) {
     hidl2aidl::IFooBigStruct big_struct;
     big_struct.type = 2;
     big_struct.value = 3;
+    // Test some of the types here as well
+    hidl2aidl::Outer outer;
+    outer.inner.a = 1;
+    outer.a = 2;
+    hidl2aidl::OverrideMe override;
+    override.a = String16();
+    override.b = 1;
+    override.c = String16();
 }
 
 void testIBar(const sp<hidl2aidl::IBar>& bar) {
