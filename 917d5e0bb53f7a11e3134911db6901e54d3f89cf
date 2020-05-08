@@ -34,6 +34,24 @@
       "revId": "917d5e0bb53f7a11e3134911db6901e54d3f89cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bddf56b8_16a9fc03",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:39:42Z",
+      "side": 1,
+      "message": "Ope, I am definitely mistaken here. That makes sense. Thanks",
+      "parentUuid": "976cc70e_49758ad4",
+      "revId": "917d5e0bb53f7a11e3134911db6901e54d3f89cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
