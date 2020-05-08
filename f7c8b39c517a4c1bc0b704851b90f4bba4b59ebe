@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d468234d_179676cc",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "this will sort the field by name, but we should preserve the original order if we can",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc90832b_0bed4c93",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "out parameter should be *\n\nNot all of the g3 c++ styleguide is followed in Android, but this is pretty heavily. Pasting below, since I looked up the reference, but the reasoning is unfortunately not in the guide. The motivation is making it clear to callers that the argument is an output, since the call will have an \u0027\u0026\u0027, look like: processCompoundType(..., \u0026output). Notice though, prefer return. C++ will move objects or other fancy performance hacks, so you can safely use the \"beautiful\" `ProcessCompoundType processCompoundType(const ...)` signature if you want.\n\nhttps://google.github.io/styleguide/cppguide.html#Output_Parameters\n\n\u003e Parameters are either input to the function, output from the function, or both. Input parameters are usually values or const references, while output and input/output parameters will be pointers to non-const.",
+      "range": {
+        "startLine": 64,
+        "startChar": 80,
+        "endLine": 64,
+        "endChar": 81
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed5bc45_2f855a03",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "this should include a package, but fqName().name() won\u0027t, right? I might missing something",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8293b3d3_4b2e58b5",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "you can also use an initializer list for the type, if you want to save some space: insert({field-\u003ename(), field})\n\nor: processedTypes.fields[field-\u003ename()] \u003d field;",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fa70f0e_be684713",
+        "filename": "hidl2aidl/test/1.1/types.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "double checking, this is can be anything, v1_0, old, foo, and it\u0027s okay, right?",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c805342a_70b54a27",
+        "filename": "hidl2aidl/test/1.1/types.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:31:20Z",
+      "side": 1,
+      "message": "this case, I would expect we never hit in reality, or it might be possible that we want both.\n\nI would only combine the fields \"uint8_t a\" and \"string a\" if the two types are related. Of course that\u0027s a heuristic. Maybe we should also add a comment there (or entry in conversion log) that the types are combined.\n\nThe example we expect in reality is closer to this, usually:\n// v1\nenum A { B };\nstruct C { A a; .. };\n// v2\nenum A : @1.0::A { D }; // may also redeclare B instead\nstruct C { @1.0::C v1_0; A a};\n\nI think what you have hear is probably right, maybe the type is meant to switch from byte to string, but perhaps it makes more visible only that we should log the difference.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
