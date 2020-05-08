@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d028cc57_2d95247f",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-08T22:15:36Z",
+      "side": 1,
+      "message": "note in comment here or in the conversion log?",
+      "revId": "917d5e0bb53f7a11e3134911db6901e54d3f89cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
