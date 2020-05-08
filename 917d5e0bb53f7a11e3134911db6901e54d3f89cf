@@ -16,6 +16,24 @@
       "revId": "917d5e0bb53f7a11e3134911db6901e54d3f89cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976cc70e_49758ad4",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-08T22:34:19Z",
+      "side": 1,
+      "message": "I feel like that would be confusing. I don\u0027t think anyone would expect this import here in the first place. I could be wrong though!\n\nWe see:\nimport @1.0::Foo\nenum Foo : @1.0:Foo {\n  C,\n  D,\n}\n\nturn into:\nimport package.Foo\nenum Foo {\n  A,\n  B,\n  C,\n  D,\n}\n\nThis just removes that extra unused import. WDYT? Is there a comment you would find helpful?",
+      "parentUuid": "d028cc57_2d95247f",
+      "revId": "917d5e0bb53f7a11e3134911db6901e54d3f89cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
