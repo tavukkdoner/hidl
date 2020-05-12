@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "19bd4679_b036579c",
+        "filename": "hidl2aidl/test/1.1/types.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-12T00:59:06Z",
+      "side": 1,
+      "message": "maybe, nbd",
+      "parentUuid": "d5b334aa_f6e49a21",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c805342a_70b54a27",
         "filename": "hidl2aidl/test/1.1/types.hal",
         "patchSetId": 4
