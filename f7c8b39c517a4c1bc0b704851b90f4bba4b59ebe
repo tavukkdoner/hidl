@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "5dbdb210_f33fc0b4",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T19:52:07Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll remember the make_pair for next time. It does look cleaner",
+      "parentUuid": "5132b393_131301b6",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fa70f0e_be684713",
         "filename": "hidl2aidl/test/1.1/types.hal",
         "patchSetId": 4
