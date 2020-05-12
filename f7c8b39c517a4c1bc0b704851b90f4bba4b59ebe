@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "5132b393_131301b6",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-05-12T18:02:58Z",
+      "side": 1,
+      "message": "Just FYI, you can also use make_pair; or std::map::emplace",
+      "parentUuid": "a30e2eaf_be896ac7",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fa70f0e_be684713",
         "filename": "hidl2aidl/test/1.1/types.hal",
         "patchSetId": 4
