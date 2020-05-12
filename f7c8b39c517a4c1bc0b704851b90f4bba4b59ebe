@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c216e890_f45b317b",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "Got it. Made changes to where we recurse and how we check for the most recent version of a field. This keeps the original order now.",
+      "parentUuid": "d468234d_179676cc",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc90832b_0bed4c93",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f738de0_4ac2211f",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "Good to know! That sounds good.\nI think if I used the return here, I would lose the usefulness of the recursion to keep building up this processed type. So I\u0027ll stick with the \u0027*\u0027.",
+      "parentUuid": "bc90832b_0bed4c93",
+      "range": {
+        "startLine": 64,
+        "startChar": 80,
+        "endLine": 64,
+        "endChar": 81
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f0876ff8_45906730",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "It looks like it is possible if the types are from different packages, so I never hit that issue. But, I think I found a better solution wtih Type.typeName().",
+      "parentUuid": "5ed5bc45_2f855a03",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8293b3d3_4b2e58b5",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2020-05-08T22:31:20Z",
       "side": 1,
       "message": "you can also use an initializer list for the type, if you want to save some space: insert({field-\u003ename(), field})\n\nor: processedTypes.fields[field-\u003ename()] \u003d field;",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30e2eaf_be896ac7",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "No longer using map so we can preserve order.",
+      "parentUuid": "8293b3d3_4b2e58b5",
       "range": {
         "startLine": 77,
         "startChar": 32,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d5b334aa_f6e49a21",
+        "filename": "hidl2aidl/test/1.1/types.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "Correct. Would it be worth just having the name be something different so there\u0027s no abiguity in this test?",
+      "parentUuid": "2fa70f0e_be684713",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c805342a_70b54a27",
         "filename": "hidl2aidl/test/1.1/types.hal",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51d8e3a_ca927529",
+        "filename": "hidl2aidl/test/1.1/types.hal",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-05-12T00:35:35Z",
+      "side": 1,
+      "message": "I made a mistake here, and should not have changed this struct at all. I created a new test case(NameCollision) to test for this specifically and will add a log with the name collisions. The log in vonversion.log look like this:\n\"Found conflicting field name \"b\" in different versions of NameCollision. Keeping string from 1.1 and discarding uint8_t from 1.0.\"\nWDYT?",
+      "parentUuid": "c805342a_70b54a27",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "f7c8b39c517a4c1bc0b704851b90f4bba4b59ebe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
