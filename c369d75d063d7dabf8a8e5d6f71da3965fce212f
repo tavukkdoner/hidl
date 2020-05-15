@@ -46,6 +46,30 @@
       "revId": "c369d75d063d7dabf8a8e5d6f71da3965fce212f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da8b731_9233e24b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-15T23:00:28Z",
+      "side": 1,
+      "message": "no, but TH does checkbuild",
+      "parentUuid": "dee89f5d_4a17f3fe",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "c369d75d063d7dabf8a8e5d6f71da3965fce212f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
