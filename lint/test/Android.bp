@@ -31,4 +31,5 @@ cc_test_host {
         "liblog",
     ],
     whole_static_libs: ["libhidl-lint"],
+    test_suites: ["general-tests"],
 }
