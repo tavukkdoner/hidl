@@ -22,6 +22,30 @@
       "revId": "c369d75d063d7dabf8a8e5d6f71da3965fce212f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee89f5d_4a17f3fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-05-15T22:42:36Z",
+      "side": 1,
+      "message": "I mean compile time tests",
+      "parentUuid": "469276e8_edfc8c90",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "c369d75d063d7dabf8a8e5d6f71da3965fce212f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
