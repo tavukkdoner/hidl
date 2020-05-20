@@ -498,28 +498,6 @@ bool isCoreAndroidPackage(const FQName& package) {
            package.inPackage("android.hardware");
 }
 
-// TODO(b/69862859): remove special case
-status_t isTestPackage(const FQName& fqName, const Coordinator* coordinator, bool* isTestPackage) {
-    const auto fileExists = [](const std::string& file) {
-        struct stat buf;
-        return stat(file.c_str(), &buf) == 0;
-    };
-
-    std::string path;
-    status_t err = coordinator->getFilepath(fqName, Coordinator::Location::PACKAGE_ROOT,
-                                            ".hidl_for_test", &path);
-    if (err != OK) return err;
-
-    const bool exists = fileExists(path);
-
-    if (exists) {
-        coordinator->onFileAccess(path, "r");
-    }
-
-    *isTestPackage = exists;
-    return OK;
-}
-
 static status_t generateAdapterMainSource(const FQName& packageFQName,
                                           const Coordinator* coordinator,
                                           const FileGenerator::GetFormatter& getFormatter) {
@@ -619,17 +597,8 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName,
     if (err != OK) return err;
     bool genJavaLibrary = needsJavaCode && isJavaCompatible;
 
-    bool generateForTest;
-    err = isTestPackage(packageFQName, coordinator, &generateForTest);
-    if (err != OK) return err;
-
     bool isCoreAndroid = isCoreAndroidPackage(packageFQName);
-
-    bool isVndk = !generateForTest && isCoreAndroid;
-    bool isVndkSp = isVndk && isSystemProcessSupportedPackage(packageFQName);
-
-    // Currently, all platform-provided interfaces are in the VNDK, so if it isn't in the VNDK, it
-    // is device specific and so should be put in the system_ext partition.
+    bool isVndkSp = isSystemProcessSupportedPackage(packageFQName);
     bool isSystemExt = !isCoreAndroid;
 
     std::string packageRoot;
@@ -650,13 +619,11 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName,
             out << "owner: \"" << coordinator->getOwner() << "\",\n";
         }
         out << "root: \"" << packageRoot << "\",\n";
-        if (isVndk) {
+        if (isVndkSp) {
             out << "vndk: ";
             out.block([&]() {
                 out << "enabled: true,\n";
-                if (isVndkSp) {
-                    out << "support_system_process: true,\n";
-                }
+                out << "support_system_process: true,\n";
             }) << ",\n";
         }
         if (isSystemExt) {
