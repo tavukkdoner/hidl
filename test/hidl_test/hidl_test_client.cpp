@@ -2656,6 +2656,7 @@ static void usage(const char *me) {
 }
 
 int main(int argc, char **argv) {
+  abort();
     setenv("TREBLE_TESTING_OVERRIDE", "true", true);
 
     const char *me = argv[0];
