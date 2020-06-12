@@ -485,10 +485,8 @@ bool isSystemProcessSupportedPackage(const FQName& fqName) {
     // these are part of libhidlbase.
     return fqName.inPackage("android.hardware.graphics.common") ||
            fqName.inPackage("android.hardware.graphics.mapper") ||
-           fqName.string() == "android.hardware.renderscript@1.0" ||
            fqName.string() == "android.hidl.memory.token@1.0" ||
-           fqName.string() == "android.hidl.memory@1.0" ||
-           fqName.string() == "android.hidl.safe_union@1.0";
+           fqName.string() == "android.hidl.memory@1.0";
 }
 
 bool isCoreAndroidPackage(const FQName& package) {
@@ -496,6 +494,36 @@ bool isCoreAndroidPackage(const FQName& package) {
            package.inPackage("android.system") ||
            package.inPackage("android.frameworks") ||
            package.inPackage("android.hardware");
+}
+
+// Keep whitelist of VNDK libs
+static std::vector<std::string> vndkLibs = {
+        "android.hardware.audio.common@2.0",
+        "android.hardware.configstore@1.0",
+        "android.hardware.configstore@1.1",
+        "android.hardware.graphics.allocator@2.0",
+        "android.hardware.graphics.allocator@3.0",
+        "android.hardware.graphics.bufferqueue@1.0",
+        "android.hardware.graphics.bufferqueue@2.0",
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@2.1",
+        "android.hardware.graphics.mapper@3.0",
+        "android.hardware.media.bufferpool@2.0",
+        "android.hardware.media.omx@1.0",
+        "android.hardware.media@1.0",
+        "android.hardware.memtrack@1.0",
+        "android.hardware.soundtrigger@2.0",
+        "android.hidl.memory.token@1.0",
+        "android.hidl.memory@1.0",
+        "android.hidl.token@1.0",
+        "android.system.suspend@1.0",
+};
+
+bool isVndkLib(const FQName& fqName) {
+    return std::find(vndkLibs.begin(), vndkLibs.end(), fqName.string()) != vndkLibs.end();
 }
 
 // TODO(b/69862859): remove special case
@@ -625,12 +653,10 @@ static status_t generateAndroidBpForPackage(const FQName& packageFQName,
 
     bool isCoreAndroid = isCoreAndroidPackage(packageFQName);
 
-    bool isVndk = !generateForTest && isCoreAndroid;
+    bool isVndk = isVndkLib(packageFQName);
     bool isVndkSp = isVndk && isSystemProcessSupportedPackage(packageFQName);
 
-    // Currently, all platform-provided interfaces are in the VNDK, so if it isn't in the VNDK, it
-    // is device specific and so should be put in the system_ext partition.
-    bool isSystemExt = !isCoreAndroid;
+    bool isSystemExt = generateForTest || !isCoreAndroid;
 
     std::string packageRoot;
     err = coordinator->getPackageRoot(packageFQName, &packageRoot);
