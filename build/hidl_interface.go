@@ -997,7 +997,9 @@ var doubleLoadablePackageNames = []string{
 	"android.hardware.media.omx@",
 	"android.hardware.memtrack@1.0",
 	"android.hardware.neuralnetworks@",
+	"android.hardware.renderscript@1.0",
 	"android.hidl.allocator@",
+	"android.hidl.safe_union@1.0",
 	"android.hidl.token@",
 	"android.system.suspend@1.0",
 }
