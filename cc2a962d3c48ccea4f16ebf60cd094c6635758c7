@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce1ed2a3_685cd8fa",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-06-15T01:54:07Z",
+      "side": 1,
+      "message": "Added some details\nNo tools in particular. I got this list by manually adding one-by-one while repeating builds.",
+      "parentUuid": "09ad6382_bf1a6d11",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42ed378d_306cacda",
         "filename": "main.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-15T00:04:24Z",
       "side": 1,
       "message": "Are the test packages installed in system_ext as well?",
+      "range": {
+        "startLine": 659,
+        "startChar": 23,
+        "endLine": 659,
+        "endChar": 38
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1cdde0_232cae50",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-06-15T01:54:07Z",
+      "side": 1,
+      "message": "I assume that the original intention of .hidl_for_test was that excluding definitions from core(system/lib)/vndk(system/lib/vndk) list.\n\nWhen I updated .bp files using update-makefiles.sh without this change, hardware/interfaces/tests/lazy/1.0/Android.bp file (and more) was missing \"system_ext_specific: true\". I\u0027m curious how the file generated at first in aosp/1267960 has \"system_ext_specific: true\" property. Without the property, cuttlefish target fails to build because hidl_lazy_test requires android.hardware.tests.lazy@1.0 to be installed in /system/lib.\n\nI had to add this condition to keep it out of /system/lib.\n\nSteven, can you confirm this?",
+      "parentUuid": "42ed378d_306cacda",
       "range": {
         "startLine": 659,
         "startChar": 23,
