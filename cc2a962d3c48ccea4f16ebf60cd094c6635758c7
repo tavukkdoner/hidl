@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "7686141f_82413a39",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-06-15T06:39:05Z",
+      "side": 1,
+      "message": "Yeah, I like the second idea and I guess it\u0027s doable; the vndk closure detection logic could mark any HIDL interface lib that it finds as VNDK.",
+      "parentUuid": "5fa689f6_a5757e0c",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42ed378d_306cacda",
         "filename": "main.cpp",
         "patchSetId": 1
