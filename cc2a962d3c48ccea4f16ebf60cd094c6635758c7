@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09ad6382_bf1a6d11",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-06-15T00:04:24Z",
+      "side": 1,
+      "message": "We may add some details for this comment to explain why these libs are whitelisted.\nDo you have any tools to find the list of these list?",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ed378d_306cacda",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-06-15T00:04:24Z",
+      "side": 1,
+      "message": "Are the test packages installed in system_ext as well?",
+      "range": {
+        "startLine": 659,
+        "startChar": 23,
+        "endLine": 659,
+        "endChar": 38
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
