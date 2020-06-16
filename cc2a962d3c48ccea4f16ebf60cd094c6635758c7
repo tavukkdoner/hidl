@@ -216,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "f80adbe9_bb788d4d",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-06-16T11:45:53Z",
+      "side": 1,
+      "message": "We don\u0027t need to be bothered with that. `hidl_interface` may have different behavior than `cc_library`. It already implies `vendor_available: true` and is not recommended to be modified manually.",
+      "parentUuid": "86e33dfb_15ed0830",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42ed378d_306cacda",
         "filename": "main.cpp",
         "patchSetId": 1
