@@ -17,6 +17,7 @@ package hidl
 import (
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -678,17 +679,26 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Outputs:    []string{"srcs.srcjar"},
 		})
 
-		commonJavaProperties := javaProperties{
-			Defaults:    []string{"hidl-java-module-defaults"},
-			Installable: proptools.BoolPtr(true),
-			Srcs:        []string{":" + name.javaSourcesName()},
+		// This should ideally be system_current, but android.hidl.base-V1.0-java is used
+		// to build framework, which is used to build system_current. Use 'system_30' or above
+		// which contains necessary APIs and does not depend on framework.
+		// If system_30 or above isn't available, use core_current and 'hwbinder.stubs' instead.
+		sdkVersion := "core_current"
+		libs := []string{"hwbinder.stubs"}
+		for _, systemSdkVersion := range mctx.DeviceConfig().SystemSdkVersions() {
+			if v, err := strconv.Atoi(systemSdkVersion); err == nil && v >= 30 {
+				sdkVersion = "system_" + systemSdkVersion
+				libs = []string{}
+				break
+			}
+		}
 
-			// This should ideally be system_current, but android.hidl.base-V1.0-java is used
-			// to build framework, which is used to build system_current.  Use core_current
-			// plus hwbinder.stubs, which together form a subset of system_current that does
-			// not depend on framework.
-			Sdk_version:    proptools.StringPtr("core_current"),
-			Libs:           []string{"hwbinder.stubs"},
+		commonJavaProperties := javaProperties{
+			Defaults:       []string{"hidl-java-module-defaults"},
+			Installable:    proptools.BoolPtr(true),
+			Srcs:           []string{":" + name.javaSourcesName()},
+			Sdk_version:    proptools.StringPtr(sdkVersion),
+			Libs:           libs,
 			Apex_available: i.properties.Apex_available,
 		}
 
