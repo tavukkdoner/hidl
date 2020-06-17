@@ -684,11 +684,9 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Srcs:        []string{":" + name.javaSourcesName()},
 
 			// This should ideally be system_current, but android.hidl.base-V1.0-java is used
-			// to build framework, which is used to build system_current.  Use core_current
-			// plus hwbinder.stubs, which together form a subset of system_current that does
-			// not depend on framework.
-			Sdk_version:    proptools.StringPtr("core_current"),
-			Libs:           []string{"hwbinder.stubs"},
+			// to build framework, which is used to build system_current. Use 'system_29' which
+			// contains necessary APIs and does not depend on framework.
+			Sdk_version:    proptools.StringPtr("system_29"),
 			Apex_available: i.properties.Apex_available,
 		}
 
