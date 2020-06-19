@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35ccd6a_28449faa",
+        "filename": "test/lazy_test/hidl_lazy_test_server.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-06-19T20:29:54Z",
+      "side": 1,
+      "message": "I think you can drop these, but I am not very sure. Maybe just keep them for now.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 61
+      },
+      "revId": "a2d1037a97e402f642ae7d4fcae0cbd97557ce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cf0e634_f803c5e7",
+        "filename": "test/lazy_test/hidl_lazy_test_server.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-06-19T20:29:54Z",
+      "side": 1,
+      "message": "nit you can drop these",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "a2d1037a97e402f642ae7d4fcae0cbd97557ce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
