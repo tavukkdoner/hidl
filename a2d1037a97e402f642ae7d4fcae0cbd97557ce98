@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c023fc6_4a1f6c18",
+        "filename": "test/lazy_test/hidl_lazy_test_server.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2020-06-20T00:58:44Z",
+      "side": 1,
+      "message": "It\u0027s needed. Removing it results in:\n\nhost_init_verifier: system/tools/hidl/test/lazy_test/hidl_lazy_test_server.rc: 1:\nInterface \u0027android.hardware.tests.lazy@1.1::ILazy\u0027 requires its full inheritance hierarchy to be listed in this init_rc file. Missing interfaces: [android.hardware.tests.lazy@1.0::ILazy]\nhost_init_verifier: Failed to parse init script \u0027system/tools/hidl/test/lazy_test/hidl_lazy_test_server.rc\u0027 with 1 errors\n16:34:52 ninja failed with: exit status 1",
+      "parentUuid": "d35ccd6a_28449faa",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 61
+      },
+      "revId": "a2d1037a97e402f642ae7d4fcae0cbd97557ce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cf0e634_f803c5e7",
         "filename": "test/lazy_test/hidl_lazy_test_server.xml",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-19T20:29:54Z",
       "side": 1,
       "message": "nit you can drop these",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "a2d1037a97e402f642ae7d4fcae0cbd97557ce98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04913de7_a2f6ea0f",
+        "filename": "test/lazy_test/hidl_lazy_test_server.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2020-06-20T00:58:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6cf0e634_f803c5e7",
       "range": {
         "startLine": 5,
         "startChar": 0,
