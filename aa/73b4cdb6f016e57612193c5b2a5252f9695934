@@ -1,0 +1,9 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Yifan Hong <elsk@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Peter Kalauskas <peskal@google.com>
+Submitted-at: Wed, 24 Jun 2020 01:56:05 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1322315
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
