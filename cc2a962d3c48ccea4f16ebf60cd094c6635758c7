@@ -288,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "bfa8a745_5fa7ef85",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-07-01T02:29:28Z",
+      "side": 1,
+      "message": "I heard from Jooyung that it is not that easy to use VNDK list from soong at this point. To have VNDK list the VNDK mutator must be completed. However, VNDK mutator must not run if we don\u0027t know whether a hidl_interface is VNDK or not. It is contradictory.\nSo I think we may use this solution for now. But we still need to find the way to update the list easily, especially for removing the obsolete libs in the list.",
+      "parentUuid": "6e3ec3fc_b8f73650",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "cc2a962d3c48ccea4f16ebf60cd094c6635758c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42ed378d_306cacda",
         "filename": "main.cpp",
         "patchSetId": 1
