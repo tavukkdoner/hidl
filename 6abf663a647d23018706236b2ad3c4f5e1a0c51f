@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "6e54ec3f_5a5e8e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-07-07T15:58:07Z",
+      "side": 1,
+      "message": "Yes, I feel fine with that.",
+      "parentUuid": "b9bb1a7c_0ff34475",
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d19102_5072022c",
         "filename": "main.cpp",
         "patchSetId": 4
@@ -71,6 +89,30 @@
       "side": 1,
       "message": "A human.\n\nIt\u0027s because we generate Android.bp for .hal files. We need a way to control which partition to install hal libs.\n\nWe had an alternative considered: keeping a hard-coded list. No specific reason to choose this one over the alternative.",
       "parentUuid": "a9d19102_5072022c",
+      "range": {
+        "startLine": 534,
+        "startChar": 45,
+        "endLine": 534,
+        "endChar": 65
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff56a4b_bb50ae7c",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-07-07T15:58:07Z",
+      "side": 1,
+      "message": "I see. Is there any HAL in AOSP or internal repo which need this? I don\u0027t see them in the related changes.\n\nAlso, I think this should be publicly documented somewhere.",
+      "parentUuid": "aadaa24e_c15decd2",
       "range": {
         "startLine": 534,
         "startChar": 45,
@@ -130,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "61da3089_e1b50f13",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-07-07T15:58:07Z",
+      "side": 1,
+      "message": "Ok. if that is the pattern here, I don\u0027t want to change that.",
+      "parentUuid": "2d96593e_46570d32",
+      "range": {
+        "startLine": 648,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 67
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8efab672_e04dbc57",
         "filename": "main.cpp",
         "patchSetId": 4
@@ -174,6 +240,30 @@
       "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6793c1db_f1dcd457",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-07-07T15:58:07Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "92107dcb_0b7885e1",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 7
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
