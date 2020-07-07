@@ -125,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "83a7b7d1_4bff56a3",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-07-07T16:27:15Z",
+      "side": 1,
+      "message": "tests/lazy are the cases.\n\nhttps://android-review.googlesource.com/c/platform/hardware/interfaces/+/1353437/2/tests/lazy/1.0/.hidl_for_system_ext\n\n\u003e Also, I think this should be publicly documented somewhere.\n\nAgreed. I\u0027ll add some documentation: hidl-gen and use-sites.",
+      "parentUuid": "6ff56a4b_bb50ae7c",
+      "range": {
+        "startLine": 534,
+        "startChar": 45,
+        "endLine": 534,
+        "endChar": 65
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bc2122b_e3ba3615",
         "filename": "main.cpp",
         "patchSetId": 4
