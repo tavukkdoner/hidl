@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b9bb1a7c_0ff34475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-07-07T14:17:39Z",
+      "side": 1,
+      "message": "Jiyong, thanks for the suggestions. They might improve code quality but IMO they deserve their own separate changes. ",
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d19102_5072022c",
         "filename": "main.cpp",
         "patchSetId": 4
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-07T12:24:39Z",
       "side": 1,
       "message": "who is supposed to create this file? A tool, or a human?",
+      "range": {
+        "startLine": 534,
+        "startChar": 45,
+        "endLine": 534,
+        "endChar": 65
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadaa24e_c15decd2",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-07-07T14:17:39Z",
+      "side": 1,
+      "message": "A human.\n\nIt\u0027s because we generate Android.bp for .hal files. We need a way to control which partition to install hal libs.\n\nWe had an alternative considered: keeping a hard-coded list. No specific reason to choose this one over the alternative.",
+      "parentUuid": "a9d19102_5072022c",
       "range": {
         "startLine": 534,
         "startChar": 45,
@@ -65,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "2d96593e_46570d32",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-07-07T14:17:39Z",
+      "side": 1,
+      "message": "Well, the current structure is composed of two parts: categorization + generation.\nKeeping categorization together looks good enough.\n\nIf you want this, I\u0027d like to do it as a separate refactoring change.",
+      "parentUuid": "1bc2122b_e3ba3615",
+      "range": {
+        "startLine": 648,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 67
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8efab672_e04dbc57",
         "filename": "main.cpp",
         "patchSetId": 4
@@ -76,6 +141,30 @@
       "writtenOn": "2020-07-07T12:24:39Z",
       "side": 1,
       "message": "Why don\u0027t we use Result\u003cbool\u003e?",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 7
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92107dcb_0b7885e1",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2020-07-07T14:17:39Z",
+      "side": 1,
+      "message": "Well, migrating to Result\u003cT\u003e from status_t would be a big refactoring and might be worthy but I don\u0027t think it\u0027s relevant to this change ;-)",
+      "parentUuid": "8efab672_e04dbc57",
       "range": {
         "startLine": 651,
         "startChar": 4,
