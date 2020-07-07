@@ -288,6 +288,30 @@
       "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2779184_3322fd45",
+        "filename": "main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-07-07T17:02:06Z",
+      "side": 1,
+      "message": "Also, best not to refactor all of hidl-gen for aesthetics given other known problems.",
+      "parentUuid": "6793c1db_f1dcd457",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 7
+      },
+      "revId": "6abf663a647d23018706236b2ad3c4f5e1a0c51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
