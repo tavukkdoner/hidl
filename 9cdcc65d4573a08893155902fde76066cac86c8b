@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d866de3e_7e0b91ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-08T23:57:42Z",
+      "side": 1,
+      "message": "When should this script run? Can we add it to repo upload hook? Maybe we can skip errors on missing commits.",
+      "revId": "9cdcc65d4573a08893155902fde76066cac86c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
