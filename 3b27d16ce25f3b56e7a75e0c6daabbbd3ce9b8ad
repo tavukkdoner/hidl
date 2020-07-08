@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18f19e0d_ab5b4fe1",
+        "filename": "scripts/hal-queries.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-08T23:48:15Z",
+      "side": 1,
+      "message": "Can\u0027t we just git fetch it?",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 56
+      },
+      "revId": "3b27d16ce25f3b56e7a75e0c6daabbbd3ce9b8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
