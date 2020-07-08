@@ -16,6 +16,24 @@
       "revId": "9cdcc65d4573a08893155902fde76066cac86c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c0fd941_98a961d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-07-08T23:59:36Z",
+      "side": 1,
+      "message": "Nope. It requires syncing things, but repo upload hooks should be immutable.\n\nCurrently, this is documented in our HIDL release checklist (I also updated it to point to this script location)",
+      "parentUuid": "d866de3e_7e0b91ab",
+      "revId": "9cdcc65d4573a08893155902fde76066cac86c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
