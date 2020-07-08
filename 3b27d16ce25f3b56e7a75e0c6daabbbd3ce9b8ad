@@ -69,6 +69,30 @@
       "revId": "3b27d16ce25f3b56e7a75e0c6daabbbd3ce9b8ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805e792b_1e429b7b",
+        "filename": "scripts/hal-queries.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-07-08T23:55:18Z",
+      "side": 1,
+      "message": "Done, good call",
+      "parentUuid": "844aa900_a512eea7",
+      "range": {
+        "startLine": 145,
+        "startChar": 23,
+        "endLine": 145,
+        "endChar": 90
+      },
+      "revId": "3b27d16ce25f3b56e7a75e0c6daabbbd3ce9b8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
