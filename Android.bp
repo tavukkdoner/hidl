@@ -23,6 +23,8 @@ cc_defaults {
             cflags: [
                 "-O0",
                 "-g",
+                // TODO: Json::StyledWriter and Reader is decprecated.
+                "-Wno-deprecated-declarations",
             ],
         },
     },
@@ -35,6 +37,8 @@ cc_defaults {
         "-Wall",
         "-Werror",
         "-Wextra-semi",
+        // TODO: Json::StyledWriter and Reader is decprecated.
+        "-Wno-deprecated-declarations",
     ],
     tidy_checks: [
         // _hidl_cb and addOnewayTask are stuck because of the legacy ABI

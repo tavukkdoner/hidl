@@ -48,6 +48,7 @@ cc_binary {
     srcs: ["parser.cpp"],
     shared_libs: ["libjsoncpp"],
     visibility: [":__subpackages__"],
+    cflags: ["-Wno-deprecated-declarations"],
 }
 
 cc_genrule {
