@@ -16,6 +16,24 @@
       "revId": "cbd6cc96ce43eb00f4ff6c4689eebf457c614f62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba7576c_1f684b02",
+        "filename": "hidl2aidl/test/aidl_api/hidl2aidl_test_gen/current/hidl2aidl/IBar.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-08-07T02:21:05Z",
+      "side": 1,
+      "message": "This is fine. The \u0027EDIT\u0027 here actually means \u0027manual\u0027 editing.",
+      "parentUuid": "4b688fd4_cf66294e",
+      "revId": "cbd6cc96ce43eb00f4ff6c4689eebf457c614f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
