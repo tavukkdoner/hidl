@@ -22,6 +22,30 @@
       "revId": "44c141fc99eb17b4a51e707eb60348ad2f65e2ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee94d41_b85401d3",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-08-27T18:30:44Z",
+      "side": 1,
+      "message": "oops - good catch :)",
+      "parentUuid": "b2be7321_2e0eea06",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 55
+      },
+      "revId": "44c141fc99eb17b4a51e707eb60348ad2f65e2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
