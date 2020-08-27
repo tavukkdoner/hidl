@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "252922a0_26e23db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-08-27T00:15:00Z",
+      "side": 1,
+      "message": "The diff looks kind of ugly. \nIt looks like you\u0027ve just added the check for too many args, and flattened everything one level since you don\u0027t have the for loop over the args.\n+2 in that case.",
+      "revId": "cdcf10c746d759972382288335b1e087a7f8da27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
