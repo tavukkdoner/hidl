@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2be7321_2e0eea06",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-08-27T00:24:14Z",
+      "side": 1,
+      "message": "nit: should enabled be false for cpp? Or is this saying \"you could disable for portability\"?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 55
+      },
+      "revId": "44c141fc99eb17b4a51e707eb60348ad2f65e2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
