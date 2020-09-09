@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a499144_a421dc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T19:47:58Z",
+      "side": 1,
+      "message": "I think we should. I\u0027m trying to emit those conversion functions and the current mess is making it impossible to find a decent solution. Next I need to figure something out for the flattening of the types and how to store/use that for emitAidl, emitFileHeader, and the emitConversion stuff.",
+      "parentUuid": "4e06f836_5c75b13b",
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a021bf9a_f740e802",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba8bd31_2318ea54",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T19:47:58Z",
+      "side": 1,
+      "message": "That works. Nice!",
+      "parentUuid": "a021bf9a_f740e802",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 32
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "32f75eac_2b64446a",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T19:47:58Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out how to get the interfaces themselves from within the getSubTypes when passing in the ast-\u003egetRootScope(), so I still have the bit to follow the interface chain here for the inheritance.\nBut much better than what it was.",
+      "parentUuid": "7fa74ea8_fa1f270a",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb7828b8_d795a577",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2020-09-09T19:00:43Z",
       "side": 1,
       "message": "then, emitAidl for namedtype might call the version for an interface if that named type is actually an interface",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe8bc8f_e98c5fe4",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T19:47:58Z",
+      "side": 1,
+      "message": "It\u0027s treating it as a NamedType if I just stuff them all into std::vector\u003cconst NamedType*\u003e. So I think I still need the two different vectors here, unless there is another trick.",
+      "parentUuid": "fb7828b8_d795a577",
       "range": {
         "startLine": 376,
         "startChar": 0,
