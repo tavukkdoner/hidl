@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e06f836_5c75b13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T19:00:43Z",
+      "side": 1,
+      "message": "great change overall, but I think we could take this opportunity to delete even more code. If you want to move forward with this, I\u0027m happy to +2.",
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a021bf9a_f740e802",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T19:00:43Z",
+      "side": 1,
+      "message": "should this be checking for isScope instead? there might be subtypes defined in an interface as well, and getSubTypes is a method defined by Scope, so you could avoid some duplicated logic below",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 32
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa74ea8_fa1f270a",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T19:00:43Z",
+      "side": 1,
+      "message": "then we could also get rid of duplication here. It could skip the types/interface split and treat everything the same:\n\n    for every target:\n        parse the target\n        getSubTypes on root scope of the AST (don\u0027t care if it is an interface or not)",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7828b8_d795a577",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T19:00:43Z",
+      "side": 1,
+      "message": "then, emitAidl for namedtype might call the version for an interface if that named type is actually an interface",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
