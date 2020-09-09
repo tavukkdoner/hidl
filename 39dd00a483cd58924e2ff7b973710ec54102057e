@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "337090e7_49132598",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "and this should probably be an abort, but yeah, you could handle interface here",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 71
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e55bb3e_67541a02",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "s/CompoundType/Scope/g on this line (UB)",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a29a5f8_04d93bc6",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "we should remove this if check and rely on the one on L161 (technically this won\u0027t cause a problem since nested compound types will not contain other types of scopes, but it\u0027s an unnecessary assumption)",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78eec27_5ca47ab5",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "moving this to L161 (and so including a type in its list of subtypes) would remove the need to add types explicitly to namedTypesInPackage below",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61987f90_ed4c1cb0",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "these 4 lines could be \u0027getSubTypes(*interface, \u0026namedTypesInPackage)\u0027, since it already iterates over getSubTypes internally (assuming you take L167 comment)",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 17
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

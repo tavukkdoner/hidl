@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "f05cdc9c_7c3dc7e2",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "for an inteface file, getRootScope IS the interface (getRootScope()-\u003eisInterface() should be true)",
+      "parentUuid": "32f75eac_2b64446a",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 361,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb7828b8_d795a577",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "It\u0027s treating it as a NamedType if I just stuff them all into std::vector\u003cconst NamedType*\u003e. So I think I still need the two different vectors here, unless there is another trick.",
       "parentUuid": "fb7828b8_d795a577",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 5
+      },
+      "revId": "70f5473a5b9efcf8f6fd804c29ae126828eb8f93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63d3e7cd_048d3f93",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T21:13:23Z",
+      "side": 1,
+      "message": "Yeah, we don\u0027t get polymorphic dispatch here. I mean the emitAidl for NamedType should have a separate \u0027else if (... isInterface())\u0027 branch inside it, so that Interface works like all the other NamedTypes",
+      "parentUuid": "efe8bc8f_e98c5fe4",
       "range": {
         "startLine": 376,
         "startChar": 0,
