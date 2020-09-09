@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+
+import subprocess
+import unittest
+
+def run_cmd(cmd, ignore_error=False):
+    print("Running command:", cmd)
+    p = subprocess.Popen(cmd, shell=True)
+    p.communicate()
+    if not ignore_error and p.returncode:
+        raise subprocess.CalledProcessError(p.returncode, cmd)
+    return p.returncode
+
+class TestHidl(unittest.TestCase):
+    pass
+
+def make_test(client, server):
+    def test(self):
+        try:
+            run_cmd("adb shell killall %s >/dev/null 2>&1" % client, ignore_error=True)
+            run_cmd("adb shell killall %s >/dev/null 2>&1" % server, ignore_error=True)
+            run_cmd("adb shell \"( %s ) </dev/null >/dev/null 2>&1 &\"" % server)
+            run_cmd("adb shell %s" % client)
+        finally:
+            run_cmd("adb shell killall %s >/dev/null 2>&1" % client, ignore_error=True)
+            run_cmd("adb shell killall %s >/dev/null 2>&1" % server, ignore_error=True)
+    return test
+
+def has_binary(binary):
+    return 0 == run_cmd("adb shell ls %s >/dev/null" % binary, ignore_error=True)
+
+if __name__ == '__main__':
+    clients = []
+    servers = []
+
+    if has_binary("/data/nativetest/hidl_test_client/hidl_test_client"):
+        clients += ["/data/nativetest/hidl_test_client/hidl_test_client"]
+        servers += ["/data/nativetest/hidl_test_servers/hidl_test_servers"]
+
+    if has_binary("/data/nativetest64/hidl_test_client/hidl_test_client"):
+        clients += ["/data/nativetest64/hidl_test_client/hidl_test_client"]
+        servers += ["/data/nativetest64/hidl_test_servers/hidl_test_servers"]
+
+    assert len(clients) > 0
+    assert len(servers) > 0
+
+    def short_name(binary):
+        if "64" in binary:
+            return "64"
+        return "32"
+
+    for client in clients:
+        for server in servers:
+            test_name = 'test_%s_to_%s' % (short_name(client), short_name(server))
+            test = make_test(client, server)
+            setattr(TestHidl, test_name, test)
+
+    suite = unittest.TestLoader().loadTestsFromTestCase(TestHidl)
+    unittest.TextTestRunner(verbosity=2).run(suite)
