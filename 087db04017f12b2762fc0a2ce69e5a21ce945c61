@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea200805_fa6a4809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-09T23:46:30Z",
+      "side": 1,
+      "message": "There is the downside that it\u0027s harder to get stdout (deep in logs), but we need this on CI.",
+      "revId": "087db04017f12b2762fc0a2ce69e5a21ce945c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
