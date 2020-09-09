@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7980f68_551ddcba",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T22:51:43Z",
+      "side": 1,
+      "message": "Added the interface handling.\n\nWhat other types might hit the final else here? I wonder if it\u0027s better letting it go so the user still gets everything else translated.",
+      "parentUuid": "337090e7_49132598",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 71
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e55bb3e_67541a02",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80921e79_dc2a1131",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T22:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e55bb3e_67541a02",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "37f42ad8_598085eb",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T22:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a29a5f8_04d93bc6",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d78eec27_5ca47ab5",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-09-09T21:13:23Z",
       "side": 1,
       "message": "moving this to L161 (and so including a type in its list of subtypes) would remove the need to add types explicitly to namedTypesInPackage below",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "39dd00a483cd58924e2ff7b973710ec54102057e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5bf22e0_57d26764",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-09T22:51:43Z",
+      "side": 1,
+      "message": "RootScope doesn\u0027t have a valid fqName and causes problems if we push it into the types vector.\nCHECK(ast-\u003egetRootScope().fqName().hasVersion()) fails.\nI could wrap the first push_back with if(.hasVersion()). I\u0027m not sure if it\u0027s possible for the other named types to not have a version(and it seems like it would cause problems anyways).",
+      "parentUuid": "d78eec27_5ca47ab5",
       "range": {
         "startLine": 167,
         "startChar": 0,
