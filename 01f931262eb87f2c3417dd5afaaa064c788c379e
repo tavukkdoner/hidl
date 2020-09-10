@@ -34,6 +34,24 @@
       "revId": "01f931262eb87f2c3417dd5afaaa064c788c379e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7072e3ae_0f0b9feb",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-09-10T23:13:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3947ae9c_e86f34bd",
+      "revId": "01f931262eb87f2c3417dd5afaaa064c788c379e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
