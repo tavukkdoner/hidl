@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d511277_98d8880a",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-10T17:59:39Z",
+      "side": 1,
+      "message": "Yep, that kind of multi-phase approach also makes it easier to do different things, since we want to emit cpp static_asserts based on the results as well",
+      "parentUuid": "40767f3c_e1b7162f",
+      "revId": "d82ed6c821e791d67589abe11137770c7c857939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37a6029b_55d8f51a",
         "filename": "hidl2aidl/AidlHelper.h",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-09-10T17:17:21Z",
       "side": 1,
       "message": "Should we just have a AidlNamedType header file to put this all in? That way the processCompoundType can stay where it was.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "d82ed6c821e791d67589abe11137770c7c857939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24550181_63f27fe5",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-10T17:59:39Z",
+      "side": 1,
+      "message": "Up to you. FWIW, we really don\u0027t need this struct AidlHelper. It might be cleaner to have everything as static functions and have h/cpp files grouped. Otherwise, it gets to be a mess (if cpp is implementing functions from two headers)\n\nSince it\u0027s moving a lot of code though, it\u0027s much easier to review to keep it in the same place (and move separately if needed).",
+      "parentUuid": "37a6029b_55d8f51a",
       "range": {
         "startLine": 36,
         "startChar": 0,
