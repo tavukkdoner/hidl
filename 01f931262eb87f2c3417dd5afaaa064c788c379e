@@ -16,6 +16,24 @@
       "revId": "01f931262eb87f2c3417dd5afaaa064c788c379e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3947ae9c_e86f34bd",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-10T23:06:32Z",
+      "side": 1,
+      "message": "That AndroidTest.xml was removed in https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1423921 and a python binary representing hidl_test was added. hidl_test_client/hidl_test_servers are helper binaries, and I am explicitly disabling auto_gen_config for them on L84.",
+      "parentUuid": "20c254eb_f9217f8a",
+      "revId": "01f931262eb87f2c3417dd5afaaa064c788c379e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
