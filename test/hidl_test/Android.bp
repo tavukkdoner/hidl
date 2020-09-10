@@ -7,7 +7,10 @@ python_test_host {
         "hidl_test_client",
         "hidl_test_servers",
     ],
-    test_suites: ["general-tests"],
+    test_suites: [
+        "general-tests",
+        "vts",
+    ],
 }
 
 cc_defaults {
@@ -74,7 +77,11 @@ cc_defaults {
             suffix: "64",
         },
     },
-    test_suites: ["general-tests"],
+    test_suites: [
+        "general-tests",
+        "vts",
+    ],
+    auto_gen_config: false,
 }
 
 cc_test {
