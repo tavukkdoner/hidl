@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40767f3c_e1b7162f",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-10T17:17:21Z",
+      "side": 1,
+      "message": "Steven, calling this in multiple places will add additional logs to the conversion.log if field names are duplicated. I need this processed type for the functions that translate between HIDL/AIDL, so I would be adding another call to it.\nWould it be better to just keep a map of types to the process types, fill it out once, and just get the processed ones when we need them?\nWe don\u0027t pass around any object through all of these functions(outside of HIDL types), so the easy way seems to add the map as a global variable here(or in AidlNamedType.cpp). I know globals like that are usually frowned on, is there a better way to do that? Or should we just keep calling this process function when needed?",
+      "revId": "d82ed6c821e791d67589abe11137770c7c857939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a6029b_55d8f51a",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-10T17:17:21Z",
+      "side": 1,
+      "message": "Should we just have a AidlNamedType header file to put this all in? That way the processCompoundType can stay where it was.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "d82ed6c821e791d67589abe11137770c7c857939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
