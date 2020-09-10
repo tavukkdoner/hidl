@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20c254eb_f9217f8a",
+        "filename": "test/hidl_test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-09-10T22:37:20Z",
+      "side": 1,
+      "message": "do you need `auto_gen_config: true,` here? \nThe existing AndroidTest.xml seems to be a vts10 config.",
+      "revId": "01f931262eb87f2c3417dd5afaaa064c788c379e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
