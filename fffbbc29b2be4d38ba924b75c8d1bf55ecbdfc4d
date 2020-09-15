@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a96a31d5_f124c096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-09-15T22:40:00Z",
+      "side": 1,
+      "message": "The presubmit check claims both hidl_test and hidl_test_java failed.",
+      "revId": "fffbbc29b2be4d38ba924b75c8d1bf55ecbdfc4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
