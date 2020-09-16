@@ -16,6 +16,24 @@
       "revId": "fffbbc29b2be4d38ba924b75c8d1bf55ecbdfc4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "827ed1f7_b01a19ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-16T19:15:36Z",
+      "side": 1,
+      "message": "yeah - but it\u0027s an infra problem. I remember this before, that for some reason, general-tests didn\u0027t work for aidl integration tests (and hidl_test/hidl_test_java/fmq_test are very similar).\n\nlet me abandon these changes and focus on getting these in VTS first",
+      "parentUuid": "a96a31d5_f124c096",
+      "revId": "fffbbc29b2be4d38ba924b75c8d1bf55ecbdfc4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
