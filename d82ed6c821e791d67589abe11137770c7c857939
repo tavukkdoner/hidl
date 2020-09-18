@@ -81,6 +81,30 @@
       "revId": "d82ed6c821e791d67589abe11137770c7c857939",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5b67ea_adfd4284",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-18T01:18:49Z",
+      "side": 1,
+      "message": "Fine as is as well",
+      "parentUuid": "24550181_63f27fe5",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "d82ed6c821e791d67589abe11137770c7c857939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
