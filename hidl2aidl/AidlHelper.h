@@ -84,14 +84,26 @@ struct AidlHelper {
     static std::vector<const Method*> getUserDefinedMethods(const Interface& interface);
 
     static void processCompoundType(const CompoundType& compoundType,
-                                    ProcessedCompoundType* processedType);
+                                    ProcessedCompoundType* processedType,
+                                    const std::string& prefix);
 
     static Formatter& notes();
     static void setNotes(Formatter* formatter);
 
+    static Formatter& translatorHeader();
+    static Formatter& translatorSource();
+    static void setTranslateHeader(Formatter* formatter);
+    static void setTranslateSource(Formatter* formatter);
+
+    static void emitTranslation(
+            const std::set<const NamedType*>& namedTypesInPackage,
+            const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes);
+
   private:
     // This is the formatter to use for additional conversion output
     static Formatter* notesFormatter;
+    static Formatter* translateHeaderFormatter;
+    static Formatter* translateSourceFormatter;
 };
 
 }  // namespace android

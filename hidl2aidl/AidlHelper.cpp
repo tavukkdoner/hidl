@@ -36,6 +36,8 @@
 namespace android {
 
 Formatter* AidlHelper::notesFormatter = nullptr;
+Formatter* AidlHelper::translateHeaderFormatter = nullptr;
+Formatter* AidlHelper::translateSourceFormatter = nullptr;
 
 Formatter& AidlHelper::notes() {
     CHECK(notesFormatter != nullptr);
@@ -45,6 +47,149 @@ Formatter& AidlHelper::notes() {
 void AidlHelper::setNotes(Formatter* formatter) {
     CHECK(formatter != nullptr);
     notesFormatter = formatter;
+}
+
+Formatter& AidlHelper::translatorHeader() {
+    CHECK(translateHeaderFormatter != nullptr);
+    return *translateHeaderFormatter;
+}
+
+Formatter& AidlHelper::translatorSource() {
+    CHECK(translateSourceFormatter != nullptr);
+    return *translateSourceFormatter;
+}
+
+void AidlHelper::setTranslateSource(Formatter* formatter) {
+    CHECK(formatter != nullptr);
+    translateSourceFormatter = formatter;
+}
+
+void AidlHelper::setTranslateHeader(Formatter* formatter) {
+    CHECK(formatter != nullptr);
+    translateHeaderFormatter = formatter;
+}
+
+const std::string namedTypeTranslation(const std::set<const NamedType*>& namedTypes,
+                                       const NamedType* type, const FieldWithVersion& field) {
+    if (namedTypes.find(type) == namedTypes.end()) {
+        return "Unknown type: " + type->fqName().string() + "\n";
+    } else {
+        return "out." + field.field->name() + " = translate" +
+               AidlHelper::getAidlType(*type, type->fqName()) + "(in." + field.fullName + ");\n";
+    }
+}
+
+const std::string fieldTranslation(const std::set<const NamedType*>& namedTypes,
+                                   const FieldWithVersion& field) {
+    // TODO(b/158489355) Need to support and validate more types like arrays/vectors.
+    std::stringstream translation;
+    if (field.field->type().isNamedType()) {
+        translation << namedTypeTranslation(
+                namedTypes, static_cast<const NamedType*>(field.field->get()), field);
+    } else {
+        translation << "out." << field.field->name() << " = in." << field.fullName << ";\n";
+    }
+    return translation.str();
+}
+
+const std::string declareAidlOutVariable(const NamedType* type) {
+    return "aidl::" +
+           base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), "::") +
+           "::" + AidlHelper::getAidlType(*type, type->fqName()) + " out;\n";
+}
+
+const std::string declareAidlFunctionSignature(const NamedType* type) {
+    return "aidl::" +
+           base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), "::") +
+           "::" + AidlHelper::getAidlType(*type, type->fqName()) + " translate" +
+           AidlHelper::getAidlType(*type, type->fqName()) + "(const " + type->fullName() + "& in)";
+}
+
+const std::string ndkGetPackageFilePath(const NamedType* type) {
+    std::vector<std::string> res{};
+    std::istringstream ss(type->fqName().package());
+    std::string s;
+    while (std::getline(ss, s, '.')) {
+        if (!s.empty()) res.push_back(s);
+    }
+    return base::Join(res, "/");
+}
+
+const std::string ndkHidlIncludeFile(const NamedType* type) {
+    std::stringstream include;
+    if (type->parent()->isInterface()) {
+        include << "#include \"" << ndkGetPackageFilePath(type) << "/" << type->fqName().version()
+                << "/" << type->parent()->fqName().getInterfaceName() << ".h\"\n";
+    } else {
+        include << "#include \"" << ndkGetPackageFilePath(type) << "/" << type->fqName().version()
+                << "/types.h\"\n";
+    }
+    return include.str();
+}
+
+const std::string ndkAidlIncludeFile(const NamedType* type) {
+    std::stringstream include;
+    // AIDL header files
+    include << "#include \"aidl/" << ndkGetPackageFilePath(type) << "/"
+            << AidlHelper::getAidlType(*type, type->fqName()) << ".h\"\n";
+
+    return include.str();
+}
+
+void emitNdkTranslateHeader(
+        const std::set<const NamedType*>& namedTypes,
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
+    std::set<std::string> includes;
+    std::stringstream source;
+
+    for (const auto& type : namedTypes) {
+        const auto& it = processedTypes.find(type);
+        if (it == processedTypes.end()) {
+            CHECK(type->isInterface() || type->isEnum())
+                    << "Unexpected type: " << type->fqName().string();
+            continue;
+        }
+        includes.insert(ndkAidlIncludeFile(type));
+        includes.insert(ndkHidlIncludeFile(type));
+        source << declareAidlFunctionSignature(type) << ";\n";
+    }
+    AidlHelper::translatorHeader() << "#pragma once\n\n";
+    AidlHelper::translatorHeader() << base::Join(includes, "") << "\n";
+    AidlHelper::translatorHeader() << source.str();
+}
+
+void emitNdkTranslateSource(
+        const std::set<const NamedType*>& namedTypes,
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
+    AidlHelper::translatorSource() << "#include \"translate.h\"\n\n";
+
+    for (const auto& type : namedTypes) {
+        const auto& it = processedTypes.find(type);
+        if (it == processedTypes.end()) {
+            continue;
+        }
+        AidlHelper::translatorSource() << declareAidlFunctionSignature(type) << " {\n";
+        AidlHelper::translatorSource().indent();
+
+        AidlHelper::translatorSource() << declareAidlOutVariable(type);
+
+        const ProcessedCompoundType& processedType = it->second;
+        for (const auto& field : processedType.fields) {
+            AidlHelper::translatorSource() << fieldTranslation(namedTypes, field);
+        }
+
+        AidlHelper::translatorSource() << "return out;\n";
+        AidlHelper::translatorSource().unindent();
+        AidlHelper::translatorSource() << "}\n\n";
+    }
+}
+
+void AidlHelper::emitTranslation(
+        const std::set<const NamedType*>& namedTypes,
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
+    // TODO(b/158489355) Need to support Java and cpp as well
+    emitNdkTranslateHeader(namedTypes, processedTypes);
+    emitNdkTranslateSource(namedTypes, processedTypes);
 }
 
 std::string AidlHelper::getAidlName(const FQName& fqName) {
@@ -160,7 +305,8 @@ Formatter AidlHelper::getFileWithHeader(
 }
 
 void AidlHelper::processCompoundType(const CompoundType& compoundType,
-                                     ProcessedCompoundType* processedType) {
+                                     ProcessedCompoundType* processedType,
+                                     const std::string& prefix) {
     // Gather all of the subtypes defined in this type
     for (const NamedType* subType : compoundType.getSubTypes()) {
         processedType->subTypes.insert(subType);
@@ -171,7 +317,8 @@ void AidlHelper::processCompoundType(const CompoundType& compoundType,
     for (const NamedReference<Type>* field : compoundType.getFields()) {
         // Check for references to an older version of itself
         if (field->get()->typeName() == compoundType.typeName()) {
-            processCompoundType(static_cast<const CompoundType&>(*field->get()), processedType);
+            processCompoundType(static_cast<const CompoundType&>(*field->get()), processedType,
+                                prefix + field->name() + ".");
         } else {
             // Handle duplicate field names. Keep only the most recent definitions.
             auto it = std::find_if(processedType->fields.begin(), processedType->fields.end(),
@@ -190,7 +337,7 @@ void AidlHelper::processCompoundType(const CompoundType& compoundType,
                             << "." << version.second << " and discarding "
                             << (it->field)->get()->typeName() << " from " << it->version.first
                             << "." << it->version.second << ".\n";
-
+                    it->fullName = prefix + field->name();
                     it->field = field;
                     it->version = version;
                 } else {
@@ -201,7 +348,7 @@ void AidlHelper::processCompoundType(const CompoundType& compoundType,
                             << version.second << ".\n";
                 }
             } else {
-                processedType->fields.push_back({field, field->name(), version});
+                processedType->fields.push_back({field, prefix + field->name(), version});
             }
         }
     }
