@@ -316,6 +316,14 @@ int main(int argc, char** argv) {
         << " (if any) follow:\n";
     AidlHelper::setNotes(&err);
 
+    Formatter translateSource =
+            coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "translate.cpp");
+    AidlHelper::setTranslateSource(&translateSource);
+
+    Formatter translateHeader =
+            coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "translate.h");
+    AidlHelper::setTranslateHeader(&translateHeader);
+
     emitBuildFile(coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "Android.bp"),
                   fqName);
 
@@ -358,11 +366,13 @@ int main(int argc, char** argv) {
         if (namedType->isCompoundType()) {
             ProcessedCompoundType processed;
             AidlHelper::processCompoundType(static_cast<const CompoundType&>(*namedType),
-                                            &processed);
+                                            &processed, std::string());
             processedTypesInPackage.insert(
                     std::pair<const NamedType*, const ProcessedCompoundType>(namedType, processed));
         }
     }
+
+    AidlHelper::emitTranslation(namedTypesInPackage, processedTypesInPackage);
 
     // Emit all types and interfaces
     // The interfaces and types are still be further manipulated inside
