@@ -168,14 +168,12 @@ static void getSubTypes(const NamedType& namedType, std::set<const NamedType*>* 
 }
 
 static void emitBuildFile(Formatter out, const FQName& fqName) {
-    std::string aidlPackage = AidlHelper::getAidlPackage(fqName);
-
     out << "// This is the expected build file, but it may not be right in all cases\n";
     out << "\n";
     out << "aidl_interface {\n";
-    out << "    name: \"" << aidlPackage << "\",\n";
+    out << "    name: \"" << AidlHelper::getAidlPackage(fqName) << "\",\n";
     out << "    vendor_available: true,\n";
-    out << "    srcs: [\"" << base::Join(base::Split(aidlPackage, "."), "/") << "/*.aidl\"],\n";
+    out << "    srcs: [\"" << AidlHelper::getAidlPackagePath(fqName) << "/*.aidl\"],\n";
     out << "    stability: \"vintf\",\n";
     out << "    backend: {\n";
     out << "        cpp: {\n";
@@ -311,10 +309,19 @@ int main(int argc, char** argv) {
     // Set up AIDL conversion log
     Formatter err =
             coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "conversion.log");
-    std::string aidlPackage = AidlHelper::getAidlPackage(fqName);
-    err << "Notes relating to hidl2aidl conversion of " << fqName.string() << " to " << aidlPackage
-        << " (if any) follow:\n";
+    err << "Notes relating to hidl2aidl conversion of " << fqName.string() << " to "
+        << AidlHelper::getAidlPackage(fqName) << " (if any) follow:\n";
     AidlHelper::setNotes(&err);
+
+    Formatter translateSource =
+            coordinator.getFormatter(fqName, Coordinator::Location::DIRECT,
+                                     AidlHelper::getAidlPackagePath(fqName) + "/translate.cpp");
+    AidlHelper::setTranslateSource(&translateSource);
+
+    Formatter translateHeader =
+            coordinator.getFormatter(fqName, Coordinator::Location::DIRECT,
+                                     AidlHelper::getAidlPackagePath(fqName) + "/translate.h");
+    AidlHelper::setTranslateHeader(&translateHeader);
 
     emitBuildFile(coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "Android.bp"),
                   fqName);
@@ -358,11 +365,13 @@ int main(int argc, char** argv) {
         if (namedType->isCompoundType()) {
             ProcessedCompoundType processed;
             AidlHelper::processCompoundType(static_cast<const CompoundType&>(*namedType),
-                                            &processed);
+                                            &processed, std::string());
             processedTypesInPackage.insert(
                     std::pair<const NamedType*, const ProcessedCompoundType>(namedType, processed));
         }
     }
+
+    AidlHelper::emitH2aTranslation(namedTypesInPackage, processedTypesInPackage);
 
     // Emit all types and interfaces
     // The interfaces and types are still be further manipulated inside
