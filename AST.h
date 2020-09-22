@@ -345,10 +345,8 @@ struct AST {
         PASSTHROUGH_EXIT,
     };
 
-    void generateCppAtraceCall(
-            Formatter &out,
-            InstrumentationEvent event,
-            const Method *method) const;
+    void generateCppAtraceCall(Formatter& out, InstrumentationEvent event,
+                               const std::string& package, const Method* method) const;
 
     void generateCppInstrumentationCall(
             Formatter &out,
