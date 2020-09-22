@@ -16,6 +16,24 @@
       "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "177b3ab9_5f817007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-09-22T10:16:42Z",
+      "side": 1,
+      "message": "Yup, probably needed as well (will do that in another CL if needed).\n\nJust tried to enable \u0027aidl\u0027 traces then run a quick CTS (but the aidl traces is empty).\n\nWill check more for how to trigger AIDL traces and/or AIDL HAL traces.",
+      "parentUuid": "f4e6fd1f_8fd5e3b5",
+      "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
