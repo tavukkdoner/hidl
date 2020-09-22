@@ -1791,11 +1791,11 @@ void AST::generatePassthroughSource(Formatter& out) const {
     out << "}\n\n";
 }
 
-void AST::generateCppAtraceCall(Formatter &out,
-                                    InstrumentationEvent event,
-                                    const Method *method) const {
+void AST::generateCppAtraceCall(Formatter& out, InstrumentationEvent event,
+                                const std::string& package, const Method* method) const {
     const Interface* iface = mRootScope.getInterface();
-    std::string baseString = "HIDL::" + iface->definedName() + "::" + method->name();
+    std::string baseString =
+            "HIDL::" + package + "::" + iface->definedName() + "::" + method->name();
     switch (event) {
         case SERVER_API_ENTRY:
         {
@@ -1837,7 +1837,9 @@ void AST::generateCppInstrumentationCall(
         InstrumentationEvent event,
         const Method *method,
         const Interface* superInterface) const {
-    generateCppAtraceCall(out, event, method);
+    const std::string package =
+            superInterface->fqName().package() + superInterface->fqName().atVersion();
+    generateCppAtraceCall(out, event, package, method);
 
     out << "#ifdef __ANDROID_DEBUGGABLE__\n";
     out << "if (UNLIKELY(mEnableInstrumentation)) {\n";
