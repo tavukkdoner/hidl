@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4e6fd1f_8fd5e3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-09-22T09:39:24Z",
+      "side": 1,
+      "message": "BTW, do we need similar change for AIDL HAL?",
+      "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
