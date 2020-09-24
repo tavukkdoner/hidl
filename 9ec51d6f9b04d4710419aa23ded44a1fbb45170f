@@ -122,6 +122,30 @@
       "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b3ffdc_de55bf91",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-09-24T10:27:13Z",
+      "side": 1,
+      "message": "Got it.\n\nBtw, any concern if we keep using iface instead of superInterface?\nAs we need the info for what HALs (interface + version) are called at runtime.\n\ne.g., in the generated:\n\nout/soong/.intermediates/hardware/interfaces/wifi/hostapd/1.3/android.hardware.wifi.hostapd@1.3_genc++_headers/gen/android/hardware/wifi/hostapd/1.3/BsHostapdCallback.h\n\n      // Methods from ::android::hidl::base::V1_0::IBase follow.                                                                                                             \n      ::android::hardware::Return\u003cvoid\u003e interfaceChain(interfaceChain_cb _hidl_cb) override {                                                                                \n\n      // If using superInterface\n      atrace_begin(ATRACE_TAG_HAL, \"HIDL::android.hidl.base@1.0::IBase::interfaceChain::passthrough\");                                                                   \n\n      // If using iface:\n      atrace_begin(ATRACE_TAG_HAL, \"HIDL::android.hardware.wifi.hostapd@1.3::IHostapdCallback::interfaceChain::passthrough\");                                            \n\n\n\n\"HIDL::android.hidl.base@1.0::IBase::interfaceChain::passthrough\" (superInterface) has no info that this is HAL: android.hardware.wifi.hostapd@1.3.",
+      "parentUuid": "34fe8fd4_79fed838",
+      "range": {
+        "startLine": 1798,
+        "startChar": 23,
+        "endLine": 1798,
+        "endChar": 60
+      },
+      "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
