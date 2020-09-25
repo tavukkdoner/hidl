@@ -86,6 +86,24 @@
       "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19017102_b702e9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-25T21:15:55Z",
+      "side": 1,
+      "message": "No metrics or UI code in perfetto seems to strictly depend on these methods signatures (from a cursory search of HIDL in the codebase).\nI can\u0027t guarantee that no code downstream of it, either using trace processor or parsing the trace on its own, doesn\u0027t depend on it.\nFor instance I see ml/ has some script/tool that does infers something from those HIDL calls [1] but TBH that seems to be it so it\u0027s not a huge argument.\n\nMy main question would be echoing Tim\u0027s q: do we really need this? This seems to inject way longer strings and waste more trace buffer. \n\nOverall I am quite lukewarm on this and could be convinced in either direction. \nThe way I\u0027d go about this is:\n\n1. How frequent/spammy are these trace events calls? Do we have a rough ballpark QPS (or I should say TPS ;)) number ?\n\n2. Are they used in AOT ? Seem so from [2] mainly for the jank traces. So I\u0027d use 1 to tell \"how many trace-seconds-equivalent budget are we eating with this?\", X bytes * N events/Sec \u003d X bytes/sec. Look at the buffer size of those traces and figure out how many seconds of ring buffer we\u0027d eat.\n\n3. Are these really ambiguous or can a codesearch bring to the right place 90% times? I don\u0027t have enough context to say so. e.g.if I codesearch for (ContexthubCallback handleClientMsg client  f:\\.hal) I get only one result [3].\nSame for (ServiceManager getTransport client)\nBonus Q: isn\u0027t the android.hidl.manager@1.0 part conveyed by the process name (derived by the pid that emits the event)\n\n[1] https://cs.android.com/android/platform/superproject/+/master:frameworks/ml/nn/tools/systrace_parser/parse_systrace.py?q\u003dframeworks%2Fml%2Fnn%2Ftools%2Fsystrace_parser%2Fparse_systrace.py\n\n[2] go/link-for-aosp-1433931\n\n[3] http://cs/search?q\u003dContexthubCallback%20handleClientMsg%20client%20f:%5C.hal%20package:^android$",
+      "parentUuid": "f95c4134_8cd7efd6",
+      "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
