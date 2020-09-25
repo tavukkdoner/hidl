@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005183297",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1437899?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7561faf7_26f7e36d",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-25T17:36:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 36,
+        "endLine": 1227,
+        "endChar": 41
+      },
+      "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005183297",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1437899?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8b7d579_160b4404",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-25T17:36:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 69,
+        "endLine": 1228,
+        "endChar": 74
+      },
+      "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
