@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be171470_383ebb45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-25T17:30:21Z",
+      "side": 1,
+      "message": "Looks like this needs something for the TH failures around Base? Otherwise, looks good.",
+      "revId": "16a27328dd3c43b6d54c332d9f60aa457843e50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7709e73_b4aaa040",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-09-25T17:30:21Z",
+      "side": 1,
+      "message": "should this be if (proxy.isJava) if it\u0027s only implemented in Java?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 12,
+        "endLine": 1013,
+        "endChar": 27
+      },
+      "revId": "16a27328dd3c43b6d54c332d9f60aa457843e50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
