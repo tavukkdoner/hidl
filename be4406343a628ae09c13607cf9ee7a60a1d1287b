@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "5638052b_fa60698c",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-09-25T19:41:46Z",
+      "side": 1,
+      "message": "isJava is added to tests.IBase, so it doesn\u0027t seem that the transaction code changes are avoidable.",
+      "parentUuid": "dad22874_d946f2f9",
+      "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57fb329_4b1332b0",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 6
