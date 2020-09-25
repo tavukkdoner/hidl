@@ -170,6 +170,30 @@
       "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be9f631_26e9240a",
+        "filename": "generateCpp.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-09-25T07:02:08Z",
+      "side": 1,
+      "message": "OK, right, checking closer, binderized mode already works in this manner.\n\nPrinting superInterface might be fine as the interface is inherited from the superInterface, e.g., 1.1.\nWhile new interfaces defined in 1.2 still shows version @1.2.",
+      "parentUuid": "4e242d81_12fd56b3",
+      "range": {
+        "startLine": 1798,
+        "startChar": 23,
+        "endLine": 1798,
+        "endChar": 60
+      },
+      "revId": "9ec51d6f9b04d4710419aa23ded44a1fbb45170f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
