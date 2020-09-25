@@ -68,6 +68,24 @@
       "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d69930a_af6a0503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-25T20:54:32Z",
+      "side": 1,
+      "message": "These strings are definitely ambiguous now, so it makes sense for sure. A lookup table is impossible w/o some other type of unique ID, and further, if the goal is to make the tracing unambiguous, having data tucked away elsewhere isn\u0027t going to help much anyway, so I don\u0027t see the value in having a separate lookup table (unless there is a standard perfetto API to take in static metadata?)",
+      "parentUuid": "ee3c437b_390304e9",
+      "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
