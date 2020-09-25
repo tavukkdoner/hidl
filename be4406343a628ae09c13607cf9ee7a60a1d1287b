@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8f4210be_ca8ca629",
+        "filename": "test/java_test/hidl_test_java_native.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-25T18:45:18Z",
+      "side": 1,
+      "message": "oops - good catch. The error in hidl_test made me realize more transaction IDs needed to be changed. Next time, I would add a function like \u0027isJava\u0027 at the end of the interface, since these tests are assuming internal details.",
+      "parentUuid": "93c36c2b_0b992b33",
+      "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57fb329_4b1332b0",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 6
