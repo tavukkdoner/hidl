@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cbebb332_591c930c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-25T17:36:47Z",
+      "side": 1,
+      "message": "yeah, added CL above for dep problem",
+      "parentUuid": "be171470_383ebb45",
+      "revId": "16a27328dd3c43b6d54c332d9f60aa457843e50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7709e73_b4aaa040",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "16a27328dd3c43b6d54c332d9f60aa457843e50e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed91dba_6c50a390",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-25T17:36:47Z",
+      "side": 1,
+      "message": "comment was wrong, done",
+      "parentUuid": "d7709e73_b4aaa040",
+      "range": {
+        "startLine": 1013,
+        "startChar": 12,
+        "endLine": 1013,
+        "endChar": 27
+      },
+      "revId": "16a27328dd3c43b6d54c332d9f60aa457843e50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
