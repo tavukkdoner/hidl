@@ -51,6 +51,23 @@
       "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee3c437b_390304e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1017430
+      },
+      "writtenOn": "2020-09-25T20:43:52Z",
+      "side": 1,
+      "message": "Please provide a rationale for this change. Why can\u0027t this be dumped separately from the trace to avoid the overhead of much longer strings for every HAL trace event?",
+      "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
