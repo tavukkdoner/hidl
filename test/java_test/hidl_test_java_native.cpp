@@ -295,6 +295,12 @@ TEST_F(HidlTest, BazSomeOtherBaseMethodTest) {
 }
 
 TEST_F(HidlTest, SomeOtherBaseMethodInvalidString) {
+    Return<bool> isJava = baz->isJava();
+    ASSERT_TRUE(isJava.isOk());
+    if (!isJava) {
+        GTEST_SKIP() << "Test only applies to Java";
+    }
+
     IBase::Foo foo {
         .y = {
             .s = "\xff",
@@ -782,6 +788,9 @@ TEST_F(HidlTest, TwowayMethodOnewayEnabledTest) {
 }
 
 TEST_F(HidlTest, OnewayMethodOnewayDisabledTest) {
+    Return<bool> isJava = baz->isJava();
+    ASSERT_TRUE(isJava.isOk());
+
     using ::android::hardware::IBinder;
     using ::android::hardware::Parcel;
 
@@ -795,7 +804,7 @@ TEST_F(HidlTest, OnewayMethodOnewayDisabledTest) {
             // Expect UNKNOWN_ERROR because the JNI class JHwBinder always sets
             // the reply to UNKNOWN_ERROR for two-way transactions if the
             // transaction itself did not send a reply.
-            ::android::UNKNOWN_ERROR,
+            (isJava ? ::android::UNKNOWN_ERROR : ::android::BAD_TYPE),
             binder->transact(17 /*doThis*/, request, &reply, 0 /* Not FLAG_ONEWAY */));
 
     EXPECT_OK(baz->ping());  // still works
@@ -1205,6 +1214,12 @@ void expectRangeEqual(const T* t, uint8_t byte) {
 }
 
 TEST_F(HidlTest, UninitTest) {
+    Return<bool> isJava = baz->isJava();
+    ASSERT_TRUE(isJava.isOk());
+    if (!isJava) {
+        GTEST_SKIP() << "Test only applies to Java";
+    }
+
     IBase::Foo foo;
     foo.x = 1;
     foo.y = {0, ""};

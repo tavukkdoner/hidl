@@ -677,11 +677,16 @@ public final class HidlTestJava {
             request.writeInterfaceToken(IBaz.kInterfaceName);
             request.writeFloat(1.0f);
             // IBaz::doThis is oneway but we call it without using FLAG_ONEWAY.
-            // This does not raise an exception because
+            // This does not raise an exception in C++ because
             // IPCThreadState::executeCommand for BR_TRANSACTION sends an empty
             // reply for two-way transactions if the transaction itself did not
             // send a reply.
-            binder.transact(17 /*doThis*/, request, reply, 0 /* Not FLAG_ONEWAY */);
+            try {
+                binder.transact(18 /*doThis*/, request, reply, 0 /* Not FLAG_ONEWAY */);
+                ExpectTrue(!proxy.isJava());
+            } catch (RemoteException e) {
+                ExpectTrue(proxy.isJava());
+            }
 
             proxy.ping();
         }
@@ -940,7 +945,7 @@ public final class HidlTestJava {
         proxy.callMe(cb);
         ExpectTrue(cb.wasCalled());
 
-        ExpectTrue(proxy.useAnEnum(IBaz.SomeEnum.goober) == -64);
+        ExpectTrue(proxy.useAnEnum(IBaz.SomeEnum.goober) == IBaz.SomeEnum.quux);
 
         {
             String[] stringArray = new String[3];
@@ -1004,9 +1009,12 @@ public final class HidlTestJava {
             ExpectTrue(!t1.equals(t2));
         }
 
-        ArrayList<NestedStruct> structs = proxy.getNestedStructs();
-        ExpectTrue(structs.size() == 5);
-        ExpectTrue(structs.get(1).matrices.size() == 6);
+        // server currently only implements this in Java
+        if (!proxy.isJava()) {
+            ArrayList<NestedStruct> structs = proxy.getNestedStructs();
+            ExpectTrue(structs.size() == 5);
+            ExpectTrue(structs.get(1).matrices.size() == 6);
+        }
 
         {
             IBaz.Everything e = new IBaz.Everything();
@@ -1250,6 +1258,11 @@ public final class HidlTestJava {
 
     class Baz extends IBaz.Stub {
         // from IBase
+        public boolean isJava() {
+            Log.d(TAG, "Baz isJava");
+            return true;
+        }
+
         public void someBaseMethod() {
             Log.d(TAG, "Baz someBaseMethod");
         }
@@ -1439,7 +1452,7 @@ public final class HidlTestJava {
 
         @Override
         public ArrayList<NestedStruct> getNestedStructs() throws RemoteException {
-            return new ArrayList<>();
+            return new ArrayList<NestedStruct>(5);
         }
 
         class BazCallback extends IBazCallback.Stub {
