@@ -118,6 +118,30 @@
       "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd59b8ee_ba24f5b8",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-25T18:45:53Z",
+      "side": 1,
+      "message": "Meaning, I think it just disables the linter, be we don\u0027t really want to do that.",
+      "parentUuid": "5a7b0a6a_5905c620",
+      "range": {
+        "startLine": 1227,
+        "startChar": 36,
+        "endLine": 1227,
+        "endChar": 41
+      },
+      "revId": "be4406343a628ae09c13607cf9ee7a60a1d1287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
