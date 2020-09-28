@@ -104,6 +104,42 @@
       "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "506d15eb_81544aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-09-28T07:09:56Z",
+      "side": 1,
+      "message": "re: rationale:  b/168286938#comment3\n\nLet me hold off this CL now, and we can revisit this later if needed.\n\nThanks all for the valuable feedback.",
+      "parentUuid": "4d69930a_af6a0503",
+      "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55946ee2_412a2c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-09-28T07:09:56Z",
+      "side": 1,
+      "message": "re:\n \u003e I can\u0027t guarantee that no code downstream of it,\n Good point, we should consider the impact of downstream clients.\n Maybe need some PSA, if decided to merge the CL.\n\n 1.HAL traffic might be quite dynamic, depending on the use case.\n   I could probably try to collect some statistics during the CTS runs.\n\n 2. Not related to AOT. It\u0027s for b/168286938#comment3\n\n 3. CodeSearch might be too complex, e.g., need to know the branch (or even build_id) of the device image. So we can search the right code.\n\nAnyway, let me hold off this CL, as b/168286938#comment3 is at experimental stage.\nWe can revisit this later, e.g., or consider adding a new trace tag (ATRACE_TAG_HAL_DETAIL).",
+      "parentUuid": "19017102_b702e9c1",
+      "revId": "2f9ea1e08f3fa6e032da7f59ec70bd27260bbdbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
