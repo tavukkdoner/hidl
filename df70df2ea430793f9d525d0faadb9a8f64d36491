@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2833e90_abe8b2db",
+        "filename": "test/hidl_test/hidl_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-09-30T17:41:47Z",
+      "side": 1,
+      "message": "\u003e /bin/sh: 1: [[: not found",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "df70df2ea430793f9d525d0faadb9a8f64d36491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
