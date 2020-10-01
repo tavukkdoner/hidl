@@ -22,6 +22,30 @@
       "revId": "df70df2ea430793f9d525d0faadb9a8f64d36491",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4977153_d2c4cc48",
+        "filename": "test/hidl_test/hidl_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T17:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2833e90_abe8b2db",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "df70df2ea430793f9d525d0faadb9a8f64d36491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
