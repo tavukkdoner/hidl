@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39dc5a72_b5e2b0c0",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T23:25:50Z",
+      "side": 1,
+      "message": "before, the safeUnion would contain otherInterface hosted in the same process as safeunionInterface, and would trigger the error added at androidsource.devsite.corp.google.com/devices/architecture/aidl/aidl-hals, since even though the remote process doesn\u0027t use the interface, we are still sending it there.",
+      "range": {
+        "startLine": 386,
+        "startChar": 43,
+        "endLine": 386,
+        "endChar": 56
+      },
+      "revId": "ff211e128e033fdca626ab81a571f7f6aecfe3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

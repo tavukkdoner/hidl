@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40692b22_c7d45063",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T23:25:50Z",
+      "side": 0,
+      "message": "so, this now tests C++ and Java consistently.",
+      "range": {
+        "startLine": 1225,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 34
+      },
+      "revId": "56ce49f8234a159b500b8d0f3fde4e5a42027f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
