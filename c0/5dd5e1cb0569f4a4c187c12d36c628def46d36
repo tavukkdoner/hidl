@@ -1,0 +1,11 @@
+Code-Review+2: Devin Moore <devinmoore@google.com>
+Code-Review+1: Dan Shi <dshi@google.com>
+Autosubmit+1: Steven Moreland <smoreland@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Open-Source-Licensing+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 01 Oct 2020 19:33:47 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1425150
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
