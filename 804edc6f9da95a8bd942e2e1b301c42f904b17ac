@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b385ffd2_4746d241",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-06T23:03:14Z",
+      "side": 1,
+      "message": "Given that AST\u0027s are parsed into a cache, and each named type is uniquely identified by an AST, just make this a set instead? (and we shouldn\u0027t even need to use a custom comparison operator for the name, pointer uniqueness should be enough)\n\nBtw, can you explain here (or maybe in commit message) how this case happens? I wouldn\u0027t expect getSubTypes to return a type defined under a different interface. Are targets duplicated?",
+      "range": {
+        "startLine": 323,
+        "startChar": 22,
+        "endLine": 323,
+        "endChar": 32
+      },
+      "revId": "804edc6f9da95a8bd942e2e1b301c42f904b17ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401a25a7_759e03ea",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-06T23:03:14Z",
+      "side": 1,
+      "message": "note - could achieve the same result w/ non-static set on L343 that is imported into the lambda, where you don\u0027t have to consider how global statics interact if this code is ever used multiple times. Granted, this is the main function, but it\u0027s something you have to/should look into, whenever reading this code.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 56
+      },
+      "revId": "804edc6f9da95a8bd942e2e1b301c42f904b17ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
