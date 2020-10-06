@@ -343,8 +343,13 @@ int main(int argc, char** argv) {
     const auto& endNamedTypes = std::remove_if(
             namedTypesInPackage.begin(), namedTypesInPackage.end(),
             [&](const NamedType* namedType) -> bool {
-                return getLatestMinorVersionNamedTypeFromList(
-                               namedType->fqName(), namedTypesInPackage) != namedType->fqName();
+                static std::set<const NamedType*> types;
+                if (getLatestMinorVersionNamedTypeFromList(
+                            namedType->fqName(), namedTypesInPackage) != namedType->fqName()) {
+                    return true;
+                }
+                auto [_, success] = types.insert(namedType);
+                return !success;
             });
     namedTypesInPackage.erase(endNamedTypes, namedTypesInPackage.end());
 
