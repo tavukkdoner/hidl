@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e42556e_02b84a7a",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-07T00:36:27Z",
+      "side": 1,
+      "message": "The custom comparison operator is for removing older versions of the types, which we still need.\nThere are two problems leading to duplicate types here. One was an extra call to getSubTypes on interfaces. The other is coming from the traversal of the typeChain for IBar. Since int extends IFoo, we end up seeing IFoo and it\u0027s subtypes twice.\nI don\u0027t see a simple way to handle that last case, and the set will handle it now.\nI did get to learn more about iterators though :) So that\u0027s good. Don\u0027t invalidate your iterators when using them in a for loop! Duh...",
+      "parentUuid": "b385ffd2_4746d241",
+      "range": {
+        "startLine": 323,
+        "startChar": 22,
+        "endLine": 323,
+        "endChar": 32
+      },
+      "revId": "804edc6f9da95a8bd942e2e1b301c42f904b17ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "401a25a7_759e03ea",
