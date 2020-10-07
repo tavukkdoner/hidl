@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ce22d9fa_58cb4127",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-07T00:47:06Z",
+      "side": 1,
+      "message": "I meant, avoid using std::set\u003cconst NamedType*, decltype(CompareNamedTypeNames)\u003e\n\nBut, yeah, works",
+      "parentUuid": "9e42556e_02b84a7a",
+      "range": {
+        "startLine": 323,
+        "startChar": 22,
+        "endLine": 323,
+        "endChar": 32
+      },
+      "revId": "804edc6f9da95a8bd942e2e1b301c42f904b17ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "401a25a7_759e03ea",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
