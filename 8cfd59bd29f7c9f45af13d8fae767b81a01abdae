@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a1e962_90e4d782",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-08T18:20:25Z",
+      "side": 0,
+      "message": "add: hidl2aidl_translate_test",
+      "revId": "8cfd59bd29f7c9f45af13d8fae767b81a01abdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
