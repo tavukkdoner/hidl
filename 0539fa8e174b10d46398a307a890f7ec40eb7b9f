@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05449725_8717d74f",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-08T15:59:55Z",
+      "side": 1,
+      "message": "Do we want to name these files based on the package? The name might get kind of long and I assume people will just rename them anyways.",
+      "range": {
+        "startLine": 320,
+        "startChar": 76,
+        "endLine": 320,
+        "endChar": 91
+      },
+      "revId": "0539fa8e174b10d46398a307a890f7ec40eb7b9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

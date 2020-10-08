@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e70db6_963d59df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-08T15:59:55Z",
+      "side": 1,
+      "message": "Here is the output header file: https://paste.googleplex.com/5449633015791616.\nGenerated cpp file: https://paste.googleplex.com/6624501220507648.\nThey get generated in .intermediates with atest, and the -o directory when running hidl2aidl",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660ea6ed_12caa7ae",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-08T15:59:55Z",
+      "side": 1,
+      "message": "I think we will want to be able to return an error for more complicated translations(like arrays, or if we have to do anything for signed/unsigned).\nRight now it\u0027s just \u0027aidl::type func(hidl::type\u0026)\u0027.\nShould we be taking in a pointer to out object, and returning a bool instead? That just sounds quite a bit more risky to me, but I\u0027m not sure if it\u0027s avoidable.",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc842c9_ffa40e20",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-08T15:59:55Z",
+      "side": 1,
+      "message": "Do we want to move this to its own file now? And have something like AidlTranslateHelper?",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c3d117_3e4f5050",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-08T15:59:55Z",
+      "side": 1,
+      "message": "I think I\u0027m missing something with these defaults. Everything works right now as expected, but the cmd: [] section is a bit weird.\nI have 1.2 and 2.0 being converted in these defaults with all of the .hal files in the cmd :[].\nFor the build test, I just added the out: [] files and it works great. If finds all the files, and they are full of AIDL stuff.\nI tried the same with hidl2aidl_translate_test_gen_sc/headers(without their own cmd: []), it creates the .cpp and .h files with no problems, but they are empty. Adding the same cmd: [] for @1.2 in each of them solves that problem. Not sure what\u0027s happening here, or if we really care since this seems to work fine.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
