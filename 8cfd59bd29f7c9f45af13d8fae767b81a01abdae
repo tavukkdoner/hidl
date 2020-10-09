@@ -16,6 +16,24 @@
       "message": "add: hidl2aidl_translate_test",
       "revId": "8cfd59bd29f7c9f45af13d8fae767b81a01abdae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2745f186_48bbeb21",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 0,
+      "message": "What does the phony module do? Why do we have it? I see what can be inside at go/android.bp, but not what it\u0027s used for.\nI added hidl2aidl_translate_test.",
+      "parentUuid": "e2a1e962_90e4d782",
+      "revId": "8cfd59bd29f7c9f45af13d8fae767b81a01abdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "683e62d0_27f8bcad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "That looks great! I updated the paste.googleplex files with all the changes.\nLicense reminder done.\nNamespace done.\nHaving just \"translate\" for the function name is  awesome! I need to think about overloading more often. Done.",
+      "parentUuid": "564f09c5_0cd4d6a2",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93866bdf_7c26ca1e",
         "filename": "hidl2aidl/AidlHelper.cpp",
         "patchSetId": 2
@@ -49,6 +67,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "specifically, you get this crash if you accidentally use notes too early, but there is no reason to have this idea of \u0027too early\u0027. Better if you are always guaranteed to be passed a notes object - then you either have one or not, avoid relying on assumption of this being set in some other random bit of code.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcd1d53_3ba9f345",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Good point. Could be fixed in a follow-up by having the context object be passed around as suggested elsewhere.",
+      "parentUuid": "93866bdf_7c26ca1e",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -76,6 +118,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97417d67_16e243b6",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "590389f3_0cfb9873",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0a197a_ce83d612",
@@ -99,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "017bfacb_2d11047e",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "#error sounds good. I don\u0027t want it to compile if this happens.",
+      "parentUuid": "ae0a197a_ce83d612",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8075b8_fdce5530",
@@ -112,6 +196,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "should have a function for this, instead of repeating\n\nOR\n\nshould name all functions \u0027translate\u0027 and rely on overloading?\n\ne.g., it would be really readable to use: h2a::translate(...) everywhere or a2h::translate(...)",
+      "range": {
+        "startLine": 77,
+        "startChar": 50,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdedaa0_be9551a6",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Nice! I like the overloading option a lot. Done.",
+      "parentUuid": "be8075b8_fdce5530",
       "range": {
         "startLine": 77,
         "startChar": 50,
@@ -147,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db22982d_77d4f9ec",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Good point. Added error.\nI\u0027m not sure what the best way to test the failures would be. If we add these cases to hidl2aidl.test@1.2 the test just won\u0027t compile(which is intended behavior).\nI could probably unit test these functions. I\u0027m not sure how difficult it would be to make a bunch of fake NamedType and NamedReference\u003cType\u003e objects. I\u0027m not sure if it would provide worthwhile coverage with the faked objects just testing these individual functions.\nDo you have any ideas here?",
+      "parentUuid": "f2237ec3_31813b7e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 85
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aa0ded7_a7d3fbce",
         "filename": "hidl2aidl/AidlHelper.cpp",
         "patchSetId": 2
@@ -158,6 +290,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "you could consider passing Formatter into these functions, which will be more efficient, and allow you to use more functionality later if desired (e.g. indentation, if blocks, etc..)",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3eb0d98_fd6cb6ce",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "7aa0ded7_a7d3fbce",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -217,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a8c4446_1eada5c4",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "That\u0027s great information, thanks a lot!\nstd::expected looks like it\u0027s still experimental(not on cppreference)?\nSince hidl/aidl are already using the Type* out pattern and it was simple to implement, I just went with that. WDYT? Is it worth spending the time figuring out std::expected?",
+      "parentUuid": "0a06ef61_7797ede4",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10f7f7bc_202a8488",
         "filename": "hidl2aidl/AidlHelper.cpp",
         "patchSetId": 2
@@ -228,6 +408,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "there should be a \"get C++ AIDL package for AIDL package\" or \"get full C++ package for AIDL type\" rather than c/p\u0027ing these",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1db5449_955dd4c2",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f7f7bc_202a8488",
       "range": {
         "startLine": 102,
         "startChar": 11,
@@ -261,6 +465,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56429109_132d36fa",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "eb8d6d98_a55ecf23",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4caab54e_08f906df",
@@ -274,6 +502,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "there is also base::Split\n\nAlso, should this have \"aidl/\" prefix?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c23f3a5_a7df89f6",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Changed to use base::Split, much better!\nIt looks like it only has the aidl/ prefix for the aidl files. The hidl files use this same format without the prefix, so I think it\u0027s fine keeping this as is.",
+      "parentUuid": "4caab54e_08f906df",
       "range": {
         "startLine": 110,
         "startChar": 0,
@@ -307,6 +559,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "156edde0_17a1f969",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "58bdd8f1_d3b4327c",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e01d30c_e9d19306",
@@ -320,6 +596,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "I feel like this consistency check of processedTypes should be done elsewhere. The code in this function doesn\u0027t make the assumption that a processedType contains all named types except interface/enum.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8c79d7_51da42b0",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Yeah, it was more a sanity check for myself. The CHECK can just be removed.",
+      "parentUuid": "2e01d30c_e9d19306",
       "range": {
         "startLine": 144,
         "startChar": 0,
@@ -353,6 +653,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afdd03a_90b0fd87",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "19040770_7c31bcf6",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6aad3e5_8d7983bf",
@@ -366,6 +690,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "we\u0027ll need these to be more qualified, to avoid collisions, and to  be able to import the translation functions from other packages",
+      "range": {
+        "startLine": 162,
+        "startChar": 50,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fbecdc_9457a9e1",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b6aad3e5_8d7983bf",
       "range": {
         "startLine": 162,
         "startChar": 50,
@@ -399,6 +747,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5500b810_0c2a7a3d",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "That\u0027s nice! Done.",
+      "parentUuid": "c6a48c47_74b42664",
+      "range": {
+        "startLine": 170,
+        "startChar": 39,
+        "endLine": 170,
+        "endChar": 45
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c3e72a_9ed755a2",
@@ -412,6 +784,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "qualify name w/ what prefix is of or comment",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 61
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07745012_7253d43c",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c3e72a_9ed755a2",
       "range": {
         "startLine": 88,
         "startChar": 55,
@@ -457,6 +853,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c06431_91718814",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "I think moving to a context object that initializes everything at once(preventing that crash) is the right way to go. But I\u0027ll just leave things as is for this CL.",
+      "parentUuid": "f856ae32_c403bd3e",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b5d0df_126d2303",
@@ -470,6 +884,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "qualify this function (and cpp functions), e.g. \u0027emitH2aTranslation\u0027\n\nor \u0027emitH2aNdkTranslation\u0027 (unless you plan on having the backend, \u0027ndk\u0027, as an argument later)",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf4af54_634a20cb",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Qualify - Done.\nI do plan on having the backend be an argument here.",
+      "parentUuid": "a0b5d0df_126d2303",
       "range": {
         "startLine": 98,
         "startChar": 16,
@@ -503,6 +941,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "651ea299_d3af3e98",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a1d2b4b_b2339e92",
+      "range": {
+        "startLine": 320,
+        "startChar": 68,
+        "endLine": 320,
+        "endChar": 74
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae86ba9_80b365e9",
@@ -516,6 +978,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "TODO: you\u0027ll want to add build files for these as well",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73257b1b_0d51ae62",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Hmm, so they would just be standalone libraries that people can include?",
+      "parentUuid": "eae86ba9_80b365e9",
       "range": {
         "startLine": 327,
         "startChar": 4,
@@ -573,6 +1059,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deed36d6_03c6e116",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "I didn\u0027t think about something in 2.0 causing the files to be emtpy... @2.0 has no types defined, is run after @1.2, and the files aren\u0027t separated by path like one of your other comments suggested. So yeah, it just overwrites them.\nWith the path change for the translate.* files, this all makes a lot more sense and is cleaner :) Thanks!",
+      "parentUuid": "f88de373_2b650f9b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ce1df43_e5d153a9",
@@ -586,6 +1096,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61543edd_049c7dd3",
+        "filename": "hidl2aidl/test/translation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1ce1df43_e5d153a9",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -615,6 +1149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bfbb6c5_7c2e647c",
+        "filename": "hidl2aidl/test/translation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "Really good point. This is not being handled/tested right now. Definitely a good thing to add. \nKind of unrelated: The final \u0027b\u0027 would be Enum, not int, since it\u0027s the latest definition. Is that not what we want?",
+      "parentUuid": "7379f5ed_165f6dd7",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d838f7b_44bfd7f5",
         "filename": "hidl2aidl/test/translation_test.cpp",
         "patchSetId": 2
@@ -626,6 +1178,30 @@
       "writtenOn": "2020-10-08T18:20:25Z",
       "side": 1,
       "message": "We need to be extra careful here, how we handle unsigned -\u003e signed conversion. Maybe even emit FIXME or error when value is too big (should translate functions error?)",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2500e76_8901c721",
+        "filename": "hidl2aidl/test/translation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-09T22:11:49Z",
+      "side": 1,
+      "message": "I think translate functions should error for this exact reason. I think it would be better if we handled it in the generated code instead of leaving a FIXME for each team to figure out how to handle. But, it\u0027s probably pretty common for uintXX_t to have the MSB bit set... \nSo, is there any way of safely casting them to keep the same bits? Or do we always have to effectively chop off the MSB if the hidl type uses unsigned?\nWould you expect different teams to want to handle this differently(in favor of the FIXME)?",
+      "parentUuid": "8d838f7b_44bfd7f5",
       "range": {
         "startLine": 82,
         "startChar": 15,
