@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66f9b90f_d0b21735",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "no fake objects, just mean, handle things explicitly, rather than falling back to others\n\n\u003e the test just won\u0027t compile(which is intended behavior).\n\nThis might be something you do later though. Once you support everything our test uses, then we could turn it on as an error for other output. It\u0027s better to have that than risk someone forgetting the code/losing track of a problem that needs to be fixed.",
+      "parentUuid": "db22982d_77d4f9ec",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 85
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aa0ded7_a7d3fbce",
         "filename": "hidl2aidl/AidlHelper.cpp",
         "patchSetId": 2
@@ -385,6 +409,30 @@
       "side": 1,
       "message": "That\u0027s great information, thanks a lot!\nstd::expected looks like it\u0027s still experimental(not on cppreference)?\nSince hidl/aidl are already using the Type* out pattern and it was simple to implement, I just went with that. WDYT? Is it worth spending the time figuring out std::expected?",
       "parentUuid": "0a06ef61_7797ede4",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eeba422_9971ecc0",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "ah - yeah, I forget we have a fork of it in libbase. What you have lgtm.",
+      "parentUuid": "3a8c4446_1eada5c4",
       "range": {
         "startLine": 101,
         "startChar": 18,
@@ -1014,6 +1062,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d061d8f_69ca3713",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "well, people can do whatever they want, but it would be nice to have a simple default (this is more important for b/150947598)",
+      "parentUuid": "73257b1b_0d51ae62",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0c3d117_3e4f5050",
         "filename": "hidl2aidl/test/Android.bp",
         "patchSetId": 2
@@ -1167,6 +1239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2949e420_eaf1e0b6",
+        "filename": "hidl2aidl/test/translation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "Sorry, it should have been Enum a, otherwise it is a bit confusing/unrealistic:\n\n    // @1.0 HIDL\n    struct Foo {\n        @1.0::Enum a;\n        int b;\n    };\n    // @1.1 HIDL\n    struct Foo {\n        @1.0::Foo v1_1;\n        @1.1::Enum a;\n    };\n\n-\u003e\n\n    parcelable Foo {\n        Enum a;\n        int b;\n    }",
+      "parentUuid": "3bfbb6c5_7c2e647c",
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d838f7b_44bfd7f5",
         "filename": "hidl2aidl/test/translation_test.cpp",
         "patchSetId": 2
@@ -1202,6 +1292,30 @@
       "side": 1,
       "message": "I think translate functions should error for this exact reason. I think it would be better if we handled it in the generated code instead of leaving a FIXME for each team to figure out how to handle. But, it\u0027s probably pretty common for uintXX_t to have the MSB bit set... \nSo, is there any way of safely casting them to keep the same bits? Or do we always have to effectively chop off the MSB if the hidl type uses unsigned?\nWould you expect different teams to want to handle this differently(in favor of the FIXME)?",
       "parentUuid": "8d838f7b_44bfd7f5",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57270a39_b7848a7d",
+        "filename": "hidl2aidl/test/translation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "Different people would want to handle it differently, yeah\n\nI would:\n- err on the side of caution and error when you can\n- add FIXME comment like you are suggesting",
+      "parentUuid": "b2500e76_8901c721",
       "range": {
         "startLine": 82,
         "startChar": 15,

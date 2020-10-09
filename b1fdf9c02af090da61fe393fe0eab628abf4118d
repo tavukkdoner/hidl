@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f69a5f_15340340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "looks good!",
+      "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8129b9a6_2459b26e",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-09T23:07:39Z",
+      "side": 1,
+      "message": "nit: might consider __attribute__((warn_unused_result)) as well, for safety",
+      "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
