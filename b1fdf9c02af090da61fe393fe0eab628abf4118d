@@ -33,6 +33,24 @@
       "message": "nit: might consider __attribute__((warn_unused_result)) as well, for safety",
       "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af339a2_662f4700",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T00:23:08Z",
+      "side": 1,
+      "message": "I like that. Done.",
+      "parentUuid": "8129b9a6_2459b26e",
+      "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

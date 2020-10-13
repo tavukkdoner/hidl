@@ -52,6 +52,24 @@
       "parentUuid": "2745f186_48bbeb21",
       "revId": "8cfd59bd29f7c9f45af13d8fae767b81a01abdae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0c611d_e4dc94ad",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T00:23:08Z",
+      "side": 0,
+      "message": "ack. Seems fine.",
+      "parentUuid": "41d5d19e_dafd470a",
+      "revId": "8cfd59bd29f7c9f45af13d8fae767b81a01abdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
