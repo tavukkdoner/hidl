@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5022ff89_dd7c675a",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-13T21:43:05Z",
+      "side": 1,
+      "message": "since \u0027min\u0027 sizes aren\u0027t used at all, maybe we could avoid this",
+      "range": {
+        "startLine": 88,
+        "startChar": 67,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "81fa39076ff5a874b0ff2e04ddeedbfe3f1ddfec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3535df84_0e16dad0",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-13T21:43:05Z",
+      "side": 1,
+      "message": "you could consider combining these, since they\u0027re always used together, and it would explain L199",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "81fa39076ff5a874b0ff2e04ddeedbfe3f1ddfec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
