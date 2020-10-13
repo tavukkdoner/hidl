@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6580a4_ac19b61e",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T23:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5022ff89_dd7c675a",
+      "range": {
+        "startLine": 88,
+        "startChar": 67,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "81fa39076ff5a874b0ff2e04ddeedbfe3f1ddfec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3535df84_0e16dad0",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-13T21:43:05Z",
       "side": 1,
       "message": "you could consider combining these, since they\u0027re always used together, and it would explain L199",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 52
+      },
+      "revId": "81fa39076ff5a874b0ff2e04ddeedbfe3f1ddfec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80442889_aa5e7589",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T23:58:27Z",
+      "side": 1,
+      "message": "Heh :) Done",
+      "parentUuid": "3535df84_0e16dad0",
       "range": {
         "startLine": 194,
         "startChar": 0,

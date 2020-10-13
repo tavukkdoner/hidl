@@ -74,6 +74,30 @@
       },
       "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b495b2de_9ff3ad4e",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T23:58:27Z",
+      "side": 1,
+      "message": "Oops, yeah we talked about that! Done.\nI changed the .cpp file as well in case someone translated one after the other. They will end up in the same directory.\nI just realized that the build file will hit the same problem. But, I\u0027m not going to change that. I\u0027m sure someone will figure out something is missing at that point. WDYT?",
+      "parentUuid": "83020389_21a79ef6",
+      "range": {
+        "startLine": 323,
+        "startChar": 80,
+        "endLine": 323,
+        "endChar": 89
+      },
+      "revId": "b1fdf9c02af090da61fe393fe0eab628abf4118d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

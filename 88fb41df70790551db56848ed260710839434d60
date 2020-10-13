@@ -1156,6 +1156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3655803e_e3cdc270",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-13T23:58:27Z",
+      "side": 1,
+      "message": "ack. It\u0027s not causing any problems, and the module passes inspection while running run_build_file_test.sh.",
+      "parentUuid": "326af19c_992aa141",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0c3d117_3e4f5050",
