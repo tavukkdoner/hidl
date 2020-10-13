@@ -1134,6 +1134,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "326af19c_992aa141",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-13T21:45:25Z",
+      "side": 1,
+      "message": "Any \u0027better\u0027 way would probably involve writing go code, run_build_file_test.sh at least tests things how they would be used, even if it is messy - I wouldn\u0027t spend too much time on it unless it was causing problems.",
+      "parentUuid": "acd7f63c_977d4e28",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "88fb41df70790551db56848ed260710839434d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0c3d117_3e4f5050",
         "filename": "hidl2aidl/test/Android.bp",
         "patchSetId": 2
