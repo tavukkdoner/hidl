@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "704b34d8_c3f3c60a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-16T18:17:02Z",
+      "side": 1,
+      "message": "Good point. -h is already taken so I\u0027m keeping the -l, but I can replace the words.",
+      "parentUuid": "fe91aa37_a9034fc8",
+      "revId": "574b1da6ec98a07a0d1548175e302f11a5e8c16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4fc15ef4_5c10fa16",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-16T17:52:09Z",
       "side": 1,
       "message": "it just occurs to me, this would accept:\n\n    hidl2aidl -o \"\" -o \"\" -o \"\" ...\n\nlol",
+      "range": {
+        "startLine": 237,
+        "startChar": 20,
+        "endLine": 237,
+        "endChar": 39
+      },
+      "revId": "574b1da6ec98a07a0d1548175e302f11a5e8c16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6d3df3_2c0229e9",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-16T18:17:02Z",
+      "side": 1,
+      "message": "And now with useful option of -l \"\" -l \"\" -l \"\":)",
+      "parentUuid": "4fc15ef4_5c10fa16",
       "range": {
         "startLine": 237,
         "startChar": 20,
