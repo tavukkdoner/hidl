@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc15ef4_5c10fa16",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-16T17:52:09Z",
+      "side": 1,
+      "message": "it just occurs to me, this would accept:\n\n    hidl2aidl -o \"\" -o \"\" -o \"\" ...\n\nlol",
+      "range": {
+        "startLine": 237,
+        "startChar": 20,
+        "endLine": 237,
+        "endChar": 39
+      },
+      "revId": "574b1da6ec98a07a0d1548175e302f11a5e8c16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
