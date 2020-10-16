@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe91aa37_a9034fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-16T17:53:25Z",
+      "side": 1,
+      "message": "also nit: s/license/header/ to avoid presupposing the use",
+      "revId": "574b1da6ec98a07a0d1548175e302f11a5e8c16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4fc15ef4_5c10fa16",
         "filename": "hidl2aidl/main.cpp",
         "patchSetId": 1
