@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f5c119_e6ed995e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2020-10-19T18:45:31Z",
+      "side": 1,
+      "message": "PTAL\n\nPlease also +2 the Open-Source-Licensing label for the false-positive in the commit message.",
+      "revId": "b83ddbe1c81368d8f02a46c5091e065426873e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
