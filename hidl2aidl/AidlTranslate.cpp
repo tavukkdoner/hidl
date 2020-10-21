@@ -51,6 +51,26 @@ void AidlHelper::setTranslateHeader(Formatter* formatter) {
     translateHeaderFormatter = formatter;
 }
 
+std::string AidlHelper::translateHeaderFile(AidlBackend backend, FQName fqName) {
+    switch (backend) {
+        case AidlBackend::NDK:
+            return AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.h";
+        default:
+            LOG(FATAL) << "Unexpected AidlBackend value";
+            return "";
+    }
+}
+
+std::string AidlHelper::translateSourceFile(AidlBackend backend, FQName fqName) {
+    switch (backend) {
+        case AidlBackend::NDK:
+            return AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.cpp";
+        default:
+            LOG(FATAL) << "Unexpected AidlBackend value";
+            return "";
+    }
+}
+
 static const std::string namedTypeTranslation(const std::set<const NamedType*>& namedTypes,
                                               const NamedType* type,
                                               const FieldWithVersion& field) {
@@ -178,8 +198,9 @@ static void emitNdkTranslateSource(
         const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
     AidlHelper::emitFileHeader(AidlHelper::translatorSource());
     AidlHelper::translatorSource()
-            << "#include \"" << AidlHelper::getAidlPackagePath((*namedTypes.begin())->fqName())
-            << "/translate-ndk.h\"\n\n";
+            << "#include \""
+            << AidlHelper::translateHeaderFile(AidlBackend::NDK, (*namedTypes.begin())->fqName()) +
+                       "\"\n\n";
     AidlHelper::translatorSource() << "namespace android::h2a {\n\n";
     for (const auto& type : namedTypes) {
         const auto& it = processedTypes.find(type);
@@ -202,11 +223,17 @@ static void emitNdkTranslateSource(
 
 void AidlHelper::emitH2aTranslation(
         const std::set<const NamedType*>& namedTypes,
-        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
-    // TODO(b/158489355) Need to support Java and cpp as well
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes,
+        AidlBackend backend) {
     if (processedTypes.empty()) return;
-    emitNdkTranslateHeader(namedTypes, processedTypes);
-    emitNdkTranslateSource(namedTypes, processedTypes);
+    switch (backend) {
+        case AidlBackend::NDK:
+            emitNdkTranslateHeader(namedTypes, processedTypes);
+            emitNdkTranslateSource(namedTypes, processedTypes);
+            break;
+        default:
+            LOG(FATAL) << "Unexpected AidlBackend value.";
+    }
 }
 
 }  // namespace android

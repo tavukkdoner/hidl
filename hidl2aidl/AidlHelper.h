@@ -47,6 +47,8 @@ struct ProcessedCompoundType {
     std::set<const NamedType*> subTypes;
 };
 
+enum class AidlBackend { UNKNOWN, NDK, CPP, JAVA };
+
 struct AidlHelper {
     /* FQName helpers */
     // getAidlName returns the type names
@@ -97,10 +99,14 @@ struct AidlHelper {
     static Formatter& translatorSource();
     static void setTranslateHeader(Formatter* formatter);
     static void setTranslateSource(Formatter* formatter);
+    // return the full file names for the header/source files based on the backend
+    static std::string translateHeaderFile(AidlBackend backend, FQName fqName);
+    static std::string translateSourceFile(AidlBackend backend, FQName fqName);
 
     static void emitH2aTranslation(
             const std::set<const NamedType*>& namedTypesInPackage,
-            const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes);
+            const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes,
+            AidlBackend backend);
     static void setFileHeader(const std::string& file);
     static void emitFileHeader(Formatter& out);
 

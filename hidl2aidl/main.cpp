@@ -35,7 +35,7 @@ using namespace android;
 static void usage(const char* me) {
     Formatter out(stderr);
 
-    out << "Usage: " << me << " [-fh] [-o <output path>] [-l <header file>] ";
+    out << "Usage: " << me << " [-fh] [-o <output path>] [-l <header file>] [-b <AIDL backend>]";
     Coordinator::emitOptionsUsageString(out);
     out << " FQNAME\n\n";
 
@@ -49,6 +49,8 @@ static void usage(const char* me) {
     out << "-h: Prints this menu.\n";
     out << "-o <output path>: Location to output files.\n";
     out << "-l <header file>: File containing a header to prepend to generated files.\n";
+    out << "-b <AIDL backend>: The target AIDL backend(ndk, cpp, java) for the type translation "
+           "code. \"ndk\" is the default";
     Coordinator::emitOptionsDetailString(out);
 
     out.unindent();
@@ -168,7 +170,8 @@ static void getSubTypes(const NamedType& namedType, std::set<const NamedType*>* 
     }
 }
 
-static void emitBuildFile(Formatter& out, const FQName& fqName, std::vector<FQName>& targets) {
+static void emitBuildFile(Formatter& out, const FQName& fqName, std::vector<FQName>& targets,
+                          AidlBackend backend) {
     out << "// This is the expected build file, but it may not be right in all cases\n";
     out << "\n";
     out << "aidl_interface {\n";
@@ -197,7 +200,7 @@ static void emitBuildFile(Formatter& out, const FQName& fqName, std::vector<FQNa
     out << "cc_library {\n";
     out << "    name: \"" << AidlHelper::getAidlPackage(fqName) << "-translate-ndk\",\n";
     out << "    vendor_available: true,\n";
-    out << "    srcs: [\"" << AidlHelper::getAidlPackagePath(fqName) << "/translate-ndk.cpp\"],\n";
+    out << "    srcs: [\"" << AidlHelper::translateSourceFile(backend, fqName) + "\"],\n";
     out << "    shared_libs: [\n";
     out << "        \"libbinder_ndk\",\n";
     out << "        \"libhidlbase\",\n";
@@ -230,8 +233,9 @@ int main(int argc, char** argv) {
     Coordinator coordinator;
     std::string outputPath;
     std::string fileHeader;
+    AidlBackend aidlBackend = AidlBackend::UNKNOWN;
     bool forceConvertOldInterfaces = false;
-    coordinator.parseOptions(argc, argv, "fho:l:", [&](int res, char* arg) {
+    coordinator.parseOptions(argc, argv, "fho:l:b:", [&](int res, char* arg) {
         switch (res) {
             case 'o': {
                 if (!outputPath.empty()) {
@@ -248,6 +252,18 @@ int main(int argc, char** argv) {
                 }
                 fileHeader = arg;
                 break;
+            case 'b':
+                if (aidlBackend != AidlBackend::UNKNOWN) {
+                    fprintf(stderr, "ERROR: -b <AIDL backend> can only be specified once.\n");
+                    exit(1);
+                }
+                if (arg == "ndk") {
+                    aidlBackend = AidlBackend::NDK;
+                } else {
+                    fprintf(stderr, "ERROR: -b <AIDL backend> only accepts: ndk.\n");
+                    exit(1);
+                }
+                break;
             case 'f':
                 forceConvertOldInterfaces = true;
                 break;
@@ -261,6 +277,10 @@ int main(int argc, char** argv) {
         }
     });
 
+    if (aidlBackend == AidlBackend::UNKNOWN) {
+        // default to ndk backend if none provided
+        aidlBackend = AidlBackend::NDK;
+    }
     if (!outputPath.empty() && outputPath.back() != '/') {
         outputPath += "/";
     }
@@ -345,16 +365,16 @@ int main(int argc, char** argv) {
 
     Formatter translateSource =
             coordinator.getFormatter(fqName, Coordinator::Location::DIRECT,
-                                     AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.cpp");
+                                     AidlHelper::translateSourceFile(aidlBackend, fqName));
     AidlHelper::setTranslateSource(&translateSource);
 
     Formatter translateHeader = coordinator.getFormatter(
             fqName, Coordinator::Location::DIRECT,
-            "include/" + AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.h");
+            "include/" + AidlHelper::translateHeaderFile(aidlBackend, fqName));
     AidlHelper::setTranslateHeader(&translateHeader);
     Formatter buildFile =
             coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "Android.bp");
-    emitBuildFile(buildFile, fqName, targets);
+    emitBuildFile(buildFile, fqName, targets, aidlBackend);
 
     // Gather all the types and interfaces
     std::set<const NamedType*> namedTypesInPackage;
@@ -401,7 +421,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    AidlHelper::emitH2aTranslation(namedTypesInPackage, processedTypesInPackage);
+    AidlHelper::emitH2aTranslation(namedTypesInPackage, processedTypesInPackage, aidlBackend);
 
     // Emit all types and interfaces
     // The interfaces and types are still be further manipulated inside
