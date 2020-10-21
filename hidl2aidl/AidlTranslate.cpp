@@ -51,20 +51,24 @@ void AidlHelper::setTranslateHeader(Formatter* formatter) {
     translateHeaderFormatter = formatter;
 }
 
-std::string AidlHelper::translateHeaderFile(AidlBackend backend, FQName fqName) {
+std::string AidlHelper::translateHeaderFile(FQName fqName, AidlBackend backend) {
     switch (backend) {
         case AidlBackend::NDK:
             return AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.h";
+        case AidlBackend::CPP:
+            return AidlHelper::getAidlPackagePath(fqName) + "/translate-cpp.h";
         default:
             LOG(FATAL) << "Unexpected AidlBackend value";
             return "";
     }
 }
 
-std::string AidlHelper::translateSourceFile(AidlBackend backend, FQName fqName) {
+std::string AidlHelper::translateSourceFile(FQName fqName, AidlBackend backend) {
     switch (backend) {
         case AidlBackend::NDK:
             return AidlHelper::getAidlPackagePath(fqName) + "/translate-ndk.cpp";
+        case AidlBackend::CPP:
+            return AidlHelper::getAidlPackagePath(fqName) + "/translate-cpp.cpp";
         default:
             LOG(FATAL) << "Unexpected AidlBackend value";
             return "";
@@ -107,16 +111,24 @@ static void h2aScalarChecks(Formatter& out, const FieldWithVersion& field) {
     }
 }
 
-static void fieldTranslation(Formatter& out, const std::set<const NamedType*>& namedTypes,
-                             const FieldWithVersion& field) {
+static void cppH2aFieldTranslation(Formatter& out, const std::set<const NamedType*>& namedTypes,
+                                   const FieldWithVersion& field, AidlBackend backend) {
     // TODO(b/158489355) Need to support and validate more types like arrays/vectors.
     if (field.field->type().isNamedType()) {
         out << namedTypeTranslation(namedTypes, static_cast<const NamedType*>(field.field->get()),
                                     field);
-    } else if (field.field->type().isEnum() || field.field->type().isScalar() ||
-               field.field->type().isString()) {
+    } else if (field.field->type().isEnum() || field.field->type().isScalar()) {
         h2aScalarChecks(out, field);
         out << "out->" << field.field->name() << " = in." << field.fullName << ";\n";
+    } else if (field.field->type().isString()) {
+        if (backend == AidlBackend::CPP) {
+            out << "// FIXME Need to make sure the hidl_string is valid utf-8, otherwise an empty "
+                   "String16 will be returned.\n";
+            out << "out->" << field.field->name() << " = String16(in." << field.fullName
+                << ".c_str());\n";
+        } else {
+            out << "out->" << field.field->name() << " = in." << field.fullName << ";\n";
+        }
     } else {
         AidlHelper::notes() << "An unhandled type was found in translation: "
                             << field.field->type().typeName() << "\n";
@@ -124,18 +136,19 @@ static void fieldTranslation(Formatter& out, const std::set<const NamedType*>& n
     }
 }
 
-static const std::string cppAidlTypePackage(const NamedType* type) {
-    return "aidl::" +
-           base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), "::") +
+static const std::string cppAidlTypePackage(const NamedType* type, AidlBackend backend) {
+    const std::string prefix = (backend == AidlBackend::NDK) ? "aidl::" : std::string();
+    return prefix + base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), "::") +
            "::" + AidlHelper::getAidlType(*type, type->fqName());
 }
 
-static const std::string declareAidlFunctionSignature(const NamedType* type) {
+static const std::string cppDeclareAidlFunctionSignature(const NamedType* type,
+                                                         AidlBackend backend) {
     return "__attribute__((warn_unused_result)) bool translate(const " + type->fullName() +
-           "& in, " + cppAidlTypePackage(type) + "* out)";
+           "& in, " + cppAidlTypePackage(type, backend) + "* out)";
 }
 
-static const std::string ndkGetPackageFilePath(const NamedType* type) {
+static const std::string getPackageFilePath(const NamedType* type) {
     return base::Join(base::Split(type->fqName().package(), "."), "/");
 }
 
@@ -150,24 +163,27 @@ static bool typeComesFromInterface(const NamedType* type) {
     return false;
 }
 
-static const std::string ndkHidlIncludeFile(const NamedType* type) {
+static const std::string hidlIncludeFile(const NamedType* type) {
     if (typeComesFromInterface(type)) {
-        return "#include \"" + ndkGetPackageFilePath(type) + "/" + type->fqName().version() + "/" +
+        return "#include \"" + getPackageFilePath(type) + "/" + type->fqName().version() + "/" +
                type->parent()->fqName().getInterfaceName() + ".h\"\n";
     } else {
-        return "#include \"" + ndkGetPackageFilePath(type) + "/" + type->fqName().version() +
+        return "#include \"" + getPackageFilePath(type) + "/" + type->fqName().version() +
                "/types.h\"\n";
     }
 }
 
-static const std::string ndkAidlIncludeFile(const NamedType* type) {
-    return "#include \"aidl/" + ndkGetPackageFilePath(type) + "/" +
+static const std::string aidlIncludeFile(const NamedType* type, AidlBackend backend) {
+    const std::string prefix = (backend == AidlBackend::NDK) ? "aidl/" : std::string();
+    return "#include \"" + prefix + getPackageFilePath(type) + "/" +
            AidlHelper::getAidlType(*type, type->fqName()) + ".h\"\n";
 }
 
-static void emitNdkTranslateHeader(
+static void emitCppTranslateHeader(
         const std::set<const NamedType*>& namedTypes,
-        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes,
+        AidlBackend backend) {
+    CHECK(backend == AidlBackend::CPP || backend == AidlBackend::NDK);
     std::set<std::string> includes;
 
     AidlHelper::emitFileHeader(AidlHelper::translatorHeader());
@@ -177,8 +193,8 @@ static void emitNdkTranslateHeader(
         if (it == processedTypes.end()) {
             continue;
         }
-        includes.insert(ndkAidlIncludeFile(type));
-        includes.insert(ndkHidlIncludeFile(type));
+        includes.insert(aidlIncludeFile(type, backend));
+        includes.insert(hidlIncludeFile(type));
     }
     AidlHelper::translatorHeader() << base::Join(includes, "") << "\n\n";
 
@@ -188,30 +204,31 @@ static void emitNdkTranslateHeader(
         if (it == processedTypes.end()) {
             continue;
         }
-        AidlHelper::translatorHeader() << declareAidlFunctionSignature(type) << ";\n";
+        AidlHelper::translatorHeader() << cppDeclareAidlFunctionSignature(type, backend) << ";\n";
     }
     AidlHelper::translatorHeader() << "\n}  // namespace android::h2a\n";
 }
 
-static void emitNdkTranslateSource(
+static void emitCppTranslateSource(
         const std::set<const NamedType*>& namedTypes,
-        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes) {
+        const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes,
+        AidlBackend backend) {
+    CHECK(backend == AidlBackend::CPP || backend == AidlBackend::NDK);
     AidlHelper::emitFileHeader(AidlHelper::translatorSource());
     AidlHelper::translatorSource()
             << "#include \""
-            << AidlHelper::translateHeaderFile(AidlBackend::NDK, (*namedTypes.begin())->fqName()) +
-                       "\"\n\n";
+            << AidlHelper::translateHeaderFile((*namedTypes.begin())->fqName(), backend) + "\"\n\n";
     AidlHelper::translatorSource() << "namespace android::h2a {\n\n";
     for (const auto& type : namedTypes) {
         const auto& it = processedTypes.find(type);
         if (it == processedTypes.end()) {
             continue;
         }
-        AidlHelper::translatorSource() << declareAidlFunctionSignature(type) << " {\n";
+        AidlHelper::translatorSource() << cppDeclareAidlFunctionSignature(type, backend) << " {\n";
         AidlHelper::translatorSource().indent([&] {
             const ProcessedCompoundType& processedType = it->second;
             for (const auto& field : processedType.fields) {
-                fieldTranslation(AidlHelper::translatorSource(), namedTypes, field);
+                cppH2aFieldTranslation(AidlHelper::translatorSource(), namedTypes, field, backend);
             }
 
             AidlHelper::translatorSource() << "return true;\n";
@@ -228,8 +245,10 @@ void AidlHelper::emitH2aTranslation(
     if (processedTypes.empty()) return;
     switch (backend) {
         case AidlBackend::NDK:
-            emitNdkTranslateHeader(namedTypes, processedTypes);
-            emitNdkTranslateSource(namedTypes, processedTypes);
+            // Intentional fall-through.
+        case AidlBackend::CPP:
+            emitCppTranslateHeader(namedTypes, processedTypes, backend);
+            emitCppTranslateSource(namedTypes, processedTypes, backend);
             break;
         default:
             LOG(FATAL) << "Unexpected AidlBackend value.";

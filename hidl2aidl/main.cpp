@@ -170,6 +170,41 @@ static void getSubTypes(const NamedType& namedType, std::set<const NamedType*>* 
     }
 }
 
+static void emitAidlSharedLibs(Formatter& out, FQName fqName, AidlBackend backend) {
+    if (backend == AidlBackend::NDK) {
+        out << "        \"libbinder_ndk\",\n";
+        out << "        \"libhidlbase\",\n";
+        out << "        \"" << AidlHelper::getAidlPackage(fqName) << "-ndk_platform\",\n";
+    } else if (backend == AidlBackend::CPP) {
+        out << "        \"libbinder\",\n";
+        out << "        \"libhidlbase\",\n";
+        out << "        \"" << AidlHelper::getAidlPackage(fqName) << "-cpp\",\n";
+        out << "        \"libutils\",\n";
+    }
+}
+
+static void emitHidlSharedLibs(Formatter& out, std::vector<FQName>& targets) {
+    std::set<std::string> uniquePackages;
+    for (const auto& target : targets) {
+        uniquePackages.insert(target.getPackageAndVersion().string());
+    }
+    for (const auto& package : uniquePackages) {
+        out << "        \"" << package << "\",\n";
+    }
+}
+
+static std::string aidlTranslateLibraryName(FQName fqName, AidlBackend backend) {
+    std::string postfix;
+    if (backend == AidlBackend::NDK) {
+        postfix = "-ndk";
+    } else if (backend == AidlBackend::CPP) {
+        postfix = "-cpp";
+    } else {
+        postfix = "";
+    }
+    return AidlHelper::getAidlPackage(fqName) + "-translate" + postfix;
+}
+
 static void emitBuildFile(Formatter& out, const FQName& fqName, std::vector<FQName>& targets,
                           AidlBackend backend) {
     out << "// This is the expected build file, but it may not be right in all cases\n";
@@ -196,25 +231,18 @@ static void emitBuildFile(Formatter& out, const FQName& fqName, std::vector<FQNa
     out << "    },\n";
     out << "}\n\n";
 
-    // TODO(b/158489355) Handle different languages.
-    out << "cc_library {\n";
-    out << "    name: \"" << AidlHelper::getAidlPackage(fqName) << "-translate-ndk\",\n";
-    out << "    vendor_available: true,\n";
-    out << "    srcs: [\"" << AidlHelper::translateSourceFile(backend, fqName) + "\"],\n";
-    out << "    shared_libs: [\n";
-    out << "        \"libbinder_ndk\",\n";
-    out << "        \"libhidlbase\",\n";
-    out << "        \"" << AidlHelper::getAidlPackage(fqName) << "-ndk_platform\",\n";
-    std::set<std::string> uniquePackages;
-    for (const auto& target : targets) {
-        uniquePackages.insert(target.getPackageAndVersion().string());
+    if (backend == AidlBackend::CPP || backend == AidlBackend::NDK) {
+        out << "cc_library {\n";
+        out << "    name: \"" << aidlTranslateLibraryName(fqName, backend) << +"\",\n";
+        out << "    vendor_available: true,\n";
+        out << "    srcs: [\"" << AidlHelper::translateSourceFile(fqName, backend) + "\"],\n";
+        out << "    shared_libs: [\n";
+        emitAidlSharedLibs(out, fqName, backend);
+        emitHidlSharedLibs(out, targets);
+        out << "    ],\n";
+        out << "    export_include_dirs: [\"include\"],\n";
+        out << "}\n";
     }
-    for (const auto& package : uniquePackages) {
-        out << "        \"" << package << "\",\n";
-    }
-    out << "    ],\n";
-    out << "    export_include_dirs: [\"include\"],\n";
-    out << "}\n";
 }
 
 // hidl is intentionally leaky. Turn off LeakSanitizer by default.
@@ -257,10 +285,14 @@ int main(int argc, char** argv) {
                     fprintf(stderr, "ERROR: -b <AIDL backend> can only be specified once.\n");
                     exit(1);
                 }
-                if (arg == "ndk") {
+                if (!std::strcmp(arg, "ndk")) {
                     aidlBackend = AidlBackend::NDK;
+                } else if (!std::strcmp(arg, "cpp")) {
+                    aidlBackend = AidlBackend::CPP;
                 } else {
-                    fprintf(stderr, "ERROR: -b <AIDL backend> only accepts: ndk.\n");
+                    fprintf(stderr,
+                            "ERROR: -b <AIDL backend> only accepts: ndk, cpp. Received: %s.\n",
+                            arg);
                     exit(1);
                 }
                 break;
@@ -365,12 +397,12 @@ int main(int argc, char** argv) {
 
     Formatter translateSource =
             coordinator.getFormatter(fqName, Coordinator::Location::DIRECT,
-                                     AidlHelper::translateSourceFile(aidlBackend, fqName));
+                                     AidlHelper::translateSourceFile(fqName, aidlBackend));
     AidlHelper::setTranslateSource(&translateSource);
 
     Formatter translateHeader = coordinator.getFormatter(
             fqName, Coordinator::Location::DIRECT,
-            "include/" + AidlHelper::translateHeaderFile(aidlBackend, fqName));
+            "include/" + AidlHelper::translateHeaderFile(fqName, aidlBackend));
     AidlHelper::setTranslateHeader(&translateHeader);
     Formatter buildFile =
             coordinator.getFormatter(fqName, Coordinator::Location::DIRECT, "Android.bp");

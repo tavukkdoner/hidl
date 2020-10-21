@@ -100,8 +100,8 @@ struct AidlHelper {
     static void setTranslateHeader(Formatter* formatter);
     static void setTranslateSource(Formatter* formatter);
     // return the full file names for the header/source files based on the backend
-    static std::string translateHeaderFile(AidlBackend backend, FQName fqName);
-    static std::string translateSourceFile(AidlBackend backend, FQName fqName);
+    static std::string translateHeaderFile(FQName fqName, AidlBackend backend);
+    static std::string translateSourceFile(FQName fqName, AidlBackend backend);
 
     static void emitH2aTranslation(
             const std::set<const NamedType*>& namedTypesInPackage,
