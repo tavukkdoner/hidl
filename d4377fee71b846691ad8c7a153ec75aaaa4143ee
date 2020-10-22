@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0f881d_3ca8b52e",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-22T21:47:34Z",
+      "side": 0,
+      "message": "this is a comment on a file which is not changed from base..PS1",
+      "revId": "d4377fee71b846691ad8c7a153ec75aaaa4143ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
