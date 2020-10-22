@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe0f8c3_4bbe6815",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-22T21:45:21Z",
+      "side": 1,
+      "message": "this is a comment on PS1",
+      "revId": "c2b41c5ee7a11db82d7d7483f586834a7e2565dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
