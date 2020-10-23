@@ -22,6 +22,30 @@
       },
       "revId": "a49cee99cac655208e22b4a45b42108b5cacc5c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9dcc8e_f8c4bb37",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-23T21:32:46Z",
+      "side": 1,
+      "message": "Ya know... that is probably easier for all parties. I\u0027ll make that change.",
+      "parentUuid": "c5ce52d7_e1894c14",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "a49cee99cac655208e22b4a45b42108b5cacc5c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
