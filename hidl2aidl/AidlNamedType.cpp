@@ -69,22 +69,22 @@ static void emitCompoundTypeAidlDefinition(
 
     compoundType.emitDocComment(out);
     out << "@VintfStability\n";
-    out << "parcelable " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     if (compoundType.style() == CompoundType::STYLE_STRUCT) {
-        out.block([&] {
-            // Emit all of the fields from the processed type
-            for (auto const& fieldWithVersion : processedType.fields) {
-                fieldWithVersion.field->emitDocComment(out);
-                out << AidlHelper::getAidlType(*fieldWithVersion.field->get(),
-                                               compoundType.fqName())
-                    << " " << fieldWithVersion.field->name() << ";\n";
-            }
-        });
+        out << "parcelable " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     } else {
-        out << "{}\n";
-        out << "// Cannot convert unions/safe_unions since AIDL does not support them.\n";
-        emitConversionNotes(out, compoundType);
+        if (compoundType.style() == CompoundType::STYLE_SAFE_UNION) {
+            out << "// FIXME this used to be safe_union so it may need some cleanup.\n";
+        }
+        out << "union " << AidlHelper::getAidlName(compoundType.fqName()) << " ";
     }
+    out.block([&] {
+        // Emit all of the fields from the processed type
+        for (auto const& fieldWithVersion : processedType.fields) {
+            fieldWithVersion.field->emitDocComment(out);
+            out << AidlHelper::getAidlType(*fieldWithVersion.field->get(), compoundType.fqName())
+                << " " << fieldWithVersion.field->name() << ";\n";
+        }
+    });
     out << "\n\n";
 }
 
