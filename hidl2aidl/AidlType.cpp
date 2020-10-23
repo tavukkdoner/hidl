@@ -29,6 +29,45 @@ static std::string getPlaceholderType(const std::string& type) {
     return "IBinder /* FIXME: " + type + " */";
 }
 
+static const std::map<std::string, ReplacedTypeInfo> kReplacedTypes{
+        {"android.hidl.safe_union@1.0::Monostate",
+         ReplacedTypeInfo{"boolean", std::nullopt,
+                          [](Formatter& out) { out << "// Nothing to translate.\n"; }}},
+};
+
+bool AidlHelper::isAidlReplaced(const FQName& fqName) {
+    const auto& it = kReplacedTypes.find(fqName.string());
+    if (it != kReplacedTypes.end()) {
+        return true;
+    }
+    return false;
+}
+
+std::optional<std::string> AidlHelper::getAidlReplacedType(const FQName& fqName) {
+    const auto& it = kReplacedTypes.find(fqName.string());
+    if (it != kReplacedTypes.end()) {
+        return it->second.aidlReplacedType;
+    }
+    return std::nullopt;
+}
+
+std::optional<std::string> AidlHelper::getAidlReplacedFQName(const FQName& fqName) {
+    const auto& it = kReplacedTypes.find(fqName.string());
+    if (it != kReplacedTypes.end()) {
+        return it->second.aidlReplacedFQName;
+    }
+    return std::nullopt;
+}
+
+std::optional<std::function<void(Formatter&)>> AidlHelper::getAidlReplacedTranslateField(
+        const FQName& fqName) {
+    const auto& it = kReplacedTypes.find(fqName.string());
+    if (it != kReplacedTypes.end()) {
+        return it->second.translateField;
+    }
+    return std::nullopt;
+}
+
 std::string AidlHelper::getAidlType(const Type& type, const FQName& relativeTo) {
     if (type.isVector()) {
         const VectorType& vec = static_cast<const VectorType&>(type);
@@ -41,7 +80,19 @@ std::string AidlHelper::getAidlType(const Type& type, const FQName& relativeTo) 
         if (getAidlPackage(relativeTo) == getAidlPackage(namedType.fqName())) {
             return getAidlName(namedType.fqName());
         } else {
-            return getAidlFQName(namedType.fqName());
+            std::optional<std::string> type = getAidlReplacedType(namedType.fqName());
+            if (type) {
+                notes() << "Replacing type " << namedType.fqName().string() << " with "
+                        << type.value() << ".\n";
+                return type.value();
+            }
+            std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
+            if (name) {
+                return name.value();
+            } else {
+                LOG(FATAL) << "Failed to resolve Aidl FQName: " << namedType.fqName().string();
+                return "";
+            }
         }
     } else if (type.isMemory()) {
         return getPlaceholderType("memory");

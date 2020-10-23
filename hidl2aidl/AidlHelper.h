@@ -47,6 +47,12 @@ struct ProcessedCompoundType {
     std::set<const NamedType*> subTypes;
 };
 
+struct ReplacedTypeInfo {
+    std::string aidlReplacedType;
+    std::optional<std::string> aidlReplacedFQName;
+    std::optional<std::function<void(Formatter&)>> translateField;
+};
+
 enum class AidlBackend { UNKNOWN, NDK, CPP, JAVA };
 
 struct AidlHelper {
@@ -64,7 +70,22 @@ struct AidlHelper {
     static std::string getAidlPackagePath(const FQName& fqName);
 
     // getAidlFQName = getAidlPackage + "." + getAidlName
-    static std::string getAidlFQName(const FQName& fqName);
+    static std::optional<std::string> getAidlFQName(const FQName& fqName);
+
+    // if a known type is replaced, this returns true.
+    static bool isAidlReplaced(const FQName& fqName);
+
+    // if a known type is replaced, this returns the FQName of the new AIDL type
+    // android.hardware.safe_enum@1.0::Monostate -> std::nullopt
+    static std::optional<std::string> getAidlReplacedFQName(const FQName& fqName);
+
+    // if a known type is replaced, this returns the new AIDL type
+    // android.hardware.safe_enum@1.0::Monostate -> boolean
+    static std::optional<std::string> getAidlReplacedType(const FQName& fqName);
+
+    // if a known type is replaced, this returns the function needed to generate translation
+    static std::optional<std::function<void(Formatter&)>> getAidlReplacedTranslateField(
+            const FQName& fqName);
 
     static void emitFileHeader(
             Formatter& out, const NamedType& type,
