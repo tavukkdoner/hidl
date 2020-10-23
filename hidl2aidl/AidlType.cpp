@@ -30,6 +30,9 @@ static std::string getPlaceholderType(const std::string& type) {
 }
 
 std::string AidlHelper::getAidlType(const Type& type, const FQName& relativeTo) {
+    static const std::map<std::string, std::string> kReplacedTypes{
+            {"android.hidl.safe_union@1.0::Monostate", "boolean"},
+    };
     if (type.isVector()) {
         const VectorType& vec = static_cast<const VectorType&>(type);
         const Type* elementType = vec.getElementType();
@@ -41,7 +44,17 @@ std::string AidlHelper::getAidlType(const Type& type, const FQName& relativeTo) 
         if (getAidlPackage(relativeTo) == getAidlPackage(namedType.fqName())) {
             return getAidlName(namedType.fqName());
         } else {
-            return getAidlFQName(namedType.fqName());
+            const auto& it = kReplacedTypes.find(namedType.fqName().string());
+            if (it != kReplacedTypes.end()) {
+                return it->second;
+            }
+            std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
+            if (name) {
+                return getAidlFQName(namedType.fqName()).value();
+            } else {
+                LOG(FATAL) << "Failed to resolve Aidl FQName: " << namedType.fqName().string();
+                return "";
+            }
         }
     } else if (type.isMemory()) {
         return getPlaceholderType("memory");

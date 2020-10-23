@@ -64,7 +64,7 @@ struct AidlHelper {
     static std::string getAidlPackagePath(const FQName& fqName);
 
     // getAidlFQName = getAidlPackage + "." + getAidlName
-    static std::string getAidlFQName(const FQName& fqName);
+    static std::optional<std::string> getAidlFQName(const FQName& fqName);
 
     static void emitFileHeader(
             Formatter& out, const NamedType& type,

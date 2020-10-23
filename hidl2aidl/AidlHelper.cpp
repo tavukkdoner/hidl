@@ -71,7 +71,14 @@ std::string AidlHelper::getAidlPackagePath(const FQName& fqName) {
     return base::Join(base::Split(AidlHelper::getAidlPackage(fqName), "."), "/");
 }
 
-std::string AidlHelper::getAidlFQName(const FQName& fqName) {
+std::optional<std::string> AidlHelper::getAidlFQName(const FQName& fqName) {
+    static const std::map<std::string, std::optional<std::string>> kReplacedFQName{
+            {"android.hidl.safe_union@1.0::Monostate", std::nullopt},
+    };
+    const auto& it = kReplacedFQName.find(fqName.string());
+    if (it != kReplacedFQName.end()) {
+        return it->second;
+    }
     return getAidlPackage(fqName) + "." + getAidlName(fqName);
 }
 
@@ -88,8 +95,10 @@ void AidlHelper::importLocallyReferencedType(const Type& type, std::set<std::str
     if (!type.isNamedType()) return;
     const NamedType& namedType = *static_cast<const NamedType*>(&type);
 
-    std::string import = AidlHelper::getAidlFQName(namedType.fqName());
-    imports->insert(import);
+    std::optional<std::string> import = AidlHelper::getAidlFQName(namedType.fqName());
+    if (import) {
+        imports->insert(import.value());
+    }
 }
 
 // This tries iterating over the HIDL AST which is a bit messy because
