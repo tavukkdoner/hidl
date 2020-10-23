@@ -89,7 +89,9 @@ void AidlHelper::importLocallyReferencedType(const Type& type, std::set<std::str
     const NamedType& namedType = *static_cast<const NamedType*>(&type);
 
     std::string import = AidlHelper::getAidlFQName(namedType.fqName());
-    imports->insert(import);
+    if (import != "android.hidl.safe_union.Monostate") {
+        imports->insert(import);
+    }
 }
 
 // This tries iterating over the HIDL AST which is a bit messy because
