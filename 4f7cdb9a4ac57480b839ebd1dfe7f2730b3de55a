@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8318588e_55437611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-23T21:35:41Z",
+      "side": 1,
+      "message": "(and comment on parent CL, but all looks good)",
+      "revId": "4f7cdb9a4ac57480b839ebd1dfe7f2730b3de55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b57277_b2ee9fbd",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-23T21:35:41Z",
+      "side": 1,
+      "message": "nit: FQName should be const\u0026 in general",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "4f7cdb9a4ac57480b839ebd1dfe7f2730b3de55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
