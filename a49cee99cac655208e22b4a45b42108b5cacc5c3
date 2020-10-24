@@ -46,6 +46,30 @@
       },
       "revId": "a49cee99cac655208e22b4a45b42108b5cacc5c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4d881c_526a653e",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-24T00:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9dcc8e_f8c4bb37",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "a49cee99cac655208e22b4a45b42108b5cacc5c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
