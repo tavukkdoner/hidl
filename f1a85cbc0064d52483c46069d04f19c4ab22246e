@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fda397_7a704652",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-24T00:07:28Z",
+      "side": 1,
+      "message": "not super happy about having to move this down here. \nBut, we have to either skip adding the modules to the build file when there are no types in the package, OR we create all of the type translation files and leave them empty(I think this will still allow other modules to be built). \nI think this is a cleaner output for the user.",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 80
+      },
+      "revId": "f1a85cbc0064d52483c46069d04f19c4ab22246e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

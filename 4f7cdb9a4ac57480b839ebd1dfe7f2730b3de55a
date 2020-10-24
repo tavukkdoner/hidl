@@ -39,6 +39,30 @@
       },
       "revId": "4f7cdb9a4ac57480b839ebd1dfe7f2730b3de55a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc5f96f_5cd3f1bb",
+        "filename": "hidl2aidl/AidlHelper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-24T00:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b57277_b2ee9fbd",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 49
+      },
+      "revId": "4f7cdb9a4ac57480b839ebd1dfe7f2730b3de55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
