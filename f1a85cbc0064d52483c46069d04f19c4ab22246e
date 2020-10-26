@@ -22,6 +22,30 @@
       },
       "revId": "f1a85cbc0064d52483c46069d04f19c4ab22246e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff85cc2_5b49835e",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-26T19:49:39Z",
+      "side": 1,
+      "message": "I think it makes sense, moving it.",
+      "parentUuid": "28fda397_7a704652",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 80
+      },
+      "revId": "f1a85cbc0064d52483c46069d04f19c4ab22246e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
