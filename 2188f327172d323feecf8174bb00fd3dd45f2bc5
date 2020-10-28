@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6cc16a9_0e918288",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-28T14:57:13Z",
+      "side": 1,
+      "message": "STYLE_UNION should be cleaned up, specifically, any discriminators associated with it should be deleted, since they are automatically added",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 66
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133eb326_ca4fbc51",
         "filename": "hidl2aidl/AidlNamedType.cpp",
         "patchSetId": 1
@@ -19,6 +42,53 @@
         "startChar": 7,
         "endLine": 82,
         "endChar": 67
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c9b187_2dec768f",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-28T14:57:13Z",
+      "side": 1,
+      "message": "No - but it makes sense to have the facility to do this. There are other common types people potentially use in android.hidl.*",
+      "parentUuid": "133eb326_ca4fbc51",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3415caf_848a4e7b",
+        "filename": "hidl2aidl/test/2.0/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-28T14:57:13Z",
+      "side": 1,
+      "message": "any reason to avoid expanding the existing test and associated cpp files testing the output?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
       },
       "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
