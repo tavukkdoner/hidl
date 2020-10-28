@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133eb326_ca4fbc51",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-28T01:12:32Z",
+      "side": 1,
+      "message": "We currently add the android.hidl.safe_union.Monostate field and try to import it as well. Should we just be silently dropping it everywhere? Are there other HIDL types that we should do the same thing with?",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
