@@ -16,6 +16,98 @@
       "message": "Here\u0027s the output of the translation-ndk.cpp: https://paste.googleplex.com/6220137901326336",
       "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ec9fbf_56ecaf68",
+        "filename": "hidl2aidl/AidlHelper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T22:38:37Z",
+      "side": 1,
+      "message": "can we throw these in a static data structure/list of dropped types w/ alternatives? it\u0027ll be messy if things keep on getting duplicated around. Maybe getAidlFQName could return optional import?",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 53
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3b174e_b8e3c66e",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T22:38:37Z",
+      "side": 1,
+      "message": "or maybe the Monostate check could go in here? We would want to reflect the type everywhere, not just in field names",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a60c7d7_d3f29339",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T22:38:37Z",
+      "side": 1,
+      "message": "can you prepend with something like \"// FIXME: AIDL doesn\u0027t have a good monostate type, but this is the smallest option\"",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d562708_321532f8",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T22:38:37Z",
+      "side": 1,
+      "message": "does union require this dependency? or something else? if union, we might want to consider removing it - it is only for aborts, so not really needed (or it should be hidden from headers, and used transitively)",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
