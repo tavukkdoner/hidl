@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ac87dc_839692db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-29T18:13:32Z",
+      "side": 1,
+      "message": "Here\u0027s the output of the translation-ndk.cpp: https://paste.googleplex.com/6220137901326336",
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
