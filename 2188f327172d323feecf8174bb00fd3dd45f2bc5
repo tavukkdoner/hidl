@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "349b947c_6122e6f1",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T00:57:15Z",
+      "side": 1,
+      "message": "Yes, I mean s/android.hidl.Monostate/bool nostate/ (we have no type with fewer states)",
+      "parentUuid": "6d100652_3354bd39",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3415caf_848a4e7b",
         "filename": "hidl2aidl/test/2.0/Android.bp",
         "patchSetId": 1
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "I would have to add the changes to the translation code in the same commit since those tests will break. If you are ok with that, I can add it here and move this to 1.something so we can be sure to test it all.",
       "parentUuid": "d3415caf_848a4e7b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "2188f327172d323feecf8174bb00fd3dd45f2bc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43828c10_9f5f3d87",
+        "filename": "hidl2aidl/test/2.0/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-29T00:57:15Z",
+      "side": 1,
+      "message": "I think that is less work/churn overall - since here you have to build two build configs. You already did it now, but maybe in the future it would save even more.",
+      "parentUuid": "85949bdf_11229c56",
       "range": {
         "startLine": 9,
         "startChar": 0,
