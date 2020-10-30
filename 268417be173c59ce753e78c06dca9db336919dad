@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b4c916_75f5e18c",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-30T22:23:33Z",
+      "side": 1,
+      "message": "we still have this type duplicated in multiple places",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "268417be173c59ce753e78c06dca9db336919dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6011228a_04f76eac",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-30T22:23:33Z",
+      "side": 1,
+      "message": "can we maek getAidlType/getAidlFQName work against the same structure?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "268417be173c59ce753e78c06dca9db336919dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

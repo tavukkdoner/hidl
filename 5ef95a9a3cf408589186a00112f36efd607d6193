@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b98b407_496657a5",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-30T22:23:33Z",
+      "side": 1,
+      "message": "I was thinking we could return a richer structure to getAidlType, alternatively emit to conversion.log there",
+      "parentUuid": "52b73990_a8841e5c",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d562708_321532f8",
         "filename": "hidl2aidl/test/Android.bp",
         "patchSetId": 3
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "It\u0027s coming from the hidl safe_union(__android_log_assert), so anything using these translations will already be linking against it, right?",
       "parentUuid": "3d562708_321532f8",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "5ef95a9a3cf408589186a00112f36efd607d6193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf95c3a0_0ecdd33a",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-30T22:23:33Z",
+      "side": 1,
+      "message": "ack -\u003e b/170681273#comment2",
+      "parentUuid": "1abe664a_abb7b618",
       "range": {
         "startLine": 140,
         "startChar": 0,
