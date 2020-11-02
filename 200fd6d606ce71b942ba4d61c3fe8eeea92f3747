@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca2d4ba_b6ccf99f",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T18:04:23Z",
+      "side": 1,
+      "message": "since HIDL parses things transitively, this shouldn\u0027t get hit even for monostate, right? Should L71 always get hit here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f1ab51_e729de9d",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T18:04:23Z",
+      "side": 1,
+      "message": "does this get hit on any types in tree?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 84
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4229acb2_5ee89120",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T18:04:23Z",
+      "side": 1,
+      "message": "nit: ^for monostate.",
+      "range": {
+        "startLine": 35,
+        "startChar": 69,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a806e118_926ad947",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T18:04:23Z",
+      "side": 1,
+      "message": "nit: could be one API - std::optional\u003cReplacedType\u003e getAidlReplaced(..)\n\nAs is, it\u0027s a lot, and it conflates:\n- optional replacement\n- no replacement",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
