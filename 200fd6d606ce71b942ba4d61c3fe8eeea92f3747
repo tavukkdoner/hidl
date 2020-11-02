@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec95b8a5_b3099275",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T22:40:11Z",
+      "side": 1,
+      "message": "I agree, we should assume that and handle it. I made a note to add this along with the other types.",
+      "parentUuid": "5b093a68_9e2b8262",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 84
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4229acb2_5ee89120",
