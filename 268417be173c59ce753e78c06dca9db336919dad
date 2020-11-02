@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbf7ebfe_7b6fea6f",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T16:40:19Z",
+      "side": 1,
+      "message": "Yeah I mentioned this case in one of the other comments. I tried to get rid of the need for this by supplying std::function for the translation of these specific types. Is there some better design pattern in C++ for this kind of thing? What I have looks like it will work fine, but it seems a bit clunky?",
+      "parentUuid": "e1b4c916_75f5e18c",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "268417be173c59ce753e78c06dca9db336919dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6011228a_04f76eac",
         "filename": "hidl2aidl/AidlType.cpp",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-30T22:23:33Z",
       "side": 1,
       "message": "can we maek getAidlType/getAidlFQName work against the same structure?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "268417be173c59ce753e78c06dca9db336919dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146d6a22_7a70b989",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T16:40:19Z",
+      "side": 1,
+      "message": "Done. Asking if there is a better way to do this in another comment.",
+      "parentUuid": "6011228a_04f76eac",
       "range": {
         "startLine": 33,
         "startChar": 0,
