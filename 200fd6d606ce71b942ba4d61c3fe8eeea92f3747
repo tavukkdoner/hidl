@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1581bb5d_52885c5e",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T18:58:28Z",
+      "side": 1,
+      "message": "This is hit for Monotstate. It is not included in namedTypesInPackage. It would be in the AST as a referenced type of the nodes that use it. SafeUnionBar in this case.",
+      "parentUuid": "6ca2d4ba_b6ccf99f",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8f1ab51_e729de9d",
         "filename": "hidl2aidl/AidlTranslate.cpp",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-02T18:04:23Z",
       "side": 1,
       "message": "does this get hit on any types in tree?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 84
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c7e2bc_8dc86194",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T18:58:28Z",
+      "side": 1,
+      "message": "Not for anything in the the test @1.* interfaces, but yeah it will be hit for anything else that\u0027s not in the current package. Types from different major versions, any of the other android.hidl types, MQDesctiptor and so on.",
+      "parentUuid": "f8f1ab51_e729de9d",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb9c8f9_b2545de9",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T18:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4229acb2_5ee89120",
+      "range": {
+        "startLine": 35,
+        "startChar": 69,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a806e118_926ad947",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-02T18:04:23Z",
       "side": 1,
       "message": "nit: could be one API - std::optional\u003cReplacedType\u003e getAidlReplaced(..)\n\nAs is, it\u0027s a lot, and it conflates:\n- optional replacement\n- no replacement",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652abd27_72cc6d50",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-02T18:58:28Z",
+      "side": 1,
+      "message": "Good point, it\u0027s much cleaner as one API",
+      "parentUuid": "a806e118_926ad947",
       "range": {
         "startLine": 38,
         "startChar": 0,
