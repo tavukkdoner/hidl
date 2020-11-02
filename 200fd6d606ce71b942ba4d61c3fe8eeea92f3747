@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec799f5d_7e7dc186",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T19:01:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1581bb5d_52885c5e",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8f1ab51_e729de9d",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Not for anything in the the test @1.* interfaces, but yeah it will be hit for anything else that\u0027s not in the current package. Types from different major versions, any of the other android.hidl types, MQDesctiptor and so on.",
       "parentUuid": "f8f1ab51_e729de9d",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 84
+      },
+      "revId": "200fd6d606ce71b942ba4d61c3fe8eeea92f3747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b093a68_9e2b8262",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-02T19:01:00Z",
+      "side": 1,
+      "message": "I feel like we should assume here that someone has run hidl2aidl on the dependencies and created the corresponding translate library we can import here.",
+      "parentUuid": "75c7e2bc_8dc86194",
       "range": {
         "startLine": 78,
         "startChar": 0,
