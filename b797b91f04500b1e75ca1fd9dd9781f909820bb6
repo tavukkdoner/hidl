@@ -22,6 +22,29 @@
       },
       "revId": "b797b91f04500b1e75ca1fd9dd9781f909820bb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8b94a7_a214c728",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-11-06T05:06:52Z",
+      "side": 1,
+      "message": "Let me revisit this, after we have VTS builds for product variants.",
+      "range": {
+        "startLine": 870,
+        "startChar": 3,
+        "endLine": 870,
+        "endChar": 47
+      },
+      "revId": "b797b91f04500b1e75ca1fd9dd9781f909820bb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
