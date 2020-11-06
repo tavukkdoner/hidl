@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756a7447_57bb4b86",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-06T19:42:06Z",
+      "side": 1,
+      "message": "nit: this is starting to be a lot of duplicated code",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 17
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ca79a9_ba8daa62",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-06T19:42:06Z",
+      "side": 1,
+      "message": "since Java doesn\u0027t have an h2a/a2h namespace, should we put it in the function name?",
+      "range": {
+        "startLine": 238,
+        "startChar": 69,
+        "endLine": 238,
+        "endChar": 78
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6c4d8a_37e05268",
+        "filename": "hidl2aidl/test/translate_java_test.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-06T19:42:06Z",
+      "side": 1,
+      "message": "TranslateJavaTest (java)",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
