@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2f2376_ab502401",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-11-06T01:38:54Z",
+      "side": 0,
+      "message": "We still need `Product_specific` to define `product_available: true` only for the hidl_interface without `product_specific: true`.",
+      "range": {
+        "startLine": 509,
+        "startChar": 1,
+        "endLine": 509,
+        "endChar": 74
+      },
+      "revId": "675f114ea002dcb2016faed3e3c7bf86b87de930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
