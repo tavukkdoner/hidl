@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b31b71b_d8733b37",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-06T22:09:30Z",
+      "side": 1,
+      "message": "It\u0027s true, there are a lot of places with really small differences that are ugly to resolve without losing information. This one was an easy change. I\u0027ll spend some time looking for more.",
+      "parentUuid": "756a7447_57bb4b86",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 17
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ca79a9_ba8daa62",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8486be_bc738f48",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-06T22:09:30Z",
+      "side": 1,
+      "message": "yeah, I think that\u0027s a good idea. Done.",
+      "parentUuid": "21ca79a9_ba8daa62",
+      "range": {
+        "startLine": 238,
+        "startChar": 69,
+        "endLine": 238,
+        "endChar": 78
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf6c4d8a_37e05268",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-06T19:42:06Z",
       "side": 1,
       "message": "TranslateJavaTest (java)",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "72564681230be6923c251644c3c6dcae3a335945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041cd905_e0b02bb7",
+        "filename": "hidl2aidl/test/translate_java_test.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-06T22:09:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bf6c4d8a_37e05268",
       "range": {
         "startLine": 27,
         "startChar": 13,
