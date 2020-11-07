@@ -45,6 +45,30 @@
       },
       "revId": "24e5a634d027d1c0bdb05dd7e7635df19882386f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a71e4ac_6a9866dc",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-11-07T07:38:08Z",
+      "side": 1,
+      "message": "As product_specific may not be used with product_available at the same time, we need to know if the hidl_interface has product_specific or not.\nDo we have better way to set product_available in line#636 below?",
+      "parentUuid": "5113b2c7_fe6a14b3",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "24e5a634d027d1c0bdb05dd7e7635df19882386f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
