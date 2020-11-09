@@ -1,0 +1,8 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 09 Nov 2020 00:40:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1479558
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
