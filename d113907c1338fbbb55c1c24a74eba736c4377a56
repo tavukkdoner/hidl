@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af99d18e_28c9f54f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-17T20:59:27Z",
+      "side": 1,
+      "message": "curious why this is?\n\nShould VtsHalDriverDefaults/VtsHAlProfilerDefaults have this instead (or one of the library there should export this dependency)?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d113907c1338fbbb55c1c24a74eba736c4377a56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
