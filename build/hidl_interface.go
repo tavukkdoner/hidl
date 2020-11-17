@@ -505,9 +505,6 @@ type hidlInterfaceProperties struct {
 	// example: -randroid.hardware:hardware/interfaces
 	Full_root_option string `blueprint:"mutated"`
 
-	// Whether this interface library should be installed on product partition.
-	Product_specific *bool
-
 	// List of APEX modules this interface can be used in.
 	//
 	// WARNING: HIDL is not fully supported in APEX since VINTF currently doesn't
@@ -630,11 +627,8 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	shouldGenerateJavaConstants := i.properties.Gen_java_constants
 	shouldGenerateVts := shouldGenerateLibrary && proptools.BoolDefault(i.properties.Gen_vts, true)
 
-	// TODO(b/150902910): re-enable VTS builds for product things
-	shouldGenerateVts = shouldGenerateVts && !proptools.Bool(i.properties.Product_specific)
-
 	var productAvailable *bool
-	if !proptools.Bool(i.properties.Product_specific) {
+	if !mctx.ProductSpecific() {
 		productAvailable = proptools.BoolPtr(true)
 	}
 
@@ -867,6 +861,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		})
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsDriverName()),
+			Product_available:         productAvailable,
 			Defaults:                  []string{"VtsHalDriverDefaults"},
 			Generated_sources:         []string{name.vtsDriverSourcesName()},
 			Generated_headers:         []string{name.vtsDriverHeadersName()},
@@ -874,6 +869,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Shared_libs:               wrap("", cppDependencies, "-vts.driver"),
 			Export_shared_lib_headers: wrap("", cppDependencies, "-vts.driver"),
 			Static_libs:               concat(cppDependencies, libraryIfExists),
+			Header_libs:               []string{"libhardware_headers"},
 
 			// TODO(b/126244142)
 			Cflags: []string{"-Wno-unused-variable"},
@@ -899,6 +895,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		})
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsProfilerName()),
+			Product_available:         productAvailable,
 			Defaults:                  []string{"VtsHalProfilerDefaults"},
 			Generated_sources:         []string{name.vtsProfilerSourcesName()},
 			Generated_headers:         []string{name.vtsProfilerHeadersName()},
@@ -906,6 +903,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Shared_libs:               wrap("", cppDependencies, "-vts.profiler"),
 			Export_shared_lib_headers: wrap("", cppDependencies, "-vts.profiler"),
 			Static_libs:               concat(cppDependencies, libraryIfExists),
+			Header_libs:               []string{"libhardware_headers"},
 
 			// TODO(b/126244142)
 			Cflags: []string{"-Wno-unused-variable"},
