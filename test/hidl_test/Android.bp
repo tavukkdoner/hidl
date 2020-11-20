@@ -20,10 +20,10 @@ cc_defaults {
         "android.hidl.token@1.0",
         "libbase",
         "libcutils",
-        "libhidlbase",
         "libhidlmemory",
         "liblog",
         "libutils",
+        "libvndksupport",
     ],
 
     // Allow dlsym'ing self for statically linked passthrough implementations
@@ -32,6 +32,7 @@ cc_defaults {
     // These are static libs only for testing purposes and portability. Shared
     // libs should be used on device.
     static_libs: [
+        "libhidlbase",
         "libfootest",
         "libhidl-gen-utils",
         "android.hardware.tests.expression@1.0",
