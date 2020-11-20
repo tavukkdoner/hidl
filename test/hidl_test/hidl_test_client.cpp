@@ -23,6 +23,7 @@
 #include <android/hardware/tests/baz/1.0/IBaz.h>
 #include <android/hardware/tests/expression/1.0/IExpression.h>
 #include <android/hardware/tests/foo/1.0/BnHwSimple.h>
+#include <android/hardware/tests/foo/1.0/BpHwFoo.h>
 #include <android/hardware/tests/foo/1.0/BpHwSimple.h>
 #include <android/hardware/tests/foo/1.0/BsSimple.h>
 #include <android/hardware/tests/foo/1.0/IFoo.h>
@@ -69,10 +70,14 @@
 #include <hidl-test/FooHelper.h>
 #include <hidl-util/FQName.h>
 
+#include <hidl/HidlBinderSupport.h>
 #include <hidl/ServiceManagement.h>
 #include <hidl/Status.h>
 #include <hidlmemory/HidlMemoryToken.h>
 #include <hidlmemory/mapping.h>
+
+#include <hwbinder/IBinder.h>
+#include <hwbinder/IPCThreadState.h>
 
 #include <utils/Condition.h>
 #include <utils/Timers.h>
@@ -111,6 +116,7 @@ using ::android::hardware::hidl_memory;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hardware::HidlMemory;
+using ::android::hardware::IBinder;
 using ::android::hardware::MQDescriptor;
 using ::android::hardware::MQFlavor;
 using ::android::hardware::Return;
@@ -120,6 +126,7 @@ using ::android::hardware::tests::bar::V1_0::IComplicated;
 using ::android::hardware::tests::baz::V1_0::IBaz;
 using ::android::hardware::tests::expression::V1_0::IExpression;
 using ::android::hardware::tests::foo::V1_0::Abc;
+using ::android::hardware::tests::foo::V1_0::BpHwFoo;
 using ::android::hardware::tests::foo::V1_0::IFoo;
 using ::android::hardware::tests::foo::V1_0::IFooCallback;
 using ::android::hardware::tests::foo::V1_0::ISimple;
@@ -166,6 +173,22 @@ static inline bool isArrayEqual(const T arr1, const S arr2, size_t size) {
         if(arr1[i] != arr2[i])
             return false;
     return true;
+}
+
+std::string hexString(const void* bytes, size_t len) {
+    if (bytes == nullptr) return "<null>";
+
+    const uint8_t* bytes8 = static_cast<const uint8_t*>(bytes);
+    char chars[] = "0123456789abcdef";
+    std::string result;
+    result.resize(len * 2);
+
+    for (size_t i = 0; i < len; i++) {
+        result[2 * i] = chars[bytes8[i] >> 4];
+        result[2 * i + 1] = chars[bytes8[i] & 0xf];
+    }
+
+    return result;
 }
 
 template<typename T>
@@ -1528,6 +1551,116 @@ TEST_F(HidlTest, FooSendVecTest) {
                 [&](const auto &out) {
                     EXPECT_EQ(to_string(in), to_string(out));
                 }));
+}
+
+static const uint8_t* replyKernelData = nullptr;
+static size_t replyKernelSize = 0;
+static const uint8_t* replyScatterData = nullptr;
+static size_t replyScatterSize = 0;
+
+static Return<void> sendVecImpl(const sp<IBinder>& binder, const hidl_vec<uint8_t>& data,
+                                const std::function<void(const hidl_vec<uint8_t>& out)>& _hidl_cb) {
+    ::android::hardware::Parcel _hidl_data;
+    ::android::hardware::Parcel _hidl_reply;
+    ::android::status_t _hidl_err;
+    ::android::status_t _hidl_transact_err;
+    ::android::hardware::Status _hidl_status;
+
+    _hidl_data.markSensitive();
+    _hidl_err = _hidl_data.writeInterfaceToken(BpHwFoo::descriptor);
+    if (_hidl_err != ::android::OK) {
+        goto _hidl_error;
+    }
+
+    size_t _hidl_data_parent;
+
+    _hidl_err = _hidl_data.writeBuffer(&data, sizeof(data), &_hidl_data_parent);
+    if (_hidl_err != ::android::OK) {
+        goto _hidl_error;
+    }
+
+    size_t _hidl_data_child;
+
+    _hidl_err = ::android::hardware::writeEmbeddedToParcel(data, &_hidl_data, _hidl_data_parent,
+                                                           0 /* parentOffset */, &_hidl_data_child);
+
+    if (_hidl_err != ::android::OK) {
+        goto _hidl_error;
+    }
+
+    _hidl_transact_err = binder->transact(
+            20 /* sendVec */, _hidl_data, &_hidl_reply, 0 /* flags */ | 32u /* clear buf */,
+            [&](::android::hardware::Parcel& _hidl_reply) {
+                const ::android::hardware::hidl_vec<uint8_t>* _hidl_out_data;
+
+                replyKernelData = _hidl_reply.data();
+                replyKernelSize = _hidl_reply.dataSize();
+
+                _hidl_err = ::android::hardware::readFromParcel(&_hidl_status, _hidl_reply);
+                if (_hidl_err != ::android::OK) {
+                    return;
+                }
+
+                if (!_hidl_status.isOk()) {
+                    return;
+                }
+
+                size_t _hidl__hidl_out_data_parent;
+
+                _hidl_err = _hidl_reply.readBuffer(sizeof(*_hidl_out_data),
+                                                   &_hidl__hidl_out_data_parent,
+                                                   reinterpret_cast<const void**>(&_hidl_out_data));
+
+                if (_hidl_err != ::android::OK) {
+                    return;
+                }
+
+                size_t _hidl__hidl_out_data_child;
+
+                _hidl_err = ::android::hardware::readEmbeddedFromParcel(
+                        const_cast<::android::hardware::hidl_vec<uint8_t>&>(*_hidl_out_data),
+                        _hidl_reply, _hidl__hidl_out_data_parent, 0 /* parentOffset */,
+                        &_hidl__hidl_out_data_child);
+
+                replyScatterData = _hidl_out_data->data();
+                replyScatterSize = _hidl_out_data->size();
+
+                if (_hidl_err != ::android::OK) {
+                    return;
+                }
+                _hidl_cb(*_hidl_out_data);
+            });
+    if (_hidl_transact_err != ::android::OK) {
+        _hidl_err = _hidl_transact_err;
+        goto _hidl_error;
+    }
+
+    if (!_hidl_status.isOk()) {
+        return _hidl_status;
+    }
+    return ::android::hardware::Return<void>();
+
+_hidl_error:
+    _hidl_status.setFromStatusT(_hidl_err);
+    return ::android::hardware::Return<void>(_hidl_status);
+}
+
+TEST_F(HidlTest, FooSendVecManual) {
+    hidl_vec<uint8_t> in;
+    in.resize(16);
+    for (size_t i = 0; i < in.size(); ++i) {
+        in[i] = i;
+    }
+
+    sp<IBinder> binder = ::android::hardware::toBinder(foo);
+    EXPECT_OK(sendVecImpl(binder, in,
+                          [&](const auto& out) { EXPECT_EQ(to_string(in), to_string(out)); }));
+
+    android::hardware::IPCThreadState::self()->flushCommands();
+
+    ASSERT_NE(nullptr, replyKernelData);
+    EXPECT_EQ("", hexString(replyKernelData, replyKernelSize));
+    EXPECT_EQ("", hexString(replyScatterData, replyScatterSize));
 }
 
 TEST_F(HidlTest, FooSendEmptyVecTest) {
