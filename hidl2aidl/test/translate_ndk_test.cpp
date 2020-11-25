@@ -199,4 +199,102 @@ TEST_F(Hidl2aidlTranslateTest, SafeUnionBarDouble) {
     EXPECT_EQ(source.f(), dest.get<aidl::hidl2aidl::test::SafeUnionBar::f>());
 }
 
+TEST_F(Hidl2aidlTranslateTest, ArrayFoo) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    source.a[0] = 42;
+    source.a[1] = 8;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.a[0], dest.a[0]);
+    EXPECT_EQ(source.a[1], dest.a[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, ArrayFooEmpty) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(12u, dest.a.size());
+    EXPECT_EQ(0, dest.a[0]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, ArrayFooEnum) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    source.c[0] = hidl2aidl::test::V1_1::Value::A;
+    source.c[1] = hidl2aidl::test::V1_1::Value::B;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ((aidl::hidl2aidl::test::Value)source.c[0], dest.c[0]);
+    EXPECT_EQ((aidl::hidl2aidl::test::Value)source.c[1], dest.c[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, ArrayFooString) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    source.d[0] = "hello";
+    source.d[1] = "world";
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.d[0], dest.d[0]);
+    EXPECT_EQ(source.d[1], dest.d[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFoo) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    source.a = {42, 8};
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.a[0], dest.a[0]);
+    EXPECT_EQ(source.a[1], dest.a[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooEmpty) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(0u, dest.a.size());
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooUnsigned) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    // source.a is uint32_t, dest.a is int32_t
+    source.b = {12, 0xf0000000};
+    ret = h2a::translate(source, &dest);
+    EXPECT_FALSE(ret);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooEnum) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    source.c = {hidl2aidl::test::V1_1::Value::A, hidl2aidl::test::V1_1::Value::B};
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ((aidl::hidl2aidl::test::Value)source.c[0], dest.c[0]);
+    EXPECT_EQ((aidl::hidl2aidl::test::Value)source.c[1], dest.c[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooString) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    source.d = {"hello", "world"};
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.d[0], dest.d[0]);
+    EXPECT_EQ(source.d[1], dest.d[1]);
+}
+
 }  // namespace android
