@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3d5d95_34302eca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-11-25T23:40:25Z",
+      "side": 1,
+      "message": "I want to look into the scalar check(signed/unsigned) and try to make it more generic so we can use what we have for arrays/vecs. It just gets messy with all the different ways of accessing the values.\n\nAlso, I looked around and did not see any cases of arrays/vectors of NamedTypes or unions. I think I\u0027ll just wait until someone wants those to do anything about it, just in case that never happens.\n\nHere\u0027s the Java Translate.java output for these: https://paste.googleplex.com/6437295650504704\nAnd the CPP output for these: https://paste.googleplex.com/5327521642971136",
+      "revId": "3558749f118962075e87e24434d238e5b17474c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
