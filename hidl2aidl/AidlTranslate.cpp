@@ -25,11 +25,14 @@
 #include <vector>
 
 #include "AidlHelper.h"
+#include "ArrayType.h"
 #include "CompoundType.h"
+#include "ConstantExpression.h"
 #include "Coordinator.h"
 #include "NamedType.h"
 #include "ScalarType.h"
 #include "Scope.h"
+#include "VectorType.h"
 
 namespace android {
 
@@ -178,6 +181,47 @@ static std::string wrapCppSource(const std::string& payload, const Type& type, c
     }
 }
 
+static void containerTranslation(Formatter& out, const FieldWithVersion& field,
+                                 const CompoundType* parent, AidlBackend backend) {
+    (void)out;
+    (void)field;
+    (void)parent;
+    // TODO do need to check scalar values somehow
+    // h2aScalarChecks(out, field, parent, backend);
+    const Type* elementType;
+    std::string javaSizeAccess;
+    std::string javaElementAccess;
+    if (field.field->type().isArray()) {
+        elementType = static_cast<const ArrayType*>(field.field->get())->getElementType();
+        javaSizeAccess = ".length";
+        javaElementAccess = "[i]";
+    } else {
+        elementType = static_cast<const VectorType*>(field.field->get())->getElementType();
+        javaSizeAccess = ".size()";
+        javaElementAccess = ".get(i)";
+    }
+    // TODO - elementType is not used
+    if (backend == AidlBackend::JAVA) {
+        // TODO how to get the right size for the out array?
+        out << "if (in." << field.fullName << " != null) {\n";
+        out << "out." << field.field->name() << " = new " << elementType->getJavaType(true) << "["
+            << "in." << field.fullName << javaSizeAccess << "];\n";
+        out << "for (int i = 0; i < in." << field.fullName << javaSizeAccess << "; i++) {\n";
+        out << "out." << field.field->name() << "[i] = in." << field.fullName << javaElementAccess
+            << ";\n";
+        out << "}\n";
+        out << "}\n";
+    } else {
+        out << "{\n";
+        out << "size_t size = sizeof(in." << field.fullName << ")/sizeof(in." << field.fullName
+            << "[0]);\n";
+        out << "for (size_t i = 0; i < size; i++) {\n";
+        out << "out->" << field.field->name() << ".push_back(in." << field.fullName << "[i]);\n";
+        out << "}\n";
+        out << "}\n";
+    }
+}
+
 static void simpleTranslation(Formatter& out, const FieldWithVersion& field,
                               const CompoundType* parent, AidlBackend backend) {
     h2aScalarChecks(out, field, parent, backend);
@@ -209,6 +253,8 @@ static void h2aFieldTranslation(Formatter& out, const std::set<const NamedType*>
     // TODO(b/158489355) Need to support and validate more types like arrays/vectors.
     if (field.field->type().isNamedType()) {
         namedTypeTranslation(out, namedTypes, field, parent, backend);
+    } else if (field.field->type().isArray() || field.field->type().isVector()) {
+        containerTranslation(out, field, parent, backend);
     } else if (field.field->type().isEnum() || field.field->type().isScalar() ||
                field.field->type().isString()) {
         simpleTranslation(out, field, parent, backend);

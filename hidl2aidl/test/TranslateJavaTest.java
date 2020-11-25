@@ -191,4 +191,21 @@ public class TranslateJavaTest {
         dest = Translate.h2aTranslate(source);
         assertThat(source.f(), is(dest.getF()));
     }
+
+    @Test
+    public void ArrayFoo() {
+        hidl2aidl.test.ArrayFoo dest;
+        hidl2aidl.test.V1_2.ArrayFoo source = new hidl2aidl.test.V1_2.ArrayFoo();
+        source.a[0] = 42;
+        dest = Translate.h2aTranslate(source);
+        assertThat(source.a[0], is(dest.a[0]));
+    }
+
+    @Test
+    public void ArrayFooEmptySource() {
+        hidl2aidl.test.ArrayFoo dest;
+        hidl2aidl.test.V1_2.ArrayFoo source = new hidl2aidl.test.V1_2.ArrayFoo();
+        dest = Translate.h2aTranslate(source);
+        assertThat(source.a.length, is(dest.a.length));
+    }
 }

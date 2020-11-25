@@ -45,3 +45,16 @@ safe_union SafeUnionBar {
     float e;
     double f;
 };
+
+struct ArrayFoo {
+    int8_t[12] a;
+//    string[2] c;
+//    SafeUnionBar[12] e;
+//    NameCollision[2] f;
+};
+
+struct VectorFoo {
+    vec<int8_t> a;
+    //    vec<SafeUnionBar> d;
+};
+
