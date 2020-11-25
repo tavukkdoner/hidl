@@ -25,11 +25,15 @@
 #include <vector>
 
 #include "AidlHelper.h"
+#include "ArrayType.h"
 #include "CompoundType.h"
+#include "ConstantExpression.h"
 #include "Coordinator.h"
+#include "EnumType.h"
 #include "NamedType.h"
 #include "ScalarType.h"
 #include "Scope.h"
+#include "VectorType.h"
 
 namespace android {
 
@@ -59,12 +63,12 @@ std::string AidlHelper::translateSourceFile(const FQName& fqName, AidlBackend ba
     }
 }
 
-static const std::string aidlTypePackage(const NamedType* type, AidlBackend backend) {
+static const std::string aidlTypePackage(const NamedType& type, AidlBackend backend) {
     const std::string prefix = (backend == AidlBackend::NDK) ? "aidl::" : std::string();
     const std::string separator = (backend == AidlBackend::JAVA) ? "." : "::";
     return prefix +
-           base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), separator) +
-           separator + AidlHelper::getAidlType(*type, type->fqName());
+           base::Join(base::Split(AidlHelper::getAidlPackage(type.fqName()), "."), separator) +
+           separator + AidlHelper::getAidlType(type, type.fqName());
 }
 
 static void namedTypeTranslation(Formatter& out, const std::set<const NamedType*>& namedTypes,
@@ -100,10 +104,10 @@ static void namedTypeTranslation(Formatter& out, const std::set<const NamedType*
                     << "(h2aTranslate(in." << field.fullName << "()));\n";
             } else {
                 out << "{\n";
-                out << aidlTypePackage(type, backend) << " " << field.field->name() << ";\n";
+                out << aidlTypePackage(*type, backend) << " " << field.field->name() << ";\n";
                 out << "if (!translate(in." << field.fullName + "(), &" << field.field->name()
                     << ")) return false;\n";
-                out << "out->set<" << aidlTypePackage(parent, backend) << "::" << field.fullName
+                out << "out->set<" << aidlTypePackage(*parent, backend) << "::" << field.fullName
                     << ">(" << field.field->name() << ");\n";
                 out << "}\n";
             }
@@ -157,10 +161,15 @@ static std::string wrapToString16(const std::string& payload, AidlBackend backen
 }
 
 static std::string wrapStaticCast(const std::string& payload, const Type& type,
-                                  const FQName& fqName) {
+                                  const FQName& fqName, AidlBackend backend) {
     static const std::map<std::string, std::string> kAidlBackendScalarTypes{
             {"boolean", "bool"}, {"byte", "int8_t"}, {"char", "char16_t"}, {"int", "int32_t"},
             {"long", "int64_t"}, {"float", "float"}, {"double", "double"}};
+    if (type.isEnum()) {
+        return "static_cast<" +
+               aidlTypePackage(static_cast<const android::NamedType&>(type), backend) + ">(" +
+               payload + ")";
+    }
     const auto& it = kAidlBackendScalarTypes.find(AidlHelper::getAidlType(type, fqName));
     if (it != kAidlBackendScalarTypes.end()) {
         return "static_cast<" + it->second + ">(" + payload + ")";
@@ -174,7 +183,52 @@ static std::string wrapCppSource(const std::string& payload, const Type& type, c
     if (type.isString()) {
         return wrapToString16(payload, backend);
     } else {
-        return wrapStaticCast(payload, type, fqName);
+        return wrapStaticCast(payload, type, fqName, backend);
+    }
+}
+
+static void containerTranslation(Formatter& out, const FieldWithVersion& field,
+                                 const CompoundType* parent, AidlBackend backend) {
+    (void)out;
+    (void)field;
+    (void)parent;
+    // TODO do need to check scalar values somehow
+    // h2aScalarChecks(out, field, parent, backend);
+    const Type* elementType;
+    std::string javaSizeAccess;
+    std::string javaElementAccess;
+    std::string cppSize;
+    if (field.field->type().isArray()) {
+        elementType = static_cast<const ArrayType*>(field.field->get())->getElementType();
+        javaSizeAccess = ".length";
+        javaElementAccess = "[i]";
+        cppSize = "sizeof(in." + field.fullName + ")/sizeof(in." + field.fullName + "[0])";
+    } else {
+        elementType = static_cast<const VectorType*>(field.field->get())->getElementType();
+        javaSizeAccess = ".size()";
+        javaElementAccess = ".get(i)";
+        cppSize = "in." + field.fullName + ".size()";
+    }
+    // TODO - elementType is not used
+    if (backend == AidlBackend::JAVA) {
+        out << "if (in." << field.fullName << " != null) {\n";
+        out << "out." << field.field->name() << " = new " << elementType->getJavaType(true) << "["
+            << "in." << field.fullName << javaSizeAccess << "];\n";
+        out << "for (int i = 0; i < in." << field.fullName << javaSizeAccess << "; i++) {\n";
+        out << "out." << field.field->name() << "[i] = in." << field.fullName << javaElementAccess
+            << ";\n";
+        out << "}\n";
+        out << "}\n";
+    } else {
+        out << "{\n";
+        out << "size_t size = " << cppSize << ";\n";
+        out << "for (size_t i = 0; i < size; i++) {\n";
+        out << "out->" << field.field->name() << ".push_back("
+            << wrapCppSource("in." + field.fullName + "[i]", *elementType, parent->fqName(),
+                             backend)
+            << ");\n";
+        out << "}\n";
+        out << "}\n";
     }
 }
 
@@ -191,12 +245,12 @@ static void simpleTranslation(Formatter& out, const FieldWithVersion& field,
     } else {
         if (parent->style() == CompoundType::STYLE_STRUCT) {
             out << "out->" << field.field->name() << " = "
-                << wrapCppSource("in." + field.fullName, *field.field->get(), parent->fqName(),
+                << wrapCppSource("in." + field.fullName, field.field->type(), parent->fqName(),
                                  backend)
                 << ";\n";
         } else {
             out << "*out = "
-                << wrapCppSource("in." + field.fullName + "()", *field.field->get(),
+                << wrapCppSource("in." + field.fullName + "()", field.field->type(),
                                  parent->fqName(), backend)
                 << ";\n";
         }
@@ -209,6 +263,8 @@ static void h2aFieldTranslation(Formatter& out, const std::set<const NamedType*>
     // TODO(b/158489355) Need to support and validate more types like arrays/vectors.
     if (field.field->type().isNamedType()) {
         namedTypeTranslation(out, namedTypes, field, parent, backend);
+    } else if (field.field->type().isArray() || field.field->type().isVector()) {
+        containerTranslation(out, field, parent, backend);
     } else if (field.field->type().isEnum() || field.field->type().isScalar() ||
                field.field->type().isString()) {
         simpleTranslation(out, field, parent, backend);
@@ -221,11 +277,11 @@ static void h2aFieldTranslation(Formatter& out, const std::set<const NamedType*>
 
 static const std::string declareAidlFunctionSignature(const NamedType* type, AidlBackend backend) {
     if (backend == AidlBackend::JAVA) {
-        return "static public " + aidlTypePackage(type, backend) + " h2aTranslate(" +
+        return "static public " + aidlTypePackage(*type, backend) + " h2aTranslate(" +
                type->fullJavaName() + " in)";
     } else {
         return "__attribute__((warn_unused_result)) bool translate(const " + type->fullName() +
-               "& in, " + aidlTypePackage(type, backend) + "* out)";
+               "& in, " + aidlTypePackage(*type, backend) + "* out)";
     }
 }
 
@@ -332,8 +388,8 @@ static void emitTranslateSource(
         if (compound->style() == CompoundType::STYLE_SAFE_UNION) {
             out.indent([&] {
                 if (backend == AidlBackend::JAVA) {
-                    out << aidlTypePackage(type, backend) << " out = new "
-                        << aidlTypePackage(type, backend) << "();\n";
+                    out << aidlTypePackage(*type, backend) << " out = new "
+                        << aidlTypePackage(*type, backend) << "();\n";
                 }
                 out << "switch (in.getDiscriminator()) {\n";
                 out.indent([&] {
@@ -366,8 +422,8 @@ static void emitTranslateSource(
         } else {
             out.indent([&] {
                 if (backend == AidlBackend::JAVA) {
-                    out << aidlTypePackage(type, backend) << " out = new "
-                        << aidlTypePackage(type, backend) << "();\n";
+                    out << aidlTypePackage(*type, backend) << " out = new "
+                        << aidlTypePackage(*type, backend) << "();\n";
                 }
                 const ProcessedCompoundType& processedType = it->second;
                 for (const auto& field : processedType.fields) {

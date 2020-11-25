@@ -199,4 +199,51 @@ TEST_F(Hidl2aidlTranslateTest, SafeUnionBarDouble) {
     EXPECT_EQ(source.f(), dest.get<aidl::hidl2aidl::test::SafeUnionBar::f>());
 }
 
+TEST_F(Hidl2aidlTranslateTest, ArrayFoo) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    source.a[0] = 42;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.a[0], dest.a[0]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, ArrayFooEmpty) {
+    bool ret;
+    aidl::hidl2aidl::test::ArrayFoo dest;
+    hidl2aidl::test::V1_2::ArrayFoo source;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(12u, dest.a.size());
+    EXPECT_EQ(0, dest.a[0]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFoo) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    source.a = {42, 8};
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(source.a[0], dest.a[0]);
+    EXPECT_EQ(source.a[1], dest.a[1]);
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooEmpty) {
+    bool ret;
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    ret = h2a::translate(source, &dest);
+    EXPECT_TRUE(ret);
+    EXPECT_EQ(0u, dest.a.size());
+}
+
+TEST_F(Hidl2aidlTranslateTest, VectorFooEnum) {
+    aidl::hidl2aidl::test::VectorFoo dest;
+    hidl2aidl::test::V1_2::VectorFoo source;
+    dest.c.push_back(aidl::hidl2aidl::test::Value::A);
+    dest.c.push_back(static_cast<aidl::hidl2aidl::test::Value>(hidl2aidl::test::V1_1::Value::A));
+}
+
 }  // namespace android
