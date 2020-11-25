@@ -627,6 +627,9 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	shouldGenerateJavaConstants := i.properties.Gen_java_constants
 	shouldGenerateVts := shouldGenerateLibrary && proptools.BoolDefault(i.properties.Gen_vts, true)
 
+	// TODO(b/150902910): re-enable VTS builds for product things when libbinder for product is available
+	shouldGenerateVts = shouldGenerateVts && !mctx.ProductSpecific()
+
 	var productAvailable *bool
 	if !mctx.ProductSpecific() {
 		productAvailable = proptools.BoolPtr(true)
@@ -861,7 +864,6 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		})
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsDriverName()),
-			Product_available:         productAvailable,
 			Defaults:                  []string{"VtsHalDriverDefaults"},
 			Generated_sources:         []string{name.vtsDriverSourcesName()},
 			Generated_headers:         []string{name.vtsDriverHeadersName()},
@@ -894,7 +896,6 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		})
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
 			Name:                      proptools.StringPtr(name.vtsProfilerName()),
-			Product_available:         productAvailable,
 			Defaults:                  []string{"VtsHalProfilerDefaults"},
 			Generated_sources:         []string{name.vtsProfilerSourcesName()},
 			Generated_headers:         []string{name.vtsProfilerHeadersName()},
