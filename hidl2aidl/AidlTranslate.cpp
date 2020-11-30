@@ -27,6 +27,7 @@
 #include "AidlHelper.h"
 #include "CompoundType.h"
 #include "Coordinator.h"
+#include "EnumType.h"
 #include "NamedType.h"
 #include "ScalarType.h"
 #include "Scope.h"
@@ -59,12 +60,33 @@ std::string AidlHelper::translateSourceFile(const FQName& fqName, AidlBackend ba
     }
 }
 
-static const std::string aidlTypePackage(const NamedType* type, AidlBackend backend) {
+static const std::string aidlTypePackage(const NamedType& type, AidlBackend backend) {
     const std::string prefix = (backend == AidlBackend::NDK) ? "aidl::" : std::string();
     const std::string separator = (backend == AidlBackend::JAVA) ? "." : "::";
     return prefix +
-           base::Join(base::Split(AidlHelper::getAidlPackage(type->fqName()), "."), separator) +
-           separator + AidlHelper::getAidlType(*type, type->fqName());
+           base::Join(base::Split(AidlHelper::getAidlPackage(type.fqName()), "."), separator) +
+           separator + AidlHelper::getAidlType(type, type.fqName());
+}
+
+static void emitEnumStaticAssert(Formatter& out, const NamedType& namedType, AidlBackend backend) {
+    CHECK(namedType.isEnum());
+    const auto& enumType = static_cast<const EnumType&>(namedType);
+    enumType.forEachValueFromRoot([&](const EnumValue* value) {
+        out << "static_assert(" << aidlTypePackage(namedType, backend) << "::" << value->name()
+            << " == static_cast<" << aidlTypePackage(namedType, backend) << ">("
+            << namedType.fullName() << "::" << value->name() << "));\n";
+    });
+    out << "\n";
+}
+
+static void emitStaticAsserts(Formatter& out, const std::set<const NamedType*>& namedTypes,
+                              AidlBackend backend) {
+    CHECK(backend != AidlBackend::JAVA);
+    for (const auto& namedType : namedTypes) {
+        if (namedType->isEnum()) {
+            emitEnumStaticAssert(out, *namedType, backend);
+        }
+    }
 }
 
 static void namedTypeTranslation(Formatter& out, const std::set<const NamedType*>& namedTypes,
@@ -100,10 +122,10 @@ static void namedTypeTranslation(Formatter& out, const std::set<const NamedType*
                     << "(h2aTranslate(in." << field.fullName << "()));\n";
             } else {
                 out << "{\n";
-                out << aidlTypePackage(type, backend) << " " << field.field->name() << ";\n";
+                out << aidlTypePackage(*type, backend) << " " << field.field->name() << ";\n";
                 out << "if (!translate(in." << field.fullName + "(), &" << field.field->name()
                     << ")) return false;\n";
-                out << "out->set<" << aidlTypePackage(parent, backend) << "::" << field.fullName
+                out << "out->set<" << aidlTypePackage(*parent, backend) << "::" << field.fullName
                     << ">(" << field.field->name() << ");\n";
                 out << "}\n";
             }
@@ -221,11 +243,11 @@ static void h2aFieldTranslation(Formatter& out, const std::set<const NamedType*>
 
 static const std::string declareAidlFunctionSignature(const NamedType* type, AidlBackend backend) {
     if (backend == AidlBackend::JAVA) {
-        return "static public " + aidlTypePackage(type, backend) + " h2aTranslate(" +
+        return "static public " + aidlTypePackage(*type, backend) + " h2aTranslate(" +
                type->fullJavaName() + " in)";
     } else {
         return "__attribute__((warn_unused_result)) bool translate(const " + type->fullName() +
-               "& in, " + aidlTypePackage(type, backend) + "* out)";
+               "& in, " + aidlTypePackage(*type, backend) + "* out)";
     }
 }
 
@@ -275,7 +297,7 @@ static void emitCppTranslateHeader(
     out << "#pragma once\n\n";
     for (const auto& type : namedTypes) {
         const auto& it = processedTypes.find(type);
-        if (it == processedTypes.end()) {
+        if (it == processedTypes.end() && !type->isEnum()) {
             continue;
         }
         includes.insert(aidlIncludeFile(type, backend));
@@ -309,6 +331,7 @@ static void emitTranslateSource(
         out << "#include \""
             << AidlHelper::translateHeaderFile((*namedTypes.begin())->fqName(), backend) + "\"\n\n";
         out << "namespace android::h2a {\n\n";
+        emitStaticAsserts(out, namedTypes, backend);
     }
     for (const auto& type : namedTypes) {
         const auto& it = processedTypes.find(type);
@@ -332,8 +355,8 @@ static void emitTranslateSource(
         if (compound->style() == CompoundType::STYLE_SAFE_UNION) {
             out.indent([&] {
                 if (backend == AidlBackend::JAVA) {
-                    out << aidlTypePackage(type, backend) << " out = new "
-                        << aidlTypePackage(type, backend) << "();\n";
+                    out << aidlTypePackage(*type, backend) << " out = new "
+                        << aidlTypePackage(*type, backend) << "();\n";
                 }
                 out << "switch (in.getDiscriminator()) {\n";
                 out.indent([&] {
@@ -366,8 +389,8 @@ static void emitTranslateSource(
         } else {
             out.indent([&] {
                 if (backend == AidlBackend::JAVA) {
-                    out << aidlTypePackage(type, backend) << " out = new "
-                        << aidlTypePackage(type, backend) << "();\n";
+                    out << aidlTypePackage(*type, backend) << " out = new "
+                        << aidlTypePackage(*type, backend) << "();\n";
                 }
                 const ProcessedCompoundType& processedType = it->second;
                 for (const auto& field : processedType.fields) {
