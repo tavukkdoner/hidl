@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8925c3_1168ebb2",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "fyi - you can also use std::underlying_type in C++, which would lead to slightly more readable code (sans signed check)",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 85
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2970d0d6_03a29335",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "not sure what this means exactly",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 42
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdede12_a85578b7",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "btw - did you try running this on all of the in-tree HIDL interfaces. We want to make sure they at least don\u0027t crash, e.g. like w/ script in commit here https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1400067\n\nMaybe we should even add a local script to run that specific test.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 85
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6ee5ad_0ed26ac8",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "nit: prefer declaring variables as late as possible to limit their scope, in this case, I would recommend actually:\n\n    ASSERT_TRUE(h2a::translate(source, \u0026dest));\n    EXPECT_EQ(source.a[0], dest.a[0]);\n    EXPECT_EQ(source.a[1], dest.a[1]);\n\nNote - getting rid of extra variable/line to think of, and also ASSERT of EXPECT, since if L209 fires, you don\u0027t want log spam from L210 \u0026 friends\n\nFor even more convenience, you could consider including and using gmock (this or similar):\n\n    EXPECT_THAT(dest, ElementsAreArray(source));\n\nWhich includes size check, and nice error messages for individual elements.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 13
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218a9c99_393bdf97",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "nit: check dest.size",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09386bf3_e64aa3d7",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-11-30T21:55:59Z",
+      "side": 1,
+      "message": "nit: prefer C++ over C casts everywhere (even when it\u0027s obvious like this, it makes the intention more clear, prevents hidden surprises)",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 38
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
