@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00de182_def29568",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T19:28:18Z",
+      "side": 1,
+      "message": "I like that more. I changed it.",
+      "parentUuid": "4519c6a5_309339cc",
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11509c1c_abcc2955",
