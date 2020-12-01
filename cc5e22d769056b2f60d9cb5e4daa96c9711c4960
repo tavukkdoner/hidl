@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfeb6c7_8db35f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Thanks for the help/suggestions! My bash skills are very poor.",
+      "revId": "cc5e22d769056b2f60d9cb5e4daa96c9711c4960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

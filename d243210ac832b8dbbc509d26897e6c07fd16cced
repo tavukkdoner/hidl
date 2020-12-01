@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa7da600_fae1769c",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "I think for the mkdir and rm it makes sense. I like being able to see all of the failed hidl2aidl commands so I just \u0027set +e\u0027 to remove the behavior when running those command and set it back afterwards. Is that reasonable?",
+      "parentUuid": "72c93059_edb5aab3",
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11509c1c_abcc2955",
         "filename": "scripts/hidl2aidl-all-interfaces.sh",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-01T01:43:29Z",
       "side": 1,
       "message": "minor nit: these will be created as global variables, oftentimes people:\n\nfunction hidl2aidl-all-interfaces-main() {\n    local TEST_DIR\u003d...\n    ...\n}\nhidl2aidl-all-interfaces-main",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d534b3_59b09cd4",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11509c1c_abcc2955",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef95b32_bf15b41b",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90a8ad6_cc8e90b0",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14d98e40_7e0c5781",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-12-01T01:43:29Z",
       "side": 1,
       "message": "this is implicit, btw (same L15, L16)",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1406734_bf574164",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d98e40_7e0c5781",
       "range": {
         "startLine": 13,
         "startChar": 32,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c941cb_fb77e2ff",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d387e5_023ebd7d",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b678a4e_4709081c",
@@ -123,6 +237,30 @@
       "writtenOn": "2020-12-01T01:43:29Z",
       "side": 1,
       "message": "pretty scary to see this in a test script, consider:\n- using test directory in /tmp/\n- having \u0027mkdir \"$TEST_DIR\"\u0027 earlier in the script (with \u0027set -e\u0027 would fail if directory already exists)\n\nalso - quote \"$TEST_DIR\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d631c959_915ccb2f",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T17:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b678a4e_4709081c",
       "range": {
         "startLine": 19,
         "startChar": 0,
