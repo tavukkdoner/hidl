@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91e502de_da1b98a5",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "I tried using it to cast the enum to its own underlying type instead of casting it to the destination enum type(like it is currently):\nstatic_cast\u003cstd::underlying_type\u003c::hidl2aidl::test::V1_1::Value\u003e::type\u003e(in.a[i])\n\nIs that what you mean?\n\nIt doesn\u0027t work with unsigned backing types since we would still need another cast to the new destination signed type.\nIf we cast the enum to the destination\u0027s underlying type instead, that just adds additional code here and in the generated code.\n\nIs there another option I\u0027m not thinking about here?",
+      "parentUuid": "5a8925c3_1168ebb2",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 85
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2970d0d6_03a29335",
         "filename": "hidl2aidl/AidlTranslate.cpp",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-30T21:55:59Z",
       "side": 1,
       "message": "not sure what this means exactly",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 42
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70161772_de556e61",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "Note to myself that I forgot to remove. It\u0027s gone now.",
+      "parentUuid": "2970d0d6_03a29335",
       "range": {
         "startLine": 191,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5a26f6_9c314ad7",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "That\u0027s a good idea! I just did it for the first time and there are some crashes in audio and automotive for getting an interface name of a non-interface type for the includes. I\u0027ll fix that in a separate CL.\nIt would be a good idea to add a script for that test too.",
+      "parentUuid": "afdede12_a85578b7",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 85
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6ee5ad_0ed26ac8",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-30T21:55:59Z",
       "side": 1,
       "message": "nit: prefer declaring variables as late as possible to limit their scope, in this case, I would recommend actually:\n\n    ASSERT_TRUE(h2a::translate(source, \u0026dest));\n    EXPECT_EQ(source.a[0], dest.a[0]);\n    EXPECT_EQ(source.a[1], dest.a[1]);\n\nNote - getting rid of extra variable/line to think of, and also ASSERT of EXPECT, since if L209 fires, you don\u0027t want log spam from L210 \u0026 friends\n\nFor even more convenience, you could consider including and using gmock (this or similar):\n\n    EXPECT_THAT(dest, ElementsAreArray(source));\n\nWhich includes size check, and nice error messages for individual elements.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 13
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd1ab21_178fd2a2",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "1) I like that - done.\n\n2) hidl_array doesn\u0027t have const_iterator or begin() which ElementsAreArray()/EXPECT_THAT is looking for. I was only able to get it to work with the vector that doesn\u0027t need any type help which is 1/4 of the current cases. Doesn\u0027t seem worth include with all of these static_cast/string8 conversions and hidl_array. Good to know it exists though!",
+      "parentUuid": "ec6ee5ad_0ed26ac8",
       "range": {
         "startLine": 203,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eec1925_83c5e379",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218a9c99_393bdf97",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09386bf3_e64aa3d7",
@@ -129,6 +249,30 @@
       "writtenOn": "2020-11-30T21:55:59Z",
       "side": 1,
       "message": "nit: prefer C++ over C casts everywhere (even when it\u0027s obvious like this, it makes the intention more clear, prevents hidden surprises)",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 38
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55d27cc_05b786f8",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-01T16:22:08Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "09386bf3_e64aa3d7",
       "range": {
         "startLine": 232,
         "startChar": 14,
