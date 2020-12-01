@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c93059_edb5aab3",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "should this have \u0027set -e\u0027? (L9, L19 particularly, also if you follow mkdir suggestion)",
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11509c1c_abcc2955",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "minor nit: these will be created as global variables, oftentimes people:\n\nfunction hidl2aidl-all-interfaces-main() {\n    local TEST_DIR\u003d...\n    ...\n}\nhidl2aidl-all-interfaces-main",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90a8ad6_cc8e90b0",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "prefer to quote (out of principle - \n\n   # try this in any non-empty directory:\n   asdf\u003d*\n   echo $asdf\n)",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d98e40_7e0c5781",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "this is implicit, btw (same L15, L16)",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d387e5_023ebd7d",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "\"$i\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b678a4e_4709081c",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:43:29Z",
+      "side": 1,
+      "message": "pretty scary to see this in a test script, consider:\n- using test directory in /tmp/\n- having \u0027mkdir \"$TEST_DIR\"\u0027 earlier in the script (with \u0027set -e\u0027 would fail if directory already exists)\n\nalso - quote \"$TEST_DIR\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
