@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029110e9_aaa29417",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T19:30:08Z",
+      "side": 1,
+      "message": "this could also return an error in error case (right now $? after running the script would be success, even though it fails?)\n\nI think \"[ $ANY_FAIL -eq 0] \u0026\u0026 echo \u0027All passed!\u0027\" would handle this, since if it isn\u0027t equal, it would trigger \u0027set -e\u0027 there.",
+      "revId": "8c77f20b6a5e3bc709e33ad5cf1ca1cbabb59ee4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
