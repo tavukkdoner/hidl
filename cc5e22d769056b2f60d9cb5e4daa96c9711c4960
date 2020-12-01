@@ -16,6 +16,24 @@
       "message": "Thanks for the help/suggestions! My bash skills are very poor.",
       "revId": "cc5e22d769056b2f60d9cb5e4daa96c9711c4960",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfecf4e_b28cc0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T18:43:28Z",
+      "side": 1,
+      "message": "np - the script works fine here, just good to get those habits in (I have been trying to get up to date on this for a while... there are probable things the bash linters would catch I don\u0027t know)",
+      "parentUuid": "9cfeb6c7_8db35f7a",
+      "revId": "cc5e22d769056b2f60d9cb5e4daa96c9711c4960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

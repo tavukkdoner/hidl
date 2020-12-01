@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4519c6a5_309339cc",
+        "filename": "scripts/hidl2aidl-all-interfaces.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T18:43:28Z",
+      "side": 1,
+      "message": "yeah, another possibility is \"foo || { echo ... ; err \u003d 1 }\"",
+      "parentUuid": "fa7da600_fae1769c",
+      "revId": "d243210ac832b8dbbc509d26897e6c07fd16cced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11509c1c_abcc2955",
         "filename": "scripts/hidl2aidl-all-interfaces.sh",
         "patchSetId": 1
