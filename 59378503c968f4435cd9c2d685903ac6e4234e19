@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50d1efe_dca407c3",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T18:44:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91e502de_da1b98a5",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 85
+      },
+      "revId": "59378503c968f4435cd9c2d685903ac6e4234e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2970d0d6_03a29335",
