@@ -22,6 +22,30 @@
       },
       "revId": "0941e54eb98137264e82cfeaf3a2c78a0293d868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0ec574_201ceb64",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-12-02T09:19:30Z",
+      "side": 1,
+      "message": "I updated the comments not to built the VTS without core variant of hidl_interface.",
+      "parentUuid": "b6045cbd_b8af95b1",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 102
+      },
+      "revId": "0941e54eb98137264e82cfeaf3a2c78a0293d868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
