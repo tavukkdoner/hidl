@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5951c3_63edc04e",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2020-12-02T09:55:24Z",
+      "side": 1,
+      "message": "Oops. It does NOT create a core variant.",
+      "range": {
+        "startLine": 631,
+        "startChar": 43,
+        "endLine": 631,
+        "endChar": 54
+      },
+      "revId": "514a348892f5dc70a858c0ad44831ec6d8af2c04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
