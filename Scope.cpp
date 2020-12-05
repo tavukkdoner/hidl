@@ -41,15 +41,33 @@ void Scope::addType(NamedType* type) {
     mTypeIndexByName[type->definedName()] = index;
 }
 
+status_t Scope::validate() const {
+    status_t status = validateAnnotations();
+    if (status != OK) return status;
+
+    return NamedType::validate();
+}
+
 status_t Scope::validateUniqueNames() const {
     for (const auto* type : mTypes) {
         if (mTypes[mTypeIndexByName.at(type->definedName())] != type) {
-            std::cerr << "ERROR: A type named '" << type->definedName()
+            std::cerr << "WARNING: A type named '" << type->definedName()
                       << "' is already declared in the scope at " << type->location() << std::endl;
-            return UNKNOWN_ERROR;
+            // This is a warning to avoid breaking downstream unnecessarily.
+            // return UNKNOWN_ERROR;
         }
     }
     return OK;
+}
+
+status_t Scope::validateAnnotations() const {
+    status_t status = OK;
+    for (const Annotation* annotation : annotations()) {
+        std::cerr << "ERROR: Unrecognized annotation '" << annotation->name() << "' at "
+                  << location() << ". No annotations are supported here." << std::endl;
+        status = UNKNOWN_ERROR;
+    }
+    return status;
 }
 
 NamedType *Scope::lookupType(const FQName &fqName) const {

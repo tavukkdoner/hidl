@@ -100,15 +100,31 @@ status_t EnumType::validate() const {
     CHECK(getSubTypes().empty());
 
     if (!isElidableType() || !mStorageType->isValidEnumStorageType()) {
-        std::cerr << "ERROR: Invalid enum storage type (" << (mStorageType)->typeName()
+        std::cerr << "WARNING: Invalid enum storage type (" << (mStorageType)->typeName()
                   << ") specified at " << mStorageType.location() << "\n";
-        return UNKNOWN_ERROR;
+        // This is a warning to avoid breaking downstream unnecessarily.
+        // return UNKNOWN_ERROR;
     }
 
     status_t err = validateUniqueNames();
     if (err != OK) return err;
 
     return Scope::validate();
+}
+
+status_t EnumType::validateAnnotations() const {
+    for (const Annotation* annotation : annotations()) {
+        const std::string name = annotation->name();
+
+        if (name == "export") {
+            continue;
+        }
+
+        std::cerr << "ERROR: Unrecognized annotation '" << name << "' for " << typeName() << " at "
+                  << location() << ". Only @export is supported." << std::endl;
+        return UNKNOWN_ERROR;
+    }
+    return OK;
 }
 
 status_t EnumType::validateUniqueNames() const {
