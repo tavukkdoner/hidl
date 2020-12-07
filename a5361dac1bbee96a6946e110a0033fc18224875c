@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6c4e29_2096308b",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-07T16:55:17Z",
+      "side": 1,
+      "message": "nit: If we don\u0027t intend on ever making this an error, maybe just use the same comment from the other file \"// This is a warning to avoid breaking downstream unnecessarily.\"",
+      "range": {
+        "startLine": 545,
+        "startChar": 11,
+        "endLine": 546,
+        "endChar": 31
+      },
+      "revId": "a5361dac1bbee96a6946e110a0033fc18224875c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
