@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab3d78e_07f7f85e",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-08T16:44:48Z",
+      "side": 1,
+      "message": "Steven, does it even make sense for us to be checking this in Java? It doesn\u0027t have any unsigned integers, so any uses would already be handling these cases, right?",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 66
+      },
+      "revId": "7fd8ad41f39d59daf86e6395bbce83535bac4db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
