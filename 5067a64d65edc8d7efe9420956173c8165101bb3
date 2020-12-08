@@ -22,6 +22,30 @@
       },
       "revId": "5067a64d65edc8d7efe9420956173c8165101bb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26089eaa_4fdb659e",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-08T01:08:28Z",
+      "side": 1,
+      "message": "In the generated assignment code?\nLike:\nout \u003d static_cast\u003cstd::underlying_type(in)\u003e(in);\ninstead of:\nout \u003d static_cast\u003c::aidl::package::EnumName\u003e(in);\n\nWe will still have to add another static_cast for it if the backing type is unsigned, so it would actually look like:\nout \u003d static_cast\u003cint32_t\u003e(static_cast\u003cstd::underlying_type(in)\u003e(in));\n\nI\u0027m not sure if that\u0027s more readable. Or am I just missing something?\nOr, I don\u0027t think I can use std::underlying_type here in this highlighted code if that\u0027s what you mean.",
+      "parentUuid": "a3b600ab_b1737dbd",
+      "range": {
+        "startLine": 206,
+        "startChar": 39,
+        "endLine": 206,
+        "endChar": 99
+      },
+      "revId": "5067a64d65edc8d7efe9420956173c8165101bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
