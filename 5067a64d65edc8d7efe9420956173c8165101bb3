@@ -46,6 +46,30 @@
       },
       "revId": "5067a64d65edc8d7efe9420956173c8165101bb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af8f00b_69884124",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-08T01:45:20Z",
+      "side": 1,
+      "message": "\u003e out \u003d static_cast\u003c::aidl::package::EnumName\u003e(in);\n\noops, this is okay\n\n\u003e static_cast\u003cint32_t\u003e(static_cast\u003cstd::underlying_type(in)\u003e(in));\n\nI assume this is typo, b/c int32_t should \u003d\u003d std::underlying_type(in), anyway, current solution makes sense.",
+      "parentUuid": "26089eaa_4fdb659e",
+      "range": {
+        "startLine": 206,
+        "startChar": 39,
+        "endLine": 206,
+        "endChar": 99
+      },
+      "revId": "5067a64d65edc8d7efe9420956173c8165101bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
