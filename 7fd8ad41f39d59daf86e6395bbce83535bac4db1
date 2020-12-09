@@ -22,6 +22,30 @@
       },
       "revId": "7fd8ad41f39d59daf86e6395bbce83535bac4db1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c78254e_2ec5ec84",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-09T02:27:13Z",
+      "side": 1,
+      "message": "Users are almost certainly handling this case incorrectly. It\u0027s good to call them out. Easier to delete the check than to add a custom one.",
+      "parentUuid": "3ab3d78e_07f7f85e",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 66
+      },
+      "revId": "7fd8ad41f39d59daf86e6395bbce83535bac4db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
