@@ -46,6 +46,30 @@
       },
       "revId": "7fd8ad41f39d59daf86e6395bbce83535bac4db1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a552601_3e58ec5d",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-12-09T16:15:56Z",
+      "side": 1,
+      "message": "ack. Thanks!",
+      "parentUuid": "9c78254e_2ec5ec84",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 66
+      },
+      "revId": "7fd8ad41f39d59daf86e6395bbce83535bac4db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
