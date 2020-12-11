@@ -41,5 +41,8 @@ cc_test_host {
         "-Wall",
         "-Werror",
     ],
+    test_options: {
+        unit_test: true,
+    },
     generated_sources: ["hidl_hash_test_gen"],
 }

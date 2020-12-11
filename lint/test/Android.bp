@@ -18,6 +18,9 @@ cc_test_host {
     name: "hidl-lint_test",
     defaults: ["hidl-gen-defaults"],
     srcs: ["main.cpp"],
+    test_options: {
+        unit_test: true,
+    },
     static_libs: [
         "libbase",
         "libcrypto",
