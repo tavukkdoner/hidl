@@ -124,6 +124,24 @@
       "parentUuid": "f5e6b8fe_222f5dd0",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c25bae6_e0341219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-16T20:27:50Z",
+      "side": 1,
+      "message": "And - if it is a temporary measure to get more coverage, I\u0027m all for it, but you might remove hidl_version_test, hidl_error_test, and hidl_hash_test.\n\nAlso - remove hidl-lint_test. This can\u0027t actually run in the testing environment because it requires build files to run.\n\nThe real story here is \"HIDL should have mocked its file system/supported reading non-files from the start\", but at this point, it\u0027s essentially deprecated, so I did what I had to get the coverage we needed.",
+      "parentUuid": "c8af3f16_a82ed9d0",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
