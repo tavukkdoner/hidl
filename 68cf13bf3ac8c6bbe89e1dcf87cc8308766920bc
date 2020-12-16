@@ -88,6 +88,24 @@
       "parentUuid": "cc75e095_e63f0b2d",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e6b8fe_222f5dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-16T20:19:33Z",
+      "side": 1,
+      "message": "/rant\n\nCommented in design doc instead, probably a better place for discussion, but the build-only thing, I think adds to my argument. Many of these tests don\u0027t add coverage past building them, and manually curated configuration will always miss this kind of thing. Coverage/smart selection of tests \u003d truth.",
+      "parentUuid": "3f0d1cb2_6bc89fc5",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
