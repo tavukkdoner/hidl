@@ -16,6 +16,24 @@
       "message": "Is there more info about the end goal of this somewhere?",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee24853_0bd742ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2020-12-16T16:51:08Z",
+      "side": 1,
+      "message": "sure: go/shut-android has more details on the goals.\n\nRight now, we are simply marking unit tests part of host test mapping as \"unit_test: true\"",
+      "parentUuid": "46d1b21b_5a7580f5",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
