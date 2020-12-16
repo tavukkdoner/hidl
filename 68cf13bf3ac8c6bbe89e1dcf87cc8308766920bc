@@ -34,6 +34,24 @@
       "parentUuid": "46d1b21b_5a7580f5",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086bca6a_5357e19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-16T19:54:56Z",
+      "side": 1,
+      "message": "fwiw - this will be hard to maintain, and I would rather see coverage-based discovery of these types of things.\n\nA lot of these are build-only as well, so I\u0027m not sure the annotation makes sense.",
+      "parentUuid": "2ee24853_0bd742ed",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
