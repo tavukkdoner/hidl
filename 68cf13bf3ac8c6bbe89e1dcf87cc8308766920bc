@@ -70,6 +70,24 @@
       "parentUuid": "086bca6a_5357e19d",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0d1cb2_6bc89fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-16T20:14:04Z",
+      "side": 1,
+      "message": "just my opinion - and you\u0027re welcome to do whatever, but: adding this information in build files is cruft, and ideally it doesn\u0027t really matter what type of a test is, in the end, all of them should be guaranteed to be passing by the infrastructure. I hesitated to comment on previous CLs, but seeing the number of these, it\u0027s just distracting from other configuration, I feel. We already have the test_suites infrastructure to control groups of tests. Now this as well? By coverage, I mean, automatically discovering when to run tests based on coverage (like bdc@ was talking about yesterday). This unit_tests stuff seems like a temporary heuristic we ultimately want to be moving away from. We\u0027re also never going to be able to teach engineers to always put the unit test flag on their tests (and I don\u0027t think they should have to learn). Simply - if there is a test in the tree, it should be running and passing. Why does it have to be more complicated? Why do we need to have 100s of CLs setting this flag in build files? I don\u0027t want to have to have these things.\n\n\u003e you mean by \"build-only\" ?\n\ne.g. you can see the source code to some of these is \u0027int main(){return 0;}\u0027, and the target only exists to force a genrule to run. I was expected to switch these to some other non-test module type, when automatic runs of tests were established, though it doesn\u0027t really matter so much. Perhaps I should have made them always fail when run, since they do nothing...",
+      "parentUuid": "cc75e095_e63f0b2d",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
