@@ -52,6 +52,24 @@
       "parentUuid": "2ee24853_0bd742ed",
       "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc75e095_e63f0b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2020-12-16T20:04:08Z",
+      "side": 1,
+      "message": "coverage-based? in what sense. We want the build definition to define what things are, not the over way around. BUT we also want the build definition to be sufficient and enough, no other configuring around is necessary (You build it, we run it type of thing)\n\nnot sure what you mean by \"build-only\" ? These are currently running in host test mapping so we are simply annotating them.",
+      "parentUuid": "086bca6a_5357e19d",
+      "revId": "68cf13bf3ac8c6bbe89e1dcf87cc8308766920bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
