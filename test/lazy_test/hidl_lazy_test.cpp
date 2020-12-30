@@ -23,6 +23,7 @@
 
 #include <unistd.h>
 
+#include <android/hardware/tests/lazy/1.2/ILazy.h>
 #include <android/hidl/manager/1.2/IServiceManager.h>
 #include <gtest/gtest.h>
 #include <hidl-util/FqInstance.h>
@@ -36,6 +37,7 @@ using ::android::sp;
 using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hardware::IPCThreadState;
+using ::android::hardware::tests::lazy::V1_2::ILazy;
 using ::android::hidl::base::V1_0::IBase;
 using ::android::hidl::manager::V1_2::IServiceManager;
 
@@ -147,6 +149,21 @@ TEST_F(HidlLazyTest, GetWithWaitConcurrent) {
     for (auto& thread : threads) {
         thread.join();
     }
+}
+
+TEST_F(HidlLazyTest, ActiveServicesCountCallbackTest) {
+    std::string instanceName;
+    for (const auto instance : gInstances) {
+        if (instance.getInterface() == "ILazy") {
+            instanceName = instance.getInstance();
+        }
+    }
+    if (instanceName.empty()) {
+        GTEST_SKIP() << "Services under test do not include ILazy";
+    }
+    sp<ILazy> lazy = ILazy::getService(instanceName);
+    ASSERT_NE(lazy, nullptr);
+    ASSERT_TRUE(lazy->setCustomActiveServicesCountCallback().isOk());
 }
 
 int main(int argc, char** argv) {
