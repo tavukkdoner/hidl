@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00457181_46f5d2c7",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-05T22:23:47Z",
+      "side": 1,
+      "message": "a couple of notes:\n- this only tests one instance (not both) which we might as well, right? will it work if we set it for both?)\n- \"ILazy\" string on L157 is not typechecked (granted L177/L178 are not so nice here)\n\nWDYT about this (though - I don\u0027t like the bool, an auxillary function returning a list of sp\u003cILazy\u003e might be in order):\n\n    bool hasInstance \u003d false;\n\n    for (const auto\u0026 instance : gInstances) {\n        sp\u003cIBase\u003e hal \u003d getHal(instance);\n        EXPECT_NE(hal, nullptr);\n\n        sp\u003cILazy\u003e lazy \u003d ILazy::castFrom(hal);\n        if (!lazy) continue; // check other instances\n\n        hasInstance \u003d true;\n\n        ASSERT_TRUE(lazy-\u003esetCustomActiveServicesCountCallback().isOk());\n    }\n\n    if (!hasInstance) GTEST_SKIP()...",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 69
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b75977_b0c42a63",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-05T22:23:47Z",
+      "side": 1,
+      "message": "is this necessary?",
+      "range": {
+        "startLine": 35,
+        "startChar": 76,
+        "endLine": 35,
+        "endChar": 83
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2e8918_a70eca1a",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-05T22:23:47Z",
+      "side": 1,
+      "message": "lol, nice :)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87bf767_f7da64b8",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-05T22:23:47Z",
+      "side": 1,
+      "message": "nit: prefer android::hardware::Status::ok();",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
