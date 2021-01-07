@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41464945_b6a0f597",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-01-07T04:04:38Z",
+      "side": 1,
+      "message": "There is only one callback for the active services count, which is global for the server process. Here the client is asking the service to install the callback. In this way, we can use the same service used by other tests for testing the callback and unregister/re-register methods. Trying to set the callback multiple times will only overwrite the previous one.\n\nGood point about using ILazy::castFrom()",
+      "parentUuid": "00457181_46f5d2c7",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 69
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b75977_b0c42a63",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-05T22:23:47Z",
       "side": 1,
       "message": "is this necessary?",
+      "range": {
+        "startLine": 35,
+        "startChar": 76,
+        "endLine": 35,
+        "endChar": 83
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68fe86b_bcaf19bb",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-01-07T04:04:38Z",
+      "side": 1,
+      "message": "Yes since we\u0027re using non-const methods on lazyRegistrar in the lambda.",
+      "parentUuid": "99b75977_b0c42a63",
       "range": {
         "startLine": 35,
         "startChar": 76,
@@ -83,6 +131,30 @@
       "writtenOn": "2021-01-05T22:23:47Z",
       "side": 1,
       "message": "nit: prefer android::hardware::Status::ok();",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e340320_e702fc24",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-01-07T04:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87bf767_f7da64b8",
       "range": {
         "startLine": 59,
         "startChar": 11,
