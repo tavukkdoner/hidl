@@ -187,6 +187,30 @@
       },
       "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b28fe1_176ada0a",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-01-07T19:31:05Z",
+      "side": 1,
+      "message": "I\u0027ll address the missing comment in the other patch (same topic) and upload all the changes together",
+      "parentUuid": "ce775578_ecfe8b4f",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "5625ae73baf01dee5bf13fe051246205f2a3237f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
