@@ -22,6 +22,29 @@
       },
       "revId": "4c47c11d3bce5a9760f42843a416355a7a909470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c9553b_0ec9bdd1",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-13T02:34:56Z",
+      "side": 1,
+      "message": "prefer C++ style casts",
+      "range": {
+        "startLine": 300,
+        "startChar": 20,
+        "endLine": 300,
+        "endChar": 27
+      },
+      "revId": "4c47c11d3bce5a9760f42843a416355a7a909470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
