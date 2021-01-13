@@ -46,6 +46,30 @@
       },
       "revId": "784b4f21d0f16a1d7b2b5691c0515530fa7137ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c699783_33f71da4",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-01-13T23:24:13Z",
+      "side": 1,
+      "message": "I don\u0027t see anything about \u0027where\u0027 this comes from in HIDL Type, and we don\u0027t have any handle to the output file Formatter here to add a comment.\nIf we wanted to add the comment next to where these are used, we would have to add an if statement in each of the spots it could show up, or pass in the Formatter.\nI could add the relativeTo.name() to the line to give an idea of where it\u0027s coming from, but it won\u0027t give a line number.\nFor android.hardware.health@2.1 is says(multiple times):\nStorageInfo: Consider replacing char with int if signed integer is desired",
+      "parentUuid": "2c31fb25_90490d39",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "784b4f21d0f16a1d7b2b5691c0515530fa7137ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
