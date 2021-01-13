@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d307b46_3b4c5a44",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-01-13T23:06:57Z",
+      "side": 1,
+      "message": "it\u0027s a bit much if the package uses a lot of 16-bit integers... but the other option would be to check for this in all of the spots it could show up. In types, enums, method parameters, method returns.",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "784b4f21d0f16a1d7b2b5691c0515530fa7137ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
