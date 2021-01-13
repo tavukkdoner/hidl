@@ -45,6 +45,30 @@
       },
       "revId": "4c47c11d3bce5a9760f42843a416355a7a909470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ba77dc_0cea71d2",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-01-13T16:11:38Z",
+      "side": 1,
+      "message": "This is just in the Java backend, so no C++ style casts as far as I know.",
+      "parentUuid": "68c9553b_0ec9bdd1",
+      "range": {
+        "startLine": 300,
+        "startChar": 20,
+        "endLine": 300,
+        "endChar": 27
+      },
+      "revId": "4c47c11d3bce5a9760f42843a416355a7a909470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
