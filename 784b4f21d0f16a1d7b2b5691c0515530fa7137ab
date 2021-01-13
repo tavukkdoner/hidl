@@ -22,6 +22,30 @@
       },
       "revId": "784b4f21d0f16a1d7b2b5691c0515530fa7137ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c31fb25_90490d39",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-13T23:12:18Z",
+      "side": 1,
+      "message": "the notes should ideally show exactly where as well (I wonder if we could print it from the HIDL type?), if we\u0027re making a note there. I suppose a comment is a bit harder to add here?",
+      "parentUuid": "3d307b46_3b4c5a44",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "784b4f21d0f16a1d7b2b5691c0515530fa7137ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
