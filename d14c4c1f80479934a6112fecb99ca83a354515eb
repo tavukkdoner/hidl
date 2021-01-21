@@ -22,6 +22,30 @@
       },
       "revId": "d14c4c1f80479934a6112fecb99ca83a354515eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7aebed1_252fe1c4",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-01-21T17:51:13Z",
+      "side": 1,
+      "message": "yeah, it\u0027s supposed to be \"hasClients\"",
+      "parentUuid": "632ac77f_08a4d007",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 75
+      },
+      "revId": "d14c4c1f80479934a6112fecb99ca83a354515eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
