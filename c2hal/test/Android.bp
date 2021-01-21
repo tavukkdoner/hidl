@@ -13,6 +13,10 @@
 // limitations under the License.
 //
 
+package {
+    default_applicable_licenses: ["system_tools_hidl_license"],
+}
+
 genrule {
     name: "c2hal_test_genc++_headers",
     tools: [

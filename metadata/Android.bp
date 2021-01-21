@@ -1,4 +1,8 @@
 // build time C++ available list of all HIDL interfaces in the tree
+package {
+    default_applicable_licenses: ["system_tools_hidl_license"],
+}
+
 cc_library {
     name: "libhidlmetadata",
     host_supported: true,

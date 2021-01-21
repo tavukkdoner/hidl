@@ -13,6 +13,10 @@
 // limitations under the License.
 
 // hidl-generated libs should only depend on @SystemApi
+package {
+    default_applicable_licenses: ["system_tools_hidl_license"],
+}
+
 java_library {
     name: "hidl_system_api_test",
     sdk_version: "system_current",
