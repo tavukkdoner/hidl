@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632ac77f_08a4d007",
+        "filename": "test/lazy_test/hidl_lazy_test_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1248808
+      },
+      "writtenOn": "2021-01-21T04:27:52Z",
+      "side": 1,
+      "message": "s/hosClients/haveClients ?",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 75
+      },
+      "revId": "d14c4c1f80479934a6112fecb99ca83a354515eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
