@@ -46,6 +46,30 @@
       },
       "revId": "9b8ca816332d822baaa1aecfba5330d3f838bb0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d2e6c3_11edcbf2",
+        "filename": "utils/include/hidl-util/FqInstance.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-01-21T00:48:25Z",
+      "side": 1,
+      "message": "It appears to call the std::optional(FqInstance\u0026\u0026) when I try it on https://godbolt.org/",
+      "parentUuid": "19ef8bab_d45ae3b3",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 62
+      },
+      "revId": "9b8ca816332d822baaa1aecfba5330d3f838bb0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
