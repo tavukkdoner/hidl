@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e000261_b29f54df",
+        "filename": "utils/include/hidl-util/FqInstance.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-21T00:01:21Z",
+      "side": 1,
+      "message": "nit: this could be \u0027FqInstance fqInstance;\u0027 and we could avoid creating the optional until we need it? (nit b/c pretty pedantic in this case)",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 62
+      },
+      "revId": "9b8ca816332d822baaa1aecfba5330d3f838bb0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
