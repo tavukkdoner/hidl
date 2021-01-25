@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a766cd3_c7e64800",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-01-25T11:50:08Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t sound right. In addition, we already have fileExists here. I think this should be renamed.",
+      "range": {
+        "startLine": 525,
+        "startChar": 9,
+        "endLine": 525,
+        "endChar": 21
+      },
+      "revId": "f6569c7ea430f441c71286f3fbb1be9b526d53cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82cc618_d3735693",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-01-25T11:50:08Z",
+      "side": 1,
+      "message": "parameter name is isSystemExt, but we assign a variable named isOdm to it. Can we rename the parameter?",
+      "range": {
+        "startLine": 553,
+        "startChar": 62,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "f6569c7ea430f441c71286f3fbb1be9b526d53cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
