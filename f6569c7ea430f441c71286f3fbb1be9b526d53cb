@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f09c4b41_a26c7266",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-25T22:06:39Z",
+      "side": 1,
+      "message": "yeah, it could be \u0027doesFileExist\u0027, though I might suggest something less generic like \u0027hasVariantFile\u0027",
+      "parentUuid": "4a766cd3_c7e64800",
+      "range": {
+        "startLine": 525,
+        "startChar": 9,
+        "endLine": 525,
+        "endChar": 21
+      },
+      "revId": "f6569c7ea430f441c71286f3fbb1be9b526d53cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f82cc618_d3735693",
         "filename": "main.cpp",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-25T11:50:08Z",
       "side": 1,
       "message": "parameter name is isSystemExt, but we assign a variable named isOdm to it. Can we rename the parameter?",
+      "range": {
+        "startLine": 553,
+        "startChar": 62,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "f6569c7ea430f441c71286f3fbb1be9b526d53cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf1e4d8_998b2878",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-25T22:06:39Z",
+      "side": 1,
+      "message": "maybe \u0027bool* isVariant\u0027, +1",
+      "parentUuid": "f82cc618_d3735693",
       "range": {
         "startLine": 553,
         "startChar": 62,
