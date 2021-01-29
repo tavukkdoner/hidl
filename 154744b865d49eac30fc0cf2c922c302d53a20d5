@@ -22,6 +22,30 @@
       },
       "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e6d2f_6ad11100",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-29T01:30:31Z",
+      "side": 1,
+      "message": "Yeah - either user \u0027-java\u0027 of 1.2 or \u0027-java-shallow\u0027 of all 3. Anyway, this change is fine.",
+      "parentUuid": "d5843c26_23b7ca18",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
