@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5843c26_23b7ca18",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2021-01-29T01:25:50Z",
+      "side": 1,
+      "message": "@Steven: please see this comment: https://googleplex-android-review.git.corp.google.com/c/platform/build/soong/+/13429050/1/apex/allowed_deps.txt#61\n\nWifi only includes 1.2. Does 1.2 need 1.1 and 1.0 at runtime? Because IIUC if we use java-shallow it removes 1.1 and 1.0.",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
