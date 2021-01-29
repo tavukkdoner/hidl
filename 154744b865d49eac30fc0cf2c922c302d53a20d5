@@ -111,6 +111,30 @@
       },
       "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2681e21e_fa8219fc",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2021-01-29T21:07:26Z",
+      "side": 1,
+      "message": "Wifi apex only directly depends on V1.2: https://source.corp.google.com/android/packages/modules/Wifi/service/Android.bp;l\u003d87?q\u003df:wifi%20android.hidl.manager\u0026ct\u003dos\u0026sq\u003dpackage:%5Eandroid$\n\nI\u0027m guessing the dependency checker found the transitive dependencies as well?",
+      "parentUuid": "7304c02e_4c9ea2cb",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
