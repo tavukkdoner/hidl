@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717761",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "ce483e7c_ad80fbf3",
+          "description": "Change to \"build/hidl_interface.go\"",
+          "replacements": [
+            {
+              "path": "build/hidl_interface.go",
+              "range": {
+                "startLine": 1615,
+                "startChar": 55,
+                "endLine": 1615,
+                "endChar": 65
+              },
+              "replacement": "misspelling"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5b91d9b5_ba3751a7",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Common typo found: \"mispelling\" -- should it be \"misspelling\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1615,
+        "startChar": 55,
+        "endLine": 1615,
+        "endChar": 65
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4175fe52_79259df2",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2042,
+        "startChar": 51,
+        "endLine": 2042,
+        "endChar": 55
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "727b0214_4cd823a5",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2043,
+        "startChar": 51,
+        "endLine": 2043,
+        "endChar": 55
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86be6cc7_1f5b8ec5",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2044,
+        "startChar": 51,
+        "endLine": 2044,
+        "endChar": 55
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "67d223ce_20d9ff17",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2045,
+        "startChar": 51,
+        "endLine": 2045,
+        "endChar": 56
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5bbaf11_2389893b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 51,
+        "endLine": 2046,
+        "endChar": 56
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e33f5b3_2bafbea7",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2047,
+        "startChar": 51,
+        "endLine": 2047,
+        "endChar": 56
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "83cdeba9_d7317235",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2048,
+        "startChar": 51,
+        "endLine": 2048,
+        "endChar": 56
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007717762",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1564852?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a2d99bec_7eae10a2",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-29T01:16:13Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 2106,
+        "startChar": 21,
+        "endLine": 2106,
+        "endChar": 30
+      },
+      "revId": "a237ee08fac30f88f00db6cf690ae6f9d417c246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
