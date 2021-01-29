@@ -183,6 +183,30 @@
       },
       "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5794d56c_3dbfe8fe",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-01-29T21:47:48Z",
+      "side": 1,
+      "message": "I would recommend either:\n- looking at the files in the build out directory which are converted into an img\n- looking at the files as they are mounted on an Android device\n\nIt\u0027s possible to mount/inspect these image files, but usually you can avoid needing to do this.\n\nSince these are all static though - the build file lgtm.",
+      "parentUuid": "8c26b721_15fd1c89",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
