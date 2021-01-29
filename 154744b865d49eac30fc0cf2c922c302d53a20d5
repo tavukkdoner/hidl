@@ -159,6 +159,30 @@
       },
       "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c26b721_15fd1c89",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2021-01-29T21:45:02Z",
+      "side": 1,
+      "message": "Yea, I tried opening the apex, but inside it is just a big apex_payload.img that the archive manager doesn\u0027t know how to open. But like you said, examining the apex won\u0027t work, since the classes are already deduped by the build system. I\u0027d need to look inside the build system to know what it\u0027s deduping, and I\u0027m not quite sure how to do that.\n\nCould you take a quick loook at the Wifi Android.bp to see if we\u0027re including the right things? https://source.corp.google.com/android/packages/modules/Wifi/service/Android.bp;l\u003d87?q\u003df:wifi%20android.hidl.manager\u0026ct\u003dos\u0026sq\u003dpackage:%5Eandroid$",
+      "parentUuid": "51e72f7e_62a6c7e7",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
