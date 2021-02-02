@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cdc115_7a0825ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-02-02T00:55:42Z",
+      "side": 1,
+      "message": "also checked compile with https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1567508\n\nsorry for delay - missed this was waiting on owner review",
+      "revId": "fac96c9bcb5d39d6db986604023245a2732f61fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
