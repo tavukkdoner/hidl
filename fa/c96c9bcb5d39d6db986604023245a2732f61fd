@@ -1,0 +1,13 @@
+Autosubmit+1: David Su <dysu@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Verified-Together+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Etan Cohen <etancohen@google.com>
+Code-Review+2: Steven Moreland <smoreland@google.com>
+Verified+1: Steven Moreland <smoreland@google.com>
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 02 Feb 2021 00:55:53 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1564852
+Project: platform/system/tools/hidl
+Branch: refs/heads/master
