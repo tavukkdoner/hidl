@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f814f38a_520994b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-02-02T00:56:44Z",
+      "side": 1,
+      "message": "also checked compile with https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1567508\n\nsorry for delay - missed this was waiting on owner review",
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5843c26_23b7ca18",
@@ -223,6 +240,30 @@
       "side": 1,
       "message": "FYI,\n\n- `deapexer list \u003capex\u003e` shows entries of the apex. (you might need `m deapexer` beforehand)\n- `deapexer extract \u003capex\u003e \u003cdir\u003e` extracts contents from the apex.\n- you can look at $OUT/apex/\u003capexname\u003e which has the (almost) same contents of the apex.",
       "parentUuid": "5794d56c_3dbfe8fe",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 51
+      },
+      "revId": "154744b865d49eac30fc0cf2c922c302d53a20d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5048c8b_ae53bf37",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-02-02T00:56:44Z",
+      "side": 1,
+      "message": "this can also be done separately from the CL as well\n\n(though I\u0027m also wondering - what if we just marked all these as 29 or 30, why do we need a map?)",
+      "parentUuid": "a1e6a70d_38dfa147",
       "range": {
         "startLine": 1036,
         "startChar": 0,
