@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1970e73d_bcb83572",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-02-05T00:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66586a26_565b855e",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "1aba567629bc86399c4a1eaf804266cd68cd081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c5f3f8_83f91d2c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-05T00:49:31Z",
       "side": 1,
       "message": "does this include cc_test which is host_supported: true?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "1aba567629bc86399c4a1eaf804266cd68cd081f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35af90a4_d0c2bf41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-02-05T00:54:02Z",
+      "side": 1,
+      "message": "no not yet. (b/179092189)",
+      "parentUuid": "b9c5f3f8_83f91d2c",
       "range": {
         "startLine": 9,
         "startChar": 0,
