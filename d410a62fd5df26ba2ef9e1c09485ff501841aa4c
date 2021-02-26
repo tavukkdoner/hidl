@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71aede92_f871645b",
+        "filename": "main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-02-26T02:46:04Z",
+      "side": 1,
+      "message": "doccomment in HIDL only supports Formatter, i-\u003elocation() only supports ostream...",
+      "range": {
+        "startLine": 888,
+        "startChar": 0,
+        "endLine": 888,
+        "endChar": 29
+      },
+      "revId": "d410a62fd5df26ba2ef9e1c09485ff501841aa4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
