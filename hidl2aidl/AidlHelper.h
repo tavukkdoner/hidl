@@ -119,11 +119,14 @@ struct AidlHelper {
             const std::map<const NamedType*, const ProcessedCompoundType>& processedTypes);
     static void setFileHeader(const std::string& file);
     static void emitFileHeader(Formatter& out);
+    static void setExpandExtended(bool expand) { expandExtended = expand; };
+    static bool isExpandExtended() { return expandExtended; };
 
   private:
     // This is the formatter to use for additional conversion output
     static Formatter* notesFormatter;
     static std::string fileHeader;
+    static bool expandExtended;
 };
 
 }  // namespace android

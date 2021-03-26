@@ -39,6 +39,7 @@ namespace android {
 
 Formatter* AidlHelper::notesFormatter = nullptr;
 std::string AidlHelper::fileHeader = "";
+bool AidlHelper::expandExtended = false;
 
 Formatter& AidlHelper::notes() {
     CHECK(notesFormatter != nullptr);
@@ -183,10 +184,17 @@ void AidlHelper::processCompoundType(const CompoundType& compoundType,
                                                 ? compoundType.fqName().getVersion()
                                                 : std::pair<size_t, size_t>{0, 0};
     for (const NamedReference<Type>* field : compoundType.getFields()) {
-        // Check for references to an older version of itself
+        // Check for references to another version of itself
         if (field->get()->typeName() == compoundType.typeName()) {
-            processCompoundType(static_cast<const CompoundType&>(*field->get()), processedType,
-                                fieldNamePrefix + field->name() + ".");
+            if (AidlHelper::isExpandExtended() ||
+                static_cast<const CompoundType&>(*field->get()).fqName().package() ==
+                        compoundType.fqName().package()) {
+                processCompoundType(static_cast<const CompoundType&>(*field->get()), processedType,
+                                    fieldNamePrefix + field->name() + ".");
+            } else {
+                // Keep this field as is
+                processedType->fields.push_back({field, fieldNamePrefix + field->name(), version});
+            }
         } else {
             // Handle duplicate field names. Keep only the most recent definitions.
             auto it = std::find_if(processedType->fields.begin(), processedType->fields.end(),
