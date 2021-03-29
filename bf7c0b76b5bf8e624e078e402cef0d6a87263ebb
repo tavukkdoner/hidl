@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0114cda0_94023572",
+        "filename": "hidl2aidl/AidlInterface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T21:21:14Z",
+      "side": 1,
+      "message": "add comment here\n\n(e.g. \"Types from ... not included because it is in a separate type, and it is expected to be a separate AIDL interface. To include these methods, use the \u0027-e\u0027 argument\")\n\nBut - also avoid this comment showing up for IBase (note userDefinedMethods is empty there, which is why nothing currently gets emitted for it)",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4575773c_c8bdafd7",
+        "filename": "hidl2aidl/AidlNamedType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T21:21:14Z",
+      "side": 1,
+      "message": "nit: maybe more explicit \"Not expanding values from .... See \u0027-e\u0027 argument to include them\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 27,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941a9d74_651b8c97",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T21:21:14Z",
+      "side": 1,
+      "message": "simply delete - in favor of comments elsewhere (this will be confusing to most users, and it isn\u0027t applicable to most interfaces)",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 5
+      },
+      "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862b68e2_0376dcce",
+        "filename": "hidl2aidl/test/extension/1.2/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T21:21:14Z",
+      "side": 1,
+      "message": "this interface is added, but what is calling hidl2aidl on it? Can we add it to the tests?",
+      "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
