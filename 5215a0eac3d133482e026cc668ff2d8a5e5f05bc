@@ -22,6 +22,30 @@
       },
       "revId": "5215a0eac3d133482e026cc668ff2d8a5e5f05bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eed2fc6_66bda7fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T17:17:16Z",
+      "side": 1,
+      "message": "done - though for argument\u0027s sake - this simplifies both",
+      "parentUuid": "dc5b485b_6d54a5ff",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "5215a0eac3d133482e026cc668ff2d8a5e5f05bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
