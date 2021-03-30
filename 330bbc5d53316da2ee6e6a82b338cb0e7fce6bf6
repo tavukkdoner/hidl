@@ -46,6 +46,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1d00dd_70b4f8c5",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-30T22:49:01Z",
+      "side": 1,
+      "message": "Hmm, should we add it as hidl2aidl.test.ArrayFoo (importing the type from the core interface)?",
+      "parentUuid": "2f3901f8_d835edab",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
