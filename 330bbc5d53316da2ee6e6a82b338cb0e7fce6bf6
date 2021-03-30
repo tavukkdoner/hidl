@@ -118,6 +118,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65488cb_42b4d766",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-30T23:32:28Z",
+      "side": 1,
+      "message": "we are talking about includes, not imports right? This is for translate code not .aidl files.\n\nThe include file list for the translate libraries uses types defined in this package only, and the Android.bp module generation only adds the libraries it knows about, not other generated translate libraries from other packages.",
+      "parentUuid": "5a512d75_40069408",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
