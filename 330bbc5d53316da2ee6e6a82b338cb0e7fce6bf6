@@ -22,6 +22,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3901f8_d835edab",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-30T22:32:20Z",
+      "side": 1,
+      "message": "hidl2aidl.test.ArrayFoo which is not part of the .extension package.\nIt\u0027s added to hidl2aidl.test.extension.ArrayFoo as \"base\".",
+      "parentUuid": "1866377e_aae16c37",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
