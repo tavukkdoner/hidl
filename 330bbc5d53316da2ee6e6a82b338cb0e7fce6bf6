@@ -94,6 +94,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a512d75_40069408",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-30T23:03:35Z",
+      "side": 1,
+      "message": "in this case, the parent class is has this data. So, we could expand the import dependencies, even if we don\u0027t expand the types. Did your other CL limit the import list?\n\nAside - hidl-gen does have the code to get all transitive dependency names, and I thought we would use that to get imports, but it isn\u0027t critical.",
+      "parentUuid": "42b1adfd_02ed81ab",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
