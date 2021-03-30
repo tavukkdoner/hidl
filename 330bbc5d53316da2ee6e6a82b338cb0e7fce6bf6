@@ -70,6 +70,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b1adfd_02ed81ab",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-30T22:54:53Z",
+      "side": 1,
+      "message": "That\u0027s what the .aidl file does. \nBut when we are trying to translate it here, we don\u0027t have access to those generated aidl header files where those types are defined, or their translate libraries/headers. I tried just guessing the h2a::translate() call for it and hit those build problems.\nI don\u0027t think it\u0027s worth trying to guess those files and figure out how to add all of the dependencies for a type outside of this package.",
+      "parentUuid": "3d1d00dd_70b4f8c5",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
