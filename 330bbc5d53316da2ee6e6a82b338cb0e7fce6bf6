@@ -142,6 +142,30 @@
       },
       "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bc7a11_3a1327a7",
+        "filename": "hidl2aidl/AidlTranslate.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-30T23:40:27Z",
+      "side": 1,
+      "message": "importing the parent interface in C++ would import all of them transitively, but hmm yeah tricky in Java. This is certainly still an improvement.",
+      "parentUuid": "f65488cb_42b4d766",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "330bbc5d53316da2ee6e6a82b338cb0e7fce6bf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
