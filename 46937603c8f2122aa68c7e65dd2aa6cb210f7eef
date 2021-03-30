@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95870719_ccc0d8f9",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-30T22:27:49Z",
+      "side": 1,
+      "message": "should any of this be static_libs? I\u0027m still not sure about java modules.\nThis is how it looks:\n```\njava_library {\n    name: \"hidl2aidl.test-translate-java\",\n    srcs: [\"hidl2aidl/test/Translate.java\"],\n    libs: [\n        \"hidl2aidl.test-V1-java\",\n        \"hidl2aidl.test-V1.0-java\",\n        \"hidl2aidl.test-V1.1-java\",\n        \"hidl2aidl.test-V1.2-java\",\n    ],\n    sdk_version: \"module_current\",\n}\n```",
+      "range": {
+        "startLine": 262,
+        "startChar": 16,
+        "endLine": 262,
+        "endChar": 20
+      },
+      "revId": "46937603c8f2122aa68c7e65dd2aa6cb210f7eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
