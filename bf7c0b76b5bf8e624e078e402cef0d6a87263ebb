@@ -175,6 +175,24 @@
       "parentUuid": "862b68e2_0376dcce",
       "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5d9b55_c24c508c",
+        "filename": "hidl2aidl/test/extension/1.2/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-30T22:22:51Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "963768f7_4be35210",
+      "revId": "bf7c0b76b5bf8e624e078e402cef0d6a87263ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
