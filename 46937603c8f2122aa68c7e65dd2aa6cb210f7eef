@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bb6816_61af0c0e",
+        "filename": "hidl2aidl/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-30T22:30:44Z",
+      "side": 1,
+      "message": "It depends on how it is used. Probably best to leave them as shared, because if the dependencies are already satisfied somewhere else, it would be less wasteful.",
+      "parentUuid": "95870719_ccc0d8f9",
+      "range": {
+        "startLine": 262,
+        "startChar": 16,
+        "endLine": 262,
+        "endChar": 20
+      },
+      "revId": "46937603c8f2122aa68c7e65dd2aa6cb210f7eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c0c230_1d9aebbb",
