@@ -69,6 +69,30 @@
       },
       "revId": "46937603c8f2122aa68c7e65dd2aa6cb210f7eef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c6c16c_a0ebf0e6",
+        "filename": "hidl2aidl/test/run_build_file_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-30T23:39:23Z",
+      "side": 1,
+      "message": "It does now with https://android-review.googlesource.com/c/platform/system/tools/hidl/+/1658612\nGood point! It even caught a bug with major versions \u003e 1.",
+      "parentUuid": "35c0c230_1d9aebbb",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "46937603c8f2122aa68c7e65dd2aa6cb210f7eef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
