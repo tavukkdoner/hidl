@@ -16,6 +16,23 @@
       "message": "This CL still needs a +2",
       "revId": "2cbd8a3854b6bcfdf8f9dad90cecae82800e8e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "398d6460_ab9f2343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-31T19:53:45Z",
+      "side": 1,
+      "message": "Failure is on git_master and sc-dev\n\u003e error: system/tools/hidl/hidl2aidl/test/Android.bp:229:1: \"hidl2aidl_translate_java_test\" depends on undefined module \"hidl2aidl.test.extension-V1.2-java\n\nI think the previous CL adding the extension interface must not have made its way there by the time this test was building. \nEnough time should have passed now.",
+      "revId": "2cbd8a3854b6bcfdf8f9dad90cecae82800e8e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
