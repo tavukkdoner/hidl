@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1d858b_7e8dbf51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-04-19T20:40:28Z",
+      "side": 1,
+      "message": "This is not a unit test because it\u0027s an integration test involving the device, host, and multiple processes.\n\nThere are several reasons why unit tests can and should be included inside of VTS. Part of it has to do with \u0027unit test\u0027 being a poorly defined term in general. Anyway (though I understand for now we\u0027re focused on host unit tests), for instance, binderLibTest is a counterexample to this logic. We\u0027d want to run that as a \u0027unit_test\u0027 in the infra, because it\u0027s testing platform code on top of a stable binder interface, but it should also be in VTS.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "306701e225333db5a9466c66629ef8c16a878887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1998e320_1310f763",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-04-19T20:40:28Z",
+      "side": 1,
+      "message": "test",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "306701e225333db5a9466c66629ef8c16a878887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
