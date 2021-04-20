@@ -45,6 +45,54 @@
       },
       "revId": "306701e225333db5a9466c66629ef8c16a878887",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cdeace_16094931",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-04-20T14:47:29Z",
+      "side": 1,
+      "message": "I agree very much with those comments, and I am starting a conversation with the testssize folks (Code health, etc) to see how to create proper definition for Android.\nWill loop you in for initial feedback when I have something more concrete on that front !",
+      "parentUuid": "dd1d858b_7e8dbf51",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "306701e225333db5a9466c66629ef8c16a878887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f9e011_ec00040e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-04-20T14:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1998e320_1310f763",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "306701e225333db5a9466c66629ef8c16a878887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
