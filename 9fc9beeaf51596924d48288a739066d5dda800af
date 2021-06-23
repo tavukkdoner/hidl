@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed04f45_92825716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-23T16:59:06Z",
+      "side": 1,
+      "message": "Retrying presubmits. This revert of the frozen interface should have fixed the git_master builds: https://googleplex-android-review.git.corp.google.com/c/platform/system/tools/hidl/+/15066669/",
+      "revId": "9fc9beeaf51596924d48288a739066d5dda800af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
