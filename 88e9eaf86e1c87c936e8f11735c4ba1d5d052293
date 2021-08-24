@@ -16,6 +16,23 @@
       "message": "are you planning on fixing the merge conflict?",
       "revId": "88e9eaf86e1c87c936e8f11735c4ba1d5d052293",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1047f975_bff04a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2021-08-24T20:49:55Z",
+      "side": 1,
+      "message": "We don\u0027t need this change. aosp/1795970 is the updated one. The revert needs to consolidate several later changes.",
+      "revId": "88e9eaf86e1c87c936e8f11735c4ba1d5d052293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
