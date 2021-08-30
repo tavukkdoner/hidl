@@ -25,16 +25,17 @@ type fileGroupProperties struct {
 }
 
 type ccProperties struct {
-	Name                      *string
-	Owner                     *string
-	Defaults                  []string
-	Host_supported            *bool
-	Vendor_available          *bool
-	Odm_available             *bool
-	Product_available         *bool
-	Recovery_available        *bool
-	Generated_sources         []string
-	Generated_headers         []string
+	Name               *string
+	Owner              *string
+	Defaults           []string
+	Host_supported     *bool
+	Vendor_available   *bool
+	Odm_available      *bool
+	Product_available  *bool
+	Recovery_available *bool
+	Generated_sources  []string
+	Generated_headers  []string
+	// DEPRECATED (b/189475744): Lld makes Group_static_libs unnecessary.
 	Group_static_libs         *bool
 	Shared_libs               []string
 	Static_libs               []string
