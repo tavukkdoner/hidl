@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724de7e9_6e363a42",
+        "filename": "build/properties.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-31T01:49:28Z",
+      "side": 1,
+      "message": "You can remove this, it\u0027s only used when creating modules at runtime in build/hidl_interface.go",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "13d77f667a342fa76971bd2c840777b4105e6252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
