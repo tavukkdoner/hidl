@@ -1194,6 +1194,23 @@ static const std::vector<OutputHandler> kFormats = {
         }
     },
     {
+        "types-meta-json",
+        "Generates json metadata for enum types (used with emulator's VHAL controls)",
+        OutputMode::NEEDS_DIR,
+        Coordinator::Location::DIRECT,
+        GenerationGranularity::PER_FILE,
+        validateForSource,
+        {
+            {
+                FileGenerator::generateForTypes,
+                [](const FQName& fqName) {
+                    return StringHelper::LTrim(fqName.package(), "types") + ".json";
+                },
+                astGenerationFunction(&AST::generateTypesMetadata)
+            },
+        }
+    },
+    {
         "makefile",
         "(removed) Used to generate makefiles for -Ljava and -Ljava-constants.",
         OutputMode::NEEDS_SRC,

@@ -140,6 +140,7 @@ struct AST {
     status_t gatherReferencedTypes();
 
     void generateCppSource(Formatter& out) const;
+    void generateTypesMetadata(Formatter& out) const;
 
     void generateInterfaceHeader(Formatter& out) const;
     void generateHwBinderHeader(Formatter& out) const;
@@ -363,6 +364,7 @@ struct AST {
                               bool addPrefixToName) const;
 
     void emitVtsTypeDeclarations(Formatter& out) const;
+    void emitMetadataTypeDeclarations(Formatter& out) const;
 
     DISALLOW_COPY_AND_ASSIGN(AST);
 };

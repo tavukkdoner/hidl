@@ -405,6 +405,9 @@ type hidlInterfaceProperties struct {
 	// expressed by @export annotations in the hal files.
 	Gen_java_constants bool
 
+	// Whether to generate types metadata json
+	Gen_types_metadata bool
+
 	// Whether to generate VTS-related testing libraries.
 	Gen_vts *bool
 
@@ -540,6 +543,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	// explicitly true if not specified to give early warning to devs
 	shouldGenerateJava := proptools.BoolDefault(i.properties.Gen_java, true)
 	shouldGenerateJavaConstants := i.properties.Gen_java_constants
+	shouldGenerateTypesMeta := i.properties.Gen_types_metadata
 
 	var productAvailable *bool
 	if !mctx.ProductSpecific() {
@@ -667,6 +671,25 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Srcs:            []string{":" + name.javaConstantsSourcesName()},
 			Apex_available:  i.properties.Apex_available,
 			Min_sdk_version: getMinSdkVersion(name.string()),
+		})
+	}
+
+	if shouldGenerateTypesMeta {
+		mctx.CreateModule(hidlGenFactory, &nameProperties{
+			Name: proptools.StringPtr(name.hidlTypesMetaSourcesName()),
+		}, &hidlGenProperties{
+			Language:   "types-meta-json",
+			FqName:     name.string(),
+			Root:       i.properties.Root,
+			Interfaces: i.properties.Interfaces,
+			Inputs:     i.properties.Srcs,
+			Outputs:    []string{name.pkg() + ".json"},
+		})
+
+		mctx.CreateModule(hidlTypesMetaFactory, &nameProperties{
+			Name: proptools.StringPtr(name.hidlTypesMetaName()),
+		}, &hidlTypesMetaProperties{
+			Src: name.hidlTypesMetaSourcesName(),
 		})
 	}
 

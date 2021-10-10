@@ -109,6 +109,12 @@ func (f *fqName) javaSourcesName() string {
 func (f *fqName) javaConstantsName() string {
 	return f.sanitizedString() + "-java-constants"
 }
+func (f *fqName) hidlTypesMetaName() string {
+	return f.sanitizedString() + "-types-meta"
+}
+func (f *fqName) hidlTypesMetaSourcesName() string {
+	return f.sanitizedString() + "-types-meta_gen"
+}
 func (f *fqName) javaConstantsSourcesName() string {
 	return f.sanitizedString() + "-java-constants_gen_java"
 }
