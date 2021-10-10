@@ -38,6 +38,7 @@ bootstrap_go_package {
         "hidl_package_root.go",
         "properties.go",
         "utils.go",
+        "hidl_types_meta.go"
     ],
     pluginFor: ["soong_build"],
 }
