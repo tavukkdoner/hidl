@@ -22,6 +22,30 @@
       },
       "revId": "8d70db46935c08264de0080e191c0df3b98fb8dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d09a5b_aea8815c",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2021-10-11T12:55:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd69c12e_51870606",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 53
+      },
+      "revId": "8d70db46935c08264de0080e191c0df3b98fb8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
