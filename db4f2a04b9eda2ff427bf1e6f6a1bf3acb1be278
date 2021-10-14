@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b27e308_45e893d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-10-14T18:55:55Z",
+      "side": 1,
+      "message": "I like the word \"blame\" in git blame because I can easily check that I am the one making aosp/392233 😄",
+      "revId": "db4f2a04b9eda2ff427bf1e6f6a1bf3acb1be278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
