@@ -169,6 +169,20 @@ static void getSubTypes(const NamedType& namedType, std::set<const NamedType*>* 
     }
 }
 
+static void getReferencedNamedTypes(const NamedType& namedType, std::set<const NamedType*>* types) {
+    for (const auto& ref : static_cast<const Type&>(namedType).getReferences()) {
+        if ((*ref)->isNamedType()) {
+            types->insert(static_cast<const NamedType*>(ref->get()));
+        }
+    }
+    if (namedType.isScope()) {
+        const Scope& scope = static_cast<const Scope&>(namedType);
+        for (const NamedType* subType : scope.getSubTypes()) {
+            getReferencedNamedTypes(*subType, types);
+        }
+    }
+}
+
 static void emitAidlSharedLibs(Formatter& out, FQName fqName, AidlBackend backend) {
     if (backend == AidlBackend::NDK) {
         out << "        \"libbinder_ndk\",\n";
@@ -403,8 +417,8 @@ int main(int argc, char** argv) {
 
     // Gather all the types and interfaces
     std::set<const NamedType*> namedTypesInPackage;
+    std::set<const NamedType*> referencedTypes;
     for (const FQName& target : targets) {
-
         AST* ast = parse(coordinator, target);
         CHECK(ast);
 
@@ -418,10 +432,34 @@ int main(int argc, char** argv) {
                     break;
                 }
                 getSubTypes(*interface, &namedTypesInPackage);
+                getReferencedNamedTypes(*interface, &referencedTypes);
             }
         } else {
             getSubTypes(ast->getRootScope(), &namedTypesInPackage);
+            getReferencedNamedTypes(ast->getRootScope(), &referencedTypes);
         }
+    }
+    // Check for unknown referenced types. This can be from other packages or
+    // other major versions of the same package
+    bool unknown = false;
+    for (const auto& ref : referencedTypes) {
+        if (std::none_of(targets.begin(), targets.end(), [ref](const FQName& target) {
+                if (ref->fqName().package() == "android.hidl.base") return true;
+                if (target.package() == ref->fqName().package() &&
+                    target.getPackageMajorVersion() == ref->fqName().getPackageMajorVersion()) {
+                    return true;
+                }
+                return false;
+            })) {
+            err << "Referenced type from another package: " << ref->fqName().string() << "\n";
+            unknown = true;
+        }
+    }
+    if (unknown) {
+        err << "There are types referenced above from other packages. Those types or packages will "
+               "have to be converted first (or may have already been converted) and the references "
+               "may need "
+               "to be resolved.\n";
     }
 
     // Remove all of the older versions of types and keep the latest
