@@ -22,6 +22,30 @@
       },
       "revId": "23628158bfe636af2eca9a7b50efc70947647a63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d71c533_45c04a4c",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-10-18T21:24:01Z",
+      "side": 1,
+      "message": "Yes, we have Outer with Inner as the nested type in 1.0.\nhttps://source.corp.google.com/android/system/tools/hidl/hidl2aidl/test/1.0/types.hal;rcl\u003d4e25a1b2f68e8e619b369ffd601aea8687cafe18;l\u003d19\nAnd the output in this CL:\nhttps://android-review.googlesource.com/c/platform/system/tools/hidl/+/1859454/1/hidl2aidl/test/aidl_api/hidl2aidl_test_gen/current/hidl2aidl/test/Outer.aidl",
+      "parentUuid": "6e95361e_b94c6b00",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "23628158bfe636af2eca9a7b50efc70947647a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
