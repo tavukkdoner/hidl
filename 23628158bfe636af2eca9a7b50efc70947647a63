@@ -46,6 +46,30 @@
       },
       "revId": "23628158bfe636af2eca9a7b50efc70947647a63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fde342_0626ad08",
+        "filename": "hidl2aidl/test/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-10-18T21:44:58Z",
+      "side": 1,
+      "message": "oh nice! I missed it. Merge away!",
+      "parentUuid": "4d71c533_45c04a4c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "23628158bfe636af2eca9a7b50efc70947647a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
