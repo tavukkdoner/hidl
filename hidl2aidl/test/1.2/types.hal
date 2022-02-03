@@ -67,6 +67,7 @@ struct ArrayFoo {
     uint32_t[12] b;
     @1.1::Value[12] c;
     string[2] d;
+    int8_t[0] e;
 };
 
 struct VectorFoo {

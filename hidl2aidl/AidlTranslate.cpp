@@ -312,10 +312,21 @@ static void containerTranslation(Formatter& out, const FieldWithVersion& field,
                 } else {
                     out << field.field->name();
                 }
-
-                out << ".push_back("
-                    << wrapCppSource(inputAccessElement, *elementType, parent->fqName(), backend)
-                    << ");\n";
+                // Arrays with explicit size use std::array instead of std::vector
+                if (field.field->type().isArray() &&
+                    static_cast<const ArrayType*>(field.field->get())
+                                    ->getConstantExpressions()
+                                    .size() > 0) {
+                    out << "[i] = "
+                        << wrapCppSource(inputAccessElement, *elementType, parent->fqName(),
+                                         backend)
+                        << ";\n";
+                } else {
+                    out << ".push_back("
+                        << wrapCppSource(inputAccessElement, *elementType, parent->fqName(),
+                                         backend)
+                        << ");\n";
+                }
             });
             out << "}\n";
         });

@@ -20,8 +20,8 @@
 package hidl2aidl.test;
 @VintfStability
 parcelable ArrayFoo {
-  byte[] a;
-  int[] b;
-  hidl2aidl.test.Value[] c;
-  String[] d;
+  byte[12] a;
+  int[12] b;
+  hidl2aidl.test.Value[12] c;
+  String[2] d;
 }
