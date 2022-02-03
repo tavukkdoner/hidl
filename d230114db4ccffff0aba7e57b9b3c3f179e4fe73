@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a046f91c_566743f6",
+        "filename": "hidl2aidl/test/1.2/types.hal",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-02-03T22:25:16Z",
+      "side": 1,
+      "message": "@1.1::Value:E + 1?",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "d230114db4ccffff0aba7e57b9b3c3f179e4fe73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
