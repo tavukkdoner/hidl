@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014d02e9_788dc08d",
+        "filename": "hidl2aidl/AidlType.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-02-04T17:11:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "869b51c5_1f2494be",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "9fa88adbfb7c553b7712fb266535a3aa3ea66c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0715e7d1_6352df41",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-04T08:23:22Z",
       "side": 1,
       "message": "Do we need this?\nIt is legal, but looks weird to access e[0].",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "9fa88adbfb7c553b7712fb266535a3aa3ea66c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c65a727_ecf9e7c9",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-02-04T17:11:43Z",
+      "side": 1,
+      "message": "Not anymore, removed! I removed the checks in the generated translate code.\n\nIt feels weird allowing for 0 len arrays at all, especially when they aren\u0027t at the end of the struct. \nDo you know what use they are in AIDL? \nDoes std::array at the end of a struct allow for the same kind of \"variable array member\" as a normal array with no size?",
+      "parentUuid": "0715e7d1_6352df41",
       "range": {
         "startLine": 245,
         "startChar": 0,
