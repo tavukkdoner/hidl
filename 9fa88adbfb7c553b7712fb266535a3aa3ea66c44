@@ -93,6 +93,30 @@
       },
       "revId": "9fa88adbfb7c553b7712fb266535a3aa3ea66c44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78ee8d4_185dd372",
+        "filename": "hidl2aidl/test/translate_cpp_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-02-08T01:41:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c65a727_ecf9e7c9",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "9fa88adbfb7c553b7712fb266535a3aa3ea66c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
