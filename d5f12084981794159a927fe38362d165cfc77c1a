@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03d2c58_9b5eda5e",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-03T17:21:31Z",
+      "side": 1,
+      "message": "not showing up here? I thought we\u0027d hit it here as well.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de0f8c7_2cf0bfd8",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-03T17:21:31Z",
+      "side": 1,
+      "message": "we could switch to COMPUTE_BINARY(\u003e\u003e, T) to handle this in the static cast for instance",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf6ed10_1a73ca54",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-03T17:21:31Z",
+      "side": 1,
+      "message": "the boolean version of the function is instantiated here.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 5
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
