@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c300a34_dbc4c3e5",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2022-03-14T07:32:27Z",
+      "side": 1,
+      "message": "The compiler does not produce warning for this line, maybe there\u0027s some limitation preventing it to analyse it.",
+      "parentUuid": "c03d2c58_9b5eda5e",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0f8c7_2cf0bfd8",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-03T17:21:31Z",
       "side": 1,
       "message": "we could switch to COMPUTE_BINARY(\u003e\u003e, T) to handle this in the static cast for instance",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0b5d99_c6b902bf",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2022-03-14T07:32:27Z",
+      "side": 1,
+      "message": "Do you want me to change that in this CL?",
+      "parentUuid": "3de0f8c7_2cf0bfd8",
       "range": {
         "startLine": 148,
         "startChar": 4,
