@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f7c3492_8c3de8da",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-15T23:38:31Z",
+      "side": 1,
+      "message": "Is there a bug in it? clang should see this with the expanded macros, right?",
+      "parentUuid": "1c300a34_dbc4c3e5",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0f8c7_2cf0bfd8",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Do you want me to change that in this CL?",
       "parentUuid": "3de0f8c7_2cf0bfd8",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 18
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593e0f75_a15a1a0a",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-15T23:38:31Z",
+      "side": 1,
+      "message": "it\u0027s okay here.",
+      "parentUuid": "cd0b5d99_c6b902bf",
       "range": {
         "startLine": 148,
         "startChar": 4,
