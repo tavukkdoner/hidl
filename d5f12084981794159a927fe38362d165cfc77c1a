@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "390254d4_e3358594",
+        "filename": "ConstantExpression.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2022-03-16T09:54:04Z",
+      "side": 1,
+      "message": "Yes, clang expands the macro prior to this analysis.\n\nWe rely on upstream to continuously improve diagnostics capabilities, we don\u0027t have the capacity to address this issue right now.",
+      "parentUuid": "6f7c3492_8c3de8da",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "d5f12084981794159a927fe38362d165cfc77c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0f8c7_2cf0bfd8",
         "filename": "ConstantExpression.cpp",
         "patchSetId": 2
