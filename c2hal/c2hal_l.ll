@@ -63,6 +63,14 @@ extern std::string otherText;
 
 extern bool isOpenGl;
 
+#ifndef YYSTYPE
+#define YYSTYPE yy::parser::semantic_type
+#endif
+
+#ifndef YYLTYPE
+#define YYLTYPE yy::parser::location_type
+#endif
+
 #define YY_USER_ACTION yylloc->first_line = yylineno;
 
 #define ID_UNLESS_OPEN_GL(OPEN_GL_CODE)                                  \
