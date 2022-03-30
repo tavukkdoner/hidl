@@ -36,6 +36,7 @@
 #include <hidl/HidlTransportSupport.h>
 #include <hidl/HidlTransportUtils.h>
 #include <hwbinder/IPCThreadState.h>
+#include <log/log.h>
 
 using ::android::FqInstance;
 using ::android::sp;
@@ -68,11 +69,14 @@ class HidlLazyTestBase : public ::testing::Test {
         ASSERT_NE(manager, nullptr);
     }
 
-    bool isServiceRunning(const FqInstance& instance) {
+    bool isServiceRunning(const FqInstance& instance, bool log = false) {
         bool isRunning = false;
         EXPECT_TRUE(manager->listByInterface(instance.getFqName().string(),
                                              [&](const hidl_vec<hidl_string>& instanceNames) {
                                                  for (const hidl_string& name : instanceNames) {
+                                                     if (log)
+                                                         ALOGE("hidl_lazy_test SERVICE RUNNING: %s",
+                                                               name.c_str());
                                                      if (name == instance.getInstance()) {
                                                          isRunning = true;
                                                          break;
@@ -87,6 +91,7 @@ class HidlLazyTestBase : public ::testing::Test {
 class HidlLazyTest : public HidlLazyTestBase {
   protected:
     void SetUp() override {
+        ALOGE("hidl_lazy_test line %d", __LINE__);
         HidlLazyTestBase::SetUp();
         for (const auto& instance : gInstances) {
             ASSERT_FALSE(isServiceRunning(instance))
@@ -95,9 +100,11 @@ class HidlLazyTest : public HidlLazyTestBase {
                     << "service is implemented as a lazy HAL, then kill all "
                     << "clients of this service and try again.";
         }
+        ALOGE("hidl_lazy_test line %d", __LINE__);
     }
 
     void TearDown() override {
+        ALOGE("hidl_lazy_test line %d", __LINE__);
         std::cout << "Waiting " << SHUTDOWN_WAIT_TIME << " seconds before checking that the "
                   << "service has shut down." << std::endl;
         IPCThreadState::self()->flushCommands();
@@ -106,6 +113,7 @@ class HidlLazyTest : public HidlLazyTestBase {
             ASSERT_FALSE(isServiceRunning(instance))
                     << "Service failed to shutdown " << instance.string();
         }
+        ALOGE("hidl_lazy_test line %d", __LINE__);
     }
 };
 
@@ -169,17 +177,22 @@ TEST_F(HidlLazyTest, GetWithWaitConcurrent) {
     for (auto& thread : threads) {
         thread.join();
     }
+    ALOGE("hidl_lazy_test line %d", __LINE__);
 }
 
 TEST_F(HidlLazyCbTest, ActiveServicesCallbackTest) {
     const std::string fqInstanceName = "android.hardware.tests.lazy_cb@1.0::ILazyCb/default";
+    ALOGE("hidl_lazy_test line %d", __LINE__);
     FqInstance fqInstance;
     ASSERT_TRUE(fqInstance.setTo(fqInstanceName));
 
-    ASSERT_FALSE(isServiceRunning(fqInstance)) << "Lazy service already running.";
+    ALOGE("hidl_lazy_test line %d", __LINE__);
+    ASSERT_FALSE(isServiceRunning(fqInstance, true)) << "Lazy service already running.";
+    ALOGE("hidl_lazy_test line %d", __LINE__);
 
     sp<IBase> hal = getHal(fqInstance);
     ASSERT_NE(hal, nullptr);
+    ALOGE("hidl_lazy_test line %d", __LINE__);
 
     sp<ILazyCb> lazyCb = ILazyCb::castFrom(hal);
     ASSERT_NE(lazyCb, nullptr);
