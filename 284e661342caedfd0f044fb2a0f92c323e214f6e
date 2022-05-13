@@ -16,6 +16,24 @@
       "message": "HIDL is deprecated. Can we avoid this?",
       "revId": "284e661342caedfd0f044fb2a0f92c323e214f6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd6190a_201502ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1907384
+      },
+      "writtenOn": "2022-05-13T20:46:14Z",
+      "side": 1,
+      "message": "We need this for Android 12 for our product. If Google has stopped working on this and there will be no more updates, we can just keep it as a local patch instead.",
+      "parentUuid": "120e620f_3601a596",
+      "revId": "284e661342caedfd0f044fb2a0f92c323e214f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
