@@ -22,6 +22,7 @@ import (
 	"github.com/google/blueprint/proptools"
 
 	"android/soong/android"
+	"android/soong/bazel"
 	"android/soong/cc"
 	"android/soong/genrule"
 	"android/soong/java"
@@ -30,6 +31,7 @@ import (
 var (
 	hidlInterfaceSuffix       = "_interface"
 	hidlMetadataSingletonName = "hidl_metadata_json"
+	bazelStaticLibNameSuffix  = "_bp2build_cc_library_static"
 
 	pctx = android.NewPackageContext("android/hidl")
 
@@ -431,6 +433,7 @@ type hidlInterfaceProperties struct {
 
 type hidlInterface struct {
 	android.ModuleBase
+	android.BazelModuleBase
 
 	properties hidlInterfaceProperties
 }
@@ -461,7 +464,7 @@ func processSources(mctx android.LoadHookContext, srcs []string) ([]string, []st
 	return interfaces, types, !hasError
 }
 
-func processDependencies(mctx android.LoadHookContext, interfaces []string) ([]string, []string, bool) {
+func processDependencies(mctx android.EarlyModuleContext, interfaces []string) ([]string, []string, bool) {
 	var dependencies []string
 	var javaDependencies []string
 
@@ -481,7 +484,7 @@ func processDependencies(mctx android.LoadHookContext, interfaces []string) ([]s
 	return dependencies, javaDependencies, !hasError
 }
 
-func removeCoreDependencies(mctx android.LoadHookContext, dependencies []string) []string {
+func removeCoreDependencies(dependencies []string) []string {
 	var ret []string
 
 	for _, i := range dependencies {
@@ -530,7 +533,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	}
 
 	dependencies, javaDependencies, _ := processDependencies(mctx, i.properties.Interfaces)
-	cppDependencies := removeCoreDependencies(mctx, dependencies)
+	cppDependencies := removeCoreDependencies(dependencies)
 
 	if mctx.Failed() {
 		return
@@ -609,7 +612,12 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Export_generated_headers: []string{name.headersName()},
 			Apex_available:           i.properties.Apex_available,
 			Min_sdk_version:          getMinSdkVersion(name.string()),
-		}, &i.properties.VndkProperties)
+		}, &i.properties.VndkProperties,
+		//&bazelProperties{
+		//	&Bazel_module{
+		//		Bp2build_available: proptools.BoolPtr(false),
+		//	}},
+		)
 	}
 
 	if shouldGenerateJava {
@@ -638,7 +646,6 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Apex_available:  i.properties.Apex_available,
 			Min_sdk_version: getMinSdkVersion(name.string()),
 		}
-
 		mctx.CreateModule(java.LibraryFactory, &javaProperties{
 			Name:        proptools.StringPtr(name.javaName()),
 			Static_libs: javaDependencies,
@@ -719,8 +726,96 @@ func hidlInterfaceFactory() android.Module {
 	i.AddProperties(&i.properties)
 	android.InitAndroidModule(i)
 	android.AddLoadHook(i, func(ctx android.LoadHookContext) { hidlInterfaceMutator(ctx, i) })
+	android.InitBazelModule(i)
 
 	return i
+}
+
+type hidlLibraryAttributes struct {
+	Srcs            bazel.LabelListAttribute
+	Deps            bazel.LabelListAttribute
+	Fq_name         string
+	Root            string
+	Root_interfaces bazel.LabelAttribute
+}
+
+type ccHidlLibraryAttributes struct {
+	Dep          bazel.LabelAttribute
+	Dynamic_deps bazel.LabelListAttribute
+}
+
+func (m *hidlInterface) ConvertWithBp2build(ctx android.TopDownMutatorContext) {
+	srcs := bazel.MakeLabelListAttribute(
+		android.BazelLabelForModuleSrc(ctx, m.properties.Srcs))
+
+	deps := android.BazelLabelForModuleDeps(ctx, wrap("", m.properties.Interfaces, hidlInterfaceSuffix))
+
+	var root string
+	var root_interfaces bazel.LabelAttribute
+	if module, exists := ctx.ModuleFromName(m.properties.Root); exists {
+		if pkg_root, ok := module.(*hidlPackageRoot); ok {
+			var path string
+			if pkg_root.properties.Path != nil {
+				path = *pkg_root.properties.Path
+			} else {
+				path = ctx.OtherModuleDir(pkg_root)
+			}
+			root = pkg_root.Name()
+			root_interfaces = *bazel.MakeLabelAttribute("//" + path + ":" + "current.txt")
+		}
+	}
+
+	fq_name := m.ModuleBase.Name()
+	attrs := &hidlLibraryAttributes{
+		Srcs:            srcs,
+		Deps:            bazel.MakeLabelListAttribute(deps),
+		Fq_name:         fq_name,
+		Root:            root,
+		Root_interfaces: root_interfaces,
+	}
+
+	props := bazel.BazelTargetModuleProperties{
+		Rule_class:        "hidl_library",
+		Bzl_load_location: "//build/bazel/rules/hidl:hidl_library.bzl",
+	}
+
+	ctx.CreateBazelTargetModule(props, android.CommonAttributes{Name: m.Name()}, attrs)
+
+	var shared_dynamic_dep_labels []bazel.Label
+	for _, label := range deps.Includes {
+		shared_dynamic_dep_labels = append(shared_dynamic_dep_labels,
+			bazel.Label{Label: strings.TrimSuffix(label.Label, hidlInterfaceSuffix)})
+	}
+
+	cc_shared_attrs := &ccHidlLibraryAttributes{
+		Dep:          *bazel.MakeLabelAttribute(":" + m.Name()),
+		Dynamic_deps: bazel.MakeLabelListAttribute(bazel.MakeLabelList(shared_dynamic_dep_labels)),
+	}
+
+	props = bazel.BazelTargetModuleProperties{
+		Rule_class:        "cc_hidl_library_shared",
+		Bzl_load_location: "//build/bazel/rules/cc:cc_hidl_library.bzl",
+	}
+
+	ctx.CreateBazelTargetModule(props, android.CommonAttributes{Name: fq_name + "_bazel"}, cc_shared_attrs)
+
+	var static_dynamic_dep_labels []bazel.Label
+	for _, label := range shared_dynamic_dep_labels {
+		static_dynamic_dep_labels = append(static_dynamic_dep_labels, bazel.Label{Label: label.Label + bazelStaticLibNameSuffix})
+	}
+
+	cc_static_attrs := &ccHidlLibraryAttributes{
+		Dep:          *bazel.MakeLabelAttribute(":" + m.Name()),
+		Dynamic_deps: bazel.MakeLabelListAttribute(bazel.MakeLabelList(static_dynamic_dep_labels)),
+	}
+
+	props = bazel.BazelTargetModuleProperties{
+		Rule_class:        "cc_hidl_library_static",
+		Bzl_load_location: "//build/bazel/rules/cc:cc_hidl_library.bzl",
+	}
+
+	ctx.CreateBazelTargetModule(props, android.CommonAttributes{Name: fq_name + bazelStaticLibNameSuffix}, cc_static_attrs)
+
 }
 
 var minSdkVersion = map[string]string{

@@ -108,6 +108,7 @@ func (r *hidlPackageRoot) GenerateAndroidBuildActions(ctx android.ModuleContext)
 		}
 
 		r.currentPath = android.OptionalPathForPath(android.PathForModuleSrc(ctx, "current.txt"))
+
 	} else {
 		r.currentPath = android.ExistentPathForSource(ctx, ctx.ModuleDir(), "current.txt")
 	}
