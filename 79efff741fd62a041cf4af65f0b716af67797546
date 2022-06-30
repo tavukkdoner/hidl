@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c521bae4_23bc247f",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T16:02:08Z",
+      "side": 1,
+      "message": "The indentation seems kind of of weird here. Surprised `gofmt` didn\u0027t do something about this.",
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb21c072_4e8659e1",
         "filename": "build/hidl_interface.go",
         "patchSetId": 4
@@ -20,6 +37,23 @@
         "endLine": 576,
         "endChar": 3
       },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18ea604_74d85212",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T16:02:08Z",
+      "side": 1,
+      "message": "Same here with the indentation.",
       "revId": "79efff741fd62a041cf4af65f0b716af67797546",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +123,23 @@
         "endLine": 750,
         "endChar": 101
       },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c70a34_2078a46d",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T16:02:08Z",
+      "side": 1,
+      "message": "Do we need to provide an error message when this is not the case? Or is it checked elsewhere that this is always a `hidlPackageRoot`. (Although it seems like this check would probably make more sense in the Soong code rather than bp2build, so feel free to resolve.)",
       "revId": "79efff741fd62a041cf4af65f0b716af67797546",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
