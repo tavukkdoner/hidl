@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb21c072_4e8659e1",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:52:52Z",
+      "side": 1,
+      "message": "since some modules (e.g. libhidlbase) are depending on this the c++ headers/srcs, we need to make sure these are handled correctly in mixed builds",
+      "range": {
+        "startLine": 576,
+        "startChar": 1,
+        "endLine": 576,
+        "endChar": 3
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f68ad8f_8de5e6f6",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:52:52Z",
+      "side": 1,
+      "message": "we will need to change this to incorporate the cc module into mixed builds as well, we may need to use [`Bazel_module.Label`](https://cs.android.com/android/platform/superproject/+/master:build/soong/android/bazel.go;l\u003d38;drc\u003da477a7a86a3198ab873a57bb95411b5a3574ba91) with the name we create in the macro instead to incorporate this into mixed builds",
+      "range": {
+        "startLine": 620,
+        "startChar": 3,
+        "endLine": 623,
+        "endChar": 7
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94a9c23_58f123b5",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:52:52Z",
+      "side": 1,
+      "message": "can you add unit testing for this in soong/bp2build ?",
+      "range": {
+        "startLine": 746,
+        "startChar": 24,
+        "endLine": 746,
+        "endChar": 43
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a97a71_87088491",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:52:52Z",
+      "side": 1,
+      "message": "can you add a comment about the need to add/remove the suffix?",
+      "range": {
+        "startLine": 750,
+        "startChar": 46,
+        "endLine": 750,
+        "endChar": 101
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499cd182_5e7532e1",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:52:52Z",
+      "side": 1,
+      "message": "is this ever the same package as the current module? If so we may want this to also handle local references",
+      "range": {
+        "startLine": 768,
+        "startChar": 26,
+        "endLine": 768,
+        "endChar": 62
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
