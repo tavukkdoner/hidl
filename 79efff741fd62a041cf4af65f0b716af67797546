@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35a62616_b85c6720",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-11T18:41:46Z",
+      "side": 1,
+      "message": "we need to enable libhidlbase with android.hidl.manager and android.hidl.base at the same time, this is what we talked about last week.",
+      "parentUuid": "6be88392_b708ffe2",
+      "range": {
+        "startLine": 576,
+        "startChar": 1,
+        "endLine": 576,
+        "endChar": 3
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a18ea604_74d85212",
         "filename": "build/hidl_interface.go",
         "patchSetId": 4
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "will sync offline for details.",
       "parentUuid": "5f68ad8f_8de5e6f6",
+      "range": {
+        "startLine": 620,
+        "startChar": 3,
+        "endLine": 623,
+        "endChar": 7
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c04109_761af72b",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-11T18:41:46Z",
+      "side": 1,
+      "message": "added todo after syncing with Liz offline.",
+      "parentUuid": "c03d85d7_fab534bd",
       "range": {
         "startLine": 620,
         "startChar": 3,
