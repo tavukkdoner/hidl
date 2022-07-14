@@ -166,6 +166,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd3ea84_8db8f169",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-14T16:14:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc71556a_beb22ed1",
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f68ad8f_8de5e6f6",
