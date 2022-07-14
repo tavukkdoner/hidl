@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11646be2_8c4d34e1",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:20:58Z",
+      "side": 1,
+      "message": "ack, though we can\u0027t know what partners are doing -- we should make sure this is handled correctly in mixed builds once we focus on that.",
+      "parentUuid": "35a62616_b85c6720",
+      "range": {
+        "startLine": 576,
+        "startChar": 1,
+        "endLine": 576,
+        "endChar": 3
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18ea604_74d85212",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "added todo after syncing with Liz offline.",
       "parentUuid": "c03d85d7_fab534bd",
+      "range": {
+        "startLine": 620,
+        "startChar": 3,
+        "endLine": 623,
+        "endChar": 7
+      },
+      "revId": "79efff741fd62a041cf4af65f0b716af67797546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030f59cc_ddd69cb0",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:20:58Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "12c04109_761af72b",
       "range": {
         "startLine": 620,
         "startChar": 3,
