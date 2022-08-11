@@ -22,6 +22,30 @@
       },
       "revId": "4228c1911e97d3867ad7f7746620f7788621c02e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba797b5_07f12d33",
+        "filename": "build/hidl_interface_conversion_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-08-11T22:23:36Z",
+      "side": 1,
+      "message": "using Filesystem such as here: https://cs.android.com/android/platform/superproject/+/master:build/soong/bp2build/cc_library_conversion_test.go;l\u003d540?q\u003dcc_library_conversion?",
+      "parentUuid": "c3ee0d6d_a95c2f5f",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "4228c1911e97d3867ad7f7746620f7788621c02e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
