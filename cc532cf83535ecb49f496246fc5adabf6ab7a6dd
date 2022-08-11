@@ -22,6 +22,30 @@
       },
       "revId": "cc532cf83535ecb49f496246fc5adabf6ab7a6dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f65d27c_3885da05",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-08-11T18:16:00Z",
+      "side": 1,
+      "message": "will do in the test cl",
+      "parentUuid": "7e148bc3_ff47d0be",
+      "range": {
+        "startLine": 781,
+        "startChar": 3,
+        "endLine": 781,
+        "endChar": 31
+      },
+      "revId": "cc532cf83535ecb49f496246fc5adabf6ab7a6dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
