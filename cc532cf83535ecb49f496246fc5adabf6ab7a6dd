@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e148bc3_ff47d0be",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-11T17:57:00Z",
+      "side": 1,
+      "message": "Can you add a comment about why we only specify root_interface in this case? (can also do in a followup)",
+      "range": {
+        "startLine": 781,
+        "startChar": 3,
+        "endLine": 781,
+        "endChar": 31
+      },
+      "revId": "cc532cf83535ecb49f496246fc5adabf6ab7a6dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
