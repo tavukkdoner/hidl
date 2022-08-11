@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ee0d6d_a95c2f5f",
+        "filename": "build/hidl_interface_conversion_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-11T20:07:56Z",
+      "side": 1,
+      "message": "can you add a test case where `hidl_package_root` is in a different blueprint so we get test coverage of that logic?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "4228c1911e97d3867ad7f7746620f7788621c02e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
