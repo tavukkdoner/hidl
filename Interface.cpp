@@ -307,7 +307,13 @@ bool Interface::fillHashChainMethod(Method *method) const {
         } } }, /* cppImpl */
         { { IMPL_INTERFACE, [this, digestType, chainType](auto &out) {
             std::vector<const Interface *> chain = typeChain();
-            out << "return new "
+            // https://errorprone.info/bugpattern/ArraysAsListPrimitiveArray
+            // We need to suppress this warning because it's actually an error
+            // by default in errorprone. The temporary "x" variable is because
+            // there's a bug in the java compiler giving "illegal start of type"
+            // errors if the annotation is present and the temporary variable is not.
+            out << "@java.lang.SuppressWarnings(\"ArraysAsListPrimitiveArray\")\n";
+            out << chainType->getJavaType(false /* forInitializer */) << "x = new "
                 << chainType->getJavaType(false /* forInitializer */)
                 << "(java.util.Arrays.asList(\n";
             out.indent(2, [&] {
@@ -316,6 +322,7 @@ bool Interface::fillHashChainMethod(Method *method) const {
                                 chain, [](const auto& e) { return e->javaValue(); });
             });
             out << "));\n";
+            out << "return x;\n";
         } } } /* javaImpl */
     );
     return true;
