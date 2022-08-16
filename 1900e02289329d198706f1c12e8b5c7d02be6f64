@@ -22,6 +22,30 @@
       },
       "revId": "1900e02289329d198706f1c12e8b5c7d02be6f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6e1080_99d42b6d",
+        "filename": "Interface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-16T22:38:21Z",
+      "side": 1,
+      "message": "Sorry, the next line wasn\u0027t supposed to be capitalized, the sentence continues there.",
+      "parentUuid": "c2a21112_b42507f6",
+      "range": {
+        "startLine": 312,
+        "startChar": 41,
+        "endLine": 312,
+        "endChar": 78
+      },
+      "revId": "1900e02289329d198706f1c12e8b5c7d02be6f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
