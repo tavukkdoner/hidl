@@ -22,6 +22,30 @@
       },
       "revId": "c4c2aec7ed82458a54bdefc29262b1bde0a8b165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2faae6_0d42dfd1",
+        "filename": "Interface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-17T21:51:13Z",
+      "side": 1,
+      "message": "No, I didn\u0027t file a bug for this, but it might be fixed when the java compiler is updated in b/233029164.\n\nI realized there\u0027s a better way to do this that doesn\u0027t require the @SuppressWarnings or temporary variable, so I\u0027ve changed it to that instead.",
+      "parentUuid": "e70acfb6_b27750e6",
+      "range": {
+        "startLine": 313,
+        "startChar": 33,
+        "endLine": 314,
+        "endChar": 82
+      },
+      "revId": "c4c2aec7ed82458a54bdefc29262b1bde0a8b165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
