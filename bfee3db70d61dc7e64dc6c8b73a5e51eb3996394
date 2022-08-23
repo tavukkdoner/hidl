@@ -34,6 +34,24 @@
       "parentUuid": "d351d113_d0943e19",
       "revId": "bfee3db70d61dc7e64dc6c8b73a5e51eb3996394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da372b6f_f2e119bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-08-23T22:10:20Z",
+      "side": 1,
+      "message": "ack - abandon if it\u0027s unneeded",
+      "parentUuid": "4150dfb5_53f33c6e",
+      "revId": "bfee3db70d61dc7e64dc6c8b73a5e51eb3996394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
