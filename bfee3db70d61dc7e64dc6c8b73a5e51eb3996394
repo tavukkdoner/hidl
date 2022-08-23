@@ -16,6 +16,24 @@
       "message": "did you try getting a callstack? one way is add a sleep in the test and run \u0027adb shell debuggerd -b \u003cpid\u003e\u0027",
       "revId": "bfee3db70d61dc7e64dc6c8b73a5e51eb3996394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4150dfb5_53f33c6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-08-23T22:06:55Z",
+      "side": 1,
+      "message": "I was able to get a crash on a physical device. This didn\u0027t do anything to help. The custom push changes were what was needed. I can abandon this.",
+      "parentUuid": "d351d113_d0943e19",
+      "revId": "bfee3db70d61dc7e64dc6c8b73a5e51eb3996394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
