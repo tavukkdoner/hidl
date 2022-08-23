@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d351d113_d0943e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-08-23T19:32:22Z",
+      "side": 1,
+      "message": "did you try getting a callstack? one way is add a sleep in the test and run \u0027adb shell debuggerd -b \u003cpid\u003e\u0027",
+      "revId": "bfee3db70d61dc7e64dc6c8b73a5e51eb3996394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
