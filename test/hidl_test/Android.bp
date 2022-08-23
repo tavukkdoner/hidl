@@ -75,6 +75,10 @@ cc_defaults {
         "android.hardware.tests.safeunion@1.0-impl",
     ],
 
+    cflags: [
+        "-Og",
+    ],
+
     group_static_libs: true,
 
     compile_multilib: "both",
