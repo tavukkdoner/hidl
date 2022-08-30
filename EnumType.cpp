@@ -293,6 +293,18 @@ void EnumType::emitHidlDefinition(Formatter& out) const {
     out << "};\n";
 }
 
+// Backwards-compatibility hack to help with the renaming of two enumerators from NAN to NAN_IFACE.
+// It can be removed once the HIDL users have migrated to NAN_IFACE.
+static bool shouldEmitNanAlias(const EnumType& type, const EnumValue& value) {
+    if (value.name() != "NAN_IFACE") return false;
+
+    auto fullName = type.fullName();
+    if (fullName == "::android::hardware::wifi::V1_0::IfaceType") return true;
+    if (fullName == "::android::hardware::wifi::V1_6::IfaceConcurrencyType") return true;
+
+    return false;
+}
+
 void EnumType::emitTypeDeclarations(Formatter& out) const {
     const ScalarType *scalarType = mStorageType->resolveToScalarType();
     CHECK(scalarType != nullptr);
@@ -316,6 +328,15 @@ void EnumType::emitTypeDeclarations(Formatter& out) const {
             std::string value = entry->cppValue(scalarType->getKind());
             CHECK(!value.empty()); // use autofilled values for c++.
             out << " = " << value << ",\n";
+
+            if (shouldEmitNanAlias(*this, *entry)) {
+                out << "#undef NAN // undef the NAN macro from math.h if it is defined\n"
+                    << "/**\n"
+                    << " * Alias for NAN_IFACE. Deprecated to avoid conflict with math.h NAN.\n"
+                    << " */\n"
+                    << "NAN __attribute__((deprecated("
+                    << "\"Use NAN_IFACE instead to avoid math.h conflict\"))) = NAN_IFACE,\n";
+            }
         }
     }
 
@@ -538,6 +559,14 @@ void EnumType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
             std::string value = entry->javaValue(scalarType->getKind());
             CHECK(!value.empty()); // use autofilled values for java.
             out << value << ";\n";
+
+            if (shouldEmitNanAlias(*this, *entry)) {
+                out << "/**\n"
+                    << " * Alias for NAN_IFACE. Deprecated to avoid conflict with math.h NAN.\n"
+                    << " */\n"
+                    << "@Deprecated\n"
+                    << "public static final " << typeName << " NAN = NAN_IFACE;\n";
+            }
         }
     }
 
