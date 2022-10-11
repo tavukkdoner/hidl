@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da419787_4ddeda76",
+        "filename": "test/lazy_test/hidl_lazy_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-10-11T01:26:06Z",
+      "side": 1,
+      "message": "I\u0027m actually not 100% sure if these two lines will race. Though, this is an improvement, and if it does, we can learn something.",
+      "range": {
+        "startLine": 183,
+        "startChar": 32,
+        "endLine": 186,
+        "endChar": 44
+      },
+      "revId": "d13833b16825a6be068d9c6552daa40111d60e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
