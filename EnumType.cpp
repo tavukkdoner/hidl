@@ -556,8 +556,8 @@ void EnumType::emitJavaTypeDeclarations(Formatter& out, bool atTopLevel) const {
 
     auto bitfieldType = getBitfieldJavaType(false /* forInitializer */);
     out << "\n"
-        << "public static final String dumpBitfield("
-        << bitfieldType << " o) ";
+        << "@NeverCompile"
+        << "public static final String dumpBitfield(" << bitfieldType << " o) ";
     out.block([&] {
         out << "java.util.ArrayList<String> list = new java.util.ArrayList<>();\n";
         out << bitfieldType << " flipped = 0;\n";
