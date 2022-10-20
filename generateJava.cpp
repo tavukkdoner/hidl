@@ -55,6 +55,7 @@ void AST::generateJavaTypes(Formatter& out, const std::string& limitToType) cons
         if (typeName != limitToType) continue;
 
         out << "package " << mPackage.javaPackage() << ";\n\n\n";
+        out << "import dalvik.annotation.optimization.NeverCompile;\n\n\n";
 
         type->emitJavaTypeDeclarations(out, true /* atTopLevel */);
         return;
@@ -144,6 +145,7 @@ void AST::generateJava(Formatter& out, const std::string& limitToType) const {
     const std::string baseName = iface->getBaseName();
 
     out << "package " << mPackage.javaPackage() << ";\n\n";
+    out << "import dalvik.annotation.optimization.NeverCompile;\n\n";
 
     const Interface *superType = iface->superType();
 
