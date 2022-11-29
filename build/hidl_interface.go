@@ -406,7 +406,7 @@ type hidlInterfaceProperties struct {
 
 	// Whether to generate a Java library containing constants
 	// expressed by @export annotations in the hal files.
-	Gen_java_constants bool
+	Gen_java_constants *bool
 
 	// Whether to generate VTS-related testing libraries.
 	Gen_vts *bool
@@ -543,7 +543,7 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	shouldGenerateLibrary := !isCorePackage(name.string())
 	// explicitly true if not specified to give early warning to devs
 	shouldGenerateJava := proptools.BoolDefault(i.properties.Gen_java, true)
-	shouldGenerateJavaConstants := i.properties.Gen_java_constants
+	shouldGenerateJavaConstants := proptools.BoolDefault(i.properties.Gen_java_constants, false)
 
 	var productAvailable *bool
 	if !mctx.ProductSpecific() {
@@ -746,6 +746,8 @@ type hidlInterfaceAttributes struct {
 	Root                string
 	Root_interface_file bazel.LabelAttribute
 	Min_sdk_version     *string
+	Gen_java            *bool
+	Gen_java_constants  *bool
 }
 
 func (m *hidlInterface) ConvertWithBp2build(ctx android.TopDownMutatorContext) {
@@ -791,12 +793,17 @@ func (m *hidlInterface) ConvertWithBp2build(ctx android.TopDownMutatorContext) {
 		}
 	}
 
+	gen_java := m.properties.Gen_java
+	gen_java_constants := m.properties.Gen_java_constants
+
 	attrs := &hidlInterfaceAttributes{
 		Srcs:                srcs,
 		Deps:                bazel.MakeLabelListAttribute(bazel.MakeLabelList(dep_labels)),
 		Root:                root,
 		Root_interface_file: root_interface_file,
 		Min_sdk_version:     getMinSdkVersion(m.Name()),
+		Gen_java:            gen_java,
+		Gen_java_constants:  gen_java_constants,
 	}
 
 	props := bazel.BazelTargetModuleProperties{
@@ -999,7 +1006,7 @@ var allAospHidlInterfaces = map[string]bool{
 	"android.hardware.camera.metadata@3.4":              true,
 	"android.hardware.camera.metadata@3.5":              true,
 	"android.hardware.camera.metadata@3.6":              true,
-        // TODO: Remove metadata@3.8 after AIDL migration b/196432585
+	// TODO: Remove metadata@3.8 after AIDL migration b/196432585
 	"android.hardware.camera.metadata@3.7":              true,
 	"android.hardware.camera.metadata@3.8":              true,
 	"android.hardware.camera.provider@2.4":              true,

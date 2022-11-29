@@ -20,6 +20,7 @@ import (
 	"android/soong/android"
 	"android/soong/bp2build"
 	"android/soong/cc"
+	"android/soong/java"
 )
 
 func runHidlInterfaceTestCase(t *testing.T, tc bp2build.Bp2buildTestCase) {
@@ -28,6 +29,7 @@ func runHidlInterfaceTestCase(t *testing.T, tc bp2build.Bp2buildTestCase) {
 		t,
 		func(ctx android.RegistrationContext) {
 			ctx.RegisterModuleType("cc_defaults", func() android.Module { return cc.DefaultsFactory() })
+			ctx.RegisterModuleType("java_defaults", func() android.Module { return java.DefaultsFactory() })
 			ctx.RegisterModuleType("hidl_interface", HidlInterfaceFactory)
 			ctx.RegisterModuleType("hidl_package_root", HidlPackageRootFactory)
 		},
@@ -46,11 +48,15 @@ hidl_package_root {
 cc_defaults {
 		name: "hidl-module-defaults",
 }
+java_defaults {
+		name: "hidl-java-module-defaults",
+}
 hidl_interface {
 		name: "android.hardware.nfc@1.0",
 		srcs: ["types.hal", "IBase.hal"],
 		root: "android.hardware",
-		gen_java: false,
+		gen_java: true,
+		gen_java_constants: true,
 }
 hidl_interface {
 		name: "android.hardware.nfc@1.1",
@@ -58,9 +64,12 @@ hidl_interface {
 		interfaces: ["android.hardware.nfc@1.0"],
 		root: "android.hardware",
 		gen_java: false,
+		gen_java_constants: false,
 }`,
 		ExpectedBazelTargets: []string{
 			bp2build.MakeBazelTargetNoRestrictions("hidl_interface", "android.hardware.nfc@1.0", bp2build.AttrNameToString{
+				"gen_java":            `True`,
+				"gen_java_constants":  `True`,
 				"min_sdk_version":     `"29"`,
 				"root":                `"android.hardware"`,
 				"root_interface_file": `":current.txt"`,
@@ -71,6 +80,8 @@ hidl_interface {
 			}),
 			bp2build.MakeBazelTargetNoRestrictions("hidl_interface", "android.hardware.nfc@1.1", bp2build.AttrNameToString{
 				"deps":                `[":android.hardware.nfc@1.0"]`,
+				"gen_java":            `False`,
+				"gen_java_constants":  `False`,
 				"min_sdk_version":     `"29"`,
 				"root":                `"android.hardware"`,
 				"root_interface_file": `":current.txt"`,
@@ -104,6 +115,7 @@ hidl_interface {
 }`,
 		ExpectedBazelTargets: []string{
 			bp2build.MakeBazelTargetNoRestrictions("hidl_interface", "android.hardware.nfc@1.0", bp2build.AttrNameToString{
+				"gen_java":            `False`,
 				"min_sdk_version":     `"29"`,
 				"root":                `"android.hardware"`,
 				"root_interface_file": `"//foo/bar:current.txt"`,
