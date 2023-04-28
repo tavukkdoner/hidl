@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa18ad0_3268ae6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-28T18:17:13Z",
+      "side": 1,
+      "message": "I believe we do not have gwsq in place for this project. I would like to manually request your reviews since gwsq picked y\u0027all in the sibling CL aosp/2569070",
+      "revId": "8c4de9789613d5d4b9f2002c7fff62b5d174ac04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
