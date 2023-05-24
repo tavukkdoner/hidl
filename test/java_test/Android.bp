@@ -23,7 +23,10 @@ python_test_host {
     test_options: {
         unit_test: false,
     },
-    data_device_bins_both: ["hidl_test_java_native"],
+    data_device_bins_both: [":hidl_test_java_native"],
+    data: [
+        ":hidl_test_java_java",
+    ],
 }
 
 cc_test {
