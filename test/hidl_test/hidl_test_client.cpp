@@ -5,6 +5,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 
 #include <android/hidl/manager/1.0/IServiceNotification.h>
 #include <android/hidl/manager/1.2/IServiceManager.h>
@@ -358,19 +359,23 @@ public:
     bool enableDelayMeasurementTests;
     HidlEnvironment(TestMode mode, bool enableDelayMeasurementTests) :
         mode(mode), enableDelayMeasurementTests(enableDelayMeasurementTests) {};
+    int apiLevel = 0;
 
     void getServices() {
         manager = IServiceManager::getService();
-
         // alternatively:
         // manager = defaultServiceManager()
 
         ASSERT_NE(manager, nullptr);
         ASSERT_TRUE(manager->isRemote()); // manager is always remote
 
-        tokenManager = ITokenManager::getService();
-        ASSERT_NE(tokenManager, nullptr);
-        ASSERT_TRUE(tokenManager->isRemote()); // tokenManager is always remote
+        apiLevel = android::base::GetIntProperty("ro.vendor.api_level", 0);
+        // Token manager only exists on devices before Android V
+        if (apiLevel <= __ANDROID_API_U__) {
+            tokenManager = ITokenManager::getService();
+            ASSERT_NE(tokenManager, nullptr);
+            ASSERT_TRUE(tokenManager->isRemote());  // tokenManager is always remote
+        }
 
         ashmemAllocator = IAllocator::getService("ashmem");
         ASSERT_NE(ashmemAllocator, nullptr);
@@ -444,6 +449,7 @@ public:
     sp<ICppSafeUnion> cppSafeunionInterface;
     sp<ISafeUnion> safeunionInterface;
     TestMode mode = TestMode::PASSTHROUGH;
+    int apiLevel = 0;
 
     void SetUp() override {
         ALOGI("Test setup beginning...");
@@ -460,6 +466,7 @@ public:
         cppSafeunionInterface = gHidlEnvironment->cppSafeunionInterface;
         safeunionInterface = gHidlEnvironment->safeunionInterface;
         mode = gHidlEnvironment->mode;
+        apiLevel = gHidlEnvironment->apiLevel;
         ALOGI("Test setup complete");
     }
 };
@@ -871,6 +878,9 @@ TEST_F(HidlTest, InterfacesEqualTest) {
 TEST_F(HidlTest, TestToken) {
     using android::hardware::interfacesEqual;
 
+    if (apiLevel > __ANDROID_API_U__) {
+        GTEST_SKIP() << "Token manager is not required devices newer than Android U";
+    }
     Return<void> ret = tokenManager->createToken(manager, [&] (const hidl_vec<uint8_t> &token) {
         Return<sp<IBase>> retService = tokenManager->get(token);
         EXPECT_OK(retService);
