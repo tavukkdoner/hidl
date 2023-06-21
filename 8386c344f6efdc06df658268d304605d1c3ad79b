@@ -22,6 +22,30 @@
       },
       "revId": "8386c344f6efdc06df658268d304605d1c3ad79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e238bd1_e6d07b9b",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-06-21T19:57:03Z",
+      "side": 1,
+      "message": "Done. We do lose the coverage for ensuring token manager is served on older devices this way, but I don\u0027t think that\u0027s a likely problem that we would run into.",
+      "parentUuid": "319c3747_52ed3ab5",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 5
+      },
+      "revId": "8386c344f6efdc06df658268d304605d1c3ad79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
