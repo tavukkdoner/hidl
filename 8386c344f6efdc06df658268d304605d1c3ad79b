@@ -46,6 +46,30 @@
       },
       "revId": "8386c344f6efdc06df658268d304605d1c3ad79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd924227_b6ad318b",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-06-21T20:38:01Z",
+      "side": 1,
+      "message": "I meant, only in the test body, but keep the requirement in SetUp (avoid specifying the requirement language twice). Though, this also works.",
+      "parentUuid": "2e238bd1_e6d07b9b",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 5
+      },
+      "revId": "8386c344f6efdc06df658268d304605d1c3ad79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
