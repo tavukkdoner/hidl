@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319c3747_52ed3ab5",
+        "filename": "test/hidl_test/hidl_test_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-06-21T17:59:13Z",
+      "side": 1,
+      "message": "nit: tokenManager \u003d\u003d nullptr (for decouple)",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 5
+      },
+      "revId": "8386c344f6efdc06df658268d304605d1c3ad79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
