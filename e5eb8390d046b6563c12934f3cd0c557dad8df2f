@@ -34,6 +34,47 @@
       "parentUuid": "923046a8_4d2d8f76",
       "revId": "e5eb8390d046b6563c12934f3cd0c557dad8df2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0624411b_240ea1d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-07-25T23:19:09Z",
+      "side": 1,
+      "message": "HIDL infra will disallow this change, but we can make it safely anyway if WiFi team wants to refactor. I would have hoped they would have renamed this when they discovered the problem when adding \"#undef NAN\", but w/e.\n\nAlso, this is definitely a hack in HIDL, but I\u0027m okay with it because it\u0027s 100% on the deprecation path. Up to you how you want to take it.",
+      "parentUuid": "1bbe7d05_05b93e00",
+      "revId": "e5eb8390d046b6563c12934f3cd0c557dad8df2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0a9fc7_24ca8bed",
+        "filename": "EnumType.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-07-25T23:19:09Z",
+      "side": 1,
+      "message": "nit: should this be\n\n#ifdef NAN\n#undef NAN\n#endif",
+      "range": {
+        "startLine": 322,
+        "startChar": 25,
+        "endLine": 322,
+        "endChar": 30
+      },
+      "revId": "e5eb8390d046b6563c12934f3cd0c557dad8df2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
