@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923046a8_4d2d8f76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-25T04:25:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it\u0027s possible to rename the wifi HAL\u0027s NAN enumerator to something else. e.g. Maybe change it to NAN_IFACE or NAN_WIFI. Then also define NAN to the same value for a transitional period.",
+      "revId": "e5eb8390d046b6563c12934f3cd0c557dad8df2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
