@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d20d533_edf72c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-26T04:01:03Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure that trying to fix the HIDL files is worth doing, but maybe it is? For the moment, liberal use of `#undef NAN` seems to be working, and HIDL is deprecated.\n\nI could also add `NAN \u003d NAN_IFACE` enumerators to the hal files. I\u0027m not sure if that\u0027s better or worse. IIRC the HIDL generator would generate two toString functions for the enum type, one that treats the enum as an bitmask and another that assumes one enumerator value is set at a time. Both of them would handle both the NAN and NAN_IFACE enumerators, but (a) the bitmask toString doesn\u0027t work AFAICT for these 2 enum types and (b) the non-bitmask toString would prefer NAN_IFACE because it comes first. Removing the aliases later would again change the interface hash in current.txt.\n\nI\u0027m also not sure if marking the aliases as deprecated is a good idea or not -- I\u0027m not sure whose code actually needs updating, or whether the deprecation warnings will be treated as a build error, etc.",
+      "revId": "1f62418f34f9ef585b9d95a0da942dae0eb07c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
