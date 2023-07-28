@@ -93,6 +93,30 @@
       },
       "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ccfd82_62ec8c1a",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-07-28T18:37:31Z",
+      "side": 1,
+      "message": "\u003e just do the least amount of work to keep the remaining code compiling?\n\n+1\n\n\u003e Adding an annotation won\u0027t remove the need for a special case in the generator, because presumably \"deprecated\" doesn\u0027t also mean, \"add #undef ...\" before the enumerator.\n\nI mean, we could add options for this behavior as well, but yeah\n\n\u003e I\u0027m optimistic it won\u0027t come up.\n\nI would just always go for mechanism. Many of these interfaces have gotten copy/pasted, etc.. We don\u0027t want to have it solved twice. So the simple undef NAN and we\u0027re good OR add the full mechanism which will also solve it for partners. We can\u0027t have this special case change (for the specific types) that would require partners to fork the tree or file bugs.\n\n\u003e The more-principled fix is probably to avoid all-caps enumerator names, I think, but to really fix the problem, it\u0027d be necessary to have a lowercase letter in every name, I guess? I can\u0027t remember if C++ modules would fix this problem.\n\nWe recommend all-caps for enumerator names in AIDL, but they are enum class. If you think this is an issue, please send a separate email, and we can address this and potentially update the style guide.",
+      "parentUuid": "b9278aed_3db383a5",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 1
+      },
+      "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
