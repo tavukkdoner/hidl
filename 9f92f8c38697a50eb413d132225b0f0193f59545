@@ -117,6 +117,30 @@
       },
       "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c76cda9_4ef46157",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-28T22:05:14Z",
+      "side": 1,
+      "message": "\u003e [...] We can\u0027t have this special case change (for the specific types) that would require partners to fork the tree or file bugs.\n\nAh, now I see -- a vendor could have their own identifier that needs \"#undef\" or deprecation annotation. It doesn\u0027t seem to have come up yet, though?\n\n\u003e We recommend all-caps for enumerator names in AIDL, but they are enum class. If you think this is an issue, please send a separate email, and we can address this and potentially update the style guide.\n\nI\u0027m not sure I\u0027d recommend changing the naming convention this late?\n\nMaybe C++ modules would solve most of the problem someday?",
+      "parentUuid": "c7ccfd82_62ec8c1a",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 1
+      },
+      "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
