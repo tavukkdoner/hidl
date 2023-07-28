@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cad94121_f2566392",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-28T01:33:44Z",
+      "side": 1,
+      "message": "If the migration away from NAN never happens, then the \"#undef NAN\" presumably needs to remain indefinitely, until HIDL is deleted. In that case, I think we\u0027re better off just adding \"#undef NAN\" as a special case and calling it a day?\n\ni.e. https://android-review.googlesource.com/c/platform/system/tools/hidl/+/2673912",
+      "parentUuid": "698ef684_8fb4abdb",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 68
+      },
+      "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f8845f7_58c3f2ee",
         "filename": "EnumType.cpp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-28T01:07:21Z",
       "side": 1,
       "message": "What would you think of adding an annotation for this `@DeprecatedAlias(name\u003d\"NAN\")` (or just `@Deprecated`, and keeping the \"NAN\" definition in .hidl) so that partners with this same problem can re-use this solution?",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 1
+      },
+      "revId": "9f92f8c38697a50eb413d132225b0f0193f59545",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9278aed_3db383a5",
+        "filename": "EnumType.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-07-28T01:33:44Z",
+      "side": 1,
+      "message": "Adding the alias provides a reliable way to reference the NAN enumerator without the possibility of conflict with math.h\u0027s NAN. However, that\u0027s already mostly doable by either adding \"#undef NAN\" or (if aosp/2673912 lands), then adding \"#include \u003cmath.h\u003e\" before the wifi header includes.\n\nEither way, the impression I get is that this code is all going away anyway, so we should probably just do the least amount of work to keep the remaining code compiling?\n\nAdding an annotation won\u0027t remove the need for a special case in the generator, because presumably \"deprecated\" doesn\u0027t also mean, \"add #undef ...\" before the enumerator.\n\nUnless we can rename all the NAN instances, there will be a potential hazard where someone writes code (or includes a third-party header) that attempts to use the math.h NAN macro. If that comes up, though, it will probably have some sort of crummy workaround, like:\n\n(a) include the third-party header before including the wifi HIDL header\n\n(b) find another way to refer to NAN, like `__builtin_nanf(\"\")`, which is what NAN expands to\n\nI\u0027m optimistic it won\u0027t come up.\n\nThe more-principled fix is probably to avoid all-caps enumerator names, I think, but to *really* fix the problem, it\u0027d be necessary to have a lowercase letter in every name, I guess? I can\u0027t remember if C++ modules would fix this problem.",
+      "parentUuid": "7f8845f7_58c3f2ee",
       "range": {
         "startLine": 295,
         "startChar": 0,
