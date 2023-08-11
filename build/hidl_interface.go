@@ -555,6 +555,13 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		vendorAvailable = proptools.BoolPtr(true)
 	}
 
+	var bp2build bool
+	// TODO - this will need to change once build files are checked in to account for checked in
+	// modules in mixed builds
+	if b, ok := mctx.Module().(android.Bazelable); ok {
+		bp2build = b.ShouldConvertWithBp2build(mctx)
+	}
+
 	// TODO(b/69002743): remove filegroups
 	mctx.CreateModule(android.FileGroupFactory, &fileGroupProperties{
 		Name: proptools.StringPtr(name.fileGroupName()),
@@ -594,6 +601,10 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 	})
 
 	if shouldGenerateLibrary {
+		var label *string
+		if bp2build {
+			label = proptools.StringPtr(fmt.Sprintf("//%s:%s", mctx.ModuleDir(), name.string()))
+		}
 		mctx.CreateModule(cc.LibraryFactory, &ccProperties{
 			Name:               proptools.StringPtr(name.string()),
 			Host_supported:     proptools.BoolPtr(true),
@@ -619,11 +630,9 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Apex_available:           i.properties.Apex_available,
 			Min_sdk_version:          getMinSdkVersion(name.string()),
 		}, &i.properties.VndkProperties,
-			// TODO(b/237810289): We need to disable/enable based on if a module has
-			// been converted or not, otherwise mixed build will fail.
 			&bazelProperties{
 				&Bazel_module{
-					Bp2build_available: proptools.BoolPtr(false),
+					Label: label,
 				}},
 		)
 	}
@@ -658,11 +667,21 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 		mctx.CreateModule(java.LibraryFactory, &javaProperties{
 			Name:        proptools.StringPtr(name.javaName()),
 			Static_libs: javaDependencies,
-		}, &commonJavaProperties)
+		}, &commonJavaProperties,
+			&bazelProperties{
+				&Bazel_module{
+					Bp2build_available: proptools.BoolPtr(false),
+				}},
+		)
 		mctx.CreateModule(java.LibraryFactory, &javaProperties{
 			Name: proptools.StringPtr(name.javaSharedName()),
 			Libs: javaDependencies,
-		}, &commonJavaProperties)
+		}, &commonJavaProperties,
+			&bazelProperties{
+				&Bazel_module{
+					Bp2build_available: proptools.BoolPtr(false),
+				}},
+		)
 	}
 
 	if shouldGenerateJavaConstants {
@@ -683,7 +702,12 @@ This corresponds to the "-r%s:<some path>" option that would be passed into hidl
 			Srcs:            []string{":" + name.javaConstantsSourcesName()},
 			Apex_available:  i.properties.Apex_available,
 			Min_sdk_version: getMinSdkVersion(name.string()),
-		})
+		},
+			&bazelProperties{
+				&Bazel_module{
+					Bp2build_available: proptools.BoolPtr(false),
+				}},
+		)
 	}
 
 	mctx.CreateModule(hidlGenFactory, &nameProperties{
