@@ -78,12 +78,15 @@ genrule {
         "good/version/3.0/types.hal",
         "good/version/3.1/ICanExtendTypesOnly.hal",
         "good/version/3.1/types.hal",
-    ]
+    ],
 }
 
 cc_test_host {
     name: "hidl_version_test",
-    cflags: ["-Wall", "-Werror"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
     generated_sources: ["hidl_hash_version_gen"],
     gtest: false,
 }
