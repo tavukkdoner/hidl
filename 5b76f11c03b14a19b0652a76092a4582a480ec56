@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be206fbf_99a9085c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-09-20T22:11:54Z",
+      "side": 1,
+      "message": "This change fixes this build error after upgrading libc++:\n```\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++/gen/android/hardware/tv/tuner/1.0/TunerAll.cpp:11:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/BpHwTuner.h:6:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/IHwTuner.h:4:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/ITuner.h:4:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/IDemux.h:4:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/IDvr.h:4:\nIn file included from out/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/IFilter.h:4:\nout/soong/.intermediates/hardware/interfaces/tv/tuner/1.0/android.hardware.tv.tuner@1.0_genc++_headers/gen/android/hardware/tv/tuner/1.0/types.h:2726:5: error: expected identifier\n    OVERFLOW \u003d 8 /* 1 \u003c\u003c 3 */,\n    ^\nprebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/include/math.h:337:19: note: expanded from macro \u0027OVERFLOW\u0027\n# define OVERFLOW       3\n                        ^\n```",
+      "revId": "5b76f11c03b14a19b0652a76092a4582a480ec56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
