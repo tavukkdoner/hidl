@@ -26,6 +26,10 @@ def run_cmd(cmd, ignore_error=False):
         raise subprocess.CalledProcessError(p.returncode, cmd)
     return p.returncode
 
+def has_hwservicemanager():
+    return 0 == run_cmd("echo '[[ \"$(getprop hwservicemanager.disabled)\" == \"\" ]]' | adb shell sh", ignore_error=True)
+
+@unittest.skipUnless(has_hwservicemanager(), "no hwservicemanager")
 class TestHidl(unittest.TestCase):
     pass
 
