@@ -22,6 +22,30 @@
       },
       "revId": "285ff72a2839e9ead450279a5753ca353906c0c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861dc96a_fc74ca83",
+        "filename": "test/hidl_test/hidl_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-11-28T01:35:17Z",
+      "side": 1,
+      "message": "We will not remove the binary on devices without HIDL. It has to be a runtime thing. So the binary will the be there, start, see it\u0027s not needed, then shutdown.\n\nPartners _could_ remove it from their devices, but GSI will need it, CF needs it, and any xSSI will need it.",
+      "parentUuid": "cf3ecc4d_5090a197",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "285ff72a2839e9ead450279a5753ca353906c0c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
