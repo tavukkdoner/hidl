@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3ecc4d_5090a197",
+        "filename": "test/hidl_test/hidl_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-11-28T01:32:35Z",
+      "side": 1,
+      "message": "consider support \u003d \u0027if the binary is there and !hwservicemanager.disabled\u0027?\n\nWe\u0027ll remove the binary and property on devices without HIDL?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "285ff72a2839e9ead450279a5753ca353906c0c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
