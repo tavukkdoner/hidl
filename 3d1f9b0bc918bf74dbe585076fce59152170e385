@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd3304a_989ca4b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-11-28T02:46:44Z",
+      "side": 1,
+      "message": "Not sure if this will work without root. I\u0027ll check the presubmits and do more testing tomorrow. It does NOT work without root when running the python script directly. There is no require_root on python_host_tests like these.\nIf it doesn\u0027t work, then I\u0027ll have to add \"root\" commands with wait-for-device to each of the scripts.",
+      "revId": "3d1f9b0bc918bf74dbe585076fce59152170e385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
