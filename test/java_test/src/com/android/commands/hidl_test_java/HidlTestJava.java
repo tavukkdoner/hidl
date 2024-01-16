@@ -245,13 +245,7 @@ public final class HidlTestJava {
     }
 
     private void runClientMemoryTests() throws RemoteException, IOException, ErrnoException {
-        IMemoryInterface memoryInterface;
-        try {
-            memoryInterface = IMemoryInterface.getService();
-        } catch (NoSuchElementException e) {
-            // If the test didn't register the memory interface, don't try to test it.
-            return;
-        }
+        IMemoryInterface memoryInterface = IMemoryInterface.getService();
 
         {
             HidlMemory hidlMem = HidlMemoryUtil.byteArrayToHidlMemory(
