@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea90b9b_62c3f1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-01-16T18:08:37Z",
+      "side": 1,
+      "message": "I don\u0027t see any evidence that points to this topic being the issue: b/https://b.corp.google.com/issues/320392991#comment12\n\nIt looks SDK related module errors and the other culprit CL in the bug looks like the cause: aosp/2907075",
+      "revId": "df062babc12f63cb8681703d803c94ad2bcec793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
