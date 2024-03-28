@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f623e309_b30791f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-03-28T18:28:36Z",
+      "side": 1,
+      "message": "LGTM, but could you have someone more familiar with VNDK +2?",
+      "revId": "a0876ee44e4b0b69ffc65725d3891d32882187c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
