@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13fae338_7bc61dc6",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-04-12T23:35:03Z",
+      "side": 1,
+      "message": "Right!? I haven\u0027t been able to repro the issue at yet. I left the old the ExpectDeepEq there after the new granular checks and haven\u0027t seen the issue.\n\nI have no idea what else the issue could be other than maybe running out of memory for the new arrays, but I would expect some sort of logging from libhwbinder in that case.\n\nDo you have any other suspicions?",
+      "parentUuid": "34f956ee_c53536a1",
+      "range": {
+        "startLine": 1110,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 34
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c7e6c83_aa663ee3",
         "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-12T23:18:08Z",
       "side": 1,
       "message": "also print i?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 60,
+        "endLine": 1119,
+        "endChar": 69
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fcdb03_c3a2dadb",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-04-12T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7e6c83_aa663ee3",
       "range": {
         "startLine": 1119,
         "startChar": 60,
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-12T23:18:08Z",
       "side": 1,
       "message": "also print i,j?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 70,
+        "endLine": 1123,
+        "endChar": 79
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a502b3_01c9c49e",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-04-12T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f17c60d1_cfd2dedd",
       "range": {
         "startLine": 1123,
         "startChar": 70,
