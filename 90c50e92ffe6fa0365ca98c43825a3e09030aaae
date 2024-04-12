@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f956ee_c53536a1",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-12T23:18:08Z",
+      "side": 1,
+      "message": "We don\u0027t have evidence that this fixes it, and it would be pretty wild if this was the issue (probably some hardware bug if it is or runtime change).",
+      "range": {
+        "startLine": 1110,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 34
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7e6c83_aa663ee3",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-12T23:18:08Z",
+      "side": 1,
+      "message": "also print i?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 60,
+        "endLine": 1119,
+        "endChar": 69
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17c60d1_cfd2dedd",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-12T23:18:08Z",
+      "side": 1,
+      "message": "also print i,j?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 70,
+        "endLine": 1123,
+        "endChar": 79
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
