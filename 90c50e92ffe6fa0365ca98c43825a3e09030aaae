@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca929be_19f27162",
+        "filename": "test/java_test/src/com/android/commands/hidl_test_java/HidlTestJava.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-04-15T15:06:34Z",
+      "side": 1,
+      "message": "Resolving to submit now",
+      "parentUuid": "13fae338_7bc61dc6",
+      "range": {
+        "startLine": 1110,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 34
+      },
+      "revId": "90c50e92ffe6fa0365ca98c43825a3e09030aaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c7e6c83_aa663ee3",
