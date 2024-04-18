@@ -681,6 +681,7 @@ public final class HidlTestJava {
             proxy.ping();
         }
 
+        for (int h = 0; h < 1000; h++) {
         {
             // Tests calling a oneway method with oneway disabled.
             IHwBinder binder = proxy.asBinder();
@@ -722,6 +723,7 @@ public final class HidlTestJava {
             ExpectTrue(result.equals(foo));
         }
 
+        // adding small loop here did nothing
         {
             IBase.Foo[] inputArray = new IBase.Foo[2];
 
@@ -958,6 +960,7 @@ public final class HidlTestJava {
         ExpectTrue(cb.wasCalled());
 
         ExpectTrue(proxy.useAnEnum(IBaz.SomeEnum.goober) == IBaz.SomeEnum.quux);
+        // reducing the size of the loop to here did not seem to repro the issue
 
         {
             String[] stringArray = new String[3];
@@ -983,6 +986,7 @@ public final class HidlTestJava {
 
             ExpectTrue(expectedOutVec.equals(proxy.haveAStringVec(stringVec)));
         }
+        // between here and isJava?
 
         {
             ArrayList<Byte> bytes = new ArrayList<Byte>();
@@ -1058,6 +1062,7 @@ public final class HidlTestJava {
             Expect(proxy.toString(), IBaz.kInterfaceName + "@Proxy");
         }
 
+        // adding small loop here did nothing
         {
             // Ensure that native parcel is cleared even if the corresponding
             // Java object isn't GC'd.
@@ -1268,6 +1273,7 @@ public final class HidlTestJava {
             ExpectTrue(swi_back.number == 12345678);
         }
 
+        }
         runClientSafeUnionTests();
 
         // currently no Java implementation of this
@@ -1453,7 +1459,6 @@ public final class HidlTestJava {
         }
 
         public ArrayList<Integer> mapThisVector(ArrayList<Integer> param) {
-            Log.d(TAG, "mapThisVector " + param.toString());
 
             ArrayList<Integer> out = new ArrayList<Integer>();
 
@@ -1470,7 +1475,6 @@ public final class HidlTestJava {
         }
 
         public LotsOfPrimitiveArrays testArrays(LotsOfPrimitiveArrays in) {
-            Log.d(TAG, "tesArrays " + in.toString());
             return in;
         }
 
