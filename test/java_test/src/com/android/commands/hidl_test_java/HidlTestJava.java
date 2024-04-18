@@ -651,6 +651,7 @@ public final class HidlTestJava {
 
         IBaz proxy = IBaz.getService();
 
+        for (int h = 0; h < 1000; h++) {
         proxy.ping();
 
         proxy.someBaseMethod();
@@ -1268,6 +1269,7 @@ public final class HidlTestJava {
             ExpectTrue(swi_back.number == 12345678);
         }
 
+        }
         runClientSafeUnionTests();
 
         // currently no Java implementation of this
