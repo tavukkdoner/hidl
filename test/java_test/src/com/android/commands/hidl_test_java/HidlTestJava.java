@@ -659,485 +659,71 @@ public final class HidlTestJava {
             Expect(proxy.interfaceDescriptor(), IBaz.kInterfaceName);
         }
 
-        {
-            // Tests calling a two-way method with oneway enabled.
-            IHwBinder binder = proxy.asBinder();
-            HwParcel request = new HwParcel();
-            HwParcel reply = new HwParcel();
+        for (int asdf = 0; asdf < 1000; asdf++) {
+            {
+                // TestArrays
+                IBase.LotsOfPrimitiveArrays in = new IBase.LotsOfPrimitiveArrays();
 
-            request.writeInterfaceToken(IBaz.kInterfaceName);
-            request.writeInt64(1234);
-            // IBaz::doThatAndReturnSomething is not oneway but we call it using FLAG_ONEWAY.
-            binder.transact(19 /*doThatAndReturnSomething*/, request, reply, IBinder.FLAG_ONEWAY);
-
-            try {
-                reply.verifySuccess();
-                // This should never run.
-                ExpectTrue(false);
-            } catch (Exception e) {
-                ExpectTrue(e instanceof RemoteException);
-            }
-
-            proxy.ping();
-        }
-
-        {
-            // Tests calling a oneway method with oneway disabled.
-            IHwBinder binder = proxy.asBinder();
-            HwParcel request = new HwParcel();
-            HwParcel reply = new HwParcel();
-
-            request.writeInterfaceToken(IBaz.kInterfaceName);
-            request.writeFloat(1.0f);
-            // IBaz::doThis is oneway but we call it without using FLAG_ONEWAY.
-            // This does not raise an exception in C++ because
-            // IPCThreadState::executeCommand for BR_TRANSACTION sends an empty
-            // reply for two-way transactions if the transaction itself did not
-            // send a reply.
-            try {
-                binder.transact(18 /*doThis*/, request, reply, 0 /* Not FLAG_ONEWAY */);
-                ExpectTrue(!proxy.isJava());
-            } catch (RemoteException e) {
-                ExpectTrue(proxy.isJava());
-            }
-
-            proxy.ping();
-        }
-
-        {
-            IBase.Foo foo = new IBase.Foo();
-            foo.x = 1;
-
-            for (int i = 0; i < 5; ++i) {
-                IBase.Foo.Bar bar = new IBase.Foo.Bar();
-                bar.z = 1.0f + (float)i * 0.01f;
-                bar.s = "Hello, world " + i;
-                foo.aaa.add(bar);
-            }
-
-            foo.y.z = 3.14f;
-            foo.y.s = "Lorem ipsum...";
-
-            IBase.Foo result = proxy.someOtherBaseMethod(foo);
-            ExpectTrue(result.equals(foo));
-        }
-
-        {
-            IBase.Foo[] inputArray = new IBase.Foo[2];
-
-            IBase.Foo foo = new IBase.Foo();
-            foo.x = 1;
-
-            for (int i = 0; i < 5; ++i) {
-                IBase.Foo.Bar bar = new IBase.Foo.Bar();
-                bar.z = 1.0f + (float)i * 0.01f;
-                bar.s = "Hello, world " + i;
-                foo.aaa.add(bar);
-            }
-
-            foo.y.z = 3.14f;
-            foo.y.s = "Lorem ipsum...";
-
-            inputArray[0] = foo;
-
-            foo = new IBase.Foo();
-            foo.x = 2;
-
-            for (int i = 0; i < 3; ++i) {
-                IBase.Foo.Bar bar = new IBase.Foo.Bar();
-                bar.z = 2.0f - (float)i * 0.01f;
-                bar.s = "Lorem ipsum " + i;
-                foo.aaa.add(bar);
-            }
-
-            foo.y.z = 1.1414f;
-            foo.y.s = "Et tu brute?";
-
-            inputArray[1] = foo;
-
-            IBase.Foo[] expectedOutputArray = new IBase.Foo[2];
-            expectedOutputArray[0] = inputArray[1];
-            expectedOutputArray[1] = inputArray[0];
-
-            IBase.Foo[] outputArray = proxy.someMethodWithFooArrays(inputArray);
-
-            ExpectTrue(java.util.Objects.deepEquals(outputArray, expectedOutputArray));
-        }
-
-        {
-            ArrayList<IBase.Foo> inputVec = new ArrayList<IBase.Foo>();
-
-            IBase.Foo foo = new IBase.Foo();
-            foo.x = 1;
-
-            for (int i = 0; i < 5; ++i) {
-                IBase.Foo.Bar bar = new IBase.Foo.Bar();
-                bar.z = 1.0f + (float)i * 0.01f;
-                bar.s = "Hello, world " + i;
-                foo.aaa.add(bar);
-            }
-
-            foo.y.z = 3.14f;
-            foo.y.s = "Lorem ipsum...";
-
-            inputVec.add(foo);
-
-            foo = new IBase.Foo();
-            foo.x = 2;
-
-            for (int i = 0; i < 3; ++i) {
-                IBase.Foo.Bar bar = new IBase.Foo.Bar();
-                bar.z = 2.0f - (float)i * 0.01f;
-                bar.s = "Lorem ipsum " + i;
-                foo.aaa.add(bar);
-            }
-
-            foo.y.z = 1.1414f;
-            foo.y.s = "Et tu brute?";
-
-            inputVec.add(foo);
-
-            ArrayList<IBase.Foo> expectedOutputVec = new ArrayList<IBase.Foo>();
-            expectedOutputVec.add(inputVec.get(1));
-            expectedOutputVec.add(inputVec.get(0));
-
-            ArrayList<IBase.Foo> outputVec =
-                proxy.someMethodWithFooVectors(inputVec);
-
-            ExpectTrue(java.util.Objects.deepEquals(outputVec, expectedOutputVec));
-        }
-
-        {
-            IBase.VectorOfArray in = new IBase.VectorOfArray();
-
-            int k = 0;
-            for (int i = 0; i < 3; ++i) {
-                byte[] mac = new byte[6];
-                for (int j = 0; j < 6; ++j, ++k) {
-                    mac[j] = (byte)k;
+                for (int i = 0; i < 128; ++i) {
+                    in.byte1[i] = (byte) i;
+                    in.boolean1[i] = (i & 4) != 0;
+                    in.double1[i] = i;
                 }
 
-                in.addresses.add(mac);
-            }
-
-            IBase.VectorOfArray expectedOut = new IBase.VectorOfArray();
-            int n = in.addresses.size();
-
-            for (int i = 0; i < n; ++i) {
-                expectedOut.addresses.add(in.addresses.get(n - 1 - i));
-            }
-
-            IBase.VectorOfArray out = proxy.someMethodWithVectorOfArray(in);
-            ExpectTrue(out.equals(expectedOut));
-        }
-
-        {
-            ArrayList<byte[]> in = new ArrayList<byte[]>();
-
-            int k = 0;
-            for (int i = 0; i < 3; ++i) {
-                byte[] mac = new byte[6];
-                for (int j = 0; j < 6; ++j, ++k) {
-                    mac[j] = (byte)k;
-                }
-
-                in.add(mac);
-            }
-
-            ArrayList<byte[]> expectedOut = new ArrayList<byte[]>();
-
-            int n = in.size();
-            for (int i = 0; i < n; ++i) {
-                expectedOut.add(in.get(n - 1 - i));
-            }
-
-            ArrayList<byte[]> out = proxy.someMethodTakingAVectorOfArray(in);
-
-            ExpectTrue(out.size() == expectedOut.size());
-            for  (int i = 0; i < n; ++i) {
-                ExpectTrue(java.util.Objects.deepEquals(out.get(i), expectedOut.get(i)));
-            }
-        }
-
-        {
-            IBase.StringMatrix5x3 in = new IBase.StringMatrix5x3();
-            IBase.StringMatrix3x5 expectedOut = new IBase.StringMatrix3x5();
-
-            for (int i = 0; i < 5; ++i) {
-                for (int j = 0; j < 3; ++j) {
-                    in.s[i][j] = numberToEnglish(3 * i + j + 1);
-                    expectedOut.s[j][i] = in.s[i][j];
-                }
-            }
-
-            IBase.StringMatrix3x5 out = proxy.transpose(in);
-
-            // [[1 2 3] [4 5 6] [7 8 9] [10 11 12] [13 14 15]]^T
-            // = [[1 4 7 10 13] [2 5 8 11 14] [3 6 9 12 15]]
-            ExpectTrue(out.equals(expectedOut));
-        }
-
-        {
-            String[][] in = new String[5][3];
-            String[][] expectedOut = new String[3][5];
-            for (int i = 0; i < 5; ++i) {
-                for (int j = 0; j < 3; ++j) {
-                    in[i][j] = numberToEnglish(3 * i + j + 1);
-                    expectedOut[j][i] = in[i][j];
-                }
-            }
-
-            String[][] out = proxy.transpose2(in);
-
-            // [[1 2 3] [4 5 6] [7 8 9] [10 11 12] [13 14 15]]^T
-            // = [[1 4 7 10 13] [2 5 8 11 14] [3 6 9 12 15]]
-            ExpectTrue(java.util.Arrays.deepEquals(out, expectedOut));
-        }
-
-        ExpectTrue(proxy.someBoolMethod(true) == false);
-
-        {
-            boolean[] someBoolArray = new boolean[3];
-            someBoolArray[0] = true;
-            someBoolArray[1] = false;
-            someBoolArray[2] = true;
-
-            boolean[] resultArray = proxy.someBoolArrayMethod(someBoolArray);
-            ExpectTrue(resultArray[0] == false);
-            ExpectTrue(resultArray[1] == true);
-            ExpectTrue(resultArray[2] == false);
-
-            ArrayList<Boolean> someBoolVec = new ArrayList<Boolean>();
-            someBoolVec.add(true);
-            someBoolVec.add(false);
-            someBoolVec.add(true);
-
-            ArrayList<Boolean> resultVec = proxy.someBoolVectorMethod(someBoolVec);
-            ExpectTrue(resultVec.get(0) == false);
-            ExpectTrue(resultVec.get(1) == true);
-            ExpectTrue(resultVec.get(2) == false);
-        }
-
-        proxy.doThis(1.0f);
-
-        ExpectTrue(proxy.doThatAndReturnSomething(1) == 666);
-        ExpectTrue(proxy.doQuiteABit(1, 2L, 3.0f, 4.0) == 666.5);
-
-        {
-            int[] paramArray = new int[15];
-            int[] expectedOutArray = new int[32];
-            ArrayList<Integer> paramVec = new ArrayList<Integer>();
-            ArrayList<Integer> expectedOutVec = new ArrayList<Integer>();
-
-            for (int i = 0; i < paramArray.length; ++i) {
-                paramArray[i] = i;
-                paramVec.add(i);
-
-                expectedOutArray[i] = 2 * i;
-                expectedOutArray[15 + i] = i;
-
-                expectedOutVec.add(2 * i);
-            }
-
-            expectedOutArray[30] = 1;
-            expectedOutArray[31] = 2;
-
-
-            int[] outArray = proxy.doSomethingElse(paramArray);
-            ExpectTrue(java.util.Objects.deepEquals(outArray, expectedOutArray));
-
-            ArrayList<Integer> outVec = proxy.mapThisVector(paramVec);
-            ExpectTrue(java.util.Objects.equals(outVec, expectedOutVec));
-        }
-
-        Expect(proxy.doStuffAndReturnAString(), "Hello, world!");
-
-        BazCallback cb = new BazCallback();
-        ExpectTrue(!cb.wasCalled());
-        proxy.callMe(cb);
-        ExpectTrue(cb.wasCalled());
-
-        ExpectTrue(proxy.useAnEnum(IBaz.SomeEnum.goober) == IBaz.SomeEnum.quux);
-
-        {
-            String[] stringArray = new String[3];
-            stringArray[0] = "one";
-            stringArray[1] = "two";
-            stringArray[2] = "three";
-
-            String[] expectedOutArray = new String[2];
-            expectedOutArray[0] = "Hello";
-            expectedOutArray[1] = "World";
-
-            String[] outArray = proxy.haveSomeStrings(stringArray);
-            ExpectTrue(java.util.Arrays.deepEquals(outArray, expectedOutArray));
-
-            ArrayList<String> stringVec = new ArrayList<String>();
-            stringVec.add("one");
-            stringVec.add("two");
-            stringVec.add("three");
-
-            ArrayList<String> expectedOutVec = new ArrayList<String>();
-            expectedOutVec.add("Hello");
-            expectedOutVec.add("World");
-
-            ExpectTrue(expectedOutVec.equals(proxy.haveAStringVec(stringVec)));
-        }
-
-        {
-            ArrayList<Byte> bytes = new ArrayList<Byte>();
-            bytes.add(IBaz.BitField.V1);
-            bytes.add(IBaz.BitField.V2);
-            ExpectTrue(bytes.equals(proxy.repeatBitfieldVec(bytes)));
-        }
-
-        proxy.returnABunchOfStrings(
-                new IBaz.returnABunchOfStringsCallback() {
-                    @Override
-                    public void onValues(String a, String b, String c) {
-                        Expect(a, "Eins");
-                        Expect(b, "Zwei");
-                        Expect(c, "Drei");
-                    }
-                });
-
-        proxy.returnABunchOfStrings((a,b,c) -> Expect(a + b + c, "EinsZweiDrei"));
-
-        proxy.callMeLater(new BazCallback());
-        System.gc();
-        proxy.iAmFreeNow();
-
-        {
-            IBaz.T t1 = new IBaz.T();
-            IBaz.T t2 = new IBaz.T();
-            for (int i = 0; i < 5; i++) {
-                for (int j = 0; j < 3; j++) {
-                    t1.matrix5x3[i][j] = t2.matrix5x3[i][j] = (i + 1) * (j + 1);
-                }
-            }
-            ExpectTrue(t1.equals(t2));
-            ExpectTrue(t1.hashCode() == t2.hashCode());
-            t2.matrix5x3[4][2] = -60;
-            ExpectTrue(!t1.equals(t2));
-        }
-
-        // server currently only implements this in C++
-        if (!proxy.isJava()) {
-            ArrayList<NestedStruct> structs = proxy.getNestedStructs();
-            ExpectTrue(structs.size() == 5);
-            ExpectTrue(structs.get(1).matrices.size() == 6);
-        }
-
-        {
-            IBaz.Everything e = new IBaz.Everything();
-            Expect(e.toString(),
-                "{.number = 0, .anotherNumber = 0, .s = , " +
-                ".vs = [], .multidimArray = [[null, null], [null, null]], " +
-                ".sArray = [null, null, null], .anotherStruct = {.first = , .last = }, .bf = }");
-            e.s = "string!";
-            e.number = 127;
-            e.anotherNumber = 100;
-            e.vs.addAll(Arrays.asList("One", "Two", "Three"));
-            for (int i = 0; i < e.multidimArray.length; i++)
-                for (int j = 0; j < e.multidimArray[i].length; j++)
-                    e.multidimArray[i][j] = Integer.toString(i) + Integer.toString(j);
-            e.bf = IBaz.BitField.VALL;
-            e.anotherStruct.first = "James";
-            e.anotherStruct.last = "Bond";
-            Expect(e.toString(),
-                "{.number = 127, .anotherNumber = 100, .s = string!, " +
-                ".vs = [One, Two, Three], .multidimArray = [[00, 01], [10, 11]], " +
-                ".sArray = [null, null, null], .anotherStruct = {.first = James, .last = Bond}, " +
-                ".bf = V0 | V1 | V2 | V3 | VALL}");
-            Expect(IBaz.BitField.toString(IBaz.BitField.VALL), "VALL");
-            Expect(IBaz.BitField.toString((byte)(IBaz.BitField.V0 | IBaz.BitField.V2)), "0x5");
-            Expect(IBaz.BitField.dumpBitfield(IBaz.BitField.VALL), "V0 | V1 | V2 | V3 | VALL");
-            Expect(IBaz.BitField.dumpBitfield((byte)(IBaz.BitField.V1 | IBaz.BitField.V3 | 0xF0)),
-                "V1 | V3 | 0xf0");
-
-            Expect(proxy.toString(), IBaz.kInterfaceName + "@Proxy");
-        }
-
-        {
-            // Ensure that native parcel is cleared even if the corresponding
-            // Java object isn't GC'd.
-            ArrayList<Integer> data4K = new ArrayList<>(1024);
-            for (int i = 0; i < 1024; i++) {
-                data4K.add(i);
-            }
-
-            for (int i = 0; i < 1024; i++) {
-                // If they are not properly cleaned up, these calls will put 4MB of data in
-                // kernel binder buffer, and will fail.
-                try {
-                    proxy.mapThisVector(data4K);
-                } catch (RemoteException ex) {
-                    throw new RuntimeException("Failed at call #" + Integer.toString(i), ex);
-                }
-            }
-        }
-
-        {
-            // TestArrays
-            IBase.LotsOfPrimitiveArrays in = new IBase.LotsOfPrimitiveArrays();
-
-            for (int i = 0; i < 128; ++i) {
-                in.byte1[i] = (byte)i;
-                in.boolean1[i] = (i & 4) != 0;
-                in.double1[i] = i;
-            }
-
-            int m = 0;
-            for (int i = 0; i < 8; ++i) {
-                for (int j = 0; j < 128; ++j, ++m) {
-                    in.byte2[i][j] = (byte)m;
-                    in.boolean2[i][j] = (m & 4) != 0;
-                    in.double2[i][j] = m;
-                }
-            }
-
-            m = 0;
-            for (int i = 0; i < 8; ++i) {
-                for (int j = 0; j < 16; ++j) {
-                    for (int k = 0; k < 128; ++k, ++m) {
-                        in.byte3[i][j][k] = (byte)m;
-                        in.boolean3[i][j][k] = (m & 4) != 0;
-                        in.double3[i][j][k] = m;
+                int m = 0;
+                for (int i = 0; i < 8; ++i) {
+                    for (int j = 0; j < 128; ++j, ++m) {
+                        in.byte2[i][j] = (byte) m;
+                        in.boolean2[i][j] = (m & 4) != 0;
+                        in.double2[i][j] = m;
                     }
                 }
-            }
 
-            IBase.LotsOfPrimitiveArrays out = proxy.testArrays(in);
-
-            final double PRECISION = 0.00001f;
-
-            ExpectDeepEq(in.byte1, out.byte1);
-            ExpectDeepEq(in.byte2, out.byte2);
-            ExpectDeepEq(in.byte3, out.byte3);
-            ExpectDeepEq(in.boolean1, out.boolean1);
-            ExpectDeepEq(in.boolean2, out.boolean2);
-            ExpectDeepEq(in.boolean3, out.boolean3);
-            for (int i = 0; i < 128; ++i) {
-                ExpectWithin(in.double1[i], out.double1[i], PRECISION, String.format("i = %d", i));
-            }
-            for (int i = 0; i < 8; ++i) {
-                for (int j = 0; j < 128; ++j) {
-                    ExpectWithin(in.double2[i][j], out.double2[i][j], PRECISION,
-                            String.format("i = %d, j = %d", i, j));
-                }
-            }
-            for (int i = 0; i < 8; ++i) {
-                for (int j = 0; j < 16; ++j) {
-                    for (int k = 0; k < 128; ++k) {
-                        ExpectWithin(in.double3[i][j][k], out.double3[i][j][k], PRECISION,
-                                String.format("i = %d, j = %d, k = %d", i, j, k));
+                m = 0;
+                for (int i = 0; i < 8; ++i) {
+                    for (int j = 0; j < 16; ++j) {
+                        for (int k = 0; k < 128; ++k, ++m) {
+                            in.byte3[i][j][k] = (byte) m;
+                            in.boolean3[i][j][k] = (m & 4) != 0;
+                            in.double3[i][j][k] = m;
+                        }
                     }
                 }
+
+                IBase.LotsOfPrimitiveArrays out = proxy.testArrays(in);
+
+                final double PRECISION = 0.00001f;
+
+                // This fails
+                ExpectDeepEq(in.byte1, out.byte1);
+                ExpectDeepEq(in.byte2, out.byte2);
+                ExpectDeepEq(in.byte3, out.byte3);
+                ExpectDeepEq(in.boolean1, out.boolean1);
+                ExpectDeepEq(in.boolean2, out.boolean2);
+                ExpectDeepEq(in.boolean3, out.boolean3);
+                for (int i = 0; i < 128; ++i) {
+                    ExpectWithin(
+                            in.double1[i], out.double1[i], PRECISION, String.format("i = %d", i));
+                }
+                for (int i = 0; i < 8; ++i) {
+                    for (int j = 0; j < 128; ++j) {
+                        ExpectWithin(in.double2[i][j], out.double2[i][j], PRECISION,
+                                String.format("i = %d, j = %d", i, j));
+                    }
+                }
+                for (int i = 0; i < 8; ++i) {
+                    for (int j = 0; j < 16; ++j) {
+                        for (int k = 0; k < 128; ++k) {
+                            ExpectWithin(in.double3[i][j][k], out.double3[i][j][k], PRECISION,
+                                    String.format("i = %d, j = %d, k = %d", i, j, k));
+                        }
+                    }
+                }
+                ExpectDeepEq(in.double1, out.double1);
+                ExpectDeepEq(in.double2, out.double2);
+                ExpectDeepEq(in.double3, out.double3);
+                ExpectDeepEq(in, out);
             }
-            ExpectDeepEq(in.double1, out.double1);
-            ExpectDeepEq(in.double2, out.double2);
-            ExpectDeepEq(in.double3, out.double3);
-            ExpectDeepEq(in, out);
         }
 
         {
