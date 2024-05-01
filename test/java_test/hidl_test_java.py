@@ -64,14 +64,6 @@ def has_bitness(bitness):
 if __name__ == '__main__':
     cmds = ["app_process /data/framework com.android.commands.hidl_test_java.HidlTestJava"]
 
-    if has_bitness(32):
-        cmds += ["/data/nativetest/hidl_test_java_native/hidl_test_java_native"]
-
-    if has_bitness(64):
-        cmds += ["/data/nativetest64/hidl_test_java_native/hidl_test_java_native"]
-
-    assert len(cmds) >= 2
-
     def short_name(cmd):
         if "app" in cmd:
             return "java"

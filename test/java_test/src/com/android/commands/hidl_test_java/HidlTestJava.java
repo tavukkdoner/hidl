@@ -1453,8 +1453,6 @@ public final class HidlTestJava {
         }
 
         public ArrayList<Integer> mapThisVector(ArrayList<Integer> param) {
-            Log.d(TAG, "mapThisVector " + param.toString());
-
             ArrayList<Integer> out = new ArrayList<Integer>();
 
             for (int i = 0; i < param.size(); ++i) {
