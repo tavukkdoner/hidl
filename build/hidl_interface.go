@@ -114,8 +114,6 @@ type hidlInterfacesMetadataSingleton struct {
 	inheritanceHierarchyPath android.OutputPath
 }
 
-var _ android.OutputFileProducer = (*hidlInterfacesMetadataSingleton)(nil)
-
 func (m *hidlInterfacesMetadataSingleton) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 	if m.Name() != hidlMetadataSingletonName {
 		ctx.PropertyErrorf("name", "must be %s", hidlMetadataSingletonName)
@@ -148,14 +146,8 @@ func (m *hidlInterfacesMetadataSingleton) GenerateAndroidBuildActions(ctx androi
 			"files":  strings.Join(inheritanceHierarchyOutputs.Strings(), " "),
 		},
 	})
-}
 
-func (m *hidlInterfacesMetadataSingleton) OutputFiles(tag string) (android.Paths, error) {
-	if tag != "" {
-		return nil, fmt.Errorf("unsupported tag %q", tag)
-	}
-
-	return android.Paths{m.inheritanceHierarchyPath}, nil
+	ctx.SetOutputFiles(android.Paths{m.inheritanceHierarchyPath}, "")
 }
 
 func allHidlLintsFactory() android.Singleton {
