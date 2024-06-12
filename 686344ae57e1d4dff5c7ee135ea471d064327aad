@@ -16,6 +16,24 @@
       "message": "Can we make this field into a local variable now?",
       "revId": "686344ae57e1d4dff5c7ee135ea471d064327aad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3a5164_7c4fd035",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2024-06-12T18:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6e1366_bb2e687d",
+      "revId": "686344ae57e1d4dff5c7ee135ea471d064327aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
