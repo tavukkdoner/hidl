@@ -16,6 +16,24 @@
       "message": "We can also delete HIDL lints. I would be very impressed if they still work even. HIDL is deprecated. No new interfaces allowed. This was an internship project a few years ago. Though, it\u0027ll also get deleted in 5-7 years when we delete all of HIDL.",
       "revId": "2d1f60a08ffba425b4227bd89c4f699e9cd47363",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2f9bad_6d2ad3f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308036
+      },
+      "writtenOn": "2024-06-12T04:05:58Z",
+      "side": 1,
+      "message": "Thank you Steven for infoming this. I\u0027ll submit this CL first.",
+      "parentUuid": "fc9c2e44_4f377676",
+      "revId": "2d1f60a08ffba425b4227bd89c4f699e9cd47363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
