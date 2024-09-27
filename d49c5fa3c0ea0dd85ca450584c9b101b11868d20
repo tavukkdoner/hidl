@@ -22,6 +22,30 @@
       },
       "revId": "d49c5fa3c0ea0dd85ca450584c9b101b11868d20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca02920_ac7b3d47",
+        "filename": "build/hidl_interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2024-09-27T21:53:53Z",
+      "side": 0,
+      "message": "Yeah, I couldn\u0027t find any usages of it.",
+      "parentUuid": "8debd5b0_37ec105c",
+      "range": {
+        "startLine": 188,
+        "startChar": 13,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "d49c5fa3c0ea0dd85ca450584c9b101b11868d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
